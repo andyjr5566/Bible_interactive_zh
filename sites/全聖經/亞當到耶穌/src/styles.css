@@ -86,7 +86,8 @@ a { color: var(--ag-focus); }
   background: var(--ag-paper);
 }
 .ag-brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ag-ink); text-decoration: none; }
-.ag-brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid var(--ag-border); border-radius: 50%; color: var(--ag-matthew); font: calc(18px * var(--ag-fs)) var(--ag-serif); }
+.ag-brand .bi-back { --bi-back-bg: var(--ag-paper-raised); --bi-back-ink: var(--ag-ink); --bi-back-radius: 5px; }
+.ag-brand-mark { display: grid; flex-shrink: 0; width: 35px; height: 35px; place-items: center; border: 1px solid var(--ag-border); border-radius: 50%; color: var(--ag-matthew); font: calc(18px * var(--ag-fs)) var(--ag-serif); }
 .ag-brand strong { display: block; font: 600 calc(16px * var(--ag-fs))/1.2 var(--ag-serif); letter-spacing: .02em; }
 .ag-brand small { display: block; margin-top: 4px; color: var(--ag-muted); font-size: calc(10px * var(--ag-fs)); }
 .ag-search { position: relative; z-index: 8; min-width: 0; }
@@ -363,7 +364,7 @@ a { color: var(--ag-focus); }
 }
 
 @media (max-width: 900px) {
-  .ag-header { grid-template-columns: 150px minmax(160px, 1fr); grid-template-rows: 52px 40px 38px; gap: 0 12px; padding: 5px 14px 0; }
+  .ag-header { grid-template-columns: 200px minmax(160px, 1fr); grid-template-rows: 52px 40px 38px; gap: 0 12px; padding: 5px 14px 0; }
   .ag-controls { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
   .ag-tabs { grid-row: 3; }
   .ag-tab { padding: 7px 10px 9px; }
@@ -393,7 +394,7 @@ a { color: var(--ag-focus); }
 }
 
 @media (max-width: 520px) {
-  .ag-header { grid-template-columns: 108px minmax(0, 1fr); grid-template-rows: 49px 39px 36px; gap: 0 8px; padding: 4px 9px 0; }
+  .ag-header { grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: 49px 39px 36px; gap: 0 8px; padding: 4px 9px 0; }
   .ag-brand { gap: 6px; }
   .ag-brand-mark { width: 29px; height: 29px; font-size: calc(15px * var(--ag-fs)); }
   .ag-brand strong { font-size: calc(12px * var(--ag-fs)); white-space: nowrap; }

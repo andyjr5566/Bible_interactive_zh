@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../shared/backMenu';
 import './styles.css';
 import './ui/mapmode.css';
 import { CAMPS, MATRIARCH, camp, fmt, tribesOf } from './data/tribes';
@@ -72,7 +73,7 @@ const SECTIONS = [
 
 const nav = h('nav', { class: 'nav', 'aria-label': '章節' }, h('a', { href: '#top' }, '故事'), ...SECTIONS.flatMap((s) => [h('a', { href: `#${s.id}` }, s.short), ...(s.id === 'map' ? [h('a', { href: '#march' }, '拔營')] : [])]), h('a', { href: '#about' }, '關於'));
 const brand = h('a', { class: 'brand', href: '#top' }, svg(ICONS.map), h('span', null, '環繞會幕'));
-const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, brand, nav, tools));
+const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, createBackMenu(), brand, nav, tools));
 
 /* ------------------------------------------------------------ 開場：捲動故事 */
 let three: ThreeCtl | null = null;

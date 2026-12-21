@@ -2,6 +2,7 @@
  * 標題列（站名＋「怎麼讀」＋聲音開關）、往下捲提示。
  * 聲音開關：桌機在右下角，手機移到標題列（右下角會壓到貼底的說明框）。
  */
+import { createBackMenu } from '../../../../../shared/backMenu';
 import { SITE } from '../data/site';
 import type { AudioController } from '../audio/audio';
 import { h, s } from './dom';
@@ -67,7 +68,7 @@ export function createChrome(host: HTMLElement, audio: AudioController, openCoac
     // 手機：捲到章末、頁尾（紙色底的文字）時，頂部的標題列與月份導覽墊一層紙色，才不會壓在文字上
     h('div', { class: 'jf-topbg', 'aria-hidden': 'true' }),
     h('header', { class: 'jf-top' },
-      h('p', { class: 'jf-brand' }, SITE.title),
+      h('div', { class: 'bi-back-brand' }, createBackMenu(), h('p', { class: 'jf-brand' }, SITE.title)),
       h('div', { class: 'jf-bar' }, sound, motion, help)),
     h('p', { class: 'jf-scrollcue', 'aria-hidden': 'true' },
       h('span', null, '往下捲'),

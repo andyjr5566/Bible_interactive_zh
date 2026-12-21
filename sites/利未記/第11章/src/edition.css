@@ -66,6 +66,7 @@ a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 /* ============================================================ 頂列：夜色的路，八幕是路上的站 */
 .topbar { background: var(--night); border-bottom: 0; color: var(--night-ink); backdrop-filter: none; }
 .topbar .brand { color: var(--night-ink); letter-spacing: 0.06em; }
+.topbar .bi-back { --bi-back-bg: var(--night); --bi-back-ink: var(--night-ink); }
 .topbar .brand small { color: var(--night-ink-2); letter-spacing: 0.02em; }
 .topbar .brand svg { color: var(--fire); }
 .topbar .iconbtn { background: transparent; border-color: rgb(255 255 255 / 14%); color: var(--night-ink-2); }

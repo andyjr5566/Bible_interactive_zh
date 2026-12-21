@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../../shared/backMenu';
 import { SCENES, SCENE_BY_ID, neighbors, type Scene, type SceneId } from '../data/story';
 import { emit, h, svg } from './dom';
 import { ICONS } from './icons';
@@ -68,7 +69,7 @@ export function mountShell(build: (id: SceneId | 'about') => HTMLElement) {
   const progress = h('div', { class: 'rail-progress', 'aria-hidden': 'true' }, bar);
 
   const topbar = h('header', { class: 'topbar' },
-    h('div', { class: 'wrap topline' }, brand, tools),
+    h('div', { class: 'wrap topline' }, createBackMenu(), brand, tools),
     h('div', { class: 'wrap' }, rail),
     progress);
 

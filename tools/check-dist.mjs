@@ -12,6 +12,8 @@ const prefix = base.pathname;
 let size = 0;
 const forbidden = /\/dist\/index\.html|static\/website|C:\\+Obsidian/i;
 const siteKeys = manifest.sites.map(site => site.key);
+const backMenuLabels = ['互動網站總覽', 'https://andyjr5566.github.io/Bible_wiki_zh_website/'];
+const backMenuFound = new Map(siteKeys.map(key => [key, new Set()]));
 
 function checkLinks(source, content) {
   const sourcePath = relative(dist, source).replaceAll('\\', '/');
@@ -48,6 +50,12 @@ function walk(dir) {
       const text = readFileSync(file, 'utf8');
       if (forbidden.test(text)) errors.push(file + '：包含舊網址或本機路徑');
       checkLinks(file, text);
+      const siteKey = siteKeys.find(key => relative(dist, file).replaceAll('\\', '/').startsWith(key + '/'));
+      if (siteKey && (/\.m?js$/i.test(entry.name) || file === join(dist, siteKey, 'index.html'))) {
+        for (const label of backMenuLabels) {
+          if (text.includes(label)) backMenuFound.get(siteKey).add(label);
+        }
+      }
     }
   }
 }
@@ -55,6 +63,11 @@ for (const site of manifest.sites) {
   if (!existsSync(join(dist, site.key, 'index.html'))) errors.push('缺少 ' + site.key + '/index.html');
 }
 walk(dist);
+for (const [key, found] of backMenuFound) {
+  for (const label of backMenuLabels) {
+    if (!found.has(label)) errors.push(key + '：成品缺少返回選單內容 ' + label);
+  }
+}
 console.log('dist 總大小：' + (size / 1e6).toFixed(2) + ' MB');
 if (size > 900e6) errors.push('dist 超過 900 MB');
 if (errors.length) {

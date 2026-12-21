@@ -164,7 +164,7 @@ function boot() {
   const firstEnd = document.querySelector('.jf-end');
 
   // 徽章要避開的固定介面：標題列、月份導覽、聲音鈕、日數牌（顯示時）、往下捲提示，再加上說明框
-  const fixedUi = [...document.querySelectorAll<HTMLElement>('.jf-brand, .jf-bar .jf-btn, .jf-months, .jf-day, .jf-scrollcue')];
+  const fixedUi = [...document.querySelectorAll<HTMLElement>('.bi-back, .jf-brand, .jf-bar .jf-btn, .jf-months, .jf-day, .jf-scrollcue')];
   const avoidRects: DOMRect[] = [];
   const NO_RECTS: DOMRect[] = [];
   function collectAvoid(box: HTMLElement): DOMRect[] {

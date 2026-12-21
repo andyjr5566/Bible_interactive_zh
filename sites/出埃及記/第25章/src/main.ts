@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../shared/backMenu';
 import './styles.css';
 import './tour.css';
 import { CREDITS, LICENSE } from './data/credits';
@@ -41,7 +42,7 @@ const tools = h('div', { class: 'tools' },
 
 const nav = h('nav', { class: 'nav', 'aria-label': '章節' },
   h('a', { href: '#top' }, '走進去'), h('a', { href: '#materials' }, '材料'), h('a', { href: '#unsaid' }, '沒說的'), h('a', { href: '#about' }, '關於'));
-const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' },
+const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, createBackMenu(),
   h('a', { class: 'brand', href: '#top' }, svg(ICONS.door), h('span', null, '照山上的樣式')), nav, tools));
 
 const tour = h('section', { class: 'tour', id: 'top', 'aria-label': '走進會幕' });

@@ -665,10 +665,13 @@ details.lm-layer[open] .lm-preview { display: none; }
 
 /* 手機頂列收成一排 */
 @media (max-width: 560px) {
-  .lm-top-row { gap: 6px 8px; }
-  .lm-brand { font-size: 1rem; gap: 8px; letter-spacing: 0.03em; }
-  .lm-top-guide { margin-right: 2px; padding: 4px 10px; }
-  .lm-top-nav a { padding: 4px 4px; }
+  .lm-top { padding-inline: 6px; }
+  .lm-top-row { gap: 6px 4px; }
+  .lm-brand { font-size: clamp(14px, 3.85vw, 16px); gap: 4px; letter-spacing: 0; }
+  .lm-top-nav { gap: 2px; white-space: nowrap; }
+  .lm-top-guide { margin-right: 0; padding: 4px 5px; font-size: 13px; letter-spacing: 0; }
+  .lm-top-nav a { padding: 4px 2px; font-size: 13px; }
+  .lm-prefs { flex-shrink: 0; }
 }
 
 /* 動效：只用在「換了一步」「冒出一個提示」「展開一塊」「換了一頁」；開了系統的減少動態就全部不播 */

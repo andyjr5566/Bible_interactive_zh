@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../shared/backMenu';
 import './styles.css';
 import './story.css';
 import { SCENES } from './data/scenes';
@@ -51,7 +52,7 @@ const tools = h('div', { class: 'tools' },
 const nav = h('nav', { class: 'nav', 'aria-label': '章節' },
   h('a', { href: '#top' }, '故事'), h('a', { href: '#explore' }, '走進方舟'), h('a', { href: '#days' }, '洪水的日子'),
   h('a', { href: '#unsaid' }, '經文沒說的'), h('a', { href: '#about' }, '關於'));
-const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' },
+const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, createBackMenu(),
   h('a', { class: 'brand', href: '#top' }, svg(ICONS.ark), h('span', null, '方舟')), nav, tools));
 
 /* ------------------------------------------------------------ 3D 舞台（固定在背後） */

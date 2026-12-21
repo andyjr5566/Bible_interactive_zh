@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../../shared/backMenu';
 import type { GenealogyData, Person } from '../data/types';
 import { h } from './dom';
 import { createSearch } from './search';
@@ -103,7 +104,7 @@ export function createToolbar(data: GenealogyData, actions: ToolbarActions): { e
   syncFont();
   const controls = h('div', { className: 'ag-controls' }, readButton, lineGroup, zoomOut, zoomIn, fit, restart, fontGroup, theme, motion);
   const header = h('header', { className: 'ag-header' },
-    h('div', { className: 'ag-brand' },
+    h('div', { className: 'ag-brand' }, createBackMenu(),
       h('span', { className: 'ag-brand-mark', 'aria-hidden': 'true' }, '譜'),
       h('div', {}, h('strong', {}, '從亞當到耶穌'), h('small', {}, '家譜畫布'))),
     search.el,

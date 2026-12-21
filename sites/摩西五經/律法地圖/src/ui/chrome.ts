@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../../shared/backMenu';
 import { store } from '../store';
 import { fill, h } from './dom';
 import { startCoach } from './coach';
@@ -17,7 +18,7 @@ export function buildChrome(): HTMLElement {
   renderPrefs();
 
   return h('header', { class: 'lm-top' },
-    h('div', { class: 'lm-top-row' },
+    h('div', { class: 'lm-top-row' }, createBackMenu(),
       h('a', { class: 'lm-brand', href: '#/' }, h('span', { class: 'lm-brand-mark', 'aria-hidden': 'true' }), '摩西五經的律法'),
       searchBox(false),
       h('nav', { class: 'lm-top-nav' }, h('button', { type: 'button', class: 'lm-top-guide', onclick: () => startCoach() }, '新手教學'), h('a', { href: '#/about' }, '關於')),

@@ -4,6 +4,20 @@ html { scroll-padding-top: 132px; }
 /* ---------- 頂端：品牌列＋進度列 */
 .topbar .wrap { min-height: 0; }
 .topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.topline .brand { margin-right: auto; }
+.topline .bi-back { --bi-back-face: 32px; --bi-back-icon-size: 18px; }
+@media (max-width: 720px) {
+  .topbar .topline { width: calc(100% - 16px); gap: 5px; }
+  .topline .brand { min-width: 0; gap: 4px; font-size: 14px; }
+  .topline .brand svg { flex-shrink: 0; }
+  .topline .brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .topline .tools { flex-shrink: 0; gap: 2px; }
+}
+@media (max-width: 380px) {
+  .topbar .topline { width: calc(100% - 12px); gap: 3px; }
+  .topbar .topline .brand { gap: 3px; font-size: 13px; letter-spacing: 0.02em; }
+  .topline .brand svg { width: 22px; height: 22px; }
+}
 .brand small { font-family: var(--sans); font-weight: 400; font-size: 0.78em; color: var(--ink-3); margin-left: 4px; }
 @media (max-width: 720px) { .brand span { display: inline; } .brand small { display: none; } }
 

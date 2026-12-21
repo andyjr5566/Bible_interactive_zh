@@ -86,9 +86,20 @@ body {
 
 .jld-brand {
   display: flex;
+  align-items: center;
+  gap: var(--jld-sp-3);
+  min-width: 0;
+}
+
+.jld-brand-text {
+  display: flex;
   align-items: baseline;
   gap: var(--jld-sp-3);
   min-width: 0;
+}
+.jld-brand .bi-back {
+  --bi-back-bg: var(--jld-surface);
+  --bi-back-ink: var(--jld-ink);
 }
 
 .jld-site-title {

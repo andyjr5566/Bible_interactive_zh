@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../shared/backMenu';
 import './styles.css';
 import './journey.css';
 import { parseHash } from './deeplink';
@@ -79,7 +80,7 @@ const SECTIONS = [
 
 const nav = h('nav', { class: 'nav', 'aria-label': '章節' }, h('a', { href: '#top' }, '故事'), ...SECTIONS.map((s) => h('a', { href: `#${s.id}` }, s.short)), h('a', { href: '#about' }, '關於'));
 const brand = h('a', { class: 'brand', href: '#top' }, svg(ICONS.map), h('span', null, '曠野四十二站'));
-const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, brand, nav, tools));
+const topbar = h('header', { class: 'topbar' }, h('div', { class: 'wrap' }, createBackMenu(), brand, nav, tools));
 
 /* ------------------------------------------------------------ 開場：捲動故事 */
 const base = import.meta.env.BASE_URL;

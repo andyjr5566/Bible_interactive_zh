@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../../shared/backMenu';
 import { el } from './dom';
 import { store, type TabId } from './store';
 
@@ -52,9 +53,11 @@ export class TopBar {
     this.root = el(
       'header',
       { className: 'jld-topbar' },
-      el('div', { className: 'jld-brand' },
-        el('h1', { className: 'jld-site-title' }, '拈鬮分地'),
-        el('span', { className: 'jld-site-sub' }, '約書亞記 13–21 章・分地'),
+      el('div', { className: 'jld-brand' }, createBackMenu(),
+        el('div', { className: 'jld-brand-text' },
+          el('h1', { className: 'jld-site-title' }, '拈鬮分地'),
+          el('span', { className: 'jld-site-sub' }, '約書亞記 13–21 章・分地'),
+        ),
       ),
       el('div', { className: 'jld-topbar-actions' },
         this.menuBtn,

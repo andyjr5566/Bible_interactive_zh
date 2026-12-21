@@ -45,6 +45,7 @@ npm test                         清單、首頁、工具的測試
 動手前先看 [materials/README.md](materials/README.md)：地圖資料、聲音、照片和其他網站可借用的模型都列在那裡。
 
 1. 建 `sites/<群組>/<網站>/`：`package.json`、`src/`、`vite.config.ts`（`base: './'`）、`index.html`（要有 `<title>` 與 meta description），鎖檔 `package-lock.json` 要提交。
+   新網站要把 `shared/backMenu` 放進工具列最左邊。
 2. 涵蓋不只一章時加 `appendix-chapters.json`；章數很多、不想列進每一章時寫成 `{"toc_only": true, "chapters": [...]}`。
 3. `registry/overrides.json` 加類型與封面拍攝設定，拍封面放 `covers/`。
 4. `npm run manifest` → `npm run build -- <群組>/<網站>` → 用 `npm run preview` 實際看過 → 提交、推送。

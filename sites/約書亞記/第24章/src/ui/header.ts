@@ -1,3 +1,4 @@
+import { createBackMenu } from '../../../../../shared/backMenu';
 import type { SiteData } from '../data/types';
 import { scrollToElement } from '../story/scroll';
 import { scrollToY } from './scroller';
@@ -182,13 +183,17 @@ export function createHeader(
     sync();
   });
 
+  const backMenu = createBackMenu();
+  backMenu.style.setProperty('--bi-back-bg', 'var(--jos-bg-elev)');
+  backMenu.style.setProperty('--bi-back-ink', 'var(--jos-ink)');
+  backMenu.style.setProperty('--bi-back-slot-height', '30px');
   const headerEl = h(
     'header',
     { className: 'jos-header' },
     h(
       'div',
       { className: 'jos-header-inner' },
-      h('div', { className: 'jos-header-left' }, brandBtn, tocWrap, segNav),
+      h('div', { className: 'jos-header-left' }, backMenu, brandBtn, tocWrap, segNav),
       h(
         'div',
         { className: 'jos-header-tools' },

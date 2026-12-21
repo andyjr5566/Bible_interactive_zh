@@ -14,8 +14,25 @@
   padding: max(12px, var(--jf-safe-t)) max(18px, var(--jf-safe-r)) 0 max(18px, var(--jf-safe-l));
   pointer-events: none;
 }
+.bi-back-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 10px;
+  --bi-back-bg: var(--jf-paper);
+  --bi-back-ink: var(--jf-ink);
+  --bi-back-border-width: 3px;
+  --bi-back-border: currentColor;
+  --bi-back-radius: 0;
+  --bi-back-button-shadow: 3px 3px 0 var(--jf-ink);
+  --bi-back-shadow: 3px 3px 0 var(--jf-ink);
+}
 .jf-brand {
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 5px 14px 4px;
   font: 400 20px/1.35 var(--jf-font-title);
   letter-spacing: 0.04em;
@@ -33,8 +50,13 @@
 }
 .jf-bar {
   display: flex;
+  flex-shrink: 0;
   gap: 10px;
   pointer-events: auto;
+}
+
+@media (max-width: 400px) {
+  .jf-top .jf-brand { display: none; }
 }
 
 .jf-topbg {
@@ -430,6 +452,8 @@
     padding: 4px 8px 3px;
     box-shadow: 2px 2px 0 var(--jf-ink);
   }
+  .bi-back-brand { gap: 5px; }
+  .jf-brand { padding-inline: 5px; font-size: 14px; }
   .jf-bar {
     gap: 6px;
   }
