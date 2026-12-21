@@ -134,7 +134,8 @@ export async function createStage(host: HTMLElement, opts: { reducedMotion: bool
 
   const loader = new GLTFLoader();
   const gltf = await loader.loadAsync(new URL('models/tabernacle-main.glb', document.baseURI).href, (e) => {
-    if (e.total) opts.onProgress?.(e.loaded / e.total);
+    // 伺服器壓縮過的檔案，total 是壓縮後的大小，loaded 是解開後的，比例會超過 1
+    if (e.total) opts.onProgress?.(Math.min(0.99, e.loaded / e.total));
   });
   const model = gltf.scene;
   model.scale.setScalar(0.3);
