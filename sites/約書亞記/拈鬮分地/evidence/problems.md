@@ -22,7 +22,7 @@
 
 #### judah-jordan-map
 
-書19:34 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:2699`
+書19:34 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:2699`
 
 > 暫留名冊。經文寫約但河旁的猶大，尚不能將它接到南方猶大四界。
 
@@ -80,7 +80,7 @@
 
 #### shihor-map
 
-書13:3 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:13`
+書13:3 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:13`
 
 > 地圖上與埃及小河標在同一處，尼羅河佩盧西亞古汊列在補充說明。
 
@@ -172,7 +172,7 @@
 
 #### taanach-map
 
-書17:11 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:4593`
+書17:11 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:4593`
 
 > 位置在米吉多東南，與 CT 相合。
 
@@ -190,7 +190,7 @@
 
 #### count-judah-south
 
-書15:21–32 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:267`
+書15:21–32 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:267`
 
 > "statedCountText": "共二十九座城"
 
@@ -198,7 +198,7 @@
 
 #### count-judah-lowland
 
-書15:33–36 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:530`
+書15:33–36 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:530`
 
 > "statedCountText": "共十四座城"
 
@@ -206,7 +206,7 @@
 
 #### count-zebulun
 
-書19:10–16 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:1648`
+書19:10–16 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:1648`
 
 > "statedCountText": "共十二座城"
 
@@ -214,7 +214,7 @@
 
 #### count-asher
 
-書19:24–31 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:1901`
+書19:24–31 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:1901`
 
 > "statedCountText": "共二十二座城"
 
@@ -222,7 +222,7 @@
 
 #### count-naphtali
 
-書19:32–39 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:2073`
+書19:32–39 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:2073`
 
 > "statedCountText": "共十九座城"
 
@@ -230,7 +230,7 @@
 
 #### count-jair
 
-書13:30 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/lists/cities.yaml:231`
+書13:30 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/lists/cities.yaml:231`
 
 > "statedCountText": "共六十個"
 
@@ -352,7 +352,7 @@
 
 #### reuben-gad-map
 
-書13:23、13:27 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:10`
+書13:23、13:27 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:10`
 
 > 兩者的交接點經文沒有明說，畫成一小段斷口，不硬接。
 
@@ -372,7 +372,7 @@
 
 #### levite-tally
 
-書21、代上6 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/spec/samples.json:24`
+書21、代上6 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/spec/samples.json:24`
 
 > "status":"對應不確定"
 
@@ -382,7 +382,7 @@
 
 #### about-version
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:108`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:108`
 
 > 本站經文重建圖・第1版（2026）
 
@@ -390,7 +390,7 @@
 
 #### about-rebuild
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:34`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:34`
 
 > 照經文逐段重建
 
@@ -398,7 +398,7 @@
 
 #### about-revision
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:110`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:110`
 
 > 改版時只動有新證據的那幾段，紀錄差異
 
@@ -406,7 +406,7 @@
 
 #### about-valleys
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:28`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:28`
 
 > 重算匯流、谷線和鹽海等高線
 
@@ -414,7 +414,7 @@
 
 #### about-jordan-check
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:29`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:29`
 
 > 以湖泊和河線核對基尼烈海及約但河
 
@@ -422,7 +422,7 @@
 
 #### about-no-sea
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:34`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:34`
 
 > 色塊不可以蓋到海上，也不可以越過約但河（經文另有記載的除外）
 
@@ -430,7 +430,7 @@
 
 #### about-saltsea
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:11`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:11`
 
 > 近代水位，含南邊淺盆
 
@@ -438,7 +438,7 @@
 
 #### about-saltsea-approx
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:33`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:33`
 
 > 鹽海的 −395 公尺岸線是以高程及歷史影像推估。
 
@@ -446,7 +446,7 @@
 
 #### about-saltsea-limit
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/collect/terrain-tiles/SOURCE.md:22`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/collect/terrain-tiles/SOURCE.md:22`
 
 > 局部邊緣與堤道不能用作精確古代界點
 
@@ -454,7 +454,7 @@
 
 #### about-glow
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:149`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:149`
 
 > 已定位的城逐點上色，外加無硬邊的淡色光暈
 
@@ -462,7 +462,7 @@
 
 #### about-line-solid
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:92`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:92`
 
 > 圖例寫「實線：順著河谷、山嶺」
 
@@ -470,7 +470,7 @@
 
 #### about-line-dash
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:93`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:93`
 
 > 圖例寫「虛線：只知道從哪裡到哪裡」
 
@@ -478,7 +478,7 @@
 
 #### about-line-gap
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:94`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:94`
 
 > 圖例寫「斷開：中間的地方還找不到」
 
@@ -486,7 +486,7 @@
 
 #### about-dots
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:738`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:738`
 
 > ● 位置較確定`　`○ 大概在這一帶`　`◌ 可能有好幾說（點開看另一說）
 
@@ -494,7 +494,7 @@
 
 #### about-order
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:124`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:124`
 
 > 裁決順序：經文的方位與先後 → 遺址辨認的直接證據 → 年代與調查品質 → 獨立文獻。
 
@@ -502,7 +502,7 @@
 
 #### about-far
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:126`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:126`
 
 > 兩說相距超過 25 公里 → 不取中點，地圖只畫較可信的一說
 
@@ -510,7 +510,7 @@
 
 #### about-unplaced
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/位置考證.md:7`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/位置考證.md:7`
 
 > 找不到可靠位置的只列在名冊，經過它的界段斷開。
 
@@ -518,7 +518,7 @@
 
 #### about-legend
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:362`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:362`
 
 > 上了顏色，表示經文把這塊地分給誰，不表示當時已經得到
 
@@ -526,7 +526,7 @@
 
 #### about-judges
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/Claude.md:94`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/Claude.md:94`
 
 > 打開後同一地點加上士1 的記載，兩段敘事用不同標記分開
 
@@ -534,7 +534,7 @@
 
 #### about-cuv
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:5`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:5`
 
 > 本庫經文檔未附所用電子版本的出版資訊與授權聲明。
 
@@ -542,7 +542,7 @@
 
 #### about-comm1
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:7`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:7`
 
 > 各筆保留原句與署名，英文引句另附繁體中文翻譯，摘要獨立編寫。
 
@@ -550,7 +550,7 @@
 
 #### about-comm2
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:7`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:7`
 
 > 來源清單未註明下列註釋的開放授權，權利依原作者與出版者的條款。
 
@@ -558,7 +558,7 @@
 
 #### about-comm3
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:11`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:11`
 
 > 黃迦勒《基督徒文摘解經系列》
 
@@ -566,7 +566,7 @@
 
 #### about-step
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:16`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:16`
 
 > Tyndale House, Cambridge 起初編製，現由 STEPBible.org 維護，採
 
@@ -574,7 +574,7 @@
 
 #### about-step-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:16`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:16`
 
 > 節選所需資料並配對本站地點，原文引句保留原字
 
@@ -582,7 +582,7 @@
 
 #### about-openbible
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/collect/openbible/SOURCE.md:5`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/collect/openbible/SOURCE.md:5`
 
 > OpenBible.info《Bible Geocoding Data》，CC BY 4.0
 
@@ -590,7 +590,7 @@
 
 #### about-openbible-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:22`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:22`
 
 > 節選、清除候選描述中的標記、縮減小數位數，依經文將同名城分筆，經裁決將個別海岸城址微移至陸地
 
@@ -598,7 +598,7 @@
 
 #### about-pleiades
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:23`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:23`
 
 > 正式封存版 4.1（2025-05-28）
 
@@ -606,7 +606,7 @@
 
 #### about-pleiades-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:23`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:23`
 
 > 從資料表節選本站範圍內的候選並與分筆地名核對
 
@@ -614,7 +614,7 @@
 
 #### about-villages
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:24`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:24`
 
 > Andrea Titolo、Alessio Palmisano，資料集 1.2
 
@@ -622,7 +622,7 @@
 
 #### about-villages-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:24`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:24`
 
 > 節選與城址候選相符的鐵器時代紀錄，計算遺址與候選的距離
 
@@ -630,7 +630,7 @@
 
 #### about-terrain
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:28`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:28`
 
 > 上游 SRTM 與 GMTED2010 來自 USGS，ETOPO1 來自 NOAA NCEI，EU-DEM 由歐盟資助並使用 Copernicus 資料與資訊，依各原始資料的條款與署名。
 
@@ -638,7 +638,7 @@
 
 #### about-terrain-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:28`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:28`
 
 > 本站將瓦片解碼、拼接、裁切，重算匯流、谷線和鹽海等高線，並用 Blender 產生明暗暈渲。
 
@@ -646,7 +646,7 @@
 
 #### about-ne
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:29`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:29`
 
 > 公有領域。取 1:10,000,000 地中海岸線、湖泊和河流。
 
@@ -654,7 +654,7 @@
 
 #### about-ne2
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/collect/natural-earth/SOURCE.md:3`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/collect/natural-earth/SOURCE.md:3`
 
 > Made with Natural Earth.
 
@@ -662,7 +662,7 @@
 
 #### about-esa
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:30`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:30`
 
 > © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium。
 
@@ -670,7 +670,7 @@
 
 #### about-esa-mod
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:30`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:30`
 
 > 抽取永久水體類別，用於基尼烈海輪廓和鹽海南盆比對
 
@@ -678,7 +678,7 @@
 
 #### about-nasa
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:31`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:31`
 
 > 由 Robert Simmon 使用 USGS Landsat 資料製作
 
@@ -686,7 +686,7 @@
 
 #### about-nasa2
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:31`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:31`
 
 > 美國政府公有領域影像，使用時標註製作者與資料機構。
 
@@ -694,7 +694,7 @@
 
 #### about-fhl
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:18`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:18`
 
 > 取截至 2026-12-02 的〈書圖九〉文字摘句，並提供〈書圖七〉與〈書圖九〉的原頁連結
 
@@ -702,7 +702,7 @@
 
 #### about-fhl2
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:18`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:18`
 
 > 引句取自本庫的文字存檔，圖像留在原站。
 
@@ -710,7 +710,7 @@
 
 #### about-own
 
-關於 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/素材來源.md:33`
+關於 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/素材來源.md:33`
 
 > 支派疆界、城邑光暈、名冊和勘地停駐點為本站自製。
 
@@ -720,7 +720,7 @@
 
 #### tutorial-1
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:376`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:376`
 
 > 在地圖上方的搜尋框打「基色」，然後點選清單裡的「基色」。
 
@@ -728,7 +728,7 @@
 
 #### tutorial-2
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:377`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:377`
 
 > 點基色卡片裡的「各家怎麼說」，把摺疊打開。
 
@@ -736,7 +736,7 @@
 
 #### tutorial-3
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:378`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:378`
 
 > 點地圖上紅線旁那段「加拿河」界線（或點卡片裡的「看加拿河界段」）。
 
@@ -744,7 +744,7 @@
 
 #### tutorial-4
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:386`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:386`
 
 > 保持選著基色，點上面的分頁「人怎麼住」。
 
@@ -752,7 +752,7 @@
 
 #### tutorial-5
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:387`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:387`
 
 > 點左邊四個組別按鈕裡的「哥轄其餘的子孫・10 座」。
 
@@ -760,7 +760,7 @@
 
 #### tutorial-6
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:388`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:388`
 
 > 點上面的分頁「實際取得多少」。
 
@@ -768,7 +768,7 @@
 
 #### tutorial-7
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:396`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:396`
 
 > 勾選卡片上方的「約書亞死後（士師記第1章）」。
 
@@ -776,7 +776,7 @@
 
 #### tutorial-8
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:397`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:397`
 
 > 點地圖左上角的「本站經文重建圖・第1版（2026）」。
 
@@ -784,7 +784,7 @@
 
 #### tutorial-9
 
-新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `appendix/website/約書亞記/拈鬮分地/設計稿.md:398`
+新手教學 ｜ 綜合整理 ｜ 本庫 ｜ `sites/約書亞記/拈鬮分地/設計稿.md:398`
 
 > 按下方「捲到名冊」按鈕，在名冊搜尋框打「迦特臨門」。
 

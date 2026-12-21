@@ -1,18 +1,19 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { IN_VAULT as IN_KNOWLEDGE_BASE, VAULT_ROOT } from '../../../../../tools/vault.mjs';
 
 import { allFacts, allVoices } from './registry';
 import type { Ref } from './types';
 
-/** vault 根目錄：appendix/website/利未記/第11章/src/data → 上六層 */
-const ROOT = resolve(__dirname, '../../../../../..');
+/** vault 根目錄由共用 tools/vault.mjs 提供。 */
+const ROOT = VAULT_ROOT;
 
 /**
  * 這幾項要對照 vault 裡的 raw_scripture 和章節主檔，只有在 vault 內才跑得動。
  * repo（CI）只帶著已產生的 verses.json，沒有這些來源檔，所以在那裡略過。
  */
-const IN_VAULT = existsSync(resolve(ROOT, 'raw_scripture', '利未記'));
+const IN_VAULT = IN_KNOWLEDGE_BASE && existsSync(resolve(ROOT, 'raw_scripture', '利未記'));
 const BOOKS: Record<string, string> = {
   利: '利未記', 出: '出埃及記', 民: '民數記', 申: '申命記', 太: '馬太福音', 可: '馬可福音', 路: '路加福音', 約: '約翰福音', 來: '希伯來書',
 };

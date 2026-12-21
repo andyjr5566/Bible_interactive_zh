@@ -175,7 +175,7 @@ export interface StoryChapter {
   nt: string[];
   /** 章末的「下一個節期」預告（只放名稱與日期） */
   next?: { title: string; date: string };
-  /** 章末「律法地圖」：feasts.yaml law_links 的條文（標題取自律法地圖 data/laws），連到 ../../律法地圖/dist/index.html#/law/<id> */
+  /** 章末「律法地圖」：feasts.yaml law_links 的條文（標題取自律法地圖 data/laws），連到 ../律法地圖/#/law/<id> */
   laws?: { id: string; title: string }[];
   /** 章末「舊約其他書卷」：分「後來的人怎麼守」與「同樣的字，不同的場合」兩小節，沒有資料的小節不顯示 */
   ot?: OtNote[];

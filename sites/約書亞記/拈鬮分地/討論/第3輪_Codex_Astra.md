@@ -14,7 +14,7 @@
 | **From Villages to Empires，CC BY 4.0** | **最值得新增。** 南黎凡特考古資料集收有5,542處遺址，以 GeoPackage 提供遺址分期、位置品質與調查來源，可分查鐵器時代 I、II。它提供考古調查這一條證據鏈，適合檢查候選遺址在何時有人居住；古城名與遺址的對應仍須另證。調查範圍外的空白也不能用來排除候選。[資料、分期與授權](https://github.com/UnitoAssyrianGovernance/villages-to-empire-dataset) · [固定發行版](https://zenodo.org/records/15111789) |
 | **Theographic，CC BY-SA 4.0** | 帶書13–19城邑與支派關係，適合找別名、反查遺漏。座標由 OpenBible 與 Recogito 比對選出，後者又可能來自 Pleiades。建議用作索引，回到原始記錄裁決；若發布其改編資料，逐層保留署名與相同方式分享條件。[地理欄位說明](https://github.com/robertrouse/theographic-bible-metadata/blob/master/docs/geospatial-data.md) · [授權](https://github.com/robertrouse/theographic-bible-metadata) |
 
-**庫內註釋可以直接增加候選，也能約束畫法。** 例如底璧一例，華爾頓寫「近代的挖掘顯示拉布德廢墟可能是其遺址。」證據包要存下經節、候選地、逐字引句、段末作者及行號，並保留『可能』的語氣。裁決依次看經文的方位與先後、遺址辨識的直接證據、年代與調查品質，再看獨立文獻是否支持。OpenBible 分數用來排查候選；同一書目被多方轉錄只計一次。能選出較可信的一說就上圖，其他說法由 Sonnet 放在『補充說明』；無法可靠定位則保留在名冊。[GT 所引華爾頓原段](</C:/Obsidian/Hermes/scripture/raw_data/ccbiblestudy_GT_joshua_15.txt:228>)
+**庫內註釋可以直接增加候選，也能約束畫法。** 例如底璧一例，華爾頓寫「近代的挖掘顯示拉布德廢墟可能是其遺址。」證據包要存下經節、候選地、逐字引句、段末作者及行號，並保留『可能』的語氣。裁決依次看經文的方位與先後、遺址辨識的直接證據、年代與調查品質，再看獨立文獻是否支持。OpenBible 分數用來排查候選；同一書目被多方轉錄只計一次。能選出較可信的一說就上圖，其他說法由 Sonnet 放在『補充說明』；無法可靠定位則保留在名冊。[GT 所引華爾頓原段](<raw_data/ccbiblestudy_GT_joshua_15.txt:228>)
 
 ## 二、讓經文決定每一段怎麼畫
 

@@ -1,9 +1,9 @@
 // 在 file:// 下驗節期網站 ↔ 律法地圖的互連（兩個網站都要先 npm run build）：
 //  1. 節期網站每章章末的「律法地圖」欄：每筆是「條文名稱」＋「在律法地圖看這一條（另開網頁）」，數量等於 site.json 的 laws；
-//     連結 target=_blank、rel 含 noopener、href 是 …/律法地圖/dist/index.html#/law/<id>。
+//     連結 target=_blank、rel 含 noopener、href 是 …/律法地圖/#/law/<id>。
 //  2. 逐一打開每個連結（file://）：律法地圖載入、網址 hash 正確、條文頁的標題等於章末列出的名稱，不是「找不到這條律法」。
 //  3. 條文頁的「在節期網站看「<章名>」（另開網頁）」：節期網站 law_links 反推的每一章都在、文字與章名一致、
-//     href 是 …/耶和華的節期/dist/index.html#ch=<章 id>、target=_blank。
+//     href 是 …/耶和華的節期/#ch=<章 id>、target=_blank。
 //  4. 逐一打開那些連結（file://）：節期網站載入後 story.chapter 等於 hash 的章 id（深連結），沒有橫向捲動。
 // 桌機與手機各跑一次。用法：node tools/check-lawmap-links.mjs [outDir]
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -115,7 +115,7 @@ async function run(mobile, port) {
         const c = want.find((x) => l.text === `在節期網站看「${x.title}」（另開網頁）`);
         if (!c) continue;
         if (l.target !== '_blank' || !/noopener/.test(l.rel)) fail(`${label}：反向連結 target=${l.target} rel=${l.rel}`);
-        if (!decodeURI(l.href).endsWith(`/耶和華的節期/dist/index.html#ch=${c.id}`) || !l.href.startsWith('file:///')) fail(`${label}：反向連結 href 不對 ${l.href}`);
+        if (!decodeURI(l.href).endsWith(`/耶和華的節期/#ch=${c.id}`) || !l.href.startsWith('file:///')) fail(`${label}：反向連結 href 不對 ${l.href}`);
         back.set(l.href, c.id);
       }
     }

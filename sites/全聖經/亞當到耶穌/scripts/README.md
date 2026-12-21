@@ -16,7 +16,7 @@
 
 在 repo 根目錄執行：
 
-    python appendix/website/全聖經/亞當到耶穌/scripts/tts_polyphone.py --cases cases.tsv --out result.tsv
+    python sites/全聖經/亞當到耶穌/scripts/tts_polyphone.py --cases cases.tsv --out result.tsv
 
 結果會同時印在畫面上並寫入 result.tsv。預設使用 Microsoft Hanhan Desktop 語音，亦可用 --voice 指定其他已安裝語音。加上 --wav-dir 路徑可保留中間 WAV；未指定時，檔案會放在系統暫存資料夾並於結束時清除。
 

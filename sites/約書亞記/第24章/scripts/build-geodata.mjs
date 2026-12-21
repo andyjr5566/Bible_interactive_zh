@@ -8,14 +8,15 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SITES_ROOT, VAULT_ROOT } from '../../../../tools/vault.mjs';
 import { tmpdir } from 'node:os';
 import YAML from 'yaml';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(here, '../../../../..');
+const ROOT = VAULT_ROOT;
 const SRC = process.env.GEO_SRC ?? resolve(tmpdir(), 'jos24-geo-src');
 const PLACES_YAML = resolve(here, '../data/places.yaml');
-const NUM33_CANDIDATES = resolve(ROOT, 'appendix/website/民數記/第33章/src/data/candidates.json');
+const NUM33_CANDIDATES = resolve(SITES_ROOT, '民數記/第33章/src/data/candidates.json');
 const OUT_FILE = resolve(here, '../src/data/geo.json');
 
 const FILES = {

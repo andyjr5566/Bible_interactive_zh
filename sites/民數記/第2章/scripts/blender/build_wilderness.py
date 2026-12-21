@@ -18,7 +18,13 @@ import bpy
 from mathutils import Vector, noise
 
 # send.py 把整份程式碼送進 Blender 執行，沒有 __file__，所以輸出位置寫死（可用環境變數覆寫）
-OUT = os.environ.get("NUM2_OUT") or "C:/Obsidian/Hermes/scripture/appendix/website/民數記/第2章/public/models"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "民數記", "第2章")
+
+OUT = os.environ.get("NUM2_OUT") or os.path.join(SITE_ROOT, "public", "models")
 SCENE = "num2_wilderness"
 
 

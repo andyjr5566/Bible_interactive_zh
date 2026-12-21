@@ -10,7 +10,9 @@ from mathutils import Vector
 
 SCN = bpy.data.scenes.get(os.environ.get("ARK_SCENE") or "ark_build")
 bpy.context.window.scene = SCN
-OUT_DIR = os.environ.get("PREVIEW_DIR") or r"C:\Users\ANDYJ_~1\AppData\Local\Temp\claude\c--Obsidian-Hermes-scripture\9d0ef271-87ff-4044-9cad-2a12e9ca1157\scratchpad\bl"
+OUT_DIR = os.environ.get("PREVIEW_DIR")
+if not OUT_DIR:
+    raise RuntimeError("請先設定 PREVIEW_DIR，指定預覽圖輸出的暫存資料夾。")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 SHOTS = os.environ.get("PREVIEW_SHOTS") or "front:95,70,40:0,0,6;side:10,48,6:10,0,4;stern:-110,-40,30:-40,0,6;inside:-30,-6,3:10,6,2.6;top:0,0,120:0,0,0"

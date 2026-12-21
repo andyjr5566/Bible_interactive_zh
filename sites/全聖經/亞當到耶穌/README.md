@@ -86,14 +86,14 @@ python -m unittest appendix.genealogy.tests_roster appendix.genealogy.tests_wall
 檢查工具在 `appendix/genealogy/tools/`：`reading_gate.py`（逐段三項閘門：位置錯誤、找不到人物、未處理的人名）、`step_names.py`（每節原文人名，`audit` 列出標記數對不上的節）、`align_parallels.py`（平行名單逐名對齊）、`tipnr.py`（TIPNR 對照表）。朗讀多音字用 `scripts/polyphone_cases.py` 產生候選、`scripts/tts_polyphone.py` 比對語音波形（說明見 `scripts/README.md`）。
 
 ```powershell
-python appendix/genealogy/build_genealogy.py 亞當到耶穌 --export-json appendix/website/全聖經/亞當到耶穌/src/data
+python appendix/genealogy/build_genealogy.py 亞當到耶穌 --export-json sites/全聖經/亞當到耶穌/src/data
 python appendix/genealogy/tools/reading_gate.py
 ```
 
 （舊說明）大圖安置的裁決在 `大圖安置.yaml`，讀經標記的裁決在 `讀經.yaml`：
 
 ```powershell
-python appendix/genealogy/build_genealogy.py 亞當到耶穌 --export-json appendix/website/全聖經/亞當到耶穌/src/data
+python appendix/genealogy/build_genealogy.py 亞當到耶穌 --export-json sites/全聖經/亞當到耶穌/src/data
 ```
 
 讀經資料或介面文字有新字時，重做字型子集（字型原檔從 LXGW WenKai TC 的 GitHub release 下載）：

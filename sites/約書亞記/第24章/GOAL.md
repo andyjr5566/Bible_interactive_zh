@@ -36,11 +36,11 @@
 
 ## 1. 範圍與權限
 
-- **工作目錄**：`C:\Obsidian\Hermes\scripture\appendix\website\約書亞記\第24章\`（以下稱「本站」）。Vite 專案就建在這裡。
+- **工作目錄**：`sites\約書亞記\第24章\`（以下稱「本站」）。Vite 專案就建在這裡。
 - **只能寫入本站資料夾**和你自己的暫存資料夾。下面這些一律唯讀：
   - `raw_scripture/`、`raw_data/`、`link_folder/`、`.tmp/`、`util/`、各書卷章節主檔（`01 創世記/` … `66 啟示錄/`）、`AGENTS.md`、`CLAUDE.md`、`.claude/`、`.mcp.json`；
-  - 其他網站資料夾（`appendix/website/` 底下本站以外的全部）：可以讀、可以把檔案**複製**進本站再改，不能改原檔；
-  - `appendix/website/index.md`、`appendix/website/build.py`、`util/build_appendix_links.py`：由總監在驗收後執行，你不要跑會寫檔的模式。
+  - 其他網站資料夾（`sites/` 底下本站以外的全部）：可以讀、可以把檔案**複製**進本站再改，不能改原檔；
+  - `sites/index.md`、`npm run build -- <群組>/<網站>`、`util/build_appendix_links.py`：由總監在驗收後執行，你不要跑會寫檔的模式。
 - **不要** `git commit`、`git push`、`git checkout`、`git reset`、`git stash`，也不要改 git 設定。可以用 `git status`、`git diff` 看狀態。
 - **不要關使用者的程式**：Chrome 只關你自己開的（user-data-dir 名稱前綴 `jos-shoot-`，用 `Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*jos-shoot-*' } | Stop-Process`）；不要動 Codex、Claude 或使用者開著的 Blender 場景。
 - **本站根目錄除了 `index.html` 不要放其他 `.html`**：`build.py` 會把根目錄的每個 `.html` 當成公開頁面列出。實驗頁一律放 `lab/`。
@@ -60,11 +60,11 @@
    - `raw_data/stepbible_joshua_24.txt`
 5. 本章連到的條目（`link_folder/`）：〈示劍更新盟約〉〈立石為證〉〈示劍（城）〉〈宗主條約〉〈摩利橡樹〉〈約瑟骸骨葬於示劍〉〈除掉外邦神〉〈你們不能事奉耶和華〉〈事奉與作奴僕同一字根（a.vad）〉〈黃蜂〉
 6. 參考網站（看做法，不抄內容）：
-   - `appendix/website/摩西五經/耶和華的節期/SPEC.md` 與 `tools/`：捲動帶動的 WebGL 舞台、動態開關、驗收腳本
-   - `appendix/website/利未記/第11章/README.md` 與 `scripts/blender/`：示意家庭、3D 故事的鏡頭規則、Blender 建模與匯出
-   - `appendix/website/民數記/第33章/README.md`、`位置考證.md`、`scripts/`：地圖、OpenBible 座標、位置可信度、不自動捲頁、條目連結 `entryUrl()`
-   - `appendix/website/摩西五經/律法地圖/README.md` 與 `src/ui/coach.ts`：新手教學面板
-   - `appendix/website/全聖經/亞當到耶穌/README.md`：`#p=人名` 直達連結
+   - `sites/摩西五經/耶和華的節期/SPEC.md` 與 `tools/`：捲動帶動的 WebGL 舞台、動態開關、驗收腳本
+   - `sites/利未記/第11章/README.md` 與 `scripts/blender/`：示意家庭、3D 故事的鏡頭規則、Blender 建模與匯出
+   - `sites/民數記/第33章/README.md`、`位置考證.md`、`scripts/`：地圖、OpenBible 座標、位置可信度、不自動捲頁、條目連結 `entryUrl()`
+   - `sites/摩西五經/律法地圖/README.md` 與 `src/ui/coach.ts`：新手教學面板
+   - `sites/全聖經/亞當到耶穌/README.md`：`#p=人名` 直達連結
 
 ## 3. 已定案的決策（不要重新討論）
 
@@ -145,7 +145,7 @@
 
 - **Shell**：npm／vite／vitest **一律在 PowerShell 跑**（Git Bash 會被 Windows 應用程式控制擋住 rollup 的原生模組）。Node v22（內建 fetch、WebSocket）、Python 3.11。
 - **中文寫檔**：用你的檔案編輯工具寫中文，不要透過 PowerShell 管線 echo 中文（曾經變成 `?????`）。交件前 `Select-String -Pattern '\?\?\?'` 掃你寫過的檔。
-- **Chrome 截圖與驗收**：`C:\Program Files\Google\Chrome\Application\chrome.exe`。把 `appendix/website/摩西五經/耶和華的節期/tools/cdp.mjs` 複製到本站 `tools/`，user-data-dir 前綴改成 `jos-shoot-`。注意：
+- **Chrome 截圖與驗收**：`C:\Program Files\Google\Chrome\Application\chrome.exe`。把 `sites/摩西五經/耶和華的節期/tools/cdp.mjs` 複製到本站 `tools/`，user-data-dir 前綴改成 `jos-shoot-`。注意：
   - 從 PowerShell 啟動；用 CDP（`Page.navigate`、`Runtime.evaluate`、`Page.captureScreenshot`），不要用 `--screenshot`（只拍第一屏）。
   - 每次用新的 user-data-dir，結束只關自己的。
   - 手機模擬每次都量 `[innerWidth, document.documentElement.scrollWidth]`，不等於 390 就是有東西撐寬。
@@ -154,9 +154,9 @@
   - 節期網站的 `check-idle-motion.mjs`、`shoot-beats.mjs`、`record.mjs` 可以照抄改寫。
 - **Blender 5.2**：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`。兩種用法：
   1. **背景模式（建議用來建模與匯出）**：`& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python scripts\blender\<腳本>.py`，不開視窗、結果可重現。
-  2. **Blender MCP**：你的 agy 已註冊 `blender` MCP 伺服器；它要 Blender 視窗開著、外掛的伺服器在 `127.0.0.1:9876`。如果你的 MCP 連不上，repo 的 `.mcp.json` 用的是 `uvx --no-build blender-mcp --host 127.0.0.1 --port 9876`；也可以用 `python appendix\website\利未記\第11章\scripts\blender\send.py <腳本>.py` 把腳本送進開著的 Blender。
+  2. **Blender MCP**：你的 agy 已註冊 `blender` MCP 伺服器；它要 Blender 視窗開著、外掛的伺服器在 `127.0.0.1:9876`。如果你的 MCP 連不上，repo 的 `.mcp.json` 用的是 `uvx --no-build blender-mcp --host 127.0.0.1 --port 9876`；也可以用 `python sites\利未記\第11章\scripts\blender\send.py <腳本>.py` 把腳本送進開著的 Blender。
   - 規則：在你自己新建的場景建模，匯出 glTF 時 `use_active_scene=True`（否則會把所有場景帶出去）；匯出後看檔案大小；每個模型渲染全尺寸大圖檢查（縮圖會看不出破洞）；物件撞名 `.001` 會讓 three.js 只抓到一片網格，匯出前檢查名稱。
-  - 可以沿用 `appendix/website/利未記/第11章/public/models/family.glb` 與 `scripts/blender/build_family.py`（父親、母親、女兒），複製到本站再改；爺爺、長大的女兒另做。
+  - 可以沿用 `sites/利未記/第11章/public/models/family.glb` 與 `scripts/blender/build_family.py`（父親、母親、女兒），複製到本站再改；爺爺、長大的女兒另做。
 - **上網**：可以上網查參考、找素材。只用授權清楚的來源：OpenBible.info Bible Geocoding Data（CC BY 4.0）、Natural Earth（公有領域）、Copernicus DEM 或 SRTM 高程、Poly Haven／ambientCG（CC0 材質）、Freesound 上標 CC0 的音效、Google Fonts。每一個下載的東西都記在本站 `素材來源.md`（網址、授權、作者、改了什麼）。下載檔先放進一個全新的空暫存資料夾，不執行下載來的程式碼。產物（JSON、glb、webp、音檔）進本站，建置時不連網。不可以把維基百科當內容出處。
 - **既有資料可以讀來對齊**：民數記33章網站的座標與暈渲做法（`scripts/build-geodata.mjs`、`位置考證.md`），曠野那一段的位置和它保持一致；「從亞當到耶穌」的人物資料，用來檢查 `#p=人名` 連結真的存在。
 

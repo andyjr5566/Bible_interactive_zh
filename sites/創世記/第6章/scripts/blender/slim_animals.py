@@ -8,8 +8,16 @@ import os
 
 import bpy
 
-SRC = os.environ.get("ANIMALS_IN") or r"C:\Users\ANDYJ_~1\AppData\Local\Temp\claude\c--Obsidian-Hermes-scripture\9d0ef271-87ff-4044-9cad-2a12e9ca1157\scratchpad\pp\glb"
-DST = os.environ.get("ANIMALS_OUT") or r"C:\Obsidian\Hermes\scripture\appendix\website\創世記\第6章\public\models\animals"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "創世記", "第6章")
+
+SRC = os.environ.get("ANIMALS_IN")
+if not SRC:
+    raise RuntimeError("請先設定 ANIMALS_IN，指向已下載的動物 GLB 暫存資料夾。")
+DST = os.environ.get("ANIMALS_OUT") or os.path.join(SITE_ROOT, "public", "models", "animals")
 KEEP = {"Walk": ("Walk",), "Idle": ("Idle",), "Eat": ("Eating", "Idle_Eating", "Idle_Headlow", "Idle_Peck")}
 NAMES = ["horse", "horse_w", "donkey", "cow", "bull", "sheep", "deer", "stag", "wolf", "fox", "alpaca", "pig",
          "chicken", "elephant", "giraffe", "lion", "camel"]

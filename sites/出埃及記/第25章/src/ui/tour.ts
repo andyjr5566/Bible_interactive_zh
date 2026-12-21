@@ -184,7 +184,7 @@ export function mountTour(host: HTMLElement) {
   host.append(stage, h('div', { class: 'tour-cards' }, intro, orderBox, cardsEl,
     h('div', { class: 'tour-end card' }, h('b', null, '走完了。'),
       h('p', null, '出27 章最後兩節講點燈的油，接下來出28 章講祭司的衣服。想看這座會幕後來怎麼用來獻祭，下一站是利未記。'),
-      h('a', { class: 'btn', href: '../../../利未記/第1章/dist/index.html' }, '會幕前的一天：利未記 1–9 章', svg(ICONS.next)))));
+      h('a', { class: 'btn', href: '../../利未記/第1章/' }, '會幕前的一天：利未記 1–9 章', svg(ICONS.next)))));
 
   /* ---------------------------------------------------------- 捲動 → 連續的鏡頭進度 */
   let anchors: number[] = [];

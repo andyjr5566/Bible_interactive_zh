@@ -210,7 +210,7 @@ describe('site.json 一致性', () => {
 describe('links.ts', () => {
   it('條目與章節網址有編碼', () => {
     expect(entryUrl('歷史', '逾越節')).toMatch(/\/link_folder\/%E6%AD%B7%E5%8F%B2\/%E9%80%BE%E8%B6%8A%E7%AF%80$/);
-    expect(lawUrl('lev25-08')).toBe('../../律法地圖/dist/index.html#/law/lev25-08');
+    expect(lawUrl('lev25-08')).toBe('../律法地圖/#/law/lev25-08');
     expect(chapterUrl(2, '出埃及記', 12)).toMatch(/\/02-%E5%87%BA%E5%9F%83%E5%8F%8A%E8%A8%98\/%E7%AC%AC12%E7%AB%A0$/);
   });
 });

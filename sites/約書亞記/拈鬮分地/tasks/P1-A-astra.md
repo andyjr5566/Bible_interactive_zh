@@ -1,6 +1,6 @@
 # 階段 1（A）：Codex Astra — 資料契約、驗收樣本、證據包、三個實例的疆界規格
 
-你是 Codex（gpt-6.2-astra）。總監是 Claude。工作目錄是本站：`C:\Obsidian\Hermes\scripture\appendix\website\約書亞記\拈鬮分地\`。
+你是 Codex（gpt-6.2-astra）。總監是 Claude。工作目錄是本站：`sites\約書亞記\拈鬮分地\`。
 
 ## 先讀
 

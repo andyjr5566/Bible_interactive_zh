@@ -1,7 +1,7 @@
 ## 階段 4 設計審查｜Gemini 4 Neon｜2026-12-02
 
 - **做了什麼**：
-  - 對照 [設計稿.md](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/設計稿.md)（特別是第 3、5、6、9、10 節），逐張目視審查共 **22 張**實測截圖，未改動任何程式碼或設計檔：
+  - 對照 [設計稿.md](../設計稿.md)（特別是第 3、5、6、9、10 節），逐張目視審查共 **22 張**實測截圖，未改動任何程式碼或設計檔：
     - `tools/out/P3B/` 全部 10 張（`01-dir-gathrimmon-desktop.png` ～ `10-debir-alt-sites.png`）
     - `tools/out/QA/` 代表性 12 張（桌機 4 張：`desktop-1440x900/scene-10.png`、`scene-17.png`、`tab-live-levite-hebron.png`、`scroll-目錄抽屜.png`；手機直式 4 張：`mobile-390x844/scene-02.png`、`scene-10.png`、`tab-split-base-gezer.png`、`overlay-coach.png`；手機橫式 4 張：`mobile-landscape-844x390/scene-02.png`、`tab-split-base-gezer.png`、`overlay-coach.png`、`overlay-peek.png`）
   - **整體肯定**：階段 2D 的核心改版已大幅落地——全站已取消厚重帶框膠囊與 21 格進度條，便雅憫第 10 幕支派名與第一鬮清晰無遮擋，底璧選取後的「另一說：Tell Beit Mirsim」虛線圓呈現清楚，目錄抽屜已收成六大段並標示目前位置，整理區表單與對照表結構整齊。以下僅列出**仍會實質影響讀者閱讀、導覽或地理理解的問題**，依嚴重程度排序。

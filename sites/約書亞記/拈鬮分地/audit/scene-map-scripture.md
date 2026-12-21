@@ -1,6 +1,6 @@
 最需要先處理的是手機上的支派名牌。**第 13 幕的以薩迦壓在約但河上，第 16、21 幕和工作台總覽把拿弗他利的名字移到亞設以西的海面，第 20 幕又把不同利未宗族的城合在同一個宗族符號下。** 這三處都會讓讀者把地方或城邑讀給錯的一方。
 
-本次唯讀檢查了 21 幕的桌機、手機直式截圖，以及工作台三頁各四種選取狀態，共 66 張。以下檔名分別位於[桌機截圖](<C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/tools/out/QA/desktop-1440x900>)與[手機截圖](<C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/tools/out/QA/mobile-390x844>)。判斷限於這批截圖所示的畫面，沒有據此推斷動畫中途的情形。
+本次唯讀檢查了 21 幕的桌機、手機直式截圖，以及工作台三頁各四種選取狀態，共 66 張。以下檔名分別位於[桌機截圖](<sites/約書亞記/拈鬮分地/tools/out/QA/desktop-1440x900>)與[手機截圖](<sites/約書亞記/拈鬮分地/tools/out/QA/mobile-390x844>)。判斷限於這批截圖所示的畫面，沒有據此推斷動畫中途的情形。
 
 ### 高嚴重度
 
@@ -40,7 +40,7 @@
 
 ### 較低嚴重度與待查項目
 
-17. **數幕漏掉了已定位、而且正是畫面經文拿來指路的地名。** 以下均為桌機、手機的該幕預設截圖。[桌機圖](<C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/tools/out/QA/desktop-1440x900>)、[手機圖](<C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/tools/out/QA/mobile-390x844>)
+17. **數幕漏掉了已定位、而且正是畫面經文拿來指路的地名。** 以下均為桌機、手機的該幕預設截圖。[桌機圖](<sites/約書亞記/拈鬮分地/tools/out/QA/desktop-1440x900>)、[手機圖](<sites/約書亞記/拈鬮分地/tools/out/QA/mobile-390x844>)
 
    | 幕與截圖 | 經節原句 | 畫面所見與影響 |
    |---|---|---|

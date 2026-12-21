@@ -1,14 +1,14 @@
 ## 階段 2（B）｜Gemini 4 Neon｜2026-12-01
 - **做了什麼**：
-  - 撰寫獨立可重現的 Blender 5.2.1 Cycles 地形暈渲腳本 [build_relief.py](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/scripts/blender/build_relief.py)（以 `--background --factory-startup` 獨立背景執行，不影響使用者開啟中之 Blender 視窗）：
+  - 撰寫獨立可重現的 Blender 5.2.1 Cycles 地形暈渲腳本 [build_relief.py](../scripts/blender/build_relief.py)（以 `--background --factory-startup` 獨立背景執行，不影響使用者開啟中之 Blender 視窗）：
     - 直接讀取 Sol 產出的 `collect/terrain-tiles/P2A/overview.tif`（EPSG:3857 zoom 10，2,623 × 4,311，浮點公尺）建立 1,312 × 2,156 真實 3D 網格（2,828,672 頂點，垂直誇張 4.2×），搭配完整 2,623 × 4,311 高程線性微凹凸與西北方 315°（仰角 36°、柔光角 9°）Cycles 光影。
     - 直接從 `src/data/hydro.json` 以 2× 超採樣掃描線抗鋸齒光柵化「大海（地中海）」「基尼烈海」「鹽海（含 −395 公尺北盆與 1972 年南盆）」水陸遮罩，以無陰影精準平塗水色混合，確保水面與岸線 0 像素偏移、零鋸齒。
-    - 依 `設計稿.md` 色票渲染低對比亮、暗兩版 WebP（品質 86，均遠低於 1.2 MB 目標），並寫出與 `relief-v0.json` 完全相容的 Web Mercator 投影檔 [relief-v1.json](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/public/relief/relief-v1.json)（`zoom: 10`、`N: 262144`、`origin_x: 155538`、`origin_y: 104012`、`width: 2623`、`height: 4311`，Hydrogen 換檔即可無縫對齊）。
+    - 依 `設計稿.md` 色票渲染低對比亮、暗兩版 WebP（品質 86，均遠低於 1.2 MB 目標），並寫出與 `relief-v0.json` 完全相容的 Web Mercator 投影檔 [relief-v1.json](../public/relief/relief-v1.json)（`zoom: 10`、`N: 262144`、`origin_x: 155538`、`origin_y: 104012`、`width: 2623`、`height: 4311`，Hydrogen 換檔即可無縫對齊）。
   - 將 `src/data/hydro.json` 全部 15 條水系與岸線疊合於新底圖上，產出四張對齊檢核圖並逐張目視驗收：
-    - [relief-v1-check-light.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/relief-v1-check-light.png)：亮版全圖疊合檢核。
-    - [relief-v1-check-dark.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/relief-v1-check-dark.png)：暗版全圖疊合檢核。
-    - [relief-v1-check-jordan.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/relief-v1-check-jordan.png)：約但河谷 1.6× 局部檢核（基尼烈海、雅穆克河、約但河、雅博河、鹽海與亞嫩谷岸線緊貼水面、河線落於谷底）。
-    - [relief-v1-check-kanah.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/relief-v1-check-kanah.png)：加拿河谷 2.6× 局部檢核（河道沿撒瑪利亞山地雕刻峽谷流入地中海，海岸紅線貼齊水面邊界）。
+    - [relief-v1-check-light.png](../design/relief-v1-check-light.png)：亮版全圖疊合檢核。
+    - [relief-v1-check-dark.png](../design/relief-v1-check-dark.png)：暗版全圖疊合檢核。
+    - [relief-v1-check-jordan.png](../design/relief-v1-check-jordan.png)：約但河谷 1.6× 局部檢核（基尼烈海、雅穆克河、約但河、雅博河、鹽海與亞嫩谷岸線緊貼水面、河線落於谷底）。
+    - [relief-v1-check-kanah.png](../design/relief-v1-check-kanah.png)：加拿河谷 2.6× 局部檢核（河道沿撒瑪利亞山地雕刻峽谷流入地中海，海岸紅線貼齊水面邊界）。
 - **動到的檔案（僅限本站內）**：
   - `scripts/blender/build_relief.py`
   - `public/relief/relief-light.webp`

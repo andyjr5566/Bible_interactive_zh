@@ -16,7 +16,7 @@
 
 **它不是什麼**：不是註釋書，也不是知識庫的副本。網站自己只有三樣東西：和合本經文、每條一句重述經文的話、律法之間的結構（分類、段落、關聯）。人物、地方、觀念、解經的內容都在知識庫，網站只放名稱加一句簡介，再放「查看完整條目（另開網頁）」。
 
-**位置**：`appendix/website/摩西五經/律法地圖/`（在 Hermes scripture 這個 vault 裡）。
+**位置**：`sites/摩西五經/律法地圖/`（在 Hermes scripture 這個 vault 裡）。
 
 **技術**：Vite 5 + 原生 TypeScript（沒有框架）+ vitest。`npm run build` 產生單一檔案 `dist/index.html`（約 800 KB，JS、CSS、資料全部內嵌），從 Obsidian 以 `file://` 打開就能用。
 
@@ -27,7 +27,7 @@
 1. 讀 `README.md`（資料格式、指令、程式結構、規則）。這份 `HANDOFF.md` 管「還有什麼要做」，README 管「這個東西怎麼運作」。
 2. 在 **PowerShell** 跑（Bash 跑 vite 會被應用程式控制擋住）：
    ```
-   cd "C:\Obsidian\Hermes\scripture\appendix\website\摩西五經\律法地圖"
+   cd "sites\摩西五經\律法地圖"
    npm run data     # 讀 data/*.yaml 和 vault，產生 src/data/explorer.json，並跑所有資料檢查
    npm run build    # 資料是否最新 → tsc → 51 個測試 → vite 打包
    ```
@@ -165,6 +165,6 @@
 
 ## 九、貼給接手 agent 的開場話
 
-> 你要接手「摩西五經的律法」互動網站，位置在 `C:\Obsidian\Hermes\scripture\appendix\website\摩西五經\律法地圖\`。先完整讀這個資料夾裡的 `HANDOFF.md`，再讀 `README.md`。依 HANDOFF 的「二、開工前先做這幾件事」確認 `npm run data` 與 `npm run build` 都是綠的。
+> 你要接手「摩西五經的律法」互動網站，位置在 `sites\摩西五經\律法地圖\`。先完整讀這個資料夾裡的 `HANDOFF.md`，再讀 `README.md`。依 HANDOFF 的「二、開工前先做這幾件事」確認 `npm run data` 與 `npm run build` 都是綠的。
 > A、B 兩類已全部完成，沒有待辦。三大節期那三條關聯使用者已確認保留，不要動 `link_folder/`。若使用者要再改什麼，先讀「五、不能違反的規則」，改完照「七」驗證。
 > 所有回覆用繁體中文，不用 AI 公式句；遇到不確定的事用問題問使用者，不要自己猜。只 commit 這個資料夾，commit 前先確認 build 全綠。

@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { IN_VAULT, VAULT_ROOT } from '../../../../../tools/vault.mjs'
 import type { BoundarySegment, PlaceSpecification } from './types'
 import samples from '../../spec/samples.json'
 import archive from './verses.json'
@@ -166,9 +167,8 @@ describe('地名與疆界規格', () => {
   })
 })
 
-let vault = site
-while (!existsSync(join(vault, 'raw_scripture')) && dirname(vault) !== vault) vault = dirname(vault)
-const hasVault = existsSync(join(vault, 'raw_scripture'))
+const vault = VAULT_ROOT
+const hasVault = IN_VAULT
 const cache = new Map<string, string[]>()
 function source(file: string) {
   if (!cache.has(file)) cache.set(file, read(join(vault,file)).split(/\r?\n/))

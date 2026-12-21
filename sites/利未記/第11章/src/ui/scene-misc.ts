@@ -30,7 +30,7 @@ export function buildAbout(): HTMLElement {
         h('div', { class: 'card' }, h('h3', null, '故事和人物'),
           h('p', null, '我們用一家人為例子，每一章看他們碰到一件事。這家人是虛構的，但他們怎麼處理，都照經文的規矩，旁邊附上經節。帳棚擺在哪裡、那天煮什麼這類細節，經文沒有交代，只是畫面的佈景。')),
         h('div', { class: 'card' }, h('h3', null, '資料從哪裡來'),
-          h('p', null, '經文：和合本，取自本知識庫的 raw_scripture。'),
+          h('p', null, '經文：和合本。'),
           h('p', null, '註釋家的讀法：取自本知識庫《利未記》11–15 章主檔的「本章整理」，那些整理讀過四套註釋：CT、GT（ccbiblestudy 的兩套）、KC（KingComments）、BH（BibleHub Study）。引號裡的話是中文註釋的原話；KC 和 BH 是英文來源，網站只轉述，不加引號。'),
           h('p', null, '原文與詞義：STEP Bible／STEPBible-Data（',
             h('a', { href: 'https://github.com/STEPBible/STEPBible-Data', rel: 'noopener' }, 'github.com/STEPBible/STEPBible-Data'),
@@ -42,7 +42,7 @@ export function buildAbout(): HTMLElement {
           h('p', null, '網站建置前會自動比對：每一段引號裡的經文都必須逐字出現在所引的經節；每一句註釋家原話都必須逐字出現在主檔的引號裡。對不上，網站就不會建置。')),
         h('div', { class: 'card' }, h('h3', null, '同一系列'),
           h('p', null, '前面九章（五種祭、祭司承接聖職）：'),
-          h('a', { href: '../../第1章/dist/index.html' }, '會幕前的一天：利未記 1–9 章'))),
+          h('a', { href: '../第1章/' }, '會幕前的一天：利未記 1–9 章'))),
       h('section', { class: 'layer' }, h('h2', { class: 'layer-title' }, '動物剪影的作者與授權'),
         h('ul', { class: 'credits' }, ...credits)),
       h('p', { style: 'margin-top:24px' }, h('a', { href: sceneHref('intro') }, '回到序幕'))));

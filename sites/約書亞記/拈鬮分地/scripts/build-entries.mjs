@@ -1,17 +1,13 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs';
 import { isMain, SITE, writeJson } from './data-files.mjs';
 
 export const WIKI_BASE = 'https://andyjr5566.github.io/Bible_wiki_zh_website';
 const read = path => JSON.parse(readFileSync(resolve(SITE, path), 'utf8').replace(/^\uFEFF/, ''));
 const output = resolve(SITE, 'src/data/entries.json');
 
-export function findEntryVault(start = SITE) {
-  for (let dir = start; ; dir = dirname(dir)) {
-    if (existsSync(resolve(dir, 'raw_scripture')) && existsSync(resolve(dir, 'link_folder'))) return dir;
-    if (dirname(dir) === dir) return null;
-  }
-}
+export const findEntryVault = () => (IN_VAULT ? VAULT_ROOT : null);
 
 const people = {
   reuben: '流便', gad: '迦得（萬幸）', 'manasseh-east': '瑪拿西', 'manasseh-west': '瑪拿西',
@@ -67,7 +63,7 @@ const cards = {
 };
 
 export function entryRecord(type, name) {
-  const path = `/link_folder/${encodeURIComponent(type)}/${encodeURIComponent(name)}`;
+  const path = `/link_folder/${encodeURIComponent(type)}/${encodeURIComponent(name.replace(/\s/g, '-'))}`;
   return {type, name, path, url: WIKI_BASE + path};
 }
 

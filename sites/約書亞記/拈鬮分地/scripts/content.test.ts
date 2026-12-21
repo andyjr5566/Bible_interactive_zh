@@ -1,20 +1,20 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs'
 import type { Citation, ContentCard } from '../src/data/types'
 
 const site = fileURLToPath(new URL('..', import.meta.url))
 const read = (file: string) => readFileSync(file, 'utf8').replace(/^\uFEFF/, '')
 const rawLines = (text: string) => text.split(/\r\n|\n|\r/)
 
-function findVault() {
-  for (let dir = site; ; dir = dirname(dir)) {
-    if (existsSync(resolve(dir, 'raw_scripture/約書亞記')) && existsSync(resolve(dir, 'raw_data'))) return dir
-    if (dir === dirname(dir)) return null
-  }
-}
+const vault = IN_VAULT &&
+  existsSync(resolve(VAULT_ROOT, 'raw_scripture/約書亞記')) &&
+  existsSync(resolve(VAULT_ROOT, 'raw_data'))
+  ? VAULT_ROOT
+  : null
 
 function gtSignature(lines: string[], quoteIndex: number) {
   let end = quoteIndex + 1
@@ -25,7 +25,6 @@ function gtSignature(lines: string[], quoteIndex: number) {
   return suffix && /^(?:《[^》]+》|[^。！？；，「」『』]+)(?:《[^》]+》)?$/u.test(suffix) ? suffix : null
 }
 
-const vault = findVault()
 const cards = Object.values(JSON.parse(read(resolve(site, 'src/data/content.json'))) as Record<string, ContentCard>)
 const citations = cards.flatMap((card) => card.paragraphs.flatMap(({ parts }) =>
   parts.filter((part): part is Extract<typeof part, Citation> => 'quote' in part)

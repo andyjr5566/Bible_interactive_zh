@@ -98,7 +98,7 @@ export function openVerses(anchor: HTMLElement, refs: Ref[], q?: string) {
   pop = h('div', { class: 'pop fade-in', role: 'dialog', 'aria-label': `經文 ${refs.join('、')}` },
     h('h4', null, `${BOOK_NAME[book]} ${refs.join('、').replace(/[創利出]/g, '')}`, close),
     body,
-    h('div', { class: 'src' }, '和合本（取自本庫 raw_scripture）'),
+    h('div', { class: 'src' }, '經文：和合本'),
   );
   document.body.append(pop);
   const r = anchor.getBoundingClientRect();

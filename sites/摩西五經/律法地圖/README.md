@@ -80,7 +80,7 @@ evidence: { chapter: 申命記/第15章, quote: ……本章整理裡的一句�
 
 ## 掛到章節附錄
 
-`appendix-chapters.json` 由 `npm run data` 自動產生（有條文的章）。`appendix/website/build.py` 已支援跨卷的「書名/第N章」寫法，且不會為 `摩西五經` 這個非書卷資料夾產生自己的 key。
+`appendix-chapters.json` 由 `npm run data` 自動產生（有條文的章）。`npm run build -- <群組>/<網站>` 已支援跨卷的「書名/第N章」寫法，且不會為 `摩西五經` 這個非書卷資料夾產生自己的 key。
 
 順序固定：**先 `npm run build`（要有 dist/index.html），再** `python util/build_appendix_links.py`——dist 不在時同步會把連結刪掉。之後跑 `check_chapter_files`、`validate_knowledge_base`（base 傳 git revision）、`verify_links`。
 

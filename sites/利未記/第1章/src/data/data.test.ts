@@ -1,20 +1,21 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { IN_VAULT as IN_KNOWLEDGE_BASE, VAULT_ROOT } from '../../../../../tools/vault.mjs';
 
 import { OFFERINGS } from './offerings';
 import { allFacts, allSteps, allVoices } from './registry';
 import type { Ref } from './types';
 
-/** vault 根目錄：appendix/website/利未記/第1章/src/data → 上六層 */
-const ROOT = resolve(__dirname, '../../../../../..');
+/** vault 根目錄由共用 tools/vault.mjs 提供。 */
+const ROOT = VAULT_ROOT;
 
 /**
  * 這幾項要對照 vault 裡的 raw_scripture 和章節主檔，只有在 vault 內才跑得動。
  * repo（CI）只帶著已產生的 verses.json，沒有這些來源檔，所以在那裡略過，
  * 不然 CI 會因為找不到檔案而建置失敗。經文一致性由 vault 內的本機測試把關。
  */
-const IN_VAULT = existsSync(resolve(ROOT, 'raw_scripture', '利未記'));
+const IN_VAULT = IN_KNOWLEDGE_BASE && existsSync(resolve(ROOT, 'raw_scripture', '利未記'));
 const BOOKS: Record<string, string> = { 利: '利未記', 出: '出埃及記' };
 
 const chapterCache = new Map<string, string[]>();

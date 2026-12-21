@@ -20,7 +20,13 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-OUT = os.environ.get("ARK_OUT") or r"C:\Obsidian\Hermes\scripture\appendix\website\創世記\第6章\public\models\ark.glb"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "創世記", "第6章")
+
+OUT = os.environ.get("ARK_OUT") or os.path.join(SITE_ROOT, "public", "models", "ark.glb")
 
 CUBIT = 0.45
 L, B, H = 300 * CUBIT, 50 * CUBIT, 30 * CUBIT          # 135, 22.5, 13.5

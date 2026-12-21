@@ -64,7 +64,7 @@ const about = h('section', { class: 'block', id: 'about', 'aria-labelledby': 'ab
       ...(['explicit', 'synthesis', 'interpretation', 'not_stated'] as const).map((st) => h('div', null, badge(st), ' ', STATUS_HELP[st]))),
     ),
     h('div', { class: 'card' }, h('h3', null, '資料從哪裡來'),
-      h('p', null, '經文：和合本，取自本知識庫的 raw_scripture。點任何經節都會顯示原文。'),
+      h('p', null, '經文：和合本。點任何經節都會顯示原文。'),
       h('p', null, '註釋家的讀法：取自本知識庫《出埃及記》25–27 章主檔的「本章整理」，那些整理讀過 CT、GT（ccbiblestudy 的兩套）、KC（KingComments）、BH（BibleHub Study）。引號裡是原話，沒有引號的是轉述。'),
       h('p', null, '網站建置前會自動比對：引號裡的經文必須逐字出現在所引經節，註釋家的原話必須逐字出現在主檔的引號裡。'),
     ),
@@ -75,7 +75,7 @@ const about = h('section', { class: 'block', id: 'about', 'aria-labelledby': 'ab
     ),
     h('div', { class: 'card' }, h('h3', null, '同一系列'),
       h('p', null, '這座會幕後來怎麼用來獻祭：'),
-      h('a', { href: '../../../利未記/第1章/dist/index.html' }, '會幕前的一天：利未記 1–9 章'),
+      h('a', { href: '../../利未記/第1章/' }, '會幕前的一天：利未記 1–9 章'),
     ),
   ),
 ));

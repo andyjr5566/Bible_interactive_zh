@@ -84,7 +84,7 @@ function textBody(): HTMLElement {
     paras.push(p);
   }
   return h('div', { class: 'text-body' },
-    h('p', { class: 'fine' }, '和合本，取自本庫 raw_scripture。灰色底線的站名可以點。第 34 站何珥山之後，第 38–40 節是插進來的敘事。'),
+    h('p', { class: 'fine' }, '經文：和合本。灰色底線的站名可以點。第 34 站何珥山之後，第 38–40 節是插進來的敘事。'),
     ...paras);
 }
 

@@ -2,7 +2,7 @@
 
 - **網站名稱**：至於我和我家
 - **副標題**：約書亞記 24 章・示劍立約
-- **工作目錄**：`appendix/website/約書亞記/第24章/`
+- **工作目錄**：`sites/約書亞記/第24章/`
 - **設計依據**：以同目錄 `Claude.md` 與 `GOAL.md` 為準；內容嚴格受 `06 約書亞記/第24章.md`、`raw_scripture/`、本章四套註釋（CT、GT、KC、BH）、`raw_data/stepbible_joshua_24.txt` 與 `link_folder/` 已完成條目約束。
 
 ---
@@ -25,12 +25,12 @@
      - 所有 `.glb` 模型與送入 WebGL 的地形暈渲貼圖（`relief-wide`、`relief-canaan`）皆透過 Vite `?inline` 轉為內嵌 `data:` URI，於啟動時解碼成 `ArrayBuffer` 交由 `GLTFLoader.parse()`，或以 `data:image/webp;base64,...` 載入 `THREE.Texture`，執行期完全不發 `fetch`。
      - 環境音與單次音效放 `public/audio/*.mp3`（複製至 `dist/audio/`），於讀者首次手勢後以原生 `<audio src="./audio/...">` 播放，不用 Web Audio `decodeAudioData`。
      - 無 WebGL 降級插圖放 `public/fallback/<cue>.webp`（複製至 `dist/fallback/`），以原生 `<img src="./fallback/...">` 顯示。
-5. **開發與預覽埠**：開發埠 `127.0.0.1:3024`，預覽埠 `127.0.0.1:4224`（已掃描 `appendix/website/` 現有 421 個檔案確認無撞埠，且無任何 `jos-` class 或 `--jos-` CSS 變數撞名）。所有指令一律在 PowerShell 執行。
+5. **開發與預覽埠**：開發埠 `127.0.0.1:3024`，預覽埠 `127.0.0.1:4224`（已掃描 `sites/` 現有 421 個檔案確認無撞埠，且無任何 `jos-` class 或 `--jos-` CSS 變數撞名）。所有指令一律在 PowerShell 執行。
 
 ### 2. 資料夾與檔案結構
 
 ```text
-appendix/website/約書亞記/第24章/
+sites/約書亞記/第24章/
 ├── index.html                  # 唯一根目錄 HTML（<title>至於我和我家</title>）
 ├── appendix-chapters.json      # 額外掛載章節清單（書4/7/8/10/22、創12/33/35/50、士2）
 ├── package.json                # scripts: dev(3024), preview(4224), data, data:check, typecheck, test, verify, build
@@ -493,7 +493,7 @@ export type CreateScene = (opts: SceneOptions) => SceneHandle | null;
   - `雅各` → `#p=%E4%BB%A5%E8%89%B2%E5%88%97`（家譜庫主 ID 為 `"以色列"`，`names` 含 `"雅各"`）
   - `以掃` → `#p=%E4%BB%A5%E6%8E%83`（`id: "以掃"`）
   - 另支援 `約瑟`、`摩西`、`亞倫`、`約書亞`、`以利亞撒`、`非尼哈`（皆已在 `genealogy.json` 核實存在）。
-  - 曠野路線連結：`../../民數記/第33章/dist/index.html`（相對路徑互連，本地與公開網域皆通）。
+  - 曠野路線連結：`../../民數記/第33章/`（相對路徑互連，本地與公開網域皆通）。
   - 知識庫條目連結：`${WIKI_BASE}/link_folder/${encodeURIComponent(type)}/${encodeURIComponent(title)}`（已核實本章用到的〈示劍更新盟約〉〈立石為證〉〈示劍（城）〉〈宗主條約〉〈摩利橡樹〉〈約瑟骸骨葬於示劍〉〈除掉外邦神〉〈你們不能事奉耶和華〉〈事奉與作奴僕同一字根（a.vad）〉〈黃蜂〉及〈亭拿西拉〉〈迦實山〉〈以法蓮山地〉〈基利心山與以巴路山〉〈巴蘭（比珥的兒子）〉等實際路徑）。
 
 ---

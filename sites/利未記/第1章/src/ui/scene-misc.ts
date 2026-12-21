@@ -52,7 +52,7 @@ export function buildAbout(): HTMLElement {
         h('div', { class: 'card' }, h('h3', null, '標記'), h('p', null, '沒有標記的句子，經文直接這樣寫。其他三種：'),
           h('div', { class: 'evlist' }, ...(['synthesis', 'not_stated', 'interpretation'] as const).map((st) => h('div', null, badge(st), ' ', STATUS_HELP[st])))),
         h('div', { class: 'card' }, h('h3', null, '資料從哪裡來'),
-          h('p', null, '經文：和合本，取自本知識庫的 raw_scripture。點任何經節（例如 利1:5）都會顯示經文，引號裡的摘句會標出來。'),
+          h('p', null, '經文：和合本。點任何經節（例如 利1:5）都會顯示經文，引號裡的摘句會標出來。'),
           h('p', null, '註釋家的讀法：取自本知識庫《利未記》1–9 章主檔的「本章整理」，那些整理讀過四套註釋：CT、GT（ccbiblestudy 的兩套）、KC（KingComments）、BH（BibleHub Study）。引號裡的話都是註釋家原話，沒有引號的是轉述。')),
         h('div', { class: 'card' }, h('h3', null, '圖和模型'),
           h('p', null, '流程地圖是示意圖，未按比例；方位照出埃及記 27、40 章。祭物用符號和標籤表示，不畫寫實的宰殺畫面。'),
@@ -61,7 +61,7 @@ export function buildAbout(): HTMLElement {
           h('p', null, '網站建置前會自動比對：每一段引號裡的經文都必須逐字出現在所引的經節；每一句註釋家原話都必須逐字出現在主檔的引號裡。對不上，網站就不會建置。')),
         h('div', { class: 'card' }, h('h3', null, '同一系列'),
           h('p', null, '這座會幕是怎麼造的，尺寸和材料在出埃及記 25–27 章：'),
-          h('a', { href: '../../../出埃及記/第25章/dist/index.html' }, '照山上的樣式：出埃及記 25–27 章')),
+          h('a', { href: '../../出埃及記/第25章/' }, '照山上的樣式：出埃及記 25–27 章')),
       ),
       h('p', { style: 'margin-top:24px' }, h('a', { href: sceneHref('intro') }, '回到開場'))));
 }

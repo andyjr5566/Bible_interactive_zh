@@ -1,7 +1,8 @@
-import { readFileSync, statSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { IN_VAULT, VAULT_ROOT } from '../../../../../tools/vault.mjs'
 import samples from '../../spec/samples.json'
 import type { Clan, EvidenceKind } from './types'
 
@@ -17,12 +18,7 @@ const expectedLots = [
 ]
 const clans: Record<Clan, number> = { 亞倫子孫: 13, 哥轄其餘的子孫: 10, 革順: 13, 米拉利: 12 }
 
-function findVault(start: string): string | null {
-  for (let dir = resolve(start); ; dir = dirname(dir)) {
-    if (statSync(join(dir, 'raw_scripture'), { throwIfNoEntry: false })?.isDirectory()) return dir
-    if (dir === dirname(dir)) return null
-  }
-}
+const vault = IN_VAULT ? VAULT_ROOT : null
 
 function inRange(ref: string, single: string) {
   const range = /^(.+:)(\d+)(?:–(\d+))?$/.exec(ref)
@@ -187,7 +183,6 @@ describe('分地與城邑的驗收樣本', () => {
   })
 })
 
-const vault = findVault(site)
 const sourceCache = new Map<string, string[]>()
 function lines(file: string) {
   if (!vault) throw new Error('這項檢查需要知識庫')

@@ -18,7 +18,13 @@ import os
 import bmesh
 import bpy
 
-OUT = os.environ.get("COURTYARD_OUT") or r"C:\Obsidian\Hermes\scripture\appendix\website\利未記\第1章\public\models\courtyard.glb"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "利未記", "第1章")
+
+OUT = os.environ.get("COURTYARD_OUT") or os.path.join(SITE_ROOT, "public", "models", "courtyard.glb")
 
 # ---------------------------------------------------------------- reset scene
 bpy.ops.object.select_all(action="SELECT")

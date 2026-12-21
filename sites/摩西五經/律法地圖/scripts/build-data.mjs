@@ -322,7 +322,7 @@ export function buildAll() {
 }
 
 function countChapters(book) {
-  const dir = resolve(SITE, '../../../..', 'raw_scripture', book);
+  const dir = resolve(ROOT, 'raw_scripture', book);
   return existsSync(dir) ? readdirSync(dir).filter((f) => /^第\d+章\.txt$/.test(f)).length : 0;
 }
 

@@ -1,0 +1,20 @@
+{
+  "name": "bible-interactive-zh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "manifest": "node tools/manifest.mjs",
+    "manifest:check": "node tools/manifest.mjs --check",
+    "manifest:publish": "node tools/manifest.mjs --publish",
+    "build": "node tools/build.mjs",
+    "home": "node tools/build.mjs --home",
+    "preview": "node tools/preview.mjs",
+    "check:dist": "node tools/check-dist.mjs",
+    "capture:covers": "node tools/capture-covers.mjs"
+  }
+}

@@ -1,5 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs';
 
 interface GtQuote {
   source: 'GT';
@@ -11,9 +14,9 @@ interface GtQuote {
 }
 
 const geometry = JSON.parse(readFileSync(new URL('../src/data/geometry-v1.json', import.meta.url), 'utf8'));
-const rawDirectory = new URL('../../../../../raw_data/', import.meta.url);
+const rawDirectory = pathToFileURL(resolve(VAULT_ROOT, 'raw_data') + sep);
 // CI 沒有知識庫：找不到 raw_data 時略過，和其他庫內核對一樣。
-const hasVault = existsSync(rawDirectory);
+const hasVault = IN_VAULT && existsSync(rawDirectory);
 const separators = '[-‐‑‒–—―─━﹘﹣－]';
 const tail = new RegExp(`${separators}{2,}(?![^\\n]*${separators}{2,})\\s*(.*)$`, 'u');
 const bullets = /^\s*[●◎○◯◉◦•‧▪▫◆◇■□►▶▸※]/u;

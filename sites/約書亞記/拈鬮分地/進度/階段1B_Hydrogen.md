@@ -92,14 +92,14 @@
 依 `tasks/P1-B2-hydrogen-fix.md` 與 `進度/階段1C_Neon審查.md` 逐項修正：
 
 1. **讀者研經文字僅取自 `content.json` 與經文資料（P1-B2 §1）**
-   - [Cards.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/ui/Cards.ts)：移除基色、加拿河、西緬、底璧與一般城卡／支派卡自行撰寫的開場摘要句與工程說明段落；有 `content.json` 對應卡者直接以 `content.json` 第一段開頭，無文字處僅留經節或佔位框。
+   - [Cards.ts](../src/ui/Cards.ts)：移除基色、加拿河、西緬、底璧與一般城卡／支派卡自行撰寫的開場摘要句與工程說明段落；有 `content.json` 對應卡者直接以 `content.json` 第一段開頭，無文字處僅留經節或佔位框。
    - 加拿河依據卡欄位改用核定固定說法（「經過哪些地方」純以 `→` 串起地名，「怎麼畫」「有多確定」依固定對照表顯示）。
-   - [Workbench.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/ui/Workbench.ts)：「實際取得多少」頂部橫幅改為僅放 KingComments 原句與中譯（`「Taking possession and dividing are two things.」（取得與分配是兩件事。）KingComments・書13`），移除重複的顏色說明；分地插曲移除自寫一句話摘要。
-   - [StoryController.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/story/StoryController.ts) 與 [scenes.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/story/scenes.ts)：第 7 幕示意卡改為精簡圖說；未有 `content.json` 的幕次改用短佔位標籤。
-   - 新增 [REQUESTS.md](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/REQUESTS.md) 列出尚缺的 `content.json` 編號，供總監轉請 Sonnet 補齊。
+   - [Workbench.ts](../src/ui/Workbench.ts)：「實際取得多少」頂部橫幅改為僅放 KingComments 原句與中譯（`「Taking possession and dividing are two things.」（取得與分配是兩件事。）KingComments・書13`），移除重複的顏色說明；分地插曲移除自寫一句話摘要。
+   - [StoryController.ts](../src/story/StoryController.ts) 與 [scenes.ts](../src/story/scenes.ts)：第 7 幕示意卡改為精簡圖說；未有 `content.json` 的幕次改用短佔位標籤。
+   - 新增 [REQUESTS.md](../REQUESTS.md) 列出尚缺的 `content.json` 編號，供總監轉請 Sonnet 補齊。
 
 2. **引號分工（P1-B2 §2／Neon #12）**
-   - [contentRenderer.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/ui/contentRenderer.ts)：加入 `formatInnerQuotes()`，於顯示層將引用原文內的 `「」` 轉為 `『』`（如第 8 幕 `『冊子』`、`『羊皮卷』`、第 7 幕 `『書寫』`），不改原資料檔。
+   - [contentRenderer.ts](../src/ui/contentRenderer.ts)：加入 `formatInnerQuotes()`，於顯示層將引用原文內的 `「」` 轉為 `『』`（如第 8 幕 `『冊子』`、`『羊皮卷』`、第 7 幕 `『書寫』`），不改原資料檔。
    - 清查 `src/` 全部介面按鈕、連結、標題、導覽與 `aria-live` 公告，移除非逐字引用的 `「」`（跨分頁連結改為 `到人怎麼住看`、`到實際取得多少看`、`回到土地怎麼分看`）。
 
 3. **介面字自然化與視覺對比（P1-B2 §3／Neon #3, #13, #14）**
@@ -108,12 +108,12 @@
    - 加寬圖例框上限至 `350px` 並微調句長，消除孤字斷行。
 
 4. **地圖標記防擠、手機拉近、加拿河單線化與圖例自動避讓（P1-B2 §4／Neon #1–#11, #15）**
-   - **手機選城拉近**（[Workbench.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/ui/Workbench.ts)）：手機（`< 1024px`）選中任一座城或切分頁仍選著該城時，鏡頭自動聚焦至周邊約 `0.57°` 緯度範圍（方圓約 40–60 公里）。
-   - **全景標記碰撞收合**（[MapView.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/map/MapView.ts)）：在全景視角對螢幕距離小於 `22–25 px` 的重疊符號做群組收合（顯示 `+N` 徽章，點徽章即拉近展開），選中城優先保留；「人怎麼住」全景未選宗族時僅顯六座逃城＋選中城名＋支派名，選中利未城時提亮給城支派邊框；「土地怎麼分」全景優先保留 13 支派名稱。
-   - **標籤畫框邊界檢查**（[labels.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/map/labels.ts)）：碰撞退讓同時檢查不壓到符號與距離畫框四邊 `≥ 12 px`。
+   - **手機選城拉近**（[Workbench.ts](../src/ui/Workbench.ts)）：手機（`< 1024px`）選中任一座城或切分頁仍選著該城時，鏡頭自動聚焦至周邊約 `0.57°` 緯度範圍（方圓約 40–60 公里）。
+   - **全景標記碰撞收合**（[MapView.ts](../src/map/MapView.ts)）：在全景視角對螢幕距離小於 `22–25 px` 的重疊符號做群組收合（顯示 `+N` 徽章，點徽章即拉近展開），選中城優先保留；「人怎麼住」全景未選宗族時僅顯六座逃城＋選中城名＋支派名，選中利未城時提亮給城支派邊框；「土地怎麼分」全景優先保留 13 支派名稱。
+   - **標籤畫框邊界檢查**（[labels.ts](../src/map/labels.ts)）：碰撞退讓同時檢查不壓到符號與距離畫框四邊 `≥ 12 px`。
    - **加拿河去重線**：顯示加拿河實際谷線／界段時隱藏原示意多邊形重疊的直線邊。
-   - **圖例自動避讓與可收合**（[MapView.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/map/MapView.ts)、[map.css](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/styles/map.css)）：桌機與手機皆可展開／收合圖例，預設偵測左下角是否遮擋重點標記、21 人或南部支派名，遮擋時自動移往右下角或收起。
-   - **開場捲動與手機面板**（[StoryController.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/story/StoryController.ts)、[Coach.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/ui/Coach.ts)、[ui.css](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/styles/ui.css)）：第 8 幕人形退淡至 `0.34` 並調整猶大文字與但點群間距；第 10 幕鏡頭改為同框對照七分廣角；手機直式收合搜尋框並壓縮橫幅高度；新手教學面板改為不透明 `#22252a`、移除左右方向詞並精簡按鈕。
+   - **圖例自動避讓與可收合**（[MapView.ts](../src/map/MapView.ts)、[map.css](../src/styles/map.css)）：桌機與手機皆可展開／收合圖例，預設偵測左下角是否遮擋重點標記、21 人或南部支派名，遮擋時自動移往右下角或收起。
+   - **開場捲動與手機面板**（[StoryController.ts](../src/story/StoryController.ts)、[Coach.ts](../src/ui/Coach.ts)、[ui.css](../src/styles/ui.css)）：第 8 幕人形退淡至 `0.34` 並調整猶大文字與但點群間距；第 10 幕鏡頭改為同框對照七分廣角；手機直式收合搜尋框並壓縮橫幅高度；新手教學面板改為不透明 `#22252a`、移除左右方向詞並精簡按鈕。
 
 ### B2 驗收與重拍截圖結果
 

@@ -3,13 +3,14 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VAULT_ROOT } from '../../../../tools/vault.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(here, '../../../../..');
+const ROOT = VAULT_ROOT;
 
 /** 有條目的站（與 src/data/stations.ts 的 entry 一致，閘門會比對） */
 export const ENTRIES = [
-  '蘭塞', '疏割', '以倘', '密奪', '瑪拉', '以琳', '海（紅海）', '汛的曠野', '利非訂', '西乃的曠野',
+  '蘭塞', '疏割（埃及）', '以倘', '密奪', '瑪拉', '以琳', '海（紅海）', '汛的曠野', '利非訂', '西乃的曠野',
   '基博羅哈他瓦', '哈洗錄', '摩西錄', '比尼亞干', '谷歌大與約巴他', '以旬迦別', '加低斯', '何珥山',
   '普嫩', '底本', '亞巴琳山', '摩押平原',
 ];

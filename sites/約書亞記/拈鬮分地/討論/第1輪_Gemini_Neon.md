@@ -1,4 +1,4 @@
-以下為我（Gemini 4 Neon）的獨立規劃提案，參考了[民數記第33章網站 README](file:///C:/Obsidian/Hermes/scripture/appendix/website/民數記/第33章/README.md)、[位置考證](file:///C:/Obsidian/Hermes/scripture/appendix/website/民數記/第33章/位置考證.md)、[約書亞記第24章 GOAL](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/第24章/GOAL.md)、[律法地圖 README](file:///C:/Obsidian/Hermes/scripture/appendix/website/摩西五經/律法地圖/README.md)，以及庫內[約書亞記第13章](file:///C:/Obsidian/Hermes/scripture/06%20約書亞記/第13章.md)至[第21章](file:///C:/Obsidian/Hermes/scripture/06%20約書亞記/第21章.md)與信望愛地圖文字說明。
+以下為我（Gemini 4 Neon）的獨立規劃提案，參考了[民數記第33章網站 README](../../../民數記/第33章/README.md)、[位置考證](../../../民數記/第33章/位置考證.md)、[約書亞記第24章 GOAL](../../第24章/GOAL.md)、[律法地圖 README](../../../摩西五經/律法地圖/README.md)，以及庫內[約書亞記第13章](06%20約書亞記/第13章.md)至[第21章](06%20約書亞記/第21章.md)與信望愛地圖文字說明。
 
 ---
 
@@ -72,7 +72,7 @@
 - **選擇 2D（Blender 預渲染地形暈渲 WebP ＋ 原生 DOM／SVG 向量圖層），不做 3D Three.js**：
   - 約書亞記13–21章的核心是上百座城邑、逐段疆界與 48 城網絡的清楚辨識與疊圖比較；2D SVG 文字銳利、單檔打包體積小、在 Adreno X1-45 與一般手機上皆可穩跑 60fps，且零 WebGL 降級風險。
 - **地形高程特別注意（不可直接沿用第 24 章裁切圖）**：
-  - 查核[第24章 canaan_meta.json](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/第24章/collect/dem/canaan_meta.json)，其範圍僅為 `31.0°N–33.0°N, 34.0°E–36.6°E`，會切掉北方的**但、西頓、黑門山、哈馬口**（>33°N）與南方的**加低斯巴尼亞、西曷河**（<31°N）。
+  - 查核[第24章 canaan_meta.json](../../第24章/collect/dem/canaan_meta.json)，其範圍僅為 `31.0°N–33.0°N, 34.0°E–36.6°E`，會切掉北方的**但、西頓、黑門山、哈馬口**（>33°N）與南方的**加低斯巴尼亞、西曷河**（<31°N）。
   - 做法：沿用民33 與第 24 章的 AWS Terrain Tiles 下載腳本與 Blender 暈渲管線，但擴大裁切範圍至約 `29.8°N–34.8°N, 33.6°E–37.2°E` 重新渲染亮／暗兩版 WebP；預設鏡頭聚焦迦南與河東主區，看書13 北界未得之地時再拉遠至哈馬口。
 - **沿用民33 的既有架構**：
   - 直接複用 `geo.ts`（等距圓柱投影、`relaxZones()` 推開防重疊）、`sites.ts`（`zoneOf()`、`levelOf()`、`candLabel()`、`entryUrl()`）、`journeymap.ts`（平移縮放與緩動鏡頭、`animOff()`/`motionOff()`）、`peek.ts`＋`reveal.ts`、以及 `data.test.ts` 的 `IN_VAULT` 閘門框架。
@@ -150,4 +150,4 @@
 3. **信望愛（FHL）聖經地圖的授權邊界**：圖片與重繪權限尚未確認；純文字說明的引用範圍與歸屬標示方式也建議先確認其網站條款。
 4. **擴大 DEM 範圍後的單檔體積**：既有 `canaan` 高程圖未覆蓋北界哈馬口與南界加低斯；擴大至 `29.8°N–34.8°N` 後，亮／暗兩版 WebP 嵌入 `vite-plugin-singlefile` 單一 HTML 的檔案大小是否仍輕快，需在階段 1 實測。
 5. **本庫 `link_folder/地點/` 現有條目覆蓋數**：尚未逐一清點約書亞記 13–21 章所有城邑與利未 48 城中，究竟哪些已有現成條目可連、哪些尚未建頁。
-6. **跨九章網站的掛載路徑慣例**：本站橫跨約書亞記 13–21 章（並關聯民32、34、35），需確認 `appendix/website/build.py` 對資料夾命名（如 `appendix/website/約書亞記/分地地圖/`）及 `appendix-chapters.json` 掛載多章的實際支援細節。
+6. **跨九章網站的掛載路徑慣例**：本站橫跨約書亞記 13–21 章（並關聯民32、34、35），需確認 `npm run build -- <群組>/<網站>` 對資料夾命名（如 `sites/約書亞記/分地地圖/`）及 `appendix-chapters.json` 掛載多章的實際支援細節。

@@ -27,7 +27,7 @@
 | 收錄範圍 | 只要是五經裡的節日都收（見 §3） |
 | 交付節奏 | 先做垂直切片，做完就停 |
 | 內容審查 | Codex 唯讀審查，最多兩輪；Codex 不可用時換 Antigravity |
-| 部署 | 跟現有網站放在同一個地方（照 `appendix/website/build.py` 的 export 流程）。**實際部署前先跟使用者確認** |
+| 部署 | 跟現有網站放在同一個地方（照 `npm run build -- <群組>/<網站>` 的 export 流程）。**實際部署前先跟使用者確認** |
 | 國曆日期 | 不顯示。只用經文的月日；「約在國曆幾月」這類說法要有註釋出處才寫 |
 | 站名 | 耶和華的節期 |
 | 裝置 | 手機與桌機一樣重要，兩邊都要是完整版 |
@@ -126,7 +126,7 @@
 
 ## 5. 資料層
 
-照律法地圖的架構（Vite 5 + 原生 TypeScript + vitest；建置腳本是 `scripts/build-data.mjs`），放在 `appendix/website/摩西五經/耶和華的節期/`。
+照律法地圖的架構（Vite 5 + 原生 TypeScript + vitest；建置腳本是 `scripts/build-data.mjs`），放在 `sites/摩西五經/耶和華的節期/`。
 
 - `data/feasts.yaml`：節日、日期、經文出處、條目名稱、配色。**不寫任何解說文字。**
 - `data/commentary.yaml`：每節日每家註釋一筆，欄位包括 `source`（CT／GT／KC／BH，GT 要附子來源）、`chapter`、`quote`（逐字引文）、`quote_zh`（英文來源的中譯）、`paraphrase`（具名轉述）、`url`（取自 manifest）。
@@ -167,7 +167,7 @@
 
 - 交給 Codex 以 `--sandbox read-only` 審查：`commentary.yaml`、`step.yaml`、網站上所有面向讀者的文字。審查重點是引文是否忠實、掛名對不對、轉述有沒有加強／減弱／反轉原意、STEP 有沒有說過頭。
 - 最多兩輪；同一個網站的審查延續同一個 thread（`--resume`）。
-- 每輪審查完先跑 `git status util/` 和 `git status appendix/website/`；reviewer 改過任何檔案，那一輪的 verdict 一律不採信。
+- 每輪審查完先跑 `git status util/` 和 `git status sites/`；reviewer 改過任何檔案，那一輪的 verdict 一律不採信。
 - reviewer 的每一條 finding 都要先用 grep 對 raw 驗證過才採納（reviewer 曾經編造整條逐字引句）。
 - codex-cli MCP 在 2026-10-09 那個 session 連不上，開審前先跑 `/cc-suite:codex-preflight`。Codex 不可用就換 Antigravity（模型層級要查 live catalog）。**不准自己 skip 審查。**
 

@@ -1,4 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { VAULT_ROOT } from '../../../../tools/vault.mjs';
 
 const sourcePattern = /^ccbiblestudy_GT_[^/\\]+\.txt$/;
 const dashRun = /[-‐‑‒–—―─━﹘﹣－]{2,}/gu;
@@ -66,7 +69,7 @@ export function createGtQuoteCleaner(directory) {
   };
 }
 
-export function normalizeGtQuotes(data, directory = new URL('../../../../../raw_data/', import.meta.url)) {
+export function normalizeGtQuotes(data, directory = pathToFileURL(resolve(VAULT_ROOT, 'raw_data') + sep)) {
   const clean = createGtQuoteCleaner(directory);
   function visit(value) {
     if (!value || typeof value !== 'object') return;

@@ -498,7 +498,7 @@ export function entryUrl(type: string, name: string, entryId?: string): string {
   if (entryId && ENTRIES[entryId]?.path) {
     return `${WIKI_BASE}${ENTRIES[entryId].path}`;
   }
-  return `${WIKI_BASE}/link_folder/${encodeURIComponent(type)}/${encodeURIComponent(name)}`;
+  return `${WIKI_BASE}/link_folder/${encodeURIComponent(type)}/${encodeURIComponent(name.replace(/\s/g, '-'))}`;
 }
 
 export function entryUrlForId(id: string): string | null {

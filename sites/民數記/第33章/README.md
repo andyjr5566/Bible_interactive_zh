@@ -11,7 +11,7 @@ npm run build      # 先跑 typecheck 與資料閘門，通過才產生 dist/
 npm run preview    # http://127.0.0.1:4195/
 ```
 
-可部署的是 `dist/`；`appendix/website/build.py` 只在 `dist/index.html` 存在時才把本站列入附錄，`04 民數記/第33章.md` 的「互動網站」連結與 `04 民數記/全書目錄及綱要.md` 的互動網站段，由 `util/build_appendix_links.py` 產生。
+可部署的是 `dist/`；`npm run build -- <群組>/<網站>` 只在 `dist/index.html` 存在時才把本站列入附錄，`04 民數記/第33章.md` 的「互動網站」連結與 `04 民數記/全書目錄及綱要.md` 的互動網站段，由 `util/build_appendix_links.py` 產生。
 
 ## 頁面
 

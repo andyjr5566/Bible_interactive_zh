@@ -13,11 +13,11 @@
 
 ## 1. 範圍與權限
 
-- **工作目錄**：`C:\Obsidian\Hermes\scripture\appendix\website\約書亞記\拈鬮分地\`（以下稱「本站」）。Vite 專案建在這裡。
+- **工作目錄**：`sites\約書亞記\拈鬮分地\`（以下稱「本站」）。Vite 專案建在這裡。
 - **只能寫入本站資料夾**和你自己的暫存資料夾。下面一律唯讀：
   - `raw_scripture/`、`raw_data/`、`link_folder/`、`.tmp/`、`util/`、各書卷章節主檔（`01 創世記/` … `66 啟示錄/`）、`AGENTS.md`、`CLAUDE.md`、`.claude/`、`.mcp.json`、`appendix/fhl_maps/`；
-  - 其他網站資料夾（`appendix/website/` 底下本站以外的全部）：可以讀、可以把檔案**複製**進本站再改，不能改原檔；
-  - `appendix/website/index.md`、`appendix/website/build.py`、`util/build_appendix_links.py`：由總監在驗收後執行。
+  - 其他網站資料夾（`sites/` 底下本站以外的全部）：可以讀、可以把檔案**複製**進本站再改，不能改原檔；
+  - `sites/index.md`、`npm run build -- <群組>/<網站>`、`util/build_appendix_links.py`：由總監在驗收後執行。
 - **不要** `git commit`、`git push`、`git checkout`、`git reset`、`git stash`，也不要改 git 設定。可以 `git status`、`git diff`。
 - **不要關使用者的程式**。Chrome 只關你自己開的（user-data-dir 前綴 `jld-shoot-`）；不動使用者開著的 Blender 場景、Codex、Claude。
 - **本站根目錄除了 `index.html` 不要放其他 `.html`**（`build.py` 會把根目錄的每個 `.html` 當成公開頁面）。實驗頁放 `lab/`。
@@ -35,9 +35,9 @@
    - FHL 解說文字：`appendix/fhl_maps/texts/030`、`032`–`038`、`040`
    - 條目：`link_folder/主題`、`事件`、`背景` 等的〈拈鬮分地（go.ral）〉〈七支派勘地分作七分〉〈未得之地〉〈利未人的四十八座城〉〈利未人分散在各支派中〉〈逃城〉〈兩支派半求河東之地為業〉〈迦勒求得希伯崙〉〈西羅非哈的女兒〉〈約書亞最後分得地業〉〈分地的十位支派首領〉〈但支派至終定居於何地〉〈產業（na.cha.lah）〉，與 `link_folder/地點/` 的地名條目
 5. 參考網站（看做法，不抄內容）：
-   - `appendix/website/民數記/第33章/`：`README.md`、`位置考證.md`、`src/data/sites.ts`（`zoneOf`、`levelOf`、`entryUrl`）、`src/data/data.test.ts`、`src/geo.ts`、`src/ui/peek.ts`、`src/ui/reveal.ts`、`scripts/build-geodata.mjs`、`scripts/fetch-dem.mjs`、`scripts/blender/`
-   - `appendix/website/約書亞記/第24章/`：`GOAL.md` 第 4、5 節、`collect/dem/`（高程下載與暈渲腳本）
-   - `appendix/website/摩西五經/律法地圖/README.md` 與 `src/ui/coach.ts`（新手教學面板）
+   - `sites/民數記/第33章/`：`README.md`、`位置考證.md`、`src/data/sites.ts`（`zoneOf`、`levelOf`、`entryUrl`）、`src/data/data.test.ts`、`src/geo.ts`、`src/ui/peek.ts`、`src/ui/reveal.ts`、`scripts/build-geodata.mjs`、`scripts/fetch-dem.mjs`、`scripts/blender/`
+   - `sites/約書亞記/第24章/`：`GOAL.md` 第 4、5 節、`collect/dem/`（高程下載與暈渲腳本）
+   - `sites/摩西五經/律法地圖/README.md` 與 `src/ui/coach.ts`（新手教學面板）
 
 ## 3. 已定案
 
@@ -95,7 +95,7 @@
 - **npm／vite／vitest 一律在 PowerShell 跑**（Git Bash 會被 Windows 應用程式控制擋住 rollup 的原生模組）。
 - **中文寫檔**：用檔案編輯工具寫中文，**不要經 PowerShell 管線 echo 中文**（曾變成 `?????`）。交件前 `Select-String -Pattern '\?\?\?'` 掃你寫過的檔。
 - 地理工具：`mapshaper`、`@turf/turf`、`topojson-server`、`topojson-client` 用 npm 裝進本站。谷線計算先用 Python＋NumPy；需要 scipy／shapely 時先試 `pip install`，ARM64 沒有 wheel 就回報，不要自己編譯。
-- 截圖：`C:\Program Files\Google\Chrome\Application\chrome.exe`，從 PowerShell 啟動，用 CDP（`Page.navigate`、`Runtime.evaluate`、`Page.captureScreenshot`），不用 `--screenshot`。可從 `appendix/website/摩西五經/耶和華的節期/tools/cdp.mjs` 複製一份到本站 `tools/`，前綴改 `jld-shoot-`。每次用新的 user-data-dir，結束只關自己的。
+- 截圖：`C:\Program Files\Google\Chrome\Application\chrome.exe`，從 PowerShell 啟動，用 CDP（`Page.navigate`、`Runtime.evaluate`、`Page.captureScreenshot`），不用 `--screenshot`。可從 `sites/摩西五經/耶和華的節期/tools/cdp.mjs` 複製一份到本站 `tools/`，前綴改 `jld-shoot-`。每次用新的 user-data-dir，結束只關自己的。
 
 ## 7. 檔案歸屬（平行作業靠這張表）
 

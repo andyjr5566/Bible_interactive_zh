@@ -5,10 +5,10 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { validateStoryContent } from '../src/data/story-content.mjs';
+import { VAULT_ROOT } from '../../../../tools/vault.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = resolve(here, '..');
-const VAULT_ROOT = resolve(here, '../../../../..');
 
 const SOURCES = {
   CT: {

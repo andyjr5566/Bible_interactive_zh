@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { distance as greatCircleDistance } from '@turf/turf';
+import { VAULT_ROOT } from '../../../../tools/vault.mjs';
 import { isMain } from './data-files.mjs';
 import { distance, land, onLand, snap, within } from './geometry-v1-spatial.mjs';
 
@@ -101,7 +103,7 @@ export function applyCityRulings(data) {
   }
   const salt = byId.get('place-city-of-salt');
   const file = 'raw_data/ccbiblestudy_GT_joshua_15.txt';
-  const source = readFileSync(new URL('../../../../../' + file, import.meta.url), 'utf8').split(/\r?\n/);
+  const source = readFileSync(resolve(VAULT_ROOT, file), 'utf8').split(/\r?\n/);
   for (const [line, author, phrase] of [
     [794, '《啟導本聖經約書亞記註釋》', '“鹽城”有的聖經學者認為'],
     [807, '約書亞記綜合解讀', '「鹽城」（62節）可能就是'],

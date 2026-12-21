@@ -1,0 +1,82 @@
+# 聖經互動網站 — 開發規則
+
+這個專案放所有聖經互動網站，獨立部署到 GitHub Pages：<https://andyjr5566.github.io/Bible_interactive_zh/>。
+互動網站的開發只在這裡進行。
+
+## 三個專案怎麼接
+
+| 專案 | 本機位置 | 負責什麼 |
+| --- | --- | --- |
+| 本專案 | `C:\Obsidian\Bible_interactive_zh` | 互動網站、封面圖、總覽首頁、網站清單 `sites.json` |
+| 知識庫 | `C:\Obsidian\Hermes\scripture` | 經文、註釋、條目、家譜資料 |
+| wiki 網站 | `C:\Obsidian\Bible_wiki_zh_website_quartz` | 章節閱讀；章節頁的小卡依 `sites.json` 連到這裡 |
+
+- 方向是單向的：本專案**讀**知識庫；知識庫與 wiki 只讀本專案的 `sites.json`。不要在本專案的工作裡修改另外兩個專案，唯一的例外是 `npm run manifest:publish`。
+- 知識庫位置由 `tools/vault.mjs`（Python 用 `tools/vault.py`）決定：環境變數 `BIBLE_VAULT` → `vault.local.json` → 預設的相鄰位置。各網站不可自己另外定位。
+- 部署建置沒有知識庫：建置只能用已提交的資料檔。需要對照知識庫的檢查用 `IN_VAULT` 判斷，不在就跳過；`describe.skipIf` 的本體仍會執行，讀檔要放在 `it()` 裡。`data-check` 工作流程會帶著知識庫把這些檢查跑一遍。
+
+## 資料夾
+
+```text
+sites/<群組>/<網站>/   各網站（獨立的 Vite 專案）；群組是書卷名，跨卷的用「摩西五經」「全聖經」
+covers/               總覽與章節小卡用的封面，檔名 <群組>-<網站>.webp
+registry/             網站類型、補充章節、封面拍攝設定
+home/                 總覽首頁
+tools/                建置、清單、預覽、檢查
+sites.json            產生檔，不手改
+```
+
+## 常用指令
+
+```text
+npm run build -- 創世記/第6章     建一個網站
+npm run build                    全部建置，輸出到 dist/
+npm run preview                  在 http://127.0.0.1:4300/Bible_interactive_zh/ 看成品
+npm run manifest                 重新產生 sites.json
+npm run manifest:publish         把 sites.json 送到知識庫
+npm test                         清單、首頁、工具的測試
+```
+
+單一網站的 `npm run dev`、`npm test` 在該網站資料夾裡跑。這台 Windows 要從 PowerShell 跑 vite／vitest；Git Bash 會被應用程式控制擋住原生模組。
+
+## 新增一個網站
+
+1. 建 `sites/<群組>/<網站>/`：`package.json`、`src/`、`vite.config.ts`（`base: './'`）、`index.html`（要有 `<title>` 與 meta description），鎖檔 `package-lock.json` 要提交。
+2. 涵蓋不只一章時加 `appendix-chapters.json`；章數很多、不想列進每一章時寫成 `{"toc_only": true, "chapters": [...]}`。
+3. `registry/overrides.json` 加類型與封面拍攝設定，拍封面放 `covers/`。
+4. `npm run manifest` → `npm run build -- <群組>/<網站>` → 用 `npm run preview` 實際看過 → 提交、推送。
+5. 新站上線後才 `npm run manifest:publish`，再到知識庫跑 `python util/build_appendix_links.py`、提交，最後同步 wiki。順序顛倒，讀者會點到還不存在的網頁。
+
+改既有網站的內容或畫面只需要做到第 4 步；標題、說明、涵蓋章節或封面有變才需要第 5 步。
+**資料夾名稱就是網址，上線後不要改名**；非改不可，要在舊位置留轉址。
+
+## 家譜的資料
+
+〈從亞當到耶穌〉的 `src/data/*.json` 由知識庫的 `appendix/genealogy/build_genealogy.py` 產生並寫進這裡。內容錯誤要到知識庫改來源再重生，不直接改 json。
+
+## 內容規則
+
+- 經文只取自知識庫的 `raw_scripture/`，由腳本抽出，不改寫。註釋引句要能在 `raw_data/` 逐字找到，並正確掛名。STEP Bible 是原文證據，不是一家註釋；沒列出某義不等於否定該義。
+- 不編造經文、音譯、希伯來／希臘字母、文獻或地點座標；考證不出來就說有不同看法，或不畫。上網查的資料要附來源，不引用維基百科。
+- 條目只給名稱、類型、最多一句，再連到 wiki 的條目頁；不把知識庫內容抄一份進來。
+
+## 畫面文字
+
+讀者是一般大眾，全部用繁體中文，寫得讓沒有背景的人看得懂。讀者看得到的每一個字（含按鈕、提示、空白與錯誤畫面）都不可出現：
+
+- 檔名、欄位名、資料格式、程式術語（json、slug、match、STEP 的內部座標等）。
+- 資料缺漏或處理流程的說明（「資料尚未加入」「已核對」「對位」）。沒有資料就不顯示那一區。
+- 出處要保留，用讀者看得懂的寫法，例如「出處：STEP Bible（CC BY 4.0）」。
+
+工程上的限制寫在提交訊息、程式註解或該站的 README。
+
+## 介面與驗收
+
+- 不自動捲動頁面、不在特定模式藏掉導覽、新功能要有看得見的入口。使用者主動按的播放不因 reduced-motion 停掉。
+- localStorage 與 wiki、其他網站共用同一個網域：鍵名一定要有自己網站的前綴，讀寫包 try/catch。
+- 完成前要親眼看過：至少 1440×900 與 390×844，量手機寬度有沒有橫向溢出；捲動故事要看多個捲動位置。只看數字不算驗收。
+- iPhone：固定圖層放在捲動容器外；音量用 GainNode，不用 `audio.volume`。
+
+## 授權
+
+程式碼 Apache-2.0。經文、註釋、STEP Bible（CC BY 4.0）、地圖、音樂、模型各依原授權；素材來源記在各網站的 README 或 SOURCE／ASSETS 檔，新增素材要一起補上。

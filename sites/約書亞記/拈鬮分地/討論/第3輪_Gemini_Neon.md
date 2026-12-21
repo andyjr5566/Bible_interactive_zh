@@ -81,7 +81,7 @@
 2. **底圖與地形暈渲**：**Codex Luna** 跑腳本下載擴大範圍 AWS Terrain Tiles（先試框 29.8–34.8°N、待南北界定案微調）、Natural Earth 海岸線與 HydroRIVERS 主水系；**Gemini Neon** 以 Blender MCP／腳本產出同投影的亮／暗兩版高程暈渲 WebP → **Claude Opus** 檢查海岸線、約但河與暈渲對齊。
 3. **逐段疆界與城群幾何生成**：**Codex Astra** 依經文編寫 `boundaries_spec.yaml`（定義起迄點、方位偏移、沿谷／直線／斷線）；**Codex Sol** 用本機 **Python＋NumPy** 在 16-bit DEM 跑局部谷線最低成本路徑，結合 HydroRIVERS、**Turf.js**（城旁偏移與城群柔邊暈染）、**TopoJSON**（鎖定相鄰共用界）與 **mapshaper**（簡化），產出 `geometry_v1.json` 與 `segments_meta.json` → **Claude Opus** 檢視疊圖截圖，確認斷線未閉合、未造出虛假國界。
 4. **設計與前端實作**：**Gemini Neon** 交付視覺規格、色票、斜紋／事件符號規範，以及第 18 章「21 人從示羅分頭勘地（無路線）→ 回示羅交冊 → 逐鬮貼名上色 → 七鬮總覽 → 約書亞得亭拿西拉」分鏡；**Gemini Hydrogen** 實作 2D SVG 地圖、逐段點擊溯源、LOD、三主題共用選取與手機版；**Claude Sonnet** 執筆全部公開研經文字 → **Claude Opus** 逐幕操作驗收並抽審文字。
-5. **機械閘門與掛載**：**Codex Astra＋Sol** 執行逐字引文、地理離群、48 城總數、`\?\?\?` 編碼、CDP 截圖與 vault 外單檔建置閘門 → **Claude Opus** 總驗收後掛載至 `appendix/website/約書亞記/拈鬮分地/` 並執行 `build.py` 與 `build_appendix_links.py`。
+5. **機械閘門與掛載**：**Codex Astra＋Sol** 執行逐字引文、地理離群、48 城總數、`\?\?\?` 編碼、CDP 截圖與 vault 外單檔建置閘門 → **Claude Opus** 總驗收後掛載至 `sites/約書亞記/拈鬮分地/` 並執行 `build.py` 與 `build_appendix_links.py`。
 
 ---
 

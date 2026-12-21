@@ -11,7 +11,7 @@ npm run build      # 先跑 typecheck 與資料閘門，通過才產生 dist/
 npm run preview    # http://127.0.0.1:4194/
 ```
 
-可部署的是 `dist/`；`appendix/website/build.py` 只在 `dist/index.html` 存在時才把本站列入附錄，`04 民數記/第2章.md` 的「互動網站」連結由 `util/build_appendix_links.py` 產生。
+可部署的是 `dist/`；`npm run build -- <群組>/<網站>` 只在 `dist/index.html` 存在時才把本站列入附錄，`04 民數記/第2章.md` 的「互動網站」連結由 `util/build_appendix_links.py` 產生。
 
 本機若遇到 rollup 原生模組被 Windows 應用程式控制擋下，`package.json` 的 `overrides` 已把 rollup 固定在已放行的版本。
 

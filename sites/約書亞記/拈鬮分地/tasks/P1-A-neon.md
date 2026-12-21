@@ -1,13 +1,13 @@
 # 階段 1（A）：Gemini Neon — 設計稿
 
-你是 Gemini 4 Neon，這個網站的設計者。總監是 Claude。工作目錄是本站：`C:\Obsidian\Hermes\scripture\appendix\website\約書亞記\拈鬮分地\`。
+你是 Gemini 4 Neon，這個網站的設計者。總監是 Claude。工作目錄是本站：`sites\約書亞記\拈鬮分地\`。
 
 ## 先讀
 
 1. 本站 `Claude.md`（設計定案）、`GOAL.md`（第 4 節〈寫法〉、第 5 節網站規則，**尤其「地圖標記要看得清楚」那一條**）
 2. 示意稿：`示意稿/圖/*.jpg`、`示意稿/project/*.dc.html`。這是總監畫的起點，使用者看過並同意整體方向，另外反映了兩件事：**地圖標記看不清楚**（已放大重畫一次，你的設計要比它更清楚）、**文字要通順自然，不要 AI 腔**。
 3. `討論/第1輪_Gemini_Neon.md`～`第3輪_Gemini_Neon.md`（你自己先前的提案）
-4. 參考做法：`appendix/website/民數記/第33章/README.md` 與 `src/journey.css`、`appendix/website/摩西五經/律法地圖/src/ui/coach.ts`（新手教學）
+4. 參考做法：`sites/民數記/第33章/README.md` 與 `src/journey.css`、`sites/摩西五經/律法地圖/src/ui/coach.ts`（新手教學）
 
 ## 範圍
 

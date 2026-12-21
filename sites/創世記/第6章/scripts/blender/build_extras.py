@@ -12,7 +12,13 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-ROOT = os.environ.get("EXTRAS_OUT") or r"C:\Obsidian\Hermes\scripture\appendix\website\創世記\第6章\public\models"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "創世記", "第6章")
+
+ROOT = os.environ.get("EXTRAS_OUT") or os.path.join(SITE_ROOT, "public", "models")
 FPS = 24
 
 

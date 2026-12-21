@@ -2,11 +2,12 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs';
+export { IN_VAULT };
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const SITE = resolve(here, '..');
-export const ROOT = resolve(SITE, '../../../..');
-export const IN_VAULT = existsSync(resolve(ROOT, 'raw_scripture')) && existsSync(resolve(ROOT, 'link_folder'));
+export const ROOT = VAULT_ROOT;
 
 /** 摩西五經：簡稱、書名、資料夾名（與 util/book_paths.py 的「01 創世記」一致）、公開網站的資料夾名 */
 export const BOOKS = [
@@ -163,7 +164,8 @@ export function entryGist(title) {
   const m = /^## 定義\s*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(read(e.path));
   const para = plainText((m?.[1] ?? '').trim().split(/\r?\n\s*\r?\n/)[0] ?? '')
     // 一句簡介是給一般讀者的：音譯、希伯來字母、Strong 編號留在條目頁，不進來
-    .replace(/[（(][^（）()]*[A-Za-z֐-׿][^（）()]*[）)]/g, '')
+    // 括號裡可能再有一層括號，整個最外層一起拿掉
+    .replace(/[（(](?:[^（）()]|[（(][^（）()]*[）)])*[）)]/g, (s) => (/[A-Za-z֐-׿]/.test(s) ? '' : s))
     .replace(/[֐-׿]+/g, '')
     .replace(/\s+/g, ' ')
     .trim();

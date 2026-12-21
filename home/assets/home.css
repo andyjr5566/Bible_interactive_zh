@@ -1,0 +1,919 @@
+/* ==========================================================================
+   聖經互動網站首頁樣式
+   移植自聖經研讀知識庫「互動網站總入口」（quartz/styles/interactive.scss 與 custom.scss）
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --light: #FAF7F0;
+  --lightgray: #EFECE4;
+  --darkgray: #44403C;
+  --dark: #1C1917;
+  --secondary: #7A1C1C;
+  --tertiary: #B45309;
+  --highlight: rgba(122, 28, 28, 0.08);
+  --bwz-accent-strong: var(--secondary);
+  --bwz-panel-rgb: 250 247 240;
+  --bwz-panel-alpha: 0.84;
+  --bwz-bg-image: url("./parchment.webp");
+  --headerFont: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --bodyFont: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "PingFang TC", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([saved-theme="light"]) {
+    --light: #1C1917;
+    --lightgray: #292524;
+    --darkgray: #D6D3D1;
+    --dark: #F5F5F4;
+    --secondary: #DC2626;
+    --tertiary: #D97706;
+    --highlight: rgba(217, 119, 6, 0.15);
+    --bwz-accent-strong: #F87171;
+    --bwz-panel-rgb: 28 25 23;
+    --bwz-panel-alpha: 0.9;
+    --bwz-bg-image: url("./dark_parchment.webp");
+  }
+}
+
+:root[saved-theme="light"] {
+  color-scheme: light;
+}
+
+:root[saved-theme="dark"] {
+  color-scheme: dark;
+  --light: #1C1917;
+  --lightgray: #292524;
+  --darkgray: #D6D3D1;
+  --dark: #F5F5F4;
+  --secondary: #DC2626;
+  --tertiary: #D97706;
+  --highlight: rgba(217, 119, 6, 0.15);
+  --bwz-accent-strong: #F87171;
+  --bwz-panel-rgb: 28 25 23;
+  --bwz-panel-alpha: 0.9;
+  --bwz-bg-image: url("./dark_parchment.webp");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--light);
+  background-image: var(--bwz-bg-image);
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  color: var(--dark);
+  font-family: var(--bodyFont);
+  font-size: 16px;
+  line-height: 1.75;
+  overflow-x: clip;
+}
+
+/* ---------- 無障礙跳過連結 ---------- */
+
+.bwz-skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  background: var(--bwz-accent-strong);
+  color: var(--light);
+  font-family: var(--headerFont);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+.bwz-skip-link:focus,
+.bwz-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--dark);
+  outline-offset: 2px;
+}
+
+/* ---------- 頁面主容器（羊皮紙上的半透明閱讀面板） ---------- */
+
+.bwz-page {
+  width: min(100% - 2rem, 62rem);
+  margin: 1.5rem auto 2.5rem;
+  padding: 1.5rem 2.25rem 2rem;
+  border: 1px solid color-mix(in srgb, var(--lightgray) 80%, transparent);
+  border-radius: 12px;
+  background-color: rgb(var(--bwz-panel-rgb) / var(--bwz-panel-alpha));
+  box-shadow: 0 12px 36px -12px rgb(0 0 0 / 0.25);
+}
+
+@media (max-width: 640px) {
+  .bwz-page {
+    width: calc(100% - 1rem);
+    margin: 0.5rem auto 1.25rem;
+    padding: 0.9rem 1rem 1.5rem;
+    border-radius: 10px;
+  }
+}
+
+/* ---------- 頁首與頁尾 ---------- */
+
+.bwz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.bwz-wiki-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  color: var(--bwz-accent-strong);
+  background: var(--highlight);
+  font-family: var(--headerFont);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.bwz-wiki-link:hover {
+  background: color-mix(in srgb, var(--secondary) 16%, transparent);
+}
+
+.bwz-wiki-link:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 2px;
+}
+
+.bwz-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.bwz-theme-toggle:hover {
+  border-color: var(--bwz-accent-strong);
+}
+
+.bwz-theme-toggle:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 2px;
+}
+
+.bwz-theme-toggle svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.bwz-theme-icon-sun,
+.bwz-theme-label-light {
+  display: none;
+}
+
+:root[saved-theme="dark"] .bwz-theme-icon-sun,
+:root[saved-theme="dark"] .bwz-theme-label-light {
+  display: inline-block;
+}
+
+:root[saved-theme="dark"] .bwz-theme-icon-moon,
+:root[saved-theme="dark"] .bwz-theme-label-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([saved-theme="light"]) .bwz-theme-icon-sun,
+  :root:not([saved-theme="light"]) .bwz-theme-label-light {
+    display: inline-block;
+  }
+
+  :root:not([saved-theme="light"]) .bwz-theme-icon-moon,
+  :root:not([saved-theme="light"]) .bwz-theme-label-dark {
+    display: none;
+  }
+}
+
+.bwz-masthead {
+  text-align: center;
+}
+
+.bwz-site-title {
+  margin: 0.5rem 0 1rem;
+  color: var(--bwz-accent-strong);
+  font-family: var(--headerFont);
+  font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.bwz-site-title::after {
+  content: "── ✤ ──";
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--tertiary);
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.bwz-ia-intro {
+  max-width: 48rem;
+  margin: 0 auto 1.25rem;
+  color: var(--darkgray);
+  font-size: 1.12rem;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .bwz-ia-intro {
+    font-size: 1.08rem;
+    text-align: left;
+  }
+}
+
+.bwz-footer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--lightgray);
+  text-align: center;
+}
+
+/* ---------- 連結去底線 ---------- */
+
+:where(.bwz-ia-frame) a,
+.bwz-ia-ch,
+.bwz-ia-rail-chip {
+  text-decoration: none;
+  background: none;
+}
+
+/* ---------- 畫框卡片（總入口的牆、長軸共用） ---------- */
+
+.bwz-ia-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .bwz-ia-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bwz-ia-frame {
+  min-width: 0;
+  padding: 10px 10px 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  background: var(--light);
+  box-shadow: 0 10px 24px -14px rgb(60 40 10 / 0.45);
+}
+
+/* 封面：16:10 的深色畫面，圖貼左邊裁切 */
+.bwz-ia-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  background: #1a1714;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.bwz-ia-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: left center;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bwz-ia-art img {
+    transition: transform 0.5s ease;
+  }
+
+  .bwz-ia-frame:hover .bwz-ia-art img {
+    transform: scale(1.03);
+  }
+}
+
+/* 類型標籤（場景導覽、互動地圖…） */
+.bwz-ia-type {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(20 17 31 / 0.72);
+  color: #fff;
+  font-family: var(--headerFont);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 書法封面（沒有封面圖時的備用） */
+.bwz-ia-tcover {
+  --bwz-ia-cover-ink: #efe4cc;
+  --bwz-ia-cover-gold: #c9a86a;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(120% 90% at 70% 30%, #3a3026 0%, #1b1713 70%);
+}
+
+.bwz-ia-tcover-title {
+  max-height: calc(100% - 2.4rem);
+  color: var(--bwz-ia-cover-ink);
+  font-family: var(--headerFont);
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  writing-mode: vertical-rl;
+}
+
+.bwz-ia-tcover-ref {
+  align-self: flex-end;
+  margin-bottom: 1.2rem;
+  color: var(--bwz-ia-cover-gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+}
+
+.bwz-ia-plaque {
+  padding: 0.75rem 0.35rem 0.95rem;
+}
+
+.bwz-ia-title {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: 0;
+  font-family: var(--headerFont);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.bwz-ia-title a {
+  color: var(--dark);
+}
+
+.bwz-ia-title a:hover {
+  color: var(--bwz-accent-strong);
+}
+
+.bwz-ia-title a:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.bwz-ia-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 0.45rem;
+  color: var(--darkgray);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  letter-spacing: normal;
+}
+
+/* ---------- 涵蓋表（跨卷網站） ---------- */
+
+.bwz-ia-cells {
+  --bwz-ia-cell-size: 38px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 0.55rem;
+}
+
+.bwz-ia-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--bwz-ia-cell-size);
+  height: var(--bwz-ia-cell-size);
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--secondary) 16%, transparent);
+  color: var(--bwz-accent-strong);
+  font-family: var(--headerFont);
+  font-size: 0.8rem;
+  line-height: 1.1;
+}
+
+.bwz-ia-cell-b {
+  font-weight: 700;
+}
+
+.bwz-ia-cell-n {
+  font-size: 0.7rem;
+}
+
+.bwz-ia-legend {
+  margin: 0.4rem 0 0;
+  color: var(--darkgray);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+/* ---------- 總入口段落標題 ---------- */
+
+.bwz-ia-hub {
+  margin-top: 0.5rem;
+}
+
+.bwz-ia-hall {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2rem 0 1.1rem;
+  padding: 0;
+  border: 0;
+  color: var(--bwz-accent-strong);
+  font-family: var(--headerFont);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.bwz-ia-hall::before,
+.bwz-ia-hall::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid color-mix(in srgb, var(--secondary) 35%, transparent);
+}
+
+.bwz-ia-hall span::before,
+.bwz-ia-hall span::after {
+  content: "✤";
+  content: "✤" / "";
+  margin: 0 0.5em;
+  font-size: 0.7em;
+  opacity: 0.8;
+}
+
+/* ---------- 經卷長軸 ---------- */
+
+.bwz-ia-scroll {
+  --bwz-ia-wood: color-mix(in srgb, #7a4e24 70%, var(--light));
+  --bwz-ia-gap: 1.6rem;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+/* ---------- 書卷列 ---------- */
+
+.bwz-ia-rail {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 0.6rem;
+  padding: 0.25rem 0.35rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--light) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.bwz-ia-rail ol {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.bwz-ia-rail ol::-webkit-scrollbar {
+  display: none;
+}
+
+.bwz-ia-rail ol > li:first-child {
+  margin-left: auto;
+}
+
+.bwz-ia-rail ol > li:last-child {
+  margin-right: auto;
+}
+
+.bwz-ia-rail li {
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bwz-ia-rail-all {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 999px;
+  background: var(--light);
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bwz-ia-rail-all::after {
+  content: "▾";
+  margin-left: 0.3em;
+  font-size: 0.8em;
+}
+
+.bwz-ia-rail-all[aria-expanded="true"]::after {
+  content: "▴";
+}
+
+.bwz-ia-rail-all:hover {
+  border-color: var(--bwz-accent-strong);
+}
+
+.bwz-ia-rail-all:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 2px;
+}
+
+.bwz-ia-rail-all[hidden] {
+  display: none;
+}
+
+.bwz-ia-rail-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  max-height: min(60vh, 28rem);
+  margin-top: 0.35rem;
+  padding: 0.6rem;
+  overflow-y: auto;
+  border: 1px solid var(--lightgray);
+  border-radius: 12px;
+  background: var(--light);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.4);
+}
+
+.bwz-ia-rail-panel[hidden] {
+  display: none;
+}
+
+.bwz-ia-rail-panel ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bwz-ia-rail-panel li {
+  margin: 0;
+  padding: 0;
+}
+
+.bwz-ia-rail-panel .bwz-ia-rail-chip .bwz-ia-rail-s {
+  display: none;
+}
+
+.bwz-ia-rail-panel .bwz-ia-rail-chip .bwz-ia-rail-f {
+  display: inline;
+}
+
+.bwz-ia-rail-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--darkgray);
+  font-family: var(--headerFont);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bwz-ia-rail-chip:hover {
+  border-color: var(--lightgray);
+  color: var(--dark);
+}
+
+.bwz-ia-rail-chip:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 2px;
+}
+
+.bwz-ia-rail-chip .bwz-ia-rail-f {
+  display: none;
+}
+
+.bwz-ia-rail-chip[aria-current="true"] {
+  border-color: var(--bwz-accent-strong);
+  background: var(--bwz-accent-strong);
+  color: var(--light);
+}
+
+.bwz-ia-rail-chip[aria-current="true"] .bwz-ia-rail-s {
+  display: none;
+}
+
+.bwz-ia-rail-chip[aria-current="true"] .bwz-ia-rail-f {
+  display: inline;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bwz-ia-rail-chip {
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+}
+
+.bwz-ia-book {
+  scroll-margin-top: 5rem;
+}
+
+/* 上下兩支木軸 */
+.bwz-ia-rod {
+  display: block;
+  height: 12px;
+  margin: 0 -6px;
+  border-radius: 6px;
+  background: linear-gradient(var(--bwz-ia-wood), color-mix(in srgb, var(--bwz-ia-wood) 70%, #000));
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+
+.bwz-ia-axis {
+  position: relative;
+  margin: 0;
+  padding: 1rem 0 1rem 40px;
+  background: color-mix(in srgb, var(--light) 55%, transparent);
+  list-style: none;
+}
+
+.bwz-ia-axis::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18.5px;
+  width: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--secondary) 45%, transparent);
+}
+
+.bwz-ia-book {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.4rem 0 0.6rem;
+  padding: 0;
+}
+
+.bwz-ia-book::before {
+  content: "";
+  position: absolute;
+  top: calc(1.2rem * 1.5 / 2 - 8px);
+  left: -28px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bwz-accent-strong);
+  box-shadow: 0 0 0 4px var(--light);
+}
+
+.bwz-ia-book-name {
+  color: var(--dark);
+  font-family: var(--headerFont);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.bwz-ia-stop {
+  position: relative;
+  margin: 0 0 1.1rem;
+  padding: 0;
+}
+
+.bwz-ia-stop::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -25px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--bwz-accent-strong);
+  border-radius: 50%;
+  background: var(--light);
+}
+
+.bwz-ia-ch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0.1rem;
+  color: var(--bwz-accent-strong);
+  font-family: var(--headerFont);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+a.bwz-ia-ch:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.bwz-ia-ch:focus-visible {
+  outline: 2px solid var(--bwz-accent-strong);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@media (min-width: 900px) {
+  .bwz-ia-axis {
+    padding: 1.25rem 0;
+  }
+
+  .bwz-ia-axis::before {
+    left: calc(50% - 1.5px);
+  }
+
+  .bwz-ia-book {
+    justify-content: center;
+    margin: 0.9rem 0;
+  }
+
+  .bwz-ia-book::before {
+    display: none;
+  }
+
+  .bwz-ia-book-name {
+    position: relative;
+    padding: 0.1rem 0.9rem;
+    border-radius: 999px;
+    background: var(--light);
+  }
+
+  .bwz-ia-stop {
+    width: calc(50% - var(--bwz-ia-gap));
+  }
+
+  .bwz-ia-stop.bwz-ia-r {
+    margin-left: auto;
+  }
+
+  .bwz-ia-stop.bwz-ia-r::before {
+    left: calc(-1 * var(--bwz-ia-gap) - 5px);
+  }
+
+  .bwz-ia-stop.bwz-ia-l {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bwz-ia-stop.bwz-ia-l .bwz-ia-ch {
+    align-self: flex-end;
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .bwz-ia-stop.bwz-ia-l::before {
+    right: calc(-1 * var(--bwz-ia-gap) - 5px);
+    left: auto;
+  }
+}
+
+/* ---------- 404 頁面 ---------- */
+
+.bwz-404 {
+  max-width: 32rem;
+  margin: 3.5rem auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.bwz-404 h1 {
+  margin: 0 0 0.75rem;
+  color: var(--bwz-accent-strong);
+  font-family: var(--headerFont);
+  font-size: clamp(2.4rem, 7vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.bwz-404 p {
+  margin: 0 0 1.75rem;
+  color: var(--darkgray);
+  font-size: 1.15rem;
+}
+
+.bwz-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  background: var(--bwz-accent-strong);
+  color: var(--light);
+  font-family: var(--headerFont);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.bwz-home-btn:hover {
+  opacity: 0.9;
+}
+
+.bwz-home-btn:focus-visible {
+  outline: 2px solid var(--dark);
+  outline-offset: 3px;
+}
+
+/* ---------- 減少動態與列印 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .bwz-skip-link,
+  .bwz-wiki-link,
+  .bwz-theme-toggle,
+  .bwz-home-btn,
+  .bwz-ia-art img,
+  .bwz-ia-rail-chip {
+    transition: none;
+  }
+}
+
+@media print {
+  .bwz-topbar,
+  .bwz-ia-rail,
+  .bwz-skip-link {
+    display: none;
+  }
+}

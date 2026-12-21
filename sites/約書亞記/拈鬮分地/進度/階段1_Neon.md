@@ -1,6 +1,6 @@
 ## 階段 1｜Gemini 4 Neon｜2026-12-01
 - **做了什麼**：
-  - 完成《拈鬮分地》完整 [設計稿.md](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/設計稿.md)，涵蓋八大章節：
+  - 完成《拈鬮分地》完整 [設計稿.md](../設計稿.md)，涵蓋八大章節：
     1. **視覺系統**：亮／暗雙主題介面色票與 WCAG 2.1 實測對比值；13 個支派低飽和色洗＋加深描邊（全圖 18 組相鄰支派明度差 `ΔL* ≥ 8.2`、猶大–西緬 `ΔL* = 22.7`，色盲亦可分辨；描邊對地形中調對比均 `≥ 3.81:1`）；利未四組顏色＋形狀與逃城外環；未得之地 45° 斜紋；取得記載四種符號與士師記第 1 章銅色雙記號規則；線型三級（`non-scaling-stroke`）與城邑群柔邊光暈；中文襯線（`Noto Serif TC`）＋無襯線（`Noto Sans TC`）字型、字級表與間距系統。
     2. **地圖標記規格**：全面高於 `GOAL.md` 第 5 節下限——城點桌機 14px／手機 16px、利未 15／17px、取得符號 16／18px、選取本體 18／20px＋紅環 32／34px、地名 14／15px、支派名 16px，全面加 3.5–4.5px 淺色描邊、44×44px 透明觸控熱區與縮放固定螢幕像素（`--jld-inv-zoom`）；補齊預設／滑過／選取／鍵盤雙環焦點四態、三級縮放顯示（全景／支派／城邑）與 6 階標籤碰撞退讓規則。
     3. **版面規格**：桌機 1440×900、筆電 1280×800、手機直式 390×844（上圖下卡、固定高度卡片內部捲動、零橫向捲動）與手機橫式 844×390 自適應；詳列頂列、分頁、左欄、地圖浮層、卡片、原地小卡 `peek`、「回到剛才讀的地方」膠囊與新手教學面板之 z-index 與行為。
@@ -9,11 +9,11 @@
     6. **新手教學**：三段×三步共 9 步（以基色貫穿），承襲律法地圖「先動手、偵測到才說明」面板，並移除自動捲頁改由邊緣提示鈕由讀者自點觸發。
     7. **無障礙與 Hydrogen 實作提示**：鍵盤導覽、焦點雙環、`aria-live` 倒捲清除、動態開關 `localStorage` 保護；完整模組清單、SVG 與 DOM 邊界、可直接貼用的 `--jld-*` 亮／暗 CSS 變數表與零卡頓渲染建議。
   - 交付 `design/` 五份樣張並以無頭 Chrome CDP 渲染目視檢核修正：
-    - [palette.svg](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/palette.svg)：亮／暗色票與對比數值總表。
-    - [symbols.svg](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/symbols.svg)：全部地圖符號於 1:1 實際螢幕像素（桌機與手機各一組，含 390px 實寬密距檢視）之樣張。
-    - [story-07-survey.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/story-07-survey.png)：開場第 7 幕（21 人無路線散布）1440×900 樣張。
-    - [story-10-lot1.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/story-10-lot1.png)：開場第 10 幕（第一鬮便雅憫揭曉）1440×900 樣張。
-    - [phone-taken.png](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/design/phone-taken.png)：手機直式 390×844「實際取得多少」（基色＋士1 對照＋新手教學面板）樣張。
+    - [palette.svg](../design/palette.svg)：亮／暗色票與對比數值總表。
+    - [symbols.svg](../design/symbols.svg)：全部地圖符號於 1:1 實際螢幕像素（桌機與手機各一組，含 390px 實寬密距檢視）之樣張。
+    - [story-07-survey.png](../design/story-07-survey.png)：開場第 7 幕（21 人無路線散布）1440×900 樣張。
+    - [story-10-lot1.png](../design/story-10-lot1.png)：開場第 10 幕（第一鬮便雅憫揭曉）1440×900 樣張。
+    - [phone-taken.png](../design/phone-taken.png)：手機直式 390×844「實際取得多少」（基色＋士1 對照＋新手教學面板）樣張。
 - **動到的檔案（僅限本站內）**：
   - `設計稿.md`
   - `design/palette.svg`

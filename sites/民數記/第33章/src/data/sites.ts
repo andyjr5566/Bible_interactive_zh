@@ -111,7 +111,7 @@ export function candLabel(name: string): string {
  */
 // 知識庫網站的網址。換網域時建置前設 VITE_WIKI_BASE（例如 VITE_WIKI_BASE=https://example.org/wiki npm run build），不必改程式。
 export const WIKI_BASE = ((import.meta.env?.VITE_WIKI_BASE as string | undefined) || 'https://andyjr5566.github.io/Bible_wiki_zh_website').replace(/\/+$/, '');
-export const entryUrl = (entry: string): string => `${WIKI_BASE}/link_folder/${encodeURIComponent('地點')}/${encodeURIComponent(entry)}`;
+export const entryUrl = (entry: string): string => `${WIKI_BASE}/link_folder/${encodeURIComponent('地點')}/${encodeURIComponent(entry.replace(/\s/g, '-'))}`;
 
 export const LEVEL_LABEL: Record<Level, string> = { high: '高', mid: '中', low: '低', none: '不詳' };
 export const LEVEL_HELP: Record<Level, string> = {

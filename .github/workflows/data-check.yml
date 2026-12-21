@@ -1,0 +1,41 @@
+name: Data check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * 1'
+  push:
+    paths:
+      - 'sites/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sites/**/package-lock.json
+      - uses: actions/checkout@v4
+        with:
+          repository: andyjr5566/Bible_wiki_zh
+          path: vault
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /raw_scripture/
+            /link_folder/
+            /raw_data/
+            /appendix/fhl_maps/
+            /[0-9][0-9] */
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install PyYAML
+      - name: Test all sites against the vault
+        env:
+          BIBLE_VAULT: ${{ github.workspace }}/vault
+        run: node tools/data-check.mjs

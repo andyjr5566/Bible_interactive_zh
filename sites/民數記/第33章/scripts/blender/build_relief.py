@@ -16,8 +16,16 @@ import os
 import bpy
 import numpy as np
 
-DEM = os.environ.get("NUM33_DEM") or "C:/Users/ANDYJ_~1/AppData/Local/Temp/claude/c--Obsidian-Hermes-scripture/4a9ce524-5c5a-44b7-aa12-1d8ec140880a/scratchpad/dem/z8"
-OUT = os.environ.get("NUM33_OUT") or "C:/Obsidian/Hermes/scripture/appendix/website/民數記/第33章/public/relief"
+if '__file__' in globals():
+    SITE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+else:
+    REPO_ROOT = os.environ.get("BIBLE_INTERACTIVE_ROOT") or r"C:\Obsidian\Bible_interactive_zh"
+    SITE_ROOT = os.path.join(REPO_ROOT, "sites", "民數記", "第33章")
+
+DEM = os.environ.get("NUM33_DEM")
+if not DEM:
+    raise RuntimeError("請先設定 NUM33_DEM，指向已下載的 DEM 磚片暫存資料夾。")
+OUT = os.environ.get("NUM33_OUT") or os.path.join(SITE_ROOT, "public", "relief")
 SCENE = "num33_relief"
 # 要渲染哪幾張、多寬（預覽時改小）
 RENDERS = os.environ.get("NUM33_RENDERS", "light,dark,hero").split(",")
@@ -86,7 +94,7 @@ def load_dem():
     return sample
 
 
-BASEMAP = os.environ.get("NUM33_BASEMAP") or "C:/Obsidian/Hermes/scripture/appendix/website/民數記/第33章/src/data/basemap.json"
+BASEMAP = os.environ.get("NUM33_BASEMAP") or os.path.join(SITE_ROOT, "src", "data", "basemap.json")
 
 
 def fill_rings(rings, lons, lats):

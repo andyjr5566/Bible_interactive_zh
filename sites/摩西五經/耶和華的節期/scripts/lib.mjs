@@ -1,20 +1,21 @@
 // 建置腳本共用的「讀 vault」與「解析」函式。只讀 vault，不寫入 vault。
-// 結構照 appendix/website/摩西五經/律法地圖/scripts/lib.mjs（IN_VAULT 判斷、經文與條目讀法），
+// 結構照 sites/摩西五經/律法地圖/scripts/lib.mjs（IN_VAULT 判斷、經文與條目讀法），
 // 另外加上本站需要的：經文參照解析、source_manifest 解析、STEP 表格解析。
 // 純驗證邏輯（不碰檔案系統）放在 checks.mjs，方便用測試固定行為。
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import YAML from 'yaml';
 import { fileURLToPath } from 'node:url';
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs';
+export { IN_VAULT };
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const SITE_DIR = resolve(here, '..');
-export const ROOT = resolve(SITE_DIR, '../../../..');
+export const ROOT = VAULT_ROOT;
 export const RAW_DATA_DIR = resolve(ROOT, 'raw_data');
 /** 姊妹網站「律法地圖」（唯讀）：章末的律法地圖欄取條文標題 */
 export const LAWMAP_DIR = resolve(SITE_DIR, '../律法地圖');
 /** 在 scripture 專案裡才有 vault；部署（CI）時只有網站本身 */
-export const IN_VAULT = existsSync(resolve(ROOT, 'raw_scripture')) && existsSync(resolve(ROOT, 'link_folder'));
 
 /**
  * 本站用到的書卷：簡稱、書名、STEP 檔案裡的英文書名（en）、書卷序號、書卷資料夾

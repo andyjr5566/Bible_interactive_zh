@@ -184,7 +184,7 @@ describe('節期網站互連', () => {
       expect(ids.has(lawId), lawId).toBe(true);
       for (const f of list) {
         expect(f.title.trim().length, `${lawId} ${f.id}`).toBeGreaterThan(0);
-        expect(feastUrl(f.id)).toBe(`../../耶和華的節期/dist/index.html#ch=${f.id}`);
+        expect(feastUrl(f.id)).toBe(`../耶和華的節期/#ch=${f.id}`);
       }
     }
   });

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { IN_VAULT, VAULT_ROOT } from '../../../../tools/vault.mjs';
 import { isMain, writeJson } from './data-files.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -12,13 +13,10 @@ const CHAPTERS = [
   ['民', '民數記', [32, 34, 35]],
 ];
 
-export function findRawScripture(start = HERE) {
-  for (let dir = resolve(start); ; dir = dirname(dir)) {
-    const raw = resolve(dir, 'raw_scripture');
-    if (existsSync(resolve(raw, '約書亞記'))) return raw;
-    if (dir === dirname(dir)) return null;
-  }
-}
+export const findRawScripture = () => {
+  const raw = resolve(VAULT_ROOT, 'raw_scripture');
+  return IN_VAULT && existsSync(resolve(raw, '約書亞記')) ? raw : null;
+};
 
 export function buildVerses(raw = findRawScripture()) {
   if (!raw) return null;

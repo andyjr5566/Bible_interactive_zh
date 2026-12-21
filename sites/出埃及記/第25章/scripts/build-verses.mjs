@@ -3,9 +3,10 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VAULT_ROOT } from '../../../../tools/vault.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(here, '../../../../..');
+const ROOT = VAULT_ROOT;
 export const CHAPTERS = [
   ['出', '出埃及記', [20, 24, 25, 26, 27, 30, 36, 37, 38, 40]],
 ];

@@ -463,7 +463,7 @@ chapters:
     entries: []
     nt: []
 
-# 律法地圖互連：每章對應的律法地圖條文 id（appendix/website/摩西五經/律法地圖 的 data/laws/*.yaml）。
+# 律法地圖互連：每章對應的律法地圖條文 id（sites/摩西五經/律法地圖 的 data/laws/*.yaml）。
 # 章末列出名稱＋另開連結；律法地圖那一邊由這張表反推「在節期網站看這一段」。
 law_links:
   opening: [ex12-02, num28-11, num10-02]

@@ -20,7 +20,11 @@ import bpy
 from mathutils import Matrix, Vector
 
 SCENE = 'lev_home_build'
-HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else r'C:\Obsidian\Hermes\scripture\appendix\website\利未記\第11章\scripts\blender'
+if '__file__' in globals():
+    HERE = os.path.dirname(os.path.abspath(__file__))
+else:
+    REPO_ROOT = os.environ.get('BIBLE_INTERACTIVE_ROOT') or r'C:\Obsidian\Bible_interactive_zh'
+    HERE = os.path.join(REPO_ROOT, 'sites', '利未記', '第11章', 'scripts', 'blender')
 OUT = os.path.normpath(os.path.join(HERE, '..', '..', 'public', 'models', 'home.glb'))
 rng = random.Random(11)
 

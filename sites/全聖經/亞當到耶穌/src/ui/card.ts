@@ -187,7 +187,7 @@ export function createPersonCard(data: GenealogyData, actions: CardActions): Per
       body.append(section);
     }
     if (person.entry) {
-      const parts = person.entry.split('/').map((part) => encodeURIComponent(part));
+      const parts = person.entry.split('/').map((part) => encodeURIComponent(part.replace(/\s/g, '-')));
       const section = h('section', { className: 'ag-card-section ag-entry' },
         h('h3', {}, '知識庫條目'),
         person.entryGloss ? h('p', {}, person.entryGloss) : null,

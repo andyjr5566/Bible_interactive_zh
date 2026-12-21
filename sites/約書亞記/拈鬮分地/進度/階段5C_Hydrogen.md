@@ -1,7 +1,7 @@
 # 階段 5C 回報（Hydrogen）：勘地人範圍、約旦河直條紋、支派疆界清楚度與第 20 幕捲底顯示
 
 - 日期：2026-12-02
-- 工作目錄：`C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地`
+- 工作目錄：`sites/約書亞記/拈鬮分地`
 - 依據任務：[tasks/P5-C-hydrogen.md](../tasks/P5-C-hydrogen.md) 與兩張使用者實機截圖（`tools/out/P5C/user-1-surveyors-east.jpg`、`tools/out/P5C/user-2-band-no-borders.jpg`）
 
 ---

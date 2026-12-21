@@ -63,9 +63,9 @@
    - `vite build` + `build-site.mjs`：完成單檔建置（`dist/index.html`）
 2. **`node tools/qa/label-proximity-audit.mjs`**
    - `99` 畫面、`1217` 標籤：`missingAnchorAttrs: 0`、`overLimitNoLeaderCount: 0`、`areaTooFarNoLeaderCount: 0`、`landOnWaterCount: 0`。
-3. **`node tools/qa/fullsite-audit.mjs`**（[階段2D_Luna檢查.md](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/進度/階段2D_Luna檢查.md)，123 張截圖）
+3. **`node tools/qa/fullsite-audit.mjs`**（[階段2D_Luna檢查.md](階段2D_Luna檢查.md)，123 張截圖）
    - 全類別為 `0`（`mapOverlapPairs: 0`、`panelOcclusions: 0`、`wheelNoReaction: 0`、`ctrlWheelDriftOverHalfPixel: 0`、`naturalStyleVariations: 0`、`consoleErrors: 0`、`horizontalOverflowScreens: 0`、`clippedTextElements: 0`），`verseRepetitions: 6`。
-4. **`node tools/qa/mobile-scroll-audit.mjs`**（[mobile-scroll-audit.json](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/tools/out/P5A/mobile-scroll-audit.json)）
+4. **`node tools/qa/mobile-scroll-audit.mjs`**（[mobile-scroll-audit.json](../tools/out/P5A/mobile-scroll-audit.json)）
    - 5A 成果無退步：`sameSceneLabelOscillations: 0`、`sameSceneSvgRebuilds: 0`、`totalSvgRebuilds: 20`、`slowFramesOver50ms: 2`、`touchScrollPillStuck: false`、`dismissAfterScroll: true`、`pillLabelOverlaps: 0`，三視窗第 7–9 幕 `labelOverlapCount: 0`。
 
 ---

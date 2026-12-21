@@ -5,3 +5,9 @@ __pycache__/
 .tmp-*/
 vault.local.json
 /.scratch/
+
+# 編輯器外掛在本機產生的設定
+/.vexp/
+/.claude/hooks/
+/.claude/settings*.json
+/.claude/CLAUDE.md

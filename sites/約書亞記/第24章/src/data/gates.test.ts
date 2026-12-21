@@ -2,13 +2,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { IN_VAULT, SITES_ROOT, VAULT_ROOT } from '../../../../../tools/vault.mjs';
 import { buildParallelDiff } from './diff';
 import { chapterUrl, entryUrl, genealogyUrl, wildernessUrl } from './links';
 import type { CommentaryItem, SiteData } from './types';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = resolve(here, '../..');
-const VAULT_ROOT = resolve(PROJECT_DIR, '../../../..');
 
 const site: SiteData = JSON.parse(readFileSync(resolve(PROJECT_DIR, 'src/data/site.json'), 'utf8'));
 const versesJson: { verses: Record<string, string> } = JSON.parse(
@@ -25,12 +25,11 @@ const stepJson: {
   >;
 } = JSON.parse(readFileSync(resolve(PROJECT_DIR, 'src/data/step.json'), 'utf8'));
 
-const hasVaultRawData = existsSync(resolve(VAULT_ROOT, 'raw_data/ccbiblestudy_GT_joshua_24.txt'));
-const hasVaultScripture = existsSync(resolve(VAULT_ROOT, 'raw_scripture'));
-const hasVaultLinks = existsSync(resolve(VAULT_ROOT, 'link_folder'));
-const hasGenealogyJson = existsSync(
-  resolve(VAULT_ROOT, 'appendix/website/全聖經/亞當到耶穌/src/data/genealogy.json'),
-);
+const hasVaultRawData = IN_VAULT && existsSync(resolve(VAULT_ROOT, 'raw_data/ccbiblestudy_GT_joshua_24.txt'));
+const hasVaultScripture = IN_VAULT && existsSync(resolve(VAULT_ROOT, 'raw_scripture'));
+const hasVaultLinks = IN_VAULT && existsSync(resolve(VAULT_ROOT, 'link_folder'));
+const genealogyPath = resolve(SITES_ROOT, '全聖經/亞當到耶穌/src/data/genealogy.json');
+const hasGenealogyJson = IN_VAULT && existsSync(genealogyPath);
 
 /** 收集全站所有 CommentaryItem 以便統一進行閘門 2 檢驗 */
 function collectAllCommentaryItems(data: SiteData): { path: string; item: CommentaryItem }[] {
@@ -737,7 +736,7 @@ describe('《至於我和我家》15 道自動化資料與內容閘門', () => {
         expect(u.startsWith('https://')).toBe(true);
       }
     }
-    expect(wildernessUrl().startsWith('https://')).toBe(true);
+    expect(wildernessUrl()).toBe(`../../${encodeURIComponent('民數記')}/${encodeURIComponent('第33章')}/`);
 
     const personIds = new Set<string>();
     for (const seg of site.segments) {
@@ -752,7 +751,7 @@ describe('《至於我和我家》15 道自動化資料與內容閘門', () => {
 
     for (const pid of personIds) {
       const u = genealogyUrl(pid);
-      expect(u.startsWith('https://')).toBe(true);
+      expect(u.startsWith(`../../${encodeURIComponent('全聖經')}/${encodeURIComponent('亞當到耶穌')}/#p=`)).toBe(true);
     }
     expect(personIds.has('拿鶴#他拉')).toBe(true);
 
@@ -779,7 +778,7 @@ describe('《至於我和我家》15 道自動化資料與內容閘門', () => {
     if (hasGenealogyJson) {
       const gen = JSON.parse(
         readFileSync(
-          resolve(VAULT_ROOT, 'appendix/website/全聖經/亞當到耶穌/src/data/genealogy.json'),
+          genealogyPath,
           'utf8',
         ),
       );

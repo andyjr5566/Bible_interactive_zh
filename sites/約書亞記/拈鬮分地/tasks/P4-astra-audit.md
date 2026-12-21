@@ -1,6 +1,6 @@
 # 階段 4：Codex Astra — 來源、引文、掛名與地理推論的總審（唯讀）
 
-你是 Codex（gpt-6.2-astra）。這是**唯讀審查**：不改任何檔案，結果寫在你的回覆裡（總監會存成 `audit/final.md`）。用繁體中文。工作目錄是本站：`C:\Obsidian\Hermes\scripture\appendix\website\約書亞記\拈鬮分地\`。
+你是 Codex（gpt-6.2-astra）。這是**唯讀審查**：不改任何檔案，結果寫在你的回覆裡（總監會存成 `audit/final.md`）。用繁體中文。工作目錄是本站：`sites\約書亞記\拈鬮分地\`。
 
 這個網站要公開給一般大眾看，每個字都可能被讀者拿去查。你是最後一道內容關卡。
 

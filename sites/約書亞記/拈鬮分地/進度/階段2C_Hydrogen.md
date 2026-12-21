@@ -1,7 +1,7 @@
 # 階段 2C 回報 — Hydrogen（第二期真實地圖＋全部 60 張卡接線）
 
 - 任務來源：`tasks/P2-C-hydrogen.md`、`設計稿.md` §9、`進度.md`
-- 工作目錄：`C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地`
+- 工作目錄：`sites/約書亞記/拈鬮分地`
 - 實際改動檔案：`src/styles/tokens.css`、`src/styles/map.css`、`src/styles/ui.css`、`src/ui/data.ts`、`src/ui/contentRenderer.ts`、`src/ui/Cards.ts`、`src/ui/Workbench.ts`、`src/ui/Archive.ts`、`src/ui/PeekReturn.ts`、`src/map/topojson-client.d.ts`、`src/map/symbols.ts`、`src/map/labels.ts`、`src/map/MapView.ts`、`src/story/scenes.ts`、`src/story/StoryController.ts`、`REQUESTS.md`、`進度/階段2C_Hydrogen.md`（並移除暫時檔 `src/ui/takenData.ts`）。
 
 ---
@@ -74,7 +74,7 @@
    - 改寫 `pickLakeCenterPoint` 與 `pickSeaLabelPoint`，改依目前 `viewBox` 內可見湖泊／海面中線計算東西兩岸中點，不再誤取湖岸北端頂點。
    - 「鹽海」（直排）與「基尼烈海」設定水面位置固定並優於次要河谷（亞嫩谷）與岸邊小點；並以目標視窗 `targetViewBox ?? viewBox` 計算海域開闊中點，使「鹽海」「基尼烈海」與「大海」於 `desktop-scene-02.png`、`desktop-tab-split.png`、`desktop-tab-live.png`、`desktop-tab-taken.png`、`desktop-galilee-zoom.png` 與 `mobile-scene-02.png` 皆穩定居中於水面藍色區域、絕不壓岸或於左緣切字。
 3. **支派名優先於一般山岳符號，消除碰撞壓字**
-   - 縮減非提及山岳之預設稜峰尺寸（[symbols.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/map/symbols.ts)），並在 [labels.ts](file:///C:/Obsidian/Hermes/scripture/appendix/website/約書亞記/拈鬮分地/src/map/labels.ts) 新增 `attachedSymbol` 延後繪製機制。
+   - 縮減非提及山岳之預設稜峰尺寸（[symbols.ts](../src/map/symbols.ts)），並在 [labels.ts](../src/map/labels.ts) 新增 `attachedSymbol` 延後繪製機制。
    - 非當幕提及／未選中之山岳改為優先序 `5`（低於支派名 `2`–`3` 與一般城名 `4`）；若三角符號會壓到已配置的支派名（如「以法蓮山地」壓近「以法蓮」、「他泊」壓近「以薩迦」），即一併隱藏符號與字標，待拉近且無重疊時再自動出現。
 4. **C2 最終驗證結果**
    - `tools/out/P2C/` 全組 13 張截圖已重拍並逐張目視檢查。

@@ -4,9 +4,14 @@ from functools import cache
 import json
 from pathlib import Path
 import re
+import sys
 
 
 HERE = Path(__file__).resolve().parent
+REPO_ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO_ROOT))
+from tools.vault import IN_VAULT, VAULT_ROOT
+
 PACKS = ("scenes-a", "scenes-b", "tribes", "kanah-more", "episodes", "taken")
 EARLIER = ("ch18", "debir", "gezer", "kanah", "simeon")
 ID = re.compile(r"#### ([a-z0-9]+(?:-[a-z0-9]+)*)")
@@ -82,7 +87,9 @@ def original_line(root, item):
 
 
 def main():
-    root = next(path for path in HERE.parents if (path / "raw_scripture").is_dir())
+    if not IN_VAULT:
+        raise RuntimeError("此檢查需要知識庫；請在 BIBLE_VAULT 指向有效知識庫後重跑。")
+    root = VAULT_ROOT
     reference_ids = {}
     used_ids = set()
     for name in EARLIER:
