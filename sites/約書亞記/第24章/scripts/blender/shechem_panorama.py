@@ -53,7 +53,7 @@ TIMES = [
 
 VERTICAL_EXAGGERATION = 1.25
 
-DEM_DIR = ROOT / "collect" / "dem"
+DEM_DIR = ROOT.parents[2] / "materials" / "maps" / "dem"
 HEIGHT_FILE = DEM_DIR / "shechem_valley_height.png"
 META_FILE = DEM_DIR / "shechem_valley_meta.json"
 
@@ -407,7 +407,7 @@ def build_scene(width, height, samples, work_dir):
         "format": "single 360-degree equirectangular panorama, 2:1",
         "resolution": [width, height],
         "seam": "left/right wrap at the northwest valley opening; camera forward is southeast",
-        "dem": str(HEIGHT_FILE.relative_to(ROOT)).replace("\\", "/"),
+        "dem": str(HEIGHT_FILE.relative_to(ROOT.parents[2])).replace("\\", "/"),
         "dem_projection": meta["projection"],
         "meters_per_pixel": mpp,
         "camera_lon_lat": [lon, lat],

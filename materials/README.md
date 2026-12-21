@@ -1,0 +1,90 @@
+# 公用素材包
+
+各網站都可以取用的製作原料。做新網站前先看這裡，有合用的就不必重新找、重新查授權。
+
+## 怎麼用
+
+- 這裡是**原料**。網站要用時，由該站的腳本讀原料、產出成品到自己的 `public/` 或 `src/assets/`，成品隨網站提交。網站的程式不可以直接引用 `materials/`：發布環境沒有大型原檔。
+- 從網站資料夾往上三層就是專案根目錄：Node 用 `resolve(SITE, '../../../materials/…')`，Python 用 `SITE.parents[2] / "materials/…"`。
+- 不直接修改原檔。要裁切、調色、混音，寫在各站的腳本裡，才能重做。
+- 用了什麼，就把作者、授權、改動寫進該網站的素材來源；CC BY 與 CC BY-SA 的署名也要出現在網站的「關於」或出處區。
+- 新增通用素材時放進對應資料夾，並在下表補一列：是什麼、作者與出處網址、授權。查不到授權的不收。
+- 各站的舊紀錄若寫 `collect/openbible`、`collect/dem`、`collect/audio` 等路徑，指的就是現在的 `materials/maps/…`、`materials/audio/…`。
+
+大型原檔沒有放上 GitHub（見 `.gitignore`），「不見了怎麼辦」一欄寫重新取得的方法。
+
+## 地圖與地點　`maps/`
+
+| 資料夾 | 內容 | 範圍 | 授權 | 不見了怎麼辦 |
+| --- | --- | --- | --- | --- |
+| [openbible](maps/openbible/SOURCE.md) | 聖經古地名的候選座標、經節、可信度分數 | 全聖經 | CC BY 4.0 | 在〈拈鬮分地〉跑 `npm run geodata -- --download` |
+| [natural-earth](maps/natural-earth/SOURCE.md) | 海岸線、湖泊、河流向量圖 | 全世界，1:1000 萬 | 公有領域 | 同上 |
+| [terrain-tiles](maps/terrain-tiles/SOURCE.md) | 高程瓦片、七張高程圖、兩期鹽海衛星影像、水域分類圖 | 迦南與約但河東，北緯 29.8–34.8、東經 33.6–37.2 | 各上游條款，見說明檔 | 瓦片與高程圖跑 `npm run elevation`；衛星影像與水域分類圖照說明檔的網址下載 |
+| [dem](maps/dem/README.md) | 高程圖與暈渲圖：示劍山谷、迦南、廣域 | 廣域涵蓋埃及到兩河流域，北緯 26.5–38.5、東經 28.5–48 | 同上，署名文字見說明檔 | 跑 `dem/scripts/make_dem.py` |
+| [reference](maps/reference/SOURCE.md) | 地名與遺址資料：STEPBible TIPNR、Pleiades、From Villages to Empires | 全聖經／古代世界／南黎凡特 | CC BY 4.0／CC BY 3.0／CC BY 4.0 | 跑 `npm run reference:download` |
+
+未另外註明的 `npm run` 指令都在 `sites/約書亞記/拈鬮分地/` 執行。座標是候選，不是定論；用在網站上要另外考證，見該站的〈位置考證〉。
+
+## 聲音　`audio/`
+
+全部是 CC0，可自由使用，不必署名，但仍請記下作者與頁面。逐檔對照見 [attribution.md](audio/attribution.md) 與 [audio-candidates.md](audio/audio-candidates.md)（後者也列了當時找過、沒留檔的候選）。
+
+| 想要的聲音 | 檔案 | 適合 |
+| --- | --- | --- |
+| 山谷、開闊地的風 | `candidates/valley-wind-1-553733.mp3` | 任何戶外場景 |
+| 乾燥曠野的風 | `candidates/desert-wind-1-827840.mp3` | 曠野、行程 |
+| 風吹樹葉 | `candidates/oak-leaves-1-435206.mp3` | 樹下、園子 |
+| 大河流水 | `candidates/river-1-677397.mp3`、`processed/river-processed-1.mp3` | 約但河、大河 |
+| 狂風大海 | `redsea/170829.mp3` | 紅海、海上風暴 |
+| 巨浪拍下、雷聲 | `redsea/468899.mp3`、`482856.mp3`、`522025.mp3` | 紅海、洪水、西奈山 |
+| 人群低聲交談 | `candidates/crowd-murmur-1-405000.mp3`、`processed/…` | 聚集、營地 |
+| 人群齊聲回應 | `candidates/crowd-surge-1-764323.mp3`、`processed/…` | 立約、宣告 |
+| 石頭落地 | `candidates/stone-thud-1-319222.mp3`、`processed/…` | 立石、祭壇 |
+
+`redsea/` 的作者與頁面在 `redsea/info.json`。
+
+配樂（原檔在 `audio/bgm-candidates/` 與 `audio/bgm-more/raw/`）：
+
+| 曲子 | 作者與出處 | 氣氛 |
+| --- | --- | --- |
+| Ruins of an Ancient Culture | Umplix，<https://opengameart.org/node/138647> | 古老、肅穆，用於序幕 |
+| Sunset Plains | Yoiyami，<https://opengameart.org/content/sunset-plains> | 遼闊、平靜 |
+| Epic Endgame Cinematic | cynicmusic，<https://opengameart.org/content/epic-endgame-cinematic> | 史詩、合唱 |
+| Determined Pursuit | Emma_MA，<https://opengameart.org/content/determined-pursuit-epic-orchestra-loop> | 追趕、緊張 |
+| Waiting II | Kistol，<https://opengameart.org/content/waiting-ii> | 等候、沉靜 |
+| Unexplored Expansion | Bo Jingles，改編自 TAD，<https://opengameart.org/content/unexplored-expansion> | 展開、前行 |
+| First Light Particles | Yoiyami，<https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track> | 清晨、鋼琴 |
+| The Hope | TAD，<https://opengameart.org/content/the-hope> | 盼望、收尾 |
+
+作者以本表為準；`bgm-more/raw/*/info.json` 是自動抓取的紀錄，作者欄不可靠。
+
+音檔不見了就到各頁面重新下載。`processed/` 是後製混音，沒有留下製作步驟，**無法重做**。
+
+## 參考照片　`photos/`
+
+共 19 張，**只作建模與繪圖參考**，作者、出處與授權逐張列在 [refs.md](photos/refs.md)。多數是 CC BY-SA，直接放進網站會牽涉相同方式分享的條款，用之前先看清楚。
+
+| 資料夾 | 內容 |
+| --- | --- |
+| `oak/` | 泰博橡樹：樹形、樹皮、葉與橡實 |
+| `landscape/` | 以巴路山、基利心山與示劍谷地 |
+| `clothing/` | 古代黎凡特衣著的壁畫與浮雕 |
+| `standing-stone/` | 基色的立石 |
+| `scroll/` | 皮質書卷 |
+
+## 已經在各網站裡、可以借用的成品
+
+這些隨網站放在 GitHub 上，不另外複製一份。要用就複製檔案到新網站，並帶上出處。
+
+| 成品 | 位置 | 授權 |
+| --- | --- | --- |
+| 會幕院子模型（尺寸照出 27） | `sites/利未記/第1章/public/models/courtyard.glb` | 本專案自製 |
+| 帳棚、車輛、抬運的器物、曠野地形 | `sites/民數記/第2章/public/models/` | 本專案自製（`bull.glb` 是 Quaternius，CC0） |
+| 一家人與祭司、住屋、陶器 | `sites/利未記/第11章/public/models/` | 本專案自製 |
+| 方舟、祭壇、挪亞一家、鳥 | `sites/創世記/第6章/public/models/` | 本專案自製 |
+| 十七種動物 | `sites/創世記/第6章/public/models/animals/` | CC0；大象、長頸鹿、獅子、駱駝是 CC BY 3.0，**要署名**，見該站 `src/data/credits.ts` |
+| 會幕全景、約櫃、燈臺、陳設餅桌、銅壇 | `sites/出埃及記/第25章/public/models/` | CC BY-NC 4.0，**要署名、不可商用**，見該站 `src/data/credits.ts` |
+| 人物底模、頭髮、鬍子 | `sites/約書亞記/第24章/scripts/blender/assets/ubc/` | CC0，見同資料夾上層的 `ASSETS.md` |
+| 羊叫、關門、營火、收割、麥田風、夜晚蟲鳴、哭聲、牲畜隊伍等 12 段音效與一首配樂 | `sites/摩西五經/耶和華的節期/public/audio/` | CC0，逐檔見該站 `data/audio-sources.yaml` |
+
+〈約書亞記第 24 章〉`lab/assets-codex/`、`lab/assets-gemini/` 有一批 AI 生成的人物與場景圖（列祖、出埃及、過紅海、曠野營地、過約但河等），是為那個網站的構圖和畫風畫的，所以留在原處。只在本機，沒有放上 GitHub；做相同題材時可以參考。

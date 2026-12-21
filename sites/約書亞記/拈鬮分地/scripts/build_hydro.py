@@ -15,8 +15,8 @@ from kanah_terrain import route
 from render_hydro import render
 
 DATA = SITE / "src/data"
-NATURAL_EARTH = SITE / "collect/natural-earth"
-OPENBIBLE = SITE / "collect/openbible/ancient.jsonl"
+NATURAL_EARTH = SITE.parents[2] / "materials/maps/natural-earth"
+OPENBIBLE = SITE.parents[2] / "materials/maps/openbible/ancient.jsonl"
 
 
 def read_json(path):

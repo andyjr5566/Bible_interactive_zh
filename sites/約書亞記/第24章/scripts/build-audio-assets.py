@@ -1,6 +1,6 @@
-"""從 collect/audio/ (Freesound CC0) 裁切並壓縮網站內嵌音效至 src/assets/audio/。
+"""從 materials/audio/ (Freesound CC0) 裁切並壓縮網站內嵌音效至 src/assets/audio/。
 
-所有來源皆為 collect/audio/audio-candidates.md 驗證之 Creative Commons 0 錄音與後製檔；
+所有來源皆為 materials/audio/audio-candidates.md 驗證之 Creative Commons 0 錄音與後製檔；
 環境循環音：在原錄音裡找最平穩的 30 秒（短時響度起伏最小），頭尾以 3 秒等功率交疊接成真正無縫的循環，
 單聲道 48kbps MP3。舊做法是 10 秒片段頭尾各自淡出淡入，每 10 秒聲音就掉到靜音再湧回來，
 後半段只剩風聲時特別突兀（2026-10-27 使用者回報）。單次事件音保留完整瞬態。絕不使用 Web Audio 合成環境音。
@@ -13,9 +13,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CAND = ROOT / "collect" / "audio" / "candidates"
-REDSEA = ROOT / "collect" / "audio" / "redsea"
-PROC = ROOT / "collect" / "audio" / "processed"
+CAND = ROOT.parents[2] / "materials" / "audio" / "candidates"
+REDSEA = ROOT.parents[2] / "materials" / "audio" / "redsea"
+PROC = ROOT.parents[2] / "materials" / "audio" / "processed"
 OUT = ROOT / "src" / "assets" / "audio"
 OUT.mkdir(parents=True, exist_ok=True)
 

@@ -1,0 +1,19 @@
+{
+ "slug": "waiting-ii",
+ "title": "Waiting II",
+ "cc0": true,
+ "license": "field-name-field-art-licenses field-type-taxonomy-term-reference field-label-above\"> License(s):&nbsp; CC0",
+ "author": "Snabisch",
+ "desc": "Ogg version encoded at q.08 / 256 kbps. Thanks for listening!",
+ "files": [
+  "https://opengameart.org/sites/default/files/Waiting%20II_0.ogg"
+ ],
+ "url": "https://opengameart.org/content/waiting-ii",
+ "file": "Waiting II_0.ogg",
+ "duration": 98.4,
+ "lufs": -19.1,
+ "lra": 7.6,
+ "clipStart": 14.0,
+ "clipLen": 80.0,
+ "clip": "waiting-ii.mp3"
+}

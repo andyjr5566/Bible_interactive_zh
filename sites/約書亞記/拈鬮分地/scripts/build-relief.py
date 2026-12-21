@@ -116,7 +116,7 @@ def main(tiles, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tiles", type=Path, nargs="?", default=SITE / "collect/terrain-tiles")
+    parser.add_argument("tiles", type=Path, nargs="?", default=SITE.parents[2] / "materials/maps/terrain-tiles")
     parser.add_argument("output", type=Path, nargs="?", default=SITE / "public/relief")
     args = parser.parse_args()
     main(args.tiles, args.output)

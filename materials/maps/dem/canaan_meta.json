@@ -1,0 +1,49 @@
+{
+  "name": "canaan",
+  "requested_bbox": {
+    "west": 34.0,
+    "east": 36.6,
+    "south": 31.0,
+    "north": 33.0
+  },
+  "actual_bbox": {
+    "west": 33.99993896484375,
+    "east": 36.6009521484375,
+    "south": 30.999977384112604,
+    "north": 33.00060174664656
+  },
+  "width_px": 1894,
+  "height_px": 1718,
+  "zoom": 10,
+  "meters_per_pixel_at_center_lat": 129.6445526261972,
+  "meters_per_pixel_range_north_to_south": [
+    128.21093424061553,
+    131.03786467847232
+  ],
+  "min_elevation_m": -1730.61328125,
+  "max_elevation_m": 1298.0,
+  "elevation_offset": 11000,
+  "height_encoding": "uint16 pixel value = elevation_m + elevation_offset (1 unit = 1 m, rounded). elevation_m = value - elevation_offset.",
+  "projection": "Web Mercator (EPSG:3857) tile pixels, cropped, not reprojected. World pixel size at zoom 10 is 256*2^10 = 262144. For lon/lat -> image pixel: X = (lon+180)/360*N - origin_x; Y = (0.5 - ln((1+sin(lat))/(1-sin(lat)))/(4*pi))*N - origin_y; N = 256*2^zoom. Inverse: lon = (X+origin_x)/N*360-180; lat = atan(sinh(pi*(1-2*(Y+origin_y)/N))). Pixel (0,0) top-left corner is the NW corner of the crop; pixel edges, not centers.",
+  "origin_world_px": {
+    "origin_x": 155830,
+    "origin_y": 105591
+  },
+  "tiles": {
+    "x": [
+      608,
+      616
+    ],
+    "y": [
+      412,
+      419
+    ],
+    "count": 72
+  },
+  "hillshade": "8-bit, azimuth 315, altitude 45, vertical exaggeration x3.0, per-row true ground pixel size (cos(lat) corrected); preview only.",
+  "source_url_pattern": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+  "source_elevation_formula": "(R*256 + G + B/256) - 32768 meters (Terrarium encoding)",
+  "source_note": "AWS Open Data Terrain Tiles (Tilezen/Joerd). In this region the underlying data is mainly SRTM / GMTED2010 (land) and ETOPO1 (sea floor).",
+  "license_and_attribution": "Terrain data from Mapzen/Tilezen Terrain Tiles (AWS Open Data, https://registry.opendata.aws/terrain-tiles/). SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. Attribution requirements: https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+  "downloaded": "2026-10-25"
+}

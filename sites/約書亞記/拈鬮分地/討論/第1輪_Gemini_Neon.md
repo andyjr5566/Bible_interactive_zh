@@ -72,7 +72,7 @@
 - **選擇 2D（Blender 預渲染地形暈渲 WebP ＋ 原生 DOM／SVG 向量圖層），不做 3D Three.js**：
   - 約書亞記13–21章的核心是上百座城邑、逐段疆界與 48 城網絡的清楚辨識與疊圖比較；2D SVG 文字銳利、單檔打包體積小、在 Adreno X1-45 與一般手機上皆可穩跑 60fps，且零 WebGL 降級風險。
 - **地形高程特別注意（不可直接沿用第 24 章裁切圖）**：
-  - 查核[第24章 canaan_meta.json](../../第24章/collect/dem/canaan_meta.json)，其範圍僅為 `31.0°N–33.0°N, 34.0°E–36.6°E`，會切掉北方的**但、西頓、黑門山、哈馬口**（>33°N）與南方的**加低斯巴尼亞、西曷河**（<31°N）。
+  - 查核[第24章 canaan_meta.json](../../../../materials/maps/dem/canaan_meta.json)，其範圍僅為 `31.0°N–33.0°N, 34.0°E–36.6°E`，會切掉北方的**但、西頓、黑門山、哈馬口**（>33°N）與南方的**加低斯巴尼亞、西曷河**（<31°N）。
   - 做法：沿用民33 與第 24 章的 AWS Terrain Tiles 下載腳本與 Blender 暈渲管線，但擴大裁切範圍至約 `29.8°N–34.8°N, 33.6°E–37.2°E` 重新渲染亮／暗兩版 WebP；預設鏡頭聚焦迦南與河東主區，看書13 北界未得之地時再拉遠至哈馬口。
 - **沿用民33 的既有架構**：
   - 直接複用 `geo.ts`（等距圓柱投影、`relaxZones()` 推開防重疊）、`sites.ts`（`zoneOf()`、`levelOf()`、`candLabel()`、`entryUrl()`）、`journeymap.ts`（平移縮放與緩動鏡頭、`animOff()`/`motionOff()`）、`peek.ts`＋`reveal.ts`、以及 `data.test.ts` 的 `IN_VAULT` 閘門框架。

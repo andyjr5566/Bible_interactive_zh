@@ -1,0 +1,19 @@
+{
+ "slug": "epic-endgame-cinematic",
+ "title": "Epic Endgame Cinematic",
+ "cc0": true,
+ "license": "field-name-field-art-licenses field-type-taxonomy-term-reference field-label-above\"> License(s):&nbsp; CC0",
+ "author": "Perfect Morty",
+ "desc": "Dramatic female vocals theme with horns and deep bass. Please enjoy! This is for my game Pixelsphere http://pixelsphere.org My game and soundtrack are 100% free -- there's over 50 great songs on the 4-hour soundtrack, plus I have more fun trance/ambient music on http://cynicmusic.com for free --- you can stream it on my website anytime with the built in player. Please contact me if you use my musi",
+ "files": [
+  "https://opengameart.org/sites/default/files/ChoirChordsBassMaster.wav"
+ ],
+ "url": "https://opengameart.org/content/epic-endgame-cinematic",
+ "file": "ChoirChordsBassMaster.wav",
+ "duration": 91.2,
+ "lufs": -12.8,
+ "lra": 4.1,
+ "clipStart": 2.0,
+ "clipLen": 80.0,
+ "clip": "epic-endgame-cinematic.mp3"
+}

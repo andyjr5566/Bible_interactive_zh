@@ -1,0 +1,19 @@
+{
+ "slug": "determined-pursuit-epic-orchestra-loop",
+ "title": "Determined Pursuit (epic orchestra loop)",
+ "cc0": true,
+ "license": "field-name-field-art-licenses field-type-taxonomy-term-reference field-label-above\"> License(s):&nbsp; CC0",
+ "author": "Tozan",
+ "desc": "Frantic strings, determined horns and busy drums with a sprinkling of epicness(?). Possible uses: battle theme, boss fight or a hectic race against the clock (which is what I was imagining when writing it). Loopable.",
+ "files": [
+  "https://opengameart.org/sites/default/files/determined_pursuit_loop.wav"
+ ],
+ "url": "https://opengameart.org/content/determined-pursuit-epic-orchestra-loop",
+ "file": "determined_pursuit_loop.wav",
+ "duration": 108.0,
+ "lufs": -12.8,
+ "lra": 4.0,
+ "clipStart": 26.0,
+ "clipLen": 80.0,
+ "clip": "determined-pursuit-epic-orchestra-loop.mp3"
+}

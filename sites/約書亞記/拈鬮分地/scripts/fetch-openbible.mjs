@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { fetchSource, isMain, SITE } from './data-files.mjs';
 
-export const OPENBIBLE_DIR = resolve(SITE, 'collect/openbible');
+export const OPENBIBLE_DIR = resolve(SITE, '../../../materials/maps/openbible');
 const REVISION = '7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f';
 const URL = `https://raw.githubusercontent.com/openbibleinfo/Bible-Geocoding-Data/${REVISION}/data/ancient.jsonl`;
 

@@ -1,0 +1,19 @@
+{
+ "slug": "unexplored-expansion",
+ "title": "Unexplored Expansion",
+ "cc0": true,
+ "license": "field-name-field-art-licenses field-type-taxonomy-term-reference field-label-above\"> License(s):&nbsp; CC0",
+ "author": "ShoninyasTube",
+ "desc": "A longer, looping version of TAD's `Unexplored - short`: https://opengameart.org/content/unexplored-short-ver-orchestra-music The Worldly Game Music playlist features this track: https://www.youtube.com/watch?v=5Y0JaePrKOk , as well as other works from OpenGameArt users, HitCtrl, Alexandr Zhelanov, ISAo, and Juhani Junkala.",
+ "files": [
+  "https://opengameart.org/sites/default/files/tad_-_unexplored_-_expanded_1_by_bo_jingles_0.mp3"
+ ],
+ "url": "https://opengameart.org/content/unexplored-expansion",
+ "file": "tad_-_unexplored_-_expanded_1_by_bo_jingles_0.mp3",
+ "duration": 88.1,
+ "lufs": -8.9,
+ "lra": 5.2,
+ "clipStart": 4.0,
+ "clipLen": 80.0,
+ "clip": "unexplored-expansion.mp3"
+}

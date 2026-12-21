@@ -19,12 +19,12 @@
 
 ## 待套用的蒐集成果
 
-- `collect/dem/`：三張高程圖（示劍山谷 zoom 13、迦南、廣域），格式見各 `*_meta.json` 與 README；署名照 README。
-- `collect/audio/`：`audio-candidates.md`；後製版本在 `processed/`（人群低語、人群聲浪、大河、海水合攏、石頭落地）。
+- `materials/maps/dem/`：三張高程圖（示劍山谷 zoom 13、迦南、廣域），格式見各 `*_meta.json` 與 README；署名照 README。
+- `materials/audio/`：`audio-candidates.md`；後製版本在 `processed/`（人群低語、人群聲浪、大河、海水合攏、石頭落地）。
 - `collect/places/位置考證.md`、`survey.json`：要改的地方——
   1. 大河：`places.yaml` 的 overrideLon/Lat 41.2、35.4 離河道約 74 公里，改用報告建議的河道代表點；
   2. 埃及：說明寫歌珊一帶但座標是全國代表點，改用報告建議的歌珊點（與民數記33章網站的蘭塞一致）；
   3. 曠野路線：`scripts/build-geodata.mjs` 把加低斯排在以旬迦別前面，民33 是以旬迦別（第32站）在前、加低斯（第33站）在後，改正並加閘門；
   4. 證壇、迦實山、非尼哈的小山、基列米斯巴改標位置不詳；
   5. 有爭議的 9 處：地圖用報告建議的最可信說法，其他說法放資訊卡的補充說明。
-- `collect/refs/`：建模參考圖與 `refs.md`（Codex 蒐集中，可能還沒到）。
+- `materials/photos/`：建模參考圖與 `refs.md`（Codex 蒐集中，可能還沒到）。

@@ -1,8 +1,8 @@
 """
-從 collect/dem/ 產出前端直接內嵌的真實高程與暈渲資源：
+從 materials/maps/dem/ 產出前端直接內嵌的真實高程與暈渲資源：
 1. src/assets/dem/shechem-dem.json — 示劍山谷（以巴路山—示劍隘口—基利心山）5200m × 4600m 雙線性網格
 2. src/assets/dem/wide-relief.webp — 記憶地圖（28.5..48.0 E, 26.5..38.5 N）Mercator 逆投影等經緯暈渲圖
-不連網，只讀 collect/dem/。
+不連網，只讀 materials/maps/dem/。
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-DEM_DIR = ROOT / "collect" / "dem"
+DEM_DIR = ROOT.parents[2] / "materials" / "maps" / "dem"
 OUT_DIR = ROOT / "src" / "assets" / "dem"
 
 

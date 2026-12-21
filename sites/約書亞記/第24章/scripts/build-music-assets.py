@@ -1,4 +1,4 @@
-"""從 collect/audio/bgm-candidates/ 與 bgm-more/raw/（OpenGameArt，皆為 CC0）裁出配樂，做成無縫循環的 MP3，輸出至 src/assets/music/。
+"""從 materials/audio/bgm-candidates/ 與 bgm-more/raw/（OpenGameArt，皆為 CC0）裁出配樂，做成無縫循環的 MP3，輸出至 src/assets/music/。
 
 每首取一段，頭尾以等功率交叉淡化接成可無限循環的檔案，響度統一到 -22 LUFS（程式播放時再乘上音量）。
 來源與授權見 素材來源.md〈配樂〉；來源檔不進版控，成品進版控，部署環境不需要重做。
@@ -9,8 +9,8 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "collect" / "audio" / "bgm-candidates"
-MORE = ROOT / "collect" / "audio" / "bgm-more" / "raw"
+SRC = ROOT.parents[2] / "materials" / "audio" / "bgm-candidates"
+MORE = ROOT.parents[2] / "materials" / "audio" / "bgm-more" / "raw"
 OUT = ROOT / "src" / "assets" / "music"
 OUT.mkdir(parents=True, exist_ok=True)
 
@@ -22,7 +22,7 @@ TRACKS = [
     ("ruins", "ruins_of_an_ancient_culture_.wav", 0.0, 75.0),
     ("plains", "sunset_plains.wav", 30.0, 120.0),
     ("hope", "hope.mp3", 10.0, 120.0),
-    # 2026-10-27 使用者試聽 65 首候選後選定；collect/audio/ 只留這幾首的原檔
+    # 2026-10-27 使用者試聽 65 首候選後選定；materials/audio/ 只留這幾首的原檔
     ("epic", str(MORE / "epic-endgame-cinematic" / "ChoirChordsBassMaster.wav"), 4.0, 84.0),
     ("pursuit", str(MORE / "determined-pursuit-epic-orchestra-loop" / "determined_pursuit_loop.wav"), 0.0, 108.0),
     ("waiting", str(MORE / "waiting-ii" / "Waiting II_0.ogg"), 2.0, 94.0),

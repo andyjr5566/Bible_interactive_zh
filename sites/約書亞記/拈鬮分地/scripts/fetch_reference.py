@@ -7,7 +7,7 @@ from pathlib import Path
 from shutil import copyfileobj
 from urllib.request import Request, urlopen
 
-OUTPUT = Path(__file__).resolve().parents[1] / "collect/reference/data"
+OUTPUT = Path(__file__).resolve().parents[4] / "materials/maps/reference/data"
 
 
 def fetch(item):

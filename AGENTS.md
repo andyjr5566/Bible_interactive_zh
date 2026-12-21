@@ -22,6 +22,7 @@ sites/<群組>/<網站>/   各網站（獨立的 Vite 專案）；群組是書�
 covers/               總覽與章節小卡用的封面，檔名 <群組>-<網站>.webp
 registry/             網站類型、補充章節、封面拍攝設定
 home/                 總覽首頁
+materials/            公用素材包：地圖資料、聲音、參考照片（目錄見 materials/README.md）
 tools/                建置、清單、預覽、檢查
 sites.json            產生檔，不手改
 ```
@@ -40,6 +41,8 @@ npm test                         清單、首頁、工具的測試
 單一網站的 `npm run dev`、`npm test` 在該網站資料夾裡跑。這台 Windows 要從 PowerShell 跑 vite／vitest；Git Bash 會被應用程式控制擋住原生模組。
 
 ## 新增一個網站
+
+動手前先看 [materials/README.md](materials/README.md)：地圖資料、聲音、照片和其他網站可借用的模型都列在那裡。
 
 1. 建 `sites/<群組>/<網站>/`：`package.json`、`src/`、`vite.config.ts`（`base: './'`）、`index.html`（要有 `<title>` 與 meta description），鎖檔 `package-lock.json` 要提交。
 2. 涵蓋不只一章時加 `appendix-chapters.json`；章數很多、不想列進每一章時寫成 `{"toc_only": true, "chapters": [...]}`。
@@ -79,4 +82,4 @@ npm test                         清單、首頁、工具的測試
 
 ## 授權
 
-程式碼 Apache-2.0。經文、註釋、STEP Bible（CC BY 4.0）、地圖、音樂、模型各依原授權；素材來源記在各網站的 README 或 SOURCE／ASSETS 檔，新增素材要一起補上。
+程式碼 Apache-2.0。經文、註釋、STEP Bible（CC BY 4.0）、地圖、音樂、模型各依原授權；素材來源記在各網站的 README 或 SOURCE／ASSETS 檔，新增素材要一起補上。會跨網站用到的原料放 `materials/`，由各站腳本產出成品後提交在自己的網站裡；網站程式不可直接引用 `materials/`，發布環境沒有大型原檔。

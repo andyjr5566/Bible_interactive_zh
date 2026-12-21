@@ -12,9 +12,9 @@ import numpy as np
 from PIL import Image, TiffImagePlugin
 
 SITE = Path(__file__).resolve().parents[1]
-TILES = SITE / "collect/terrain-tiles"
+TILES = SITE.parents[2] / "materials/maps/terrain-tiles"
 OUTPUT = TILES / "P2A"
-SNAPSHOT = SITE / "collect/terrain-p2a-tiles.json"
+SNAPSHOT = SITE.parents[2] / "materials/maps/terrain-p2a-tiles.json"
 URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 WORLD_M = 2 * math.pi * 6378137
 BOUNDS = (33.6, 29.8, 37.2, 34.8)

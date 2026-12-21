@@ -1,4 +1,4 @@
-"""史詩段落樣張：由 collect/dem 的真實高程產生 Blender 讀得進去的地形網格（系統 Python + numpy）。
+"""史詩段落樣張：由 materials/maps/dem 的真實高程產生 Blender 讀得進去的地形網格（系統 Python + numpy）。
 
 Blender 5.2 的 numpy 被應用程式控制封鎖（linalg DLL），所以地形先在這裡算好，
 寫成原始二進位檔（float32 / uint32），再由 Blender 端用 array 模組讀進去。
@@ -24,7 +24,7 @@ import epic_river_geo as RG
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
-DEM_DIR = os.path.join(ROOT, "collect", "dem")
+DEM_DIR = os.path.normpath(os.path.join(ROOT, "..", "..", "..", "materials", "maps", "dem"))
 CACHE = os.path.join(ROOT, "lab", "renders", "epic", "_cache")
 R_EARTH = 6371008.8
 OFFSET = 11000.0

@@ -2,9 +2,9 @@
 
 ### 做了什麼
 
-- 下載並核對 505 張 Terrarium 瓦片。用 zoom 10 涵蓋北緯 29.8–34.8、東經 33.6–37.2，另外用 zoom 12 涵蓋約但河谷、加拿河谷、亞嫩谷、雅博河谷、欣嫩子谷與鹽海。七份 GeoTIFF 共 44,881,436 bytes，附格網與來源雜湊。 [高程來源](../collect/terrain-tiles/SOURCE.md)
+- 下載並核對 505 張 Terrarium 瓦片。用 zoom 10 涵蓋北緯 29.8–34.8、東經 33.6–37.2，另外用 zoom 12 涵蓋約但河谷、加拿河谷、亞嫩谷、雅博河谷、欣嫩子谷與鹽海。七份 GeoTIFF 共 44,881,436 bytes，附格網與來源雜湊。 [高程來源](../../../../materials/maps/terrain-tiles/SOURCE.md)
 - 產出 12 筆河谷與 3 筆岸線。河谷用局部等距公尺格網填窪、算 D8 流向與匯流面積，依定位點選取河線並保留可共用的匯流頂點。三片水域各有封閉環，供下一批裁切色塊。低可信河段獨立存放，核對圖以虛線顯示。 [水系資料](../src/data/hydro.json)
-- 下載 STEPBible TIPNR 固定提交、Pleiades 4.1 封存版及 From Villages to Empires 1.2。1.2 版 CSV 有 14,273 筆遺址時期紀錄及 5,557 個相異遺址編號。 [下載與授權](../collect/reference/SOURCE.md)
+- 下載 STEPBible TIPNR 固定提交、Pleiades 4.1 封存版及 From Villages to Empires 1.2。1.2 版 CSV 有 14,273 筆遺址時期紀錄及 5,557 個相異遺址編號。 [下載與授權](../../../../materials/maps/reference/SOURCE.md)
 - 產出四張暈渲疊圖。 [全區](../tools/out/P2A/hydro-overview.png) · [約但河谷](../tools/out/P2A/hydro-jordan.png) · [加拿河](../tools/out/P2A/hydro-kanah.png) · [亞嫩谷](../tools/out/P2A/hydro-arnon.png)
 
 ### 河道與岸線核對
@@ -23,9 +23,9 @@
 | Nahal HaBesor | 100 公尺格網追蹤 OpenBible 所列代表點一帶的主河道，與海岸相交。 [OpenBible](https://www.openbible.info/geo/ancient/a57df09/besor) | Gerar 也是 OpenBible 候選，資料採主要辨認。河口有季節變化。 |
 | Wadi al Arish（Brook of Egypt） | 125 公尺格網依 OpenBible 的 Arish 候選追到出海，另核對北西奈流域研究。 [OpenBible](https://www.openbible.info/geo/ancient/a7a59b4/brook-of-egypt) · [流域研究](https://doi.org/10.1016/j.jafrearsci.2020.104056) | 河谷可定位，經文地名辨認有別說，整筆列低可信。上游範圍止於本批採用的高程圖框。 |
 | Hinnom Valley | 加做 24 公尺格網的市區谷底追蹤，由 OpenBible 谷點核對。 [OpenBible](https://www.openbible.info/geo/ancient/a37c8e6/valley-of-hinnom) | 現代道路和都市整地影響谷底訊號，整段列低可信。 |
-| Mediterranean Sea | Natural Earth 大陸岸線沿圖框裁剪，另提供海域環。 [Natural Earth](../collect/natural-earth/SOURCE.md) | 港口、碼頭等細節受原始比例尺限制。 |
+| Mediterranean Sea | Natural Earth 大陸岸線沿圖框裁剪，另提供海域環。 [Natural Earth](../../../../materials/maps/natural-earth/SOURCE.md) | 港口、碼頭等細節受原始比例尺限制。 |
 | Sea of Chinnereth | ESA WorldCover 2021 永久水域的主湖輪廓，與 Natural Earth 比對，中位差約 296 公尺。 [ESA WorldCover](https://esa-worldcover.org/en/data-access) | 現代水位波動會使岸線小幅移動。 |
-| Salt Sea | 取 −395 公尺等高線。南部現代鹽池下的淺盆用 1972 年 Landsat 影像補回，並用配對的 2011 年影像和 ESA WorldCover 對位。 [來源與取法](../collect/terrain-tiles/SOURCE.md) | 1972 年已有早期鹽池，南盆輪廓仍含局部工程痕跡。水位及輪廓供本站製圖，古代海灣界點另作考證。 |
+| Salt Sea | 取 −395 公尺等高線。南部現代鹽池下的淺盆用 1972 年 Landsat 影像補回，並用配對的 2011 年影像和 ESA WorldCover 對位。 [來源與取法](../../../../materials/maps/terrain-tiles/SOURCE.md) | 1972 年已有早期鹽池，南盆輪廓仍含局部工程痕跡。水位及輪廓供本站製圖，古代海灣界點另作考證。 |
 
 ### 動到的檔案
 

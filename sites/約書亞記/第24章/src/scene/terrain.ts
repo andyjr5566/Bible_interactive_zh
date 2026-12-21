@@ -13,7 +13,7 @@ export interface DemGridData {
 }
 
 /**
- * 程序佔位高程（collect/dem 尚未載入或離線降級時使用）：
+ * 程序佔位高程（materials/maps/dem 尚未載入或離線降級時使用）：
  * - (0, 0) 周圍半徑 30m 為平坦集會空地；
  * - 北側 (-Z) 為以巴路山（Mount Ebal，較高且寬闊）；
  * - 南側 (+Z) 為基利心山（Mount Gerizim，南壁陡升）；

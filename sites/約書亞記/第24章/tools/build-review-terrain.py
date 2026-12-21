@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def relief(name, exaggeration):
-    source = ROOT / 'collect' / 'dem'
+    source = ROOT.parents[2] / 'materials' / 'maps' / 'dem'
     meta = json.loads((source / f'{name}_meta.json').read_text(encoding='utf-8'))
     height_path = source / f'{name}_height.png'
     # Resize float elevations before computing normals, preserving the signed heights.

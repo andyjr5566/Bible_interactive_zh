@@ -1,0 +1,11 @@
+# 大型原檔留在本機；授權紀錄、下載清單與腳本進版控
+/maps/openbible/*.jsonl
+/maps/natural-earth/*.geojson
+/maps/terrain-tiles/*
+!/maps/terrain-tiles/SOURCE.md
+/maps/reference/data/
+/maps/dem/*.png
+/audio/**/*.mp3
+/audio/**/*.wav
+/audio/**/*.ogg
+/photos/**/*.jpg

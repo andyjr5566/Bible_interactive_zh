@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import mapshaper from 'mapshaper';
 import { fetchSource, isMain, SITE, writeJson } from './data-files.mjs';
 
-export const NATURAL_EARTH_DIR = resolve(SITE, 'collect/natural-earth');
+export const NATURAL_EARTH_DIR = resolve(SITE, '../../../materials/maps/natural-earth');
 export const BBOX = [33.6, 29.8, 37.2, 34.8];
 const URL = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson';
 const LAYERS = {

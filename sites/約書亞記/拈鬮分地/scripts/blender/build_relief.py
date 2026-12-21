@@ -4,7 +4,7 @@ r"""《拈鬮分地》正式地形暈渲（亮／暗兩版 WebP）與 relief-v1.
     & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" --background --factory-startup --python scripts/blender/build_relief.py
 
 輸入：
-  - collect/terrain-tiles/P2A/manifest.json 與 overview.tif（EPSG:3857 zoom 10，2623 × 4311，浮點公尺）
+  - materials/maps/terrain-tiles/P2A/manifest.json 與 overview.tif（EPSG:3857 zoom 10，2623 × 4311，浮點公尺）
   - src/data/hydro.json（大海、基尼烈海、鹽海岸線，與底圖像素 1:1 對齊）
 
 輸出：
@@ -25,8 +25,8 @@ import numpy as np
 
 
 SITE = Path(__file__).resolve().parents[2]
-MANIFEST_PATH = SITE / "collect/terrain-tiles/P2A/manifest.json"
-OVERVIEW_TIF = SITE / "collect/terrain-tiles/P2A/overview.tif"
+MANIFEST_PATH = SITE.parents[2] / "materials/maps/terrain-tiles/P2A/manifest.json"
+OVERVIEW_TIF = SITE.parents[2] / "materials/maps/terrain-tiles/P2A/overview.tif"
 HYDRO_PATH = SITE / "src/data/hydro.json"
 OUT_DIR = SITE / "public/relief"
 
