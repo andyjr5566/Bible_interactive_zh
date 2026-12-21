@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { IN_VAULT as IN_KNOWLEDGE_BASE, VAULT_ROOT } from '../../../../../tools/vault.mjs';
+import { inCommentary } from '../../../../../tools/quotes.mjs';
 
 import { allFacts, allVoices } from './registry';
 import type { Ref } from './types';
@@ -90,7 +91,7 @@ describe('註釋家的話', () => {
   it.skipIf(!IN_VAULT)('每一句引用都逐字出現在利未記該章主檔的「」裡', () => {
     const bad: string[] = [];
     for (const v of allVoices()) {
-      if (!v.quote) continue;
+      if (!v.quote || inCommentary('leviticus', v.ch, v.en ?? v.quote)) continue;
       const md = chapterMd(v.ch);
       const spans = md.match(/「[^」]*」/g) ?? [];
       if (!md.includes(v.quote)) bad.push(`第${v.ch}章主檔找不到：${v.quote}`);

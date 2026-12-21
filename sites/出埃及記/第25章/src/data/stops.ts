@@ -48,7 +48,7 @@ export const STOPS: Stop[] = [
       f('帳幕和院子一切的橛子都用銅做。', ['出27:19'], '院子裡一切的橛子，都要用銅做'),
     ],
     voices: [
-      { who: 'KC', ch: 27, says: '柱子的讀法。', quote: '柱子撐起細麻，自己卻不被看見。信徒也必須如此。他必須顯出主耶穌，而不是顯出自己。' },
+      { who: 'KC', ch: 27, says: '柱子的讀法。', quote: '柱子撐起細麻，自己卻不被看見。信徒也必須如此。他必須顯出主耶穌，而不是顯出自己。', en: 'The pillars hold up the fine linen, but are not seen themselves. It must be the same with the believer. He must show the Lord Jesus and not himself.' },
       { who: 'GT《丁道爾》', ch: 27, says: '拿今天的東西比。', quote: '彷彿今日板球場分界的方法' },
       { who: 'GT 丁良才', ch: 27, says: '誰能進到哪裡。', quote: '以色列眾人都可以進入外院，唯獨祭司可以進入聖所，大祭司可以進入至聖所' },
     ],
@@ -66,9 +66,9 @@ export const STOPS: Stop[] = [
       f('壇是空心的，用板做成。', ['出27:8'], '壇是空的'),
     ],
     voices: [
-      { who: 'KC', ch: 27, says: '它的位置和功用。', quote: '銅壇在院子裡。在壇那裡，神與人相會。' },
+      { who: 'KC', ch: 27, says: '它的位置和功用。', quote: '銅壇在院子裡。在壇那裡，神與人相會。', en: 'The bronze altar is in the court. At the altar God meets man.' },
       { who: 'CT', ch: 27, says: '為什麼包銅。', quote: '祭壇的骨架是木料，外面則包上銅，可以耐火。' },
-      { who: 'KC', ch: 27, says: '壇不只是十字架，而是基督自己；祂是祭物，也是獻上自己的那一位。', quote: '祂作為祭物被完全燒盡，但作為壇卻沒有。' },
+      { who: 'KC', ch: 27, says: '壇不只是十字架，而是基督自己；祂是祭物，也是獻上自己的那一位。', quote: '祂作為祭物被完全燒盡，但作為壇卻沒有。', en: 'He is completely consumed as the sacrifice, but not as the altar.' },
     ],
   },
   {
@@ -83,7 +83,7 @@ export const STOPS: Stop[] = [
       f('頂是平的還是尖的？經文沒有說。', ['出26:1-14'], undefined, 'not_stated'),
     ],
     voices: [
-      { who: 'KC', ch: 26, says: '誰看得見最美的那一層。', quote: '只有祭司在聖所裡，藉著燈臺的光，才看得見那些彩色的幔子。' },
+      { who: 'KC', ch: 26, says: '誰看得見最美的那一層。', quote: '只有祭司在聖所裡，藉著燈臺的光，才看得見那些彩色的幔子。', en: 'Only the priests can see the colored curtains in the light of the lampstand when they are in the sanctuary.' },
       { who: 'CT', ch: 26, says: '外表與裡面。', quote: '會幕的最頂層由於是用海狗皮蓋的，所以從外表來看，會幕顯得很簡陋。' },
       { who: 'GT《中文聖經註釋》', ch: 26, says: '罩棚為什麼改用銅鉤：外面還蓋著兩層，看不見，不必用金銀。', quote: '故此就不須用貴重的金屬，如金或銀來製作' },
     ],
@@ -100,7 +100,7 @@ export const STOPS: Stop[] = [
     ],
     voices: [
       { who: 'CT', ch: 26, says: '總數。', quote: '南北西三面共有四十八塊版，九十六個銀座。' },
-      { who: 'KC', ch: 26, says: '兩個銀座的意思。', quote: '板直立在兩個銀座上。銀說到為與神和好所付的代價' },
+      { who: 'KC', ch: 26, says: '兩個銀座的意思。', quote: '板直立在兩個銀座上。銀說到為與神和好所付的代價', en: 'The boards stand upright on two silver bases.' },
       { who: 'GT《中文聖經註釋》', ch: 26, says: '板怎麼接起來。', quote: '榫這是古代沒有釘子前的建築最常用的方式。' },
     ],
   },
@@ -113,7 +113,7 @@ export const STOPS: Stop[] = [
       f('掛在五根包金的皂莢木柱子上，柱子的座用銅鑄造。', ['出26:37'], '又要為柱子用銅鑄造五個帶卯的座'),
     ],
     voices: [
-      { who: 'KC', ch: 26, says: '和內幔最大的不同。', quote: '這幅簾子上沒有基路伯。' },
+      { who: 'KC', ch: 26, says: '和內幔最大的不同。', quote: '這幅簾子上沒有基路伯。', en: 'There are no cherubs in this curtain.' },
       { who: 'GT 丁良才', ch: 26, says: '門是給人進去的。', quote: '門上沒有門閂，沒有基路伯' },
       { who: 'CT', ch: 26, says: '織法也不同。', quote: '幔子是織成密實的布幔，而門簾是刺繡成有細縫的簾子。' },
     ],
@@ -131,7 +131,7 @@ export const STOPS: Stop[] = [
       f('安在幔子外、帳幕的北面，和燈臺相對。', ['出26:35'], '把桌子安在幔子外帳幕的北面'),
     ],
     voices: [
-      { who: 'KC', ch: 25, says: '十二個餅是誰。', quote: '桌上的十二個餅代表神的百姓——十二支派。' },
+      { who: 'KC', ch: 25, says: '十二個餅是誰。', quote: '桌上的十二個餅代表神的百姓——十二支派。', en: 'The twelve loaves of bread on it represent the people of God – the twelve tribes.' },
       { who: 'GT《丁道爾》', ch: 25, says: '羅馬提多拱門上的浮雕刻了這張桌子（來自希律的聖殿）。', quote: '包括了這張桌子（此外還有金燈臺），是一件幸事' },
     ],
   },
@@ -149,9 +149,9 @@ export const STOPS: Stop[] = [
       f('點燈用搗成的清橄欖油，從晚上到早晨點著。', ['出27:20-21'], '從晚上到早晨'),
     ],
     voices: [
-      { who: 'KC', ch: 25, says: '只記重量、不記尺寸。', quote: '我們無法測量主耶穌的榮耀，但它可以在我們心裡被稱量' },
+      { who: 'KC', ch: 25, says: '只記重量、不記尺寸。', quote: '我們無法測量主耶穌的榮耀，但它可以在我們心裡被稱量', en: 'We cannot measure the glory of the Lord Jesus, but it can be weighed in our hearts.' },
       { who: 'CT', ch: 25, says: '一他連得多重。', quote: '一他連得約合三十四公斤重' },
-      { who: 'GT 丁良才', ch: 27, says: '「常常點著」的意思。', quote: '這未必說他們晝夜常點著，乃是說夜夜點著' },
+      { who: 'GT 丁良才', ch: 27, says: '「常常點著」不是說晝夜常點，', quote: '乃是說夜夜點著' },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const STOPS: Stop[] = [
       f('這幔子把聖所和至聖所隔開。', ['出26:33'], '這幔子要將聖所和至聖所隔開'),
     ],
     voices: [
-      { who: 'KC', ch: 26, says: '幔子上的基路伯在做什麼。', quote: '基路伯把守通往寶座的路' },
+      { who: 'KC', ch: 26, says: '幔子上的基路伯在做什麼。', quote: '基路伯把守通往寶座的路', en: 'The cherubs guard the way to the throne.' },
       { who: 'GT《丁道爾》', ch: 26, says: '裡面是暗的。', quote: '燈臺在『聖所』，幔子後面的至聖所則經常一片漆黑' },
     ],
   },
@@ -182,9 +182,9 @@ export const STOPS: Stop[] = [
       f('「我要在那裡與你相會。」', ['出25:22'], '我要在那裡與你相會'),
     ],
     voices: [
-      { who: 'KC', ch: 25, says: '為什麼從這裡開始講。', quote: '它對人最隱藏，對神卻最寶貴。' },
+      { who: 'KC', ch: 25, says: '為什麼從這裡開始講。', quote: '它對人最隱藏，對神卻最寶貴。', en: 'It is most hidden from man, but most precious to God.' },
       { who: 'CT', ch: 25, says: '換成公分。', quote: '一肘約合45公分' },
-      { who: 'GT 丁良才', ch: 25, says: '槓為什麼不可抽出。', quote: '這無非是叫人的手不摸著約櫃' },
+      { who: 'GT 丁良才', ch: 25, says: '槓常在環內不可抽出，是叫人的手不摸著約櫃。' },
     ],
   },
 ];

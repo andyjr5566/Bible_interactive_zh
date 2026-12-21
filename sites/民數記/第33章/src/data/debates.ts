@@ -128,9 +128,9 @@ export const DEBATES: Debate[] = [
       { text: '為什麼這樣寫，經文沒有說', status: 'not_stated' },
     ],
     voices: [
-      { who: 'KingComments', says: '他讀這份列表：神把這一路說成前進，沒有說成背叛', keys: ['神說的不是背叛，而是前進'], file: MAIN },
+      { who: 'KingComments', says: '清單提到一些事，卻不提百姓的罪；只看這份清單，會以為他們一路井然有序', keys: ['not events that refer to the sins of the people', 'in good order'], file: 'raw_data/kingcomments_numbers_33.txt' },
       { who: 'CT', says: '神不題加低斯這個名字，是神的赦免使那裡的失敗沒有留在記錄中', quote: '加低斯是以色列惹神怒氣最嚴重的地方，在那裡開始了四十年的飄流。在行程的記錄裡，神不題加低斯這個名字，這不是說他們沒有到過加低斯，而是神的赦免使加低斯的失敗沒有留下在記錄中。', file: MAIN },
-      { who: 'GT《聖經精讀本》', says: '這些地名是犯罪、苦難、掙扎、眼淚和恩典的記錄；同一份清單，讀出的方向相反', keys: ['犯罪、苦難、掙扎、眼淚和恩典的記錄'], file: MAIN },
+      { who: 'GT《聖經精讀本》', says: '這些地名是犯罪、苦難、掙扎、眼淚和恩典的記錄；同一份清單，讀出的方向相反', keys: ['犯罪、苦難和', '眼淚和恩典等活生生的歷史記錄'], file: 'raw_data/ccbiblestudy_GT_numbers_33.txt' },
     ],
   },
   {

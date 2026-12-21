@@ -27,7 +27,7 @@ export const DEBATES: Debate[] = [
       { who: 'CT、丁良才、GT《精讀本》、BH', says: '把罪轉到祭牲身上。', ch: 1 },
       { who: 'GT《舊約聖經背景註釋》', says: '反對轉罪的說法，因為連不是為罪獻的祭也要按手；它認為是認同、替身或宣告所有權。', ch: 1,
         quote: '非贖罪的祭也需要按手' },
-      { who: 'KC', says: '方向相反：是祭牲的價值轉到獻祭的人身上。', ch: 1, quote: '神在這祭裡看見他' },
+      { who: 'KC', says: '方向相反：是祭牲的價值轉到獻祭的人身上。', ch: 1, quote: '神在這祭裡看見他', en: 'God sees him in this offering.' },
     ],
     lexical: { who: '原文', says: '「按手」的字面是「倚壓」，不是輕輕一碰。', ch: 1 },
   },
@@ -38,7 +38,7 @@ export const DEBATES: Debate[] = [
     text: f('經文按牛、羊、鳥由大到小排列，沒有說為什麼分三級。', 'synthesis', ['利1:3', '利1:10', '利1:14']),
     voices: [
       { who: 'CT', says: '按家境分，只要動機對，都蒙悅納。', ch: 1, quote: '富厚之家獻公牛，小康之家獻山羊，貧窮人只能獻一隻班鳩' },
-      { who: 'KC', says: '按屬靈認識的深淺分。', ch: 1, quote: '說到一個信徒對主耶穌的工作和祂的位格領會了多少' },
+      { who: 'KC', says: '按屬靈認識的深淺分：認識主耶穌越久、看見祂榮耀越多的信徒，獻的就越大。', ch: 1 },
     ],
   },
   {
@@ -135,7 +135,7 @@ export const DEBATES: Debate[] = [
     voices: [
       { who: 'GT 丁良才', says: '仍是贖罪祭，這段本該歸在第四章。', ch: 5 },
       { who: 'GT《啟導本》', says: '後半才是正式的贖愆祭。', ch: 5, quote: '14～19節才是正式的『贖愆祭』' },
-      { who: 'KC', says: '介於兩者之間。', ch: 5, quote: '贖罪祭與贖愆祭之間的一種中間形態' },
+      { who: 'KC', says: '介於兩者之間。', ch: 5, quote: '贖罪祭與贖愆祭之間的一種中間形態', en: 'a kind of intermediate form between sin offering and guilt offering' },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const DEBATES: Debate[] = [
     offering: 'sin',
     text: f('經文只規定辦這祭的祭司要在會幕的院子裡吃，沒有解釋為什麼。', 'explicit', ['利6:26'], '為贖罪獻這祭的祭司要吃'),
     voices: [
-      { who: 'KC', says: '吃，就是與犯罪的人站在一起，把他的罪當作自己的來承認。', ch: 6, quote: '這就是吃贖罪祭' },
+      { who: 'KC', says: '吃，就是與犯罪的人站在一起，把他的罪當作自己的來承認，像以斯拉和但以理那樣。', ch: 6 },
       { who: 'GT 丁良才', says: '讓獻祭的人放心。', ch: 6, quote: '這或者是要叫獻這祭的人放心，他的罪已經完全被贖了' },
       { who: 'BH', says: '顯出祭司在制度中擔當會眾罪孽的角色。', ch: 6 },
     ],

@@ -3,8 +3,8 @@
  *
  * - `q` 是和合本逐字摘句，必須是 `refs` 所指經節（raw_scripture）的子字串；
  *   `src/data/data.test.ts` 會逐條比對，對不上就讓 build 失敗。
- * - `Voice.quote` 是註釋家原話，必須逐字出現在本庫利未記該章主檔
- *   （`03 利未記/第{ch}章.md`）「」引號裡；英文來源（KC、BH）只轉述、不加引號。
+ * - `Voice.quote` 是註釋家原話，必須逐字出現在知識庫該章的原始註釋檔（或該章主檔的「」裡）；
+ *   英文來源（KC、BH）的 `quote` 是中譯，另用 `en` 記下英文原句供核對。
  * - 故事（`Beat.story`）是示意情境，人物是虛構的；規矩一律寫在 `rule`，附經節。
  */
 
@@ -27,6 +27,8 @@ export interface Voice {
   who: string;
   says: string;
   quote?: string;
+  /** 英文來源的原句；quote 是它的中譯 */
+  en?: string;
   /** 引句出自利未記第幾章主檔 */
   ch: number;
 }

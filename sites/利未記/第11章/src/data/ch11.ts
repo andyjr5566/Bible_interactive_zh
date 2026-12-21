@@ -315,7 +315,7 @@ export const VOICES_11: Record<string, Voice> = {
   springGrace: { who: 'GT《聖經精讀本》', says: '若連水源都算不潔，會帶來飲水困難', quote: '就會帶來飲水困難', ch: 11 },
   evening: { who: 'GT《啟導本》', says: '「到晚上」就是新的一天開始', quote: '也就是第二天開始時（希伯來人的一天從頭天晚間算起）', ch: 11 },
   birds: { who: 'GT 丁良才', says: '飛鳥沒有記號，只有名單', quote: '這幾節中沒有提及什麼指定的記號，使人能知道何等算為潔淨，何等算為不潔淨', ch: 11 },
-  holy: { who: 'GT《聖經精讀本》', says: '聖潔的原意是分離', quote: '『聖潔』原意『分離』。從所有罪和不潔中分離的狀態就是聖潔。', ch: 11 },
+  holy: { who: 'GT《聖經精讀本》', says: '聖潔的原意是分離', quote: '從所有罪和不潔中分離的狀態就是聖潔', ch: 11 },
   locust: { who: 'GT《啟導本》', says: '近東居民一向以蝗蟲為食', quote: '沙漠中的貧戶，把蝗蟲與蜂蜜同食，攝取身體所需養料', ch: 11 },
   hyrax: { who: 'GT《啟導本》', says: '沙番這個名字是音譯', quote: '從希伯來文shaphan音譯過來', ch: 11 },
 };

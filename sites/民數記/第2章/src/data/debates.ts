@@ -100,8 +100,8 @@ export const DEBATES: Debate[] = [
     voices: [
       { who: 'CT 與 GT 丁良才', ch: 10, says: '平時在營中，遇到特別緣故約櫃會轉到前頭（參書三6）。',
         quote: '若遇到特別緣故，約櫃便會轉到前頭（參書三6）。' },
-      { who: 'KC', ch: 10, says: '他讀成職分的翻轉：約櫃反過來保護百姓。',
-        quote: '在這裡不是百姓保護約櫃，而是約櫃保護百姓。' },
+      { who: 'KC', ch: 10, says: '他讀成職分的翻轉：平時是百姓保護約櫃，在這裡是約櫃保護百姓。',
+        keys: ['the ark now protects the people'] },
     ],
   },
   {

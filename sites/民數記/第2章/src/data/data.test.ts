@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { IN_VAULT as IN_KNOWLEDGE_BASE, VAULT_ROOT } from '../../../../../tools/vault.mjs';
+import { inCommentary } from '../../../../../tools/quotes.mjs';
 
 import { CLANS, LEVITE_TOTAL, LOADS } from './levites';
 import { MARCH_NUM10, MARCH_NUM2 } from './march';
@@ -223,7 +224,7 @@ describe('註釋家的話', () => {
     const bad: string[] = [];
     for (const v of allVoices()) {
       const md = chapterMd(v.ch);
-      if (v.quote) {
+      if (v.quote && !inCommentary('numbers', v.ch, v.en ?? v.quote)) {
         if (!md.includes(v.quote)) { bad.push(`第${v.ch}章主檔找不到：${v.quote}`); continue; }
         const spans = md.match(/「[^」]*」/g) ?? [];
         // 主檔裡的長引文可能含巢狀引號（『』），所以同時接受「」跨過的較長範圍
@@ -233,7 +234,7 @@ describe('註釋家的話', () => {
         });
         if (!spans.some((s) => s.includes(v.quote!)) && !inLong) bad.push(`第${v.ch}章主檔裡這句不在「」內（是轉述）：${v.quote}`);
       }
-      for (const k of v.keys ?? []) if (!md.includes(k)) bad.push(`第${v.ch}章主檔找不到關鍵詞：${k}`);
+      for (const k of v.keys ?? []) if (!md.includes(k) && !inCommentary('numbers', v.ch, k)) bad.push(`第${v.ch}章主檔找不到關鍵詞：${k}`);
       if (!v.quote && !v.keys?.length) bad.push(`${v.who}：沒有引號也沒有關鍵詞（${v.says}）`);
     }
     expect(bad).toEqual([]);

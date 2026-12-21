@@ -105,7 +105,7 @@ export const BODY_MARKS: BodyMark[] = [
 export const BODY_VOICES: Voice[] = [
   { who: 'CT、GT、KC、BH', says: '四家讀法一致：耳朵今後專為聽神的話，手為作神的工，腳為行神的路。', ch: 8 },
   { who: 'GT《啟導本》', says: '說得最直白。', ch: 8, quote: '凡手所作的事，腳所走的路完全遵照神旨不偏離；不沾世務，專心侍奉神。' },
-  { who: 'KC', says: '血先抹耳朵：先聽，才知道要做什麼。', ch: 8, quote: '先聽，才知道主要我們作什麼' },
+  { who: 'KC', says: '血先抹耳朵：先聽，才知道要做什麼。', ch: 8, quote: '先聽，才知道主要我們作什麼', en: 'First we must listen to know what the Lord asks of us' },
 ];
 
 /* ------------------------------------------------------------ 承接聖職的三隻祭牲（利8） */
