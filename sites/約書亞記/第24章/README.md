@@ -21,7 +21,7 @@ npm run preview
 # http://127.0.0.1:4224/
 ```
 
-也可用 `python -m http.server 4225 --bind 127.0.0.1 --directory dist`，開啟 `http://127.0.0.1:4225/`。公開部署支援子目錄；共用 `npm run build -- <群組>/<網站> --build --deploy-dir <資料夾>` 會複製整個 `dist/`。
+也可用 `python -m http.server 4225 --bind 127.0.0.1 --directory dist`，開啟 `http://127.0.0.1:4225/`。公開部署支援子目錄；在專案根目錄跑 `npm run build -- 約書亞記/第24章` 會建置並複製整個 `dist/`。
 
 直接雙擊 `dist/index.html` 的 `file://` 開法已不支援：瀏覽器會限制 ES module 與本地資料請求，請使用本機 HTTP 伺服器。既有 Node 截圖工具已改由 `tools/site-server.mjs` 自動啟動僅監聽本機的伺服器，預設驗收已建置的 `dist/`；設定 `JOS_URL` 可改驗 preview 或部署後的子目錄。`acceptance-final.ps1` 預設使用 4224，執行前先啟動 preview。
 

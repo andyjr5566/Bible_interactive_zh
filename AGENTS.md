@@ -3,6 +3,8 @@
 這個專案放所有聖經互動網站，獨立部署到 GitHub Pages：<https://andyjr5566.github.io/Bible_interactive_zh/>。
 互動網站的開發只在這裡進行。
 
+**要大改介面，先讀 [介面改版手冊.md](介面改版手冊.md)**：不能弄壞的網址、各站現況、共用介面做法、使用者已定的原則、驗收與發布步驟。
+
 ## 三個專案怎麼接
 
 | 專案 | 本機位置 | 負責什麼 |
@@ -47,6 +49,7 @@ npm test                         清單、首頁、工具的測試
 - **推上 `main` 就會自動發布到正式站**，沒有另外的確認步驟（只改 `.md` 檔的推送除外）。改到一半的東西不要推上 `main`。
 - 大改（介面翻新、跨多個網站的修改）先開分支：`git switch -c <名稱>`，使用者看過同意後才合併到 `main`。分支推上 GitHub 不會發布。
 - 合併前依序跑 `npm test`、`npm run manifest:check`、`npm run build`、`npm run check:dist`，再用 `npm run preview` 實際看過。
+- 上線後要退回，用 `git revert` 再推送，不強制推送、不改寫 `main` 的歷史。
 - 同一時間只讓一個人或一個 agent 改同一批檔案；開工前先看 `git status`，不要動到別人未提交的修改。
 
 ## 新增一個網站
@@ -60,12 +63,18 @@ npm test                         清單、首頁、工具的測試
 4. `npm run manifest` → `npm run build -- <群組>/<網站>` → 用 `npm run preview` 實際看過 → 提交、推送。
 5. 新站上線後才 `npm run manifest:publish`，再到知識庫跑 `python util/build_appendix_links.py`、提交，最後同步 wiki。順序顛倒，讀者會點到還不存在的網頁。
 
-改既有網站的內容或畫面只需要做到第 4 步；標題、說明、涵蓋章節或封面有變才需要第 5 步。
+改既有網站的內容或畫面只需要做到第 4 步；標題、說明、涵蓋章節有變，或新增封面檔，才需要第 5 步；重拍同名的封面不用。
 **資料夾名稱就是網址，上線後不要改名**；非改不可，要在舊位置留轉址。
 
 ## 家譜的資料
 
 〈從亞當到耶穌〉的 `src/data/*.json` 由知識庫的 `appendix/genealogy/build_genealogy.py` 產生並寫進這裡。內容錯誤要到知識庫改來源再重生，不直接改 json。
+
+## 各站自己的文件
+
+- 開工前先讀該站的 `README.md`。`GOAL`、`HANDOFF`、`SPEC`、`進度` 等檔多半是當時的工作紀錄，和現在的程式不同時，以程式和 README 為準；和本檔衝突時，以本檔為準。
+- 其中寫「使用者已裁決」的內容仍然有效，除非使用者這次另有指示。
+- 舊文件指定的模型不要照用。Gemini Hydrogen 已停用，改用 Helium；派工前先跑 `agy models` 查目前可用的型號。
 
 ## 內容規則
 
