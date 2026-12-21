@@ -22,6 +22,7 @@ sites/<群組>/<網站>/   各網站（獨立的 Vite 專案）；群組是書�
 covers/               總覽與章節小卡用的封面，檔名 <群組>-<網站>.webp
 registry/             網站類型、補充章節、封面拍攝設定
 home/                 總覽首頁
+shared/               各網站共用的介面程式（目前是返回選單 backMenu）
 materials/            公用素材包：地圖資料、聲音、參考照片（目錄見 materials/README.md）
 tools/                建置、清單、預覽、檢查
 sites.json            產生檔，不手改
@@ -35,10 +36,18 @@ npm run build                    全部建置，輸出到 dist/
 npm run preview                  在 http://127.0.0.1:4300/Bible_interactive_zh/ 看成品
 npm run manifest                 重新產生 sites.json
 npm run manifest:publish         把 sites.json 送到知識庫
+npm run check:dist               檢查 dist/ 的成品（含每站的返回選單）；發布時不過就不會上線
 npm test                         清單、首頁、工具的測試
 ```
 
 單一網站的 `npm run dev`、`npm test` 在該網站資料夾裡跑。這台 Windows 要從 PowerShell 跑 vite／vitest；Git Bash 會被應用程式控制擋住原生模組。
+
+## 分支與發布
+
+- **推上 `main` 就會自動發布到正式站**，沒有另外的確認步驟（只改 `.md` 檔的推送除外）。改到一半的東西不要推上 `main`。
+- 大改（介面翻新、跨多個網站的修改）先開分支：`git switch -c <名稱>`，使用者看過同意後才合併到 `main`。分支推上 GitHub 不會發布。
+- 合併前依序跑 `npm test`、`npm run manifest:check`、`npm run build`、`npm run check:dist`，再用 `npm run preview` 實際看過。
+- 同一時間只讓一個人或一個 agent 改同一批檔案；開工前先看 `git status`，不要動到別人未提交的修改。
 
 ## 新增一個網站
 
@@ -76,6 +85,8 @@ npm test                         清單、首頁、工具的測試
 
 ## 介面與驗收
 
+- 每個網站都要有返回選單（`shared/backMenu.ts`，連到「互動網站總覽」和「聖經研讀知識庫」）。外觀和位置可以改，不能拿掉。
+- 全站統一的介面（顏色、字體、工具列、按鈕等）先做在 `shared/`，再讓各站套用；不要在每個網站各抄一份。改了 `shared/` 等於改了所有網站，每一站都要重新看過。
 - 不自動捲動頁面、不在特定模式藏掉導覽、新功能要有看得見的入口。使用者主動按的播放不因 reduced-motion 停掉。
 - localStorage 與 wiki、其他網站共用同一個網域：鍵名一定要有自己網站的前綴，讀寫包 try/catch。
 - 完成前要親眼看過：至少 1440×900 與 390×844，量手機寬度有沒有橫向溢出；捲動故事要看多個捲動位置。只看數字不算驗收。
