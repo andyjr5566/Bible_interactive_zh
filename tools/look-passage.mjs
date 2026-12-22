@@ -37,9 +37,14 @@ async function trip(name, width, height, mobile) {
     await tab.evaluate(`(()=>{const e=${visible}?.closest('[data-site]');if(e&&!e.classList.contains('is-picked'))e.querySelector('[data-pick]')?.click()})()`);
     await sleep(1500);
     await sleep(1200);
+    // 正式站第一次要下載短片，最多等八秒
+    let video = false;
+    for (let i = 0; i < 40 && !video; i += 1) {
+      video = await tab.evaluate(`[...document.querySelectorAll('video')].some(v=>(v.currentSrc||v.src).endsWith('/${scene.id}.mp4')&&!v.paused&&v.currentTime>0)`);
+      if (!video) await sleep(200);
+    }
     await shot('home');
-    const video = await tab.evaluate(`(()=>{const v=[...document.querySelectorAll('video')].find(v=>(v.currentSrc||v.src).endsWith('/${scene.id}.mp4'));return v?!v.paused&&v.currentTime>0:null})()`);
-    check('首頁短片在播', video === true);
+    check('首頁短片在播', video);
     const from = await tab.evaluate('location.href');
     const found = await tab.evaluate(`(()=>{const a=${visible};if(a)a.click();return Boolean(a)})()`);
     check('找得到「進入」', found);
