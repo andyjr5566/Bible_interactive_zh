@@ -109,9 +109,9 @@ const SCENES = {
     css: '.lm-top,.lm-coach,.lm-coach-pin{visibility:hidden!important}',
     still: 'scrollTo(0,0)',
     stillFilter: DIM(12),
-    clip: [290, 0, 940, 588],
+    clip: [225, 0, 980, 613],
     crf: 30,
-    shots: [page(0.004, 0.02, 3.6, 30), page(0.12, 0.15, 3.4, 30), page(0.5, 0.53, 3.4, 30)],
+    shots: [page(0, 0.012, 3.4, 30), { ...page(0.115, 0.135, 3.4, 30), clip: [40, 190, 900, 563] }, { ...page(0.47, 0.5, 3.8, 30), clip: [40, 62, 1180, 738] }],
   },
   // 以下只有一張靜態畫面
   tabernacle: { photo: true, key: '出埃及記/第25章', settle: 5000, css: onlyShow('canvas'), clip: [510, 150, 900, 562] },
@@ -155,9 +155,11 @@ async function launch(width, height, dpr = 1) {
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
     return result.result.value;
   };
+  // clip 寫的是視窗裡的位置；截圖指令認的是整頁的位置，要加上已經捲動的距離
   const shoot = async (file, quality = 92, clip = null) => {
+    const [x, y] = clip ? await run('[scrollX, scrollY]') : [0, 0];
     const { data } = await send('Page.captureScreenshot', {
-      format: 'jpeg', quality, ...(clip ? { clip: { x: clip[0], y: clip[1], width: clip[2], height: clip[3], scale: 1 } } : {}),
+      format: 'jpeg', quality, ...(clip ? { clip: { x: clip[0] + x, y: clip[1] + y, width: clip[2], height: clip[3], scale: 1 } } : {}),
     });
     writeFileSync(file, Buffer.from(data, 'base64'));
   };
@@ -226,24 +228,24 @@ async function film(name, scene) {
     }
     for (let i = 0; i < total; i += 1) {
       await tab.run(shot.at(i / (total - 1)) + `;__clock.step(${1000 / FPS})`);
-      await tab.shoot(join(work, `s${index}-${String(i).padStart(3, '0')}.jpg`), 92, scene.clip);
+      await tab.shoot(join(work, `s${index}-${String(i).padStart(3, '0')}.jpg`), 92, shot.clip ?? scene.clip);
     }
   }
   await tab.close();
   // 各段交叉淡接，最後一段再淡回第一段的開頭，循環時看不出接縫
   const shots = scene.shots.length;
   const inputs = [...scene.shots.keys(), 0].flatMap(i => ['-framerate', String(FPS), '-i', join(work, `s${i}-%03d.jpg`)]);
-  let graph = '';
-  let last = '0:v';
+  let graph = inputs.filter(arg => arg === '-i').map((_, i) => `[${i}:v]scale=960:600:flags=lanczos,setsar=1[c${i}];`).join('');
+  let last = 'c0';
   let length = scene.shots[0].seconds;
   for (let i = 1; i <= shots; i += 1) {
     const next = scene.shots[i % shots].seconds;
-    graph += `[${last}][${i}:v]xfade=transition=fade:duration=${FADE}:offset=${(length - FADE).toFixed(3)}[x${i}];`;
+    graph += `[${last}][c${i}]xfade=transition=fade:duration=${FADE}:offset=${(length - FADE).toFixed(3)}[x${i}];`;
     last = `x${i}`;
     length += next - FADE;
   }
   const end = length - scene.shots[0].seconds + FADE;
-  graph += `[${last}]trim=start=${FADE}:end=${end.toFixed(3)},setpts=PTS-STARTPTS,scale=960:600:flags=lanczos,format=yuv420p[v]`;
+  graph += `[${last}]trim=start=${FADE}:end=${end.toFixed(3)},setpts=PTS-STARTPTS,format=yuv420p[v]`;
   const movie = join(OUT, `${name}.mp4`);
   ffmpeg([...inputs, '-filter_complex', graph, '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', String(scene.crf ?? 27), '-movflags', '+faststart', '-an', movie]);
   ffmpeg(['-i', movie, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', join(OUT, `${name}.webp`)]);

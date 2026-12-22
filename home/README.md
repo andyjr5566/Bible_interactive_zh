@@ -44,13 +44,13 @@
 
 ## 書卷變多之後
 
-書卷到九卷時，目錄自動依聖經分部排成兩欄，書口的索引籤改成一部一枚，工具列多出「選書卷」。門檻是 `build.mjs` 的 `GROUP_FROM`。改版面時用一份六十六卷、上百站的假清單試排過再提交。
+書卷到九卷時，目錄自動依聖經分部排成兩欄，書口的索引籤改成一部一枚，工具列多出「選書卷」。門檻是 `build.mjs` 的 `GROUP_FROM`。改版面時用一份六十六卷、上百站的假清單試排過再提交。一頁的清單超過六個螢幕高時（手機上的「全部網站」最先遇到），`book-motion.js` 會改成直接換頁，只留紙雕立起。
 
 ## 素材來源
 
 | 素材 | 來源 |
 | --- | --- |
-| `assets/scenes/genesis-*.webp`、`numbers-*.webp` | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
+| `assets/scenes/genesis-*.webp`、`numbers-*.webp`、`common-*.webp`（通用） | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
 | `assets/folio-art/index.webp` | OpenAI ImageGen，2026-12-22 生成。目錄與「全部網站」頁還沒指到哪一卷時，窗裡的紙雕全景。 |
 | `assets/scenes/` 其餘短片與定格 | 由 `tools/capture-scenes.mjs` 錄自本專案各網站，模型與地圖的授權見各站 README。 |
 | `assets/table-light.webp`、`table-dark.webp` | 由 `parchment.webp`、`dark_parchment.webp` 經 `art/prepare_table.py` 模糊、調色。 |
