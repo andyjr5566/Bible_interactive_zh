@@ -122,7 +122,13 @@ function biPassage(config) {
       let i = here - 1;
       while (i >= 0 && new URL(entries[i].url).pathname === location.pathname) i -= 1;
       if (i >= 0 && [home.pathname, home.pathname + 'index.html'].includes(new URL(entries[i].url).pathname)) {
-        window.navigation.traverseTo(entries[i].key);
+        const moved = window.navigation.traverseTo(entries[i].key);
+        moved.finished.catch(() => {});
+        // 讀者按了停止就留在原處；其他原因退不回去，改走一般連結
+        moved.committed.catch(error => {
+          if (error && error.name === 'AbortError') removeVeil();
+          else location.href = target.href;
+        });
         return;
       }
     } catch {}
@@ -130,9 +136,12 @@ function biPassage(config) {
   }
 
   document.addEventListener('keydown', event => {
-    if (holding && ['Escape', 'Enter', ' '].includes(event.key)) {
+    // 遮罩底下的東西還看不到，不讓鍵盤先操作；讀者按了鍵就是想開始，馬上揭開
+    if (holding && ['Escape', 'Enter', ' ', 'Tab'].includes(event.key)) {
       event.preventDefault();
       release();
+    } else if (veil && !holding && !veil.classList.contains('bi-passage-release') && ['Enter', ' ', 'Tab'].includes(event.key)) {
+      event.preventDefault();
     }
   });
 
@@ -158,6 +167,8 @@ function biPassage(config) {
       if (veil !== layer || !navigating) return;
       navigating = false;
       goHome(target, home);
+      // 換頁一直沒有發生（例如讀者按了停止）：把畫面還給讀者
+      setTimeout(() => { if (veil === layer) removeVeil(); }, 8000);
     }
     setTimeout(navigate, 900);
 

@@ -90,15 +90,33 @@
     };
   }
 
+  // 做到一半出錯時，已經改掉的樣式要全部還原，不能讓首頁停在按不到的狀態
   function choreograph(site, from, layer, reversed, withTitle, faint) {
+    var undo = [];
+    var animations = [];
+    function clean() {
+      animations.forEach(function (a) { a.cancel(); });
+      undo.forEach(function (step) { step(); });
+      layer.remove();
+    }
+    try {
+      direct(site, from, layer, reversed, withTitle, faint, animations, undo);
+    } catch (error) { clean(); throw error; }
+    return {
+      animations: animations,
+      done: Promise.all(animations.map(function (a) { return a.finished; })).catch(function () {}),
+      clean: clean
+    };
+  }
+
+  function direct(site, from, layer, reversed, withTitle, faint, animations, restore) {
+    if (!from.getBoundingClientRect().width) throw new Error("畫面沒有顯示，算不出鏡頭");
     var small = !from.classList.contains("bwz-window");
     var theatre = small ? null : from.closest(".bwz-theatre");
     var shaped = theatre && !theatre.classList.contains("bwz-theatre-plain");
     var go = travel(from, shaped ? 1.42 : 1.02);
     var book = document.getElementById("bwz-book");
     var duration = reversed ? 1200 : small ? 1000 : 1400;
-    var animations = [];
-    var restore = [];
 
     function play(el, at, options) {
       var list = frames(at);
@@ -124,7 +142,9 @@
     pin(book, "willChange", "transform");
     pin(book, "transformOrigin", (go.fx - b.left) + "px " + (go.fy - b.top) + "px");
     play(book, function (t) { return { transform: "scale(" + Math.pow(bookZoom, ease(t)).toFixed(5) + ")" }; });
-    play(document.body, function (t) { return { transform: "scale(" + (1.32 + 0.3 * ease(t)).toFixed(5) + ")" }; }, { pseudoElement: "::before" });
+    try {
+      play(document.body, function (t) { return { transform: "scale(" + (1.32 + 0.3 * ease(t)).toFixed(5) + ")" }; }, { pseudoElement: "::before" });
+    } catch (error) { /* 瀏覽器不能動背景那一層就讓它不動 */ }
 
     var start = small ? Math.max(go.w / go.vw, go.h / go.vh) : go.fill(0).scale;
 
@@ -175,16 +195,6 @@
     if (withTitle) addTitle(layer, site).forEach(function (el) {
       play(el, function (t) { return { opacity: ramp(t, 0.6, 0.92).toFixed(3) }; });
     });
-
-    return {
-      animations: animations,
-      done: Promise.all(animations.map(function (a) { return a.finished; })).catch(function () {}),
-      clean: function () {
-        animations.forEach(function (a) { a.cancel(); });
-        restore.forEach(function (undo) { undo(); });
-        layer.remove();
-      }
-    };
   }
 
   function endRehearsal() {
@@ -196,17 +206,18 @@
   // 顯示晶片第一次畫這些動作要先準備 0.3 秒，按下去才準備就會先頓一下。
   // 所以先用極慢的速度起個步，再收掉。
   function rehearse(options) {
-    if (running || rehearsal || document.hidden) return;
+    if (running || rehearsal || document.hidden || !options.from.getBoundingClientRect().width) return false;
     var layer = buildLayer(options.site);
     layer.style.pointerEvents = "none";
     layer.setAttribute("aria-hidden", "true");
     document.documentElement.appendChild(layer);
-    try { rehearsal = choreograph(options.site, options.from, layer, false, options.site.joined, true); } catch (error) { layer.remove(); return; }
+    try { rehearsal = choreograph(options.site, options.from, layer, false, options.site.joined, true); } catch (error) { return false; }
     rehearsal.done.catch(function () {});
     // 要真的在播，瀏覽器才會走和進站時一樣的路；放慢到五十分之一，只動不到一個像素
     rehearsal.animations.forEach(function (a) { a.playbackRate = 0.02; });
     var shot = rehearsal;
     window.setTimeout(function () { if (rehearsal === shot) endRehearsal(); }, 350);
+    return true;
   }
 
   function enter(options) {
@@ -228,9 +239,17 @@
       location.href = target.href;
     }
 
-    running = { site: site, from: options.from, shot: null };
+    // 推進途中轉了手機或改了視窗大小，鏡頭的位置就不對了：直接進站
+    var width = window.innerWidth;
+    window.addEventListener("resize", function turned() {
+      if (left) window.removeEventListener("resize", turned);
+      else if (window.innerWidth !== width) leave();
+    });
+
+    running = { site: site, from: options.from, shot: null, cancel: function () { left = true; } };
     var ready = image.decode ? image.decode().catch(function () {}) : Promise.resolve();
     Promise.race([ready, new Promise(function (resolve) { window.setTimeout(resolve, 260); })]).then(function () {
+      if (left) return;
       try {
         running.shot = choreograph(site, options.from, layer, false, site.joined);
         running.shot.done.then(leave);
@@ -245,9 +264,18 @@
     if (!layer.isConnected) document.documentElement.appendChild(layer);
     layer.style.background = "transparent";
     var shot;
-    try { shot = choreograph(options.site, options.to, layer, true, false); } catch (error) { layer.remove(); return Promise.resolve(); }
-    var limit = new Promise(function (resolve) { window.setTimeout(resolve, 2400); });
-    return Promise.race([shot.done, limit]).then(function () { shot.clean(); });
+    try { shot = choreograph(options.site, options.to, layer, true, false); } catch (error) { return Promise.resolve(); }
+    var turned;
+    var early = new Promise(function (resolve) {
+      window.setTimeout(resolve, 2400);
+      var width = window.innerWidth;
+      turned = function () { if (window.innerWidth !== width) resolve(); };
+      window.addEventListener("resize", turned);
+    });
+    return Promise.race([shot.done, early]).then(function () {
+      window.removeEventListener("resize", turned);
+      shot.clean();
+    });
   }
 
   // 瀏覽器的「上一頁」把停在推進完成那一刻的首頁叫回來：從那裡倒著收回
@@ -257,10 +285,22 @@
     if (!running) return;
     var last = running;
     running = null;
-    if (last.shot) last.shot.clean();
-    else document.querySelectorAll(".bwz-dive").forEach(function (el) { el.remove(); });
-    arrive({ site: last.site, to: last.from });
+    clear(last);
+    arrive({ site: last.site, to: last.from.isConnected ? last.from : document.querySelector(".bwz-window") });
   });
 
-  window.BWZPassage = { enter: enter, arrive: arrive, rehearse: rehearse };
+  function clear(last) {
+    if (last.shot) last.shot.clean();
+    else document.querySelectorAll(".bwz-dive").forEach(function (el) { el.remove(); });
+  }
+
+  // 推進途中讀者按了上一頁：不進站了，回到書頁
+  function cancel() {
+    if (!running) return;
+    running.cancel();
+    clear(running);
+    running = null;
+  }
+
+  window.BWZPassage = { enter: enter, arrive: arrive, rehearse: rehearse, cancel: cancel };
 })();

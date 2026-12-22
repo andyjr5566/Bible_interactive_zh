@@ -61,6 +61,14 @@
     if (el.nodeType === 3) return el.cloneNode(false);
     if (el.nodeType !== 1 || flat(el)) return null;
     var node = el.cloneNode(false);
+    // 上百個網站的清單：畫面外的那些只留高度，不複製內容
+    if (el.tagName === "LI" && el.parentNode.children.length > 24) {
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > window.innerHeight + 240) {
+        node.style.height = px(r.height);
+        return node;
+      }
+    }
     if (node.id && !node.ownerSVGElement) node.removeAttribute("id");
     HOOKS.forEach(function (name) { node.removeAttribute(name); });
     if (node.tagName === "IMG") {
@@ -505,6 +513,8 @@
     if (book.getAttribute("data-motion") === "off" || document.hidden) return false;
     if (!VIEWS[from] || !VIEWS[to] || (from === "cover" && to === "cover")) return false;
     var r = book.getBoundingClientRect();
+    // 上百個網站的清單有好幾個螢幕高，整張翻會頓住：直接換頁
+    if (r.height > window.innerHeight * 6) return false;
     return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
   }
 

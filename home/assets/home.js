@@ -303,9 +303,8 @@
       if (rehearsed || !motion) return;
       window.setTimeout(() => {
         if (rehearsed || !motion || book.dataset.view === "cover" || requested !== active || book.classList.contains("bwz-is-binding")) return;
-        rehearsed = true;
         const site = siteOf(theatre.window.dataset.site) || Object.values(data.sites)[0];
-        window.BWZPassage?.rehearse({ site, from: theatre.window });
+        rehearsed = window.BWZPassage?.rehearse({ site, from: theatre.window }) === true;
       }, wait);
     }
 
@@ -369,9 +368,11 @@
         menu.querySelector("summary").focus({ preventScroll: true });
       }
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || book.dataset.view === "cover") return;
+      if (document.body.classList.contains("is-diving")) return;
       const step = event.key === "ArrowRight" ? "[data-next]" : event.key === "ArrowLeft" ? "[data-prev]" : null;
       const link = step && navigation.querySelector(step);
-      if (link && !link.hidden && !navigation.hidden) select(link.hash.slice(1), { historyMode: "push" });
+      // 焦點原本在舊的那一頁裡，就跟著移到新的一頁
+      if (link && !link.hidden && !navigation.hidden) select(link.hash.slice(1), { historyMode: "push", focus: book.contains(document.activeElement) });
     });
 
     // 手機：左右滑就翻頁。從螢幕邊緣滑進來是瀏覽器的上一頁，不算
@@ -401,13 +402,19 @@
       theatre?.setMotion(motion);
     });
 
-    const restore = () => select(hashTarget() || INDEX);
+    const restore = () => {
+      window.BWZPassage?.cancel();
+      select(hashTarget() || INDEX);
+    };
     window.addEventListener("popstate", restore);
 
     let last = null;
     try { last = JSON.parse(read("sessionStorage", RETURN)); } catch {}
     remove("sessionStorage", RETURN);
     const back = window.BWZReturn;
+    if (back) window.clearTimeout(back.limit);
+    // 從首頁進了甲站、又從甲站連到乙站才回來：以乙站為準
+    if (back && last && last.site !== back.site) last = null;
     const initialHash = hashTarget();
     let initialId = initialHash || (panelById.has(last?.folio) ? last.folio : INDEX);
     // 直接打開網站、沒有經過首頁的人，回來時翻到收錄那一站的那一卷

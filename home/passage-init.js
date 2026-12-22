@@ -29,5 +29,7 @@
   image.src = tall ? site.stillTall : site.still;
   layer.appendChild(image);
   document.documentElement.appendChild(layer);
-  window.BWZReturn = { site: record.site, layer: layer };
+  // 後面的程式萬一沒載到，不能讓定格一直蓋著；接手後由 home.js 取消
+  var limit = setTimeout(function () { layer.remove(); }, 5000);
+  window.BWZReturn = { site: record.site, layer: layer, limit: limit };
 })();
