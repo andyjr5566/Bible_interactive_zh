@@ -35,6 +35,10 @@ const scrollInto = (selector, p) => `(()=>{const d=document.documentElement;d.st
 // 每一段：at(u) 回傳要在網頁裡跑的程式，u 由 0 到 1；warm 是正式開拍前先走幾格，讓鏡頭就位。
 const ark = (id, from, to, seconds) => ({ seconds, warm: 60, at: u => `__gen6.go('${id}',${(from + (to - from) * u).toFixed(4)})` });
 const story = (from, to, seconds, warm = 70) => ({ seconds, warm, at: u => scrollInto('.story', (from + (to - from) * u).toFixed(5)) });
+// 捲過某一塊（黏在畫面上的舞台）；和 story 一樣，只是自己指定是哪一塊
+const through = (selector, from, to, seconds, warm = 70) => ({ seconds, warm, at: u => scrollInto(selector, (from + (to - from) * u).toFixed(5)) });
+// 一張大圖慢慢推近
+const closer = (selector, from, to, seconds) => ({ seconds, warm: 10, at: u => `(scrollTo(0,0),document.querySelector('${selector}').style.transform='scale(${(from + (to - from) * u).toFixed(4)})')` });
 const page = (from, to, seconds, warm = 90) => ({ seconds, warm, at: u => `(document.documentElement.style.scrollBehavior='auto',scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*${(from + (to - from) * u).toFixed(6)}))` });
 
 // 家譜圖要用拖的才會畫出新的人物；從某個人開始，往下拖 distance 像素
@@ -113,12 +117,65 @@ const SCENES = {
     crf: 30,
     shots: [page(0, 0.012, 3.4, 30), { ...page(0.115, 0.135, 3.4, 30), clip: [40, 190, 900, 563] }, { ...page(0.47, 0.5, 3.8, 30), clip: [40, 62, 1180, 738] }],
   },
-  // 以下只有一張靜態畫面
-  tabernacle: { photo: true, key: '出埃及記/第25章', settle: 5000, css: onlyShow('canvas'), clip: [510, 150, 900, 562] },
-  offerings: { photo: true, key: '利未記/第1章', settle: 5000, css: onlyShow('canvas'), clip: [240, 130, 1180, 738] },
-  purity: { photo: true, key: '利未記/第11章', settle: 5000, css: onlyShow('.hero-camp canvas,.hero-render'), clip: [72, 105, 1296, 795] },
-  allotment: { photo: true, key: '約書亞記/拈鬮分地', settle: 4000, css: onlyShow('.jld-map-frame,.jld-map-base,.jld-map-base *,.jld-map-dynamic,.jld-map-dynamic *'), clip: [598, 90, 824, 515] },
-  shechem: { photo: true, key: '約書亞記/第24章', settle: 6000, css: onlyShow('.jos-canvas'), clip: [0, 0, 1440, 900] },
+  tabernacle: {
+    key: '出埃及記/第25章',
+    ready: "!!document.querySelector('.tour-stage')&&!document.querySelector('.stage-poster')",
+    settle: 2500,
+    css: onlyShow('.tour-stage,.stage-canvas,.stage-canvas canvas'),
+    still: 'scrollTo(0,0)',
+    stillCss: '.topbar{visibility:hidden!important}',
+    stillFilter: DIM(9),
+    clip: [480, 170, 790, 494],
+    shots: [page(0.0, 0.005, 2.8), page(0.075, 0.095, 3), page(0.155, 0.17, 2.8), page(0.235, 0.26, 3.2)],
+  },
+  offerings: {
+    key: '利未記/第1章',
+    ready: "!!document.querySelector('.court-stage canvas')&&!document.querySelector('.court-stage .hero-poster')",
+    settle: 2500,
+    css: onlyShow('.court-stage canvas,.th-stage,.th-canvas,.th-canvas canvas'),
+    stillCss: '.topbar{visibility:hidden!important}',
+    stillFilter: DIM(9),
+    still: 'scrollTo(0,0)',
+    clip: [220, 140, 1040, 650],
+    // 院子全景，接燔祭的演練：獻祭的人牽牛到壇前、按手。停在宰殺之前
+    shots: [closer('.court-stage canvas', 1, 1.12, 3.2), {
+      seconds: 6.4, warm: 125, clip: [60, 185, 820, 513],
+      before: "location.hash='#/burnt'",
+      then: "document.documentElement.style.scrollBehavior='auto';document.querySelector('.theater').scrollIntoView({block:'center'});[...document.querySelectorAll('.theater button')].find(b=>b.textContent.includes('開始演練')).click()",
+      at: () => '0',
+    }],
+  },
+  purity: {
+    key: '利未記/第11章',
+    ready: "!!document.querySelector('.hero-render')&&!!document.querySelector('.fly-canvas')",
+    settle: 2000,
+    css: onlyShow('.hero-camp canvas,.hero-render,.fly-canvas') + 'html,body{background:#141a2a!important}',
+    still: 'scrollTo(0,0)',
+    clip: [84, 105, 1112, 695],
+    shots: [closer('.hero-render', 1.02, 1.16, 3.6), through('.fly', 0.56, 0.7, 3), through('.fly', 0.76, 0.97, 3)],
+  },
+  allotment: {
+    key: '約書亞記/拈鬮分地',
+    ready: "!!document.querySelector('.jld-map-base')",
+    settle: 3000,
+    css: onlyShow('.jld-map-frame,.jld-map-frame *') + '.jld-map-frame button,.jld-map-frame button *,.jld-map-legend,.jld-map-legend *{visibility:hidden!important}',
+    still: 'scrollTo(0,0)',
+    stillCss: '.jld-coach{visibility:hidden!important}',
+    stillFilter: DIM(9),
+    clip: [544, 130, 712, 445],
+    crf: 30,
+    shots: [page(0.075, 0.085, 3), page(0.155, 0.165, 3), page(0.345, 0.355, 3)],
+  },
+  shechem: {
+    key: '約書亞記/第24章',
+    ready: "!!document.querySelector('.jos-canvas')",
+    settle: 6000,
+    css: onlyShow('.jos-canvas,.jos-station-player,.jos-station-player *'),
+    clip: [72, 65, 1136, 710],
+    stillFilter: 'colorchannelmixer=rr=0.62:gg=0.56:bb=0.5', // 標題會壓在人物和樹上，調暗才看得清楚
+    still: 'scrollTo(0,0)',
+    shots: [{ ...page(0.0, 0.004, 2.8), clip: [180, 60, 900, 563] }, page(0.074, 0.08, 3), page(0.345, 0.352, 3), page(0.495, 0.502, 3)],
+  },
 };
 
 async function launch(width, height, dpr = 1) {
@@ -172,7 +229,7 @@ async function launch(width, height, dpr = 1) {
   return { send, run, shoot, close };
 }
 
-async function open(scene, width, height, dpr) {
+async function open(scene, width, height, dpr, css = scene.css) {
   const tab = await launch(width, height, dpr);
   await tab.send('Page.navigate', { url: BASE + scene.key.split('/').map(encodeURIComponent).join('/') + '/' });
   for (let i = 0; i < 120; i += 1) {
@@ -181,7 +238,7 @@ async function open(scene, width, height, dpr) {
   }
   await sleep(scene.settle);
   if (scene.prep) { await tab.run(scene.prep); await sleep(700); }
-  await tab.run(hide(scene.css));
+  await tab.run(hide(css));
   return tab;
 }
 
@@ -191,7 +248,7 @@ function ffmpeg(args) {
 }
 
 async function still(name, scene, tall) {
-  const tab = await open(scene, tall ? 480 : 1440, tall ? 1000 : 900, tall ? 1.6 : 1.15);
+  const tab = await open(scene, tall ? 480 : 1440, tall ? 1000 : 900, tall ? 1.6 : 1.15, scene.stillCss ?? scene.css);
   const file = join(tmpdir(), `bi-still-${name}${tall ? '-tall' : ''}.jpg`);
   await tab.run(scene.still);
   await sleep(2200);
