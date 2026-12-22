@@ -6,7 +6,7 @@ const script = readFileSync(new URL('../shared/passage.js', import.meta.url), 'u
 
 export function passageFor(key) {
   if (!Object.prototype.hasOwnProperty.call(scenes, key)) return null;
-  const entry = scenes[key];
+  const { files, ...entry } = scenes[key]; // files 是首頁預先下載用的，網站這一側不需要
   if (entry.passage === false) return null; // 只有靜態畫面，還沒接轉場
   return {
     ...entry,

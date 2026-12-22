@@ -219,13 +219,14 @@ function sceneOf(site) {
 }
 
 // 網站一打開就要用的程式與樣式：讀者手指移到「進入」時先載，鏡頭推進的時間就不會白等。
-// 該站還沒建置（例如單獨重建首頁）就略過。
+// 開場一定會用到的大檔（模型）寫在 registry/scenes.json 的 files。該站還沒建置（例如單獨重建首頁）就略過。
 function openingFiles(site, outDir) {
   const page = outDir && join(outDir, site.key, "index.html");
   if (!page || !existsSync(page)) return [];
   const html = readFileSync(page, "utf8");
   const paths = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="(\.\/[^"]+\.(?:js|css))"/g)].map((match) => match[1].slice(2));
-  return [...new Set(paths)].map((path) => siteRelativeHref(site) + path);
+  const models = (SCENES[site.key]?.files ?? []).filter((path) => existsSync(join(outDir, site.key, path)));
+  return [...new Set([...paths, ...models])].map((path) => siteRelativeHref(site) + path);
 }
 
 // 首頁腳本要的資料：窗裡放什麼、進站時蓋什麼畫面、標題寫什麼。
@@ -463,8 +464,9 @@ function renderIndexHtml({ manifest, siteConfig, outDir }) {
   const data = {
     sites: Object.fromEntries(all.map((site) => [site.key, siteData(site, outDir)])),
     papers: Object.fromEntries([[INDEX_ID, "目錄"], [ALL_ID, "全部網站"], ...entries.map(({ id, title }) => [id, title])]
-      .filter(([, title]) => PAPERS.pages[title])
-      .map(([id, title]) => [id, { name: PAPERS.pages[title], window: PAPERS.windows[PAPERS.pages[title]] }])),
+      .map(([id, title]) => [id, PAPERS.pages[title] ?? PAPERS.fallback])
+      .filter(([, name]) => PAPERS.windows[name])
+      .map(([id, name]) => [id, { name, window: PAPERS.windows[name] }])),
   };
 
   const extraMeta = [

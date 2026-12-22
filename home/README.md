@@ -23,7 +23,7 @@
 什麼都不做也會出現在目錄和「全部網站」裡，右頁先用封面圖。要有活畫面：
 
 1. 在 `registry/scenes.json` 加一行，`id` 是英文短名。
-   - 要能穿進去：填 `title`、`ref`、`tone`（定格的主色）、`ink`（標題字色）。`ready` 是網站準備好的選擇器，不填就等頁面載完；`hold` 是最久等幾毫秒。
+   - 要能穿進去：填 `title`、`ref`、`tone`（定格的主色）、`ink`（標題字色）。`ready` 是網站準備好的選擇器，不填就等頁面載完；`hold` 是最久等幾毫秒。`files` 列出一開場就要用的大檔（模型），讀者手指移到「進入」就先下載。
    - 只要一張靜態畫面：寫 `"passage": false`。
 2. 在 `tools/capture-scenes.mjs` 的 `SCENES` 加一段取景：開場、要藏掉的介面、鏡頭從哪裡走到哪裡。靜態的寫 `photo: true`。
 3. `npm run build -- <群組>/<網站>`，開著 `npm run preview`，跑 `node tools/capture-scenes.mjs <id>`。
@@ -33,7 +33,7 @@
 
 ## 加一卷書的紙雕
 
-沒有紙雕的書卷用一般紙框，版面不會缺東西。要加：
+沒有專屬紙雕的書卷用通用的一組（`registry/papers.json` 的 `fallback`）。要替某一卷加專屬的：
 
 1. 生兩張透明背景的 PNG：
    - `<名字>-frame.png`，正方形。中間是空的開口，約寬 10–90%、高 24–70%；外圍留 2–3% 空白。
