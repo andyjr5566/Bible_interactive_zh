@@ -27,7 +27,7 @@
    - 只要一張靜態畫面：寫 `"passage": false`。
 2. 在 `tools/capture-scenes.mjs` 的 `SCENES` 加一段取景：開場、要藏掉的介面、鏡頭從哪裡走到哪裡。靜態的寫 `photo: true`。網站是文字或淺色底時，定格要調暗（`stillFilter`），進站標題才看得清楚。
 3. `npm run build -- <群組>/<網站>`，開著 `npm run preview`，跑 `node tools/capture-scenes.mjs <id>`。
-4. 看過短片和定格再提交。一段短片控制在 1 MB 以內。畫面全是文字或圖表的網站，定格要模糊（`stillFilter`），標題才不會和字疊在一起。
+4. `node tools/look-passage.mjs <群組>/<網站>` 連拍進站與返回，在書頁的窗裡看過短片和定格再提交；取景要訣見 [新站製作手冊](../新站製作手冊.md)〈六〉。一段短片控制在 1 MB 以內。畫面全是文字或圖表的網站，定格要模糊（`stillFilter`），標題才不會和字疊在一起。
 
 網站的外觀大改之後，短片也要重拍。
 

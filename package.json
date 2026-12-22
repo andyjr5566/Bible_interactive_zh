@@ -15,6 +15,7 @@
     "home": "node tools/build.mjs --home",
     "preview": "node tools/preview.mjs",
     "check:dist": "node tools/check-dist.mjs",
-    "capture:covers": "node tools/capture-covers.mjs"
+    "capture:covers": "node tools/capture-covers.mjs",
+    "capture:scenes": "node tools/capture-scenes.mjs"
   }
 }

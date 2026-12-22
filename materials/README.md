@@ -78,6 +78,7 @@
 
 | 成品 | 位置 | 授權 |
 | --- | --- | --- |
+| 迦南立體地圖：高程、坡度、水域、河流、支派範圍，連同鏡頭與點亮程式 | `sites/士師記/士師地圖/public/map/`、`src/map/` | 地形各上游條款，見該站 README〈素材來源〉 |
 | 會幕院子模型（尺寸照出 27） | `sites/利未記/第1章/public/models/courtyard.glb` | 本專案自製 |
 | 帳棚、車輛、抬運的器物、曠野地形 | `sites/民數記/第2章/public/models/` | 本專案自製（`bull.glb` 是 Quaternius，CC0） |
 | 一家人與祭司、住屋、陶器 | `sites/利未記/第11章/public/models/` | 本專案自製 |

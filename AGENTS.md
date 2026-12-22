@@ -5,6 +5,8 @@
 
 **要大改介面，先讀 [介面改版手冊.md](介面改版手冊.md)**：不能弄壞的網址、各站現況、共用介面做法、使用者已定的原則、驗收與發布步驟。
 
+**要做新網站或加故事，先讀 [新站製作手冊.md](新站製作手冊.md)**：製作順序、故事寫法、地圖做法、檢查工具、上線與首頁短片。做的過程遇到通用的新坑，完工時補進去。
+
 ## 三個專案怎麼接
 
 | 專案 | 本機位置 | 負責什麼 |
@@ -38,6 +40,8 @@ npm run build                    全部建置，輸出到 dist/
 npm run preview                  在 http://127.0.0.1:4300/Bible_interactive_zh/ 看成品
 npm run manifest                 重新產生 sites.json
 npm run manifest:publish         把 sites.json 送到知識庫
+node tools/look.mjs 創世記/第6章   拍截圖並量橫向溢出、按鈕大小、錯誤訊息（驗收用）
+node tools/look-passage.mjs 創世記/第6章   連拍首頁短片、進站與返回
 npm run check:dist               檢查 dist/ 的成品（含每站的返回選單）；發布時不過就不會上線
 npm test                         清單、首頁、工具的測試
 ```
@@ -54,7 +58,7 @@ npm test                         清單、首頁、工具的測試
 
 ## 新增一個網站
 
-動手前先看 [materials/README.md](materials/README.md)：地圖資料、聲音、照片和其他網站可借用的模型都列在那裡。
+動手前先看 [新站製作手冊.md](新站製作手冊.md) 和 [materials/README.md](materials/README.md)：後者把地圖資料、聲音、照片和其他網站可借用的模型都列出來了。
 
 1. 建 `sites/<群組>/<網站>/`：`package.json`、`src/`、`vite.config.ts`（`base: './'`）、`index.html`（要有 `<title>` 與 meta description），鎖檔 `package-lock.json` 要提交。
    新網站要把 `shared/backMenu` 放進工具列最左邊。
