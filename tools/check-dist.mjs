@@ -3,6 +3,7 @@ import { join, relative } from 'node:path';
 import { REPO_ROOT } from './vault.mjs';
 import { readJson, siteConfig } from './manifest.mjs';
 import { encodeKey } from '../registry/registry.mjs';
+import { passageFor } from './passage.mjs';
 
 const dist = join(REPO_ROOT, 'dist');
 const errors = [];
@@ -61,6 +62,14 @@ function walk(dir) {
 }
 for (const site of manifest.sites) {
   if (!existsSync(join(dist, site.key, 'index.html'))) errors.push('缺少 ' + site.key + '/index.html');
+  const passage = passageFor(site.key);
+  if (passage) {
+    const index = join(dist, site.key, 'index.html');
+    if (!existsSync(index) || !readFileSync(index, 'utf8').includes('<script id="bi-passage-script">')) errors.push(site.key + '：缺少跨頁轉場程式');
+    for (const file of [passage.still, passage.stillTall]) {
+      if (!existsSync(join(dist, site.key, file))) errors.push(site.key + '：缺少轉場圖片 ' + file);
+    }
+  }
 }
 walk(dist);
 for (const [key, found] of backMenuFound) {

@@ -1,9 +1,10 @@
 import { spawn } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO_ROOT, SITES_ROOT } from './vault.mjs';
 import { discoverSites, writeManifest, siteConfig, manifestPath } from './manifest.mjs';
+import { injectPassage, passageFor } from './passage.mjs';
 
 const outDir = join(REPO_ROOT, 'dist');
 const homeModule = join(REPO_ROOT, 'home', 'build.mjs');
@@ -68,6 +69,11 @@ async function main() {
             const destination = join(outDir, key);
             rmSync(destination, { recursive: true, force: true });
             copyTree(join(cwd, 'dist'), destination);
+            const passage = passageFor(key);
+            if (passage) {
+              const index = join(destination, 'index.html');
+              writeFileSync(index, injectPassage(readFileSync(index, 'utf8'), passage));
+            }
             console.log('完成 ' + key);
           } catch (error) {
             result.ok = false;

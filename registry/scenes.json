@@ -1,0 +1,13 @@
+{
+  "創世記/第6章": { "id": "ark", "title": "方舟", "ref": "創世記 6–9 章", "tone": "#1b1d22", "ink": "#fff6e2", "ready": ".stage.ready", "hold": 9000 },
+  "民數記/第2章": { "id": "camp", "title": "環繞會幕", "ref": "民數記 2、10 章", "tone": "#070b18", "ink": "#fff6e2", "hold": 6000 },
+  "民數記/第33章": { "id": "stations", "title": "曠野四十二站", "ref": "民數記 33 章", "tone": "#cdb78f", "ink": "#fff6e2", "hold": 6000 },
+  "全聖經/亞當到耶穌": { "id": "genealogy", "title": "從亞當到耶穌", "ref": "創世記到路加福音的家譜", "tone": "#826d54", "ink": "#fff6e2", "hold": 6000 },
+  "摩西五經/律法地圖": { "id": "law", "title": "摩西五經的律法", "ref": "創世記到申命記", "tone": "#836f57", "ink": "#fff6e2", "hold": 6000 },
+  "摩西五經/耶和華的節期": { "id": "feasts", "title": "耶和華的節期", "ref": "出埃及記到申命記", "tone": "#1a1713", "ink": "#fff6e2", "ready": "html.jf-ready", "hold": 9000 },
+  "出埃及記/第25章": { "id": "tabernacle", "tone": "#e9dcc0", "passage": false },
+  "利未記/第1章": { "id": "offerings", "tone": "#efe6d6", "passage": false },
+  "利未記/第11章": { "id": "purity", "tone": "#2a201c", "passage": false },
+  "約書亞記/拈鬮分地": { "id": "allotment", "tone": "#d9cfae", "passage": false },
+  "約書亞記/第24章": { "id": "shechem", "tone": "#cdb98f", "passage": false }
+}
