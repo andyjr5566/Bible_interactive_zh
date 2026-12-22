@@ -192,7 +192,7 @@
 
 .bwz-theatre.is-folding .bwz-paper,
 .bwz-theatre.is-folding .bwz-window {
-  transition: transform 0.22s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.2s ease 0.03s;
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.9, 0.6), opacity 0.15s ease;
 }
 
 .bwz-book[data-motion="off"] .bwz-theatre * {
@@ -284,7 +284,7 @@
 /* ── 手機：舞台放在上半頁 ── */
 
 @media (max-width: 760px) {
-  .bwz-home { --stage: min(86vw, 45svh); }
+  .bwz-home { --stage: min(82vw, 41svh); }
   .bwz-theatre-slot::before { top: 50%; width: 32%; }
   .bwz-theatre-slot > .bwz-theatre { position: relative; top: 0; margin: 1vw auto 8.5vw; }
   .bwz-theatre-slot > .bwz-theatre-plain { width: 84%; margin: 24px auto 16px; }

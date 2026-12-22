@@ -653,8 +653,7 @@
   }
 
   .bwz-book:not([data-view="cover"])::before {
-    left: auto;
-    right: 13%;
+    left: calc(50% - 6px); /* 兩側是翻頁的字 */
     width: 13px;
     height: calc(var(--bk-board-b) + 26px);
   }

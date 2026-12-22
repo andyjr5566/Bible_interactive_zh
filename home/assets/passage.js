@@ -2,6 +2,7 @@
  *
  *   BWZPassage.enter({ site, from }) → 鏡頭推進書頁裡的畫面，推滿螢幕後才換頁
  *   BWZPassage.arrive({ site, to })  → 反過來，把整個螢幕的畫面收回書頁
+ *   BWZPassage.rehearse({ site, from }) → 趁讀者還在看書頁時彩排一次（看不出來）
  *
  * 換頁的那一刻，兩邊的網頁畫的是同一張圖、同樣的標題，所以看不出接縫。
  * 網站那一側在 shared/passage.js，兩邊的標題字級要一致。
@@ -11,7 +12,9 @@
 
   var KEY = "bible-interactive:passage";
   var STEPS = 40;
+  var FAINT = 0.004;
   var running = null;
+  var rehearsal = null;
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
@@ -87,7 +90,7 @@
     };
   }
 
-  function choreograph(site, from, layer, reversed, withTitle) {
+  function choreograph(site, from, layer, reversed, withTitle, faint) {
     var small = !from.classList.contains("bwz-window");
     var theatre = small ? null : from.closest(".bwz-theatre");
     var shaped = theatre && !theatre.classList.contains("bwz-theatre-plain");
@@ -100,6 +103,8 @@
     function play(el, at, options) {
       var list = frames(at);
       if (reversed) list.reverse();
+      // 彩排時完全透明的圖不會真的畫，留一點點
+      if (faint) list.forEach(function (frame) { if ("opacity" in frame) frame.opacity = Math.max(FAINT, frame.opacity); });
       animations.push(el.animate(list, Object.assign({ duration: duration, easing: "linear", fill: "both" }, options)));
     }
     function pin(el, name, value) {
@@ -108,8 +113,10 @@
       restore.push(function () { el.style[name] = old; });
     }
 
-    document.body.classList.add("is-diving");
-    restore.push(function () { document.body.classList.remove("is-diving"); });
+    if (!faint) {
+      document.body.classList.add("is-diving");
+      restore.push(function () { document.body.classList.remove("is-diving"); });
+    }
 
     // 書：從小縮圖進去時只放大到合理的倍數，主要是那張圖在長大
     var bookZoom = Math.min(go.zoom, small ? 5 : 9);
@@ -136,7 +143,7 @@
         var f = go.fill(ease(t));
         return {
           transform: "translate(-50%,-50%) translate(" + f.innerX.toFixed(2) + "px," + f.innerY.toFixed(2) + "px) scale(" + (f.scale / start / f.zoom).toFixed(5) + ")",
-          opacity: ramp(t, 0.1, 0.5).toFixed(3)
+          opacity: ramp(t, 0.04, 0.72).toFixed(3) // 慢慢溶過去，才不像突然換景
         };
       });
       // 前景的紙離鏡頭最近：放大得更快，往下掠過去
@@ -170,6 +177,7 @@
     });
 
     return {
+      animations: animations,
       done: Promise.all(animations.map(function (a) { return a.finished; })).catch(function () {}),
       clean: function () {
         animations.forEach(function (a) { a.cancel(); });
@@ -179,8 +187,31 @@
     };
   }
 
+  function endRehearsal() {
+    if (!rehearsal) return;
+    rehearsal.clean();
+    rehearsal = null;
+  }
+
+  // 顯示晶片第一次畫這些動作要先準備 0.3 秒，按下去才準備就會先頓一下。
+  // 所以先用極慢的速度起個步，再收掉。
+  function rehearse(options) {
+    if (running || rehearsal || document.hidden) return;
+    var layer = buildLayer(options.site);
+    layer.style.pointerEvents = "none";
+    layer.setAttribute("aria-hidden", "true");
+    document.documentElement.appendChild(layer);
+    try { rehearsal = choreograph(options.site, options.from, layer, false, options.site.joined, true); } catch (error) { layer.remove(); return; }
+    rehearsal.done.catch(function () {});
+    // 要真的在播，瀏覽器才會走和進站時一樣的路；放慢到五十分之一，只動不到一個像素
+    rehearsal.animations.forEach(function (a) { a.playbackRate = 0.02; });
+    var shot = rehearsal;
+    window.setTimeout(function () { if (rehearsal === shot) endRehearsal(); }, 350);
+  }
+
   function enter(options) {
     if (running) return;
+    endRehearsal();
     var site = options.site;
     var layer = buildLayer(site);
     var target = new URL(site.href, location.href);
@@ -221,7 +252,9 @@
 
   // 瀏覽器的「上一頁」把停在推進完成那一刻的首頁叫回來：從那裡倒著收回
   window.addEventListener("pageshow", function (event) {
-    if (!event.persisted || !running) return;
+    if (!event.persisted) return;
+    try { sessionStorage.removeItem(KEY); } catch (e) { /* 沒有就算了 */ }
+    if (!running) return;
     var last = running;
     running = null;
     if (last.shot) last.shot.clean();
@@ -229,5 +262,5 @@
     arrive({ site: last.site, to: last.from });
   });
 
-  window.BWZPassage = { enter: enter, arrive: arrive };
+  window.BWZPassage = { enter: enter, arrive: arrive, rehearse: rehearse };
 })();

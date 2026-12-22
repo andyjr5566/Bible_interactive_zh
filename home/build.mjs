@@ -218,8 +218,18 @@ function sceneOf(site) {
   };
 }
 
+// 網站一打開就要用的程式與樣式：讀者手指移到「進入」時先載，鏡頭推進的時間就不會白等。
+// 該站還沒建置（例如單獨重建首頁）就略過。
+function openingFiles(site, outDir) {
+  const page = outDir && join(outDir, site.key, "index.html");
+  if (!page || !existsSync(page)) return [];
+  const html = readFileSync(page, "utf8");
+  const paths = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="(\.\/[^"]+\.(?:js|css))"/g)].map((match) => match[1].slice(2));
+  return [...new Set(paths)].map((path) => siteRelativeHref(site) + path);
+}
+
 // 首頁腳本要的資料：窗裡放什麼、進站時蓋什麼畫面、標題寫什麼。
-function siteData(site) {
+function siteData(site, outDir) {
   const scene = sceneOf(site);
   const filename = coverFilename(site.cover);
   const cover = filename ? `covers/${filename}` : "";
@@ -235,6 +245,7 @@ function siteData(site) {
     still: scene?.still || cover,
     stillTall: scene?.stillTall || scene?.still || cover,
     joined: Boolean(scene?.still) && scene.passage !== false,
+    files: openingFiles(site, outDir),
   };
 }
 
@@ -407,6 +418,11 @@ function renderThemeToggleButton() {
 const THEME_INIT_SCRIPT =
   '<script>(function(){var t=null;try{t=localStorage.getItem("bible-interactive:theme");}catch(e){}if(t==="light"||t==="dark"){document.documentElement.setAttribute("saved-theme",t);}})();</script>';
 
+// 樣式與程式還在路上時先鋪好底色、收起內容，免得先閃一下白畫面和沒有腳本時的排版。
+// 程式萬一沒有載到，六秒後照沒有腳本的版面顯示。
+const FIRST_PAINT = `<style>html{background:#e6d1aa}html[saved-theme="dark"]{background:#120c08}@media(prefers-color-scheme:dark){html:not([saved-theme="light"]){background:#120c08}}.bwz-js .bwz-home:not(.bwz-ready) .bwz-home-layout{visibility:hidden}</style>
+<script>(function(){var c=document.documentElement.classList;c.add("bwz-js");setTimeout(function(){c.remove("bwz-js");},6000);})();</script>`;
+
 function jsonForHtml(value) {
   return JSON.stringify(value).replace(/</g, "\\u003c");
 }
@@ -433,7 +449,7 @@ function pickOgImage(sites, base) {
   return preferred.cover;
 }
 
-function renderIndexHtml({ manifest, siteConfig }) {
+function renderIndexHtml({ manifest, siteConfig, outDir }) {
   const base = normalizeBase(siteConfig?.base, manifest?.base);
   const wikiBase = normalizeBase(siteConfig?.wikiBase);
   const wikiHome = wikiBase ? `${wikiBase}/` : "/";
@@ -445,7 +461,7 @@ function renderIndexHtml({ manifest, siteConfig }) {
   const ogImage = pickOgImage(sites, base);
   const all = allInOrder(groups, wide, sites);
   const data = {
-    sites: Object.fromEntries(all.map((site) => [site.key, siteData(site)])),
+    sites: Object.fromEntries(all.map((site) => [site.key, siteData(site, outDir)])),
     papers: Object.fromEntries([[INDEX_ID, "目錄"], [ALL_ID, "全部網站"], ...entries.map(({ id, title }) => [id, title])]
       .filter(([, title]) => PAPERS.pages[title])
       .map(([id, title]) => [id, { name: PAPERS.pages[title], window: PAPERS.windows[PAPERS.pages[title]] }])),
@@ -472,6 +488,7 @@ function renderIndexHtml({ manifest, siteConfig }) {
 ${extraMeta ? `${extraMeta}\n` : ""}<link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 ${THEME_INIT_SCRIPT}
+${FIRST_PAINT}
 ${FONT_LINKS}
 <link rel="stylesheet" href="assets/book.css">
 <link rel="stylesheet" href="assets/theatre.css">
@@ -591,7 +608,7 @@ export async function buildHome({ manifest, siteConfig, outDir }) {
   mkdirSync(outDir, { recursive: true });
   const assetsOut = join(outDir, "assets");
   cpSync(ASSETS_SRC, assetsOut, { recursive: true });
-  writeFileSync(join(outDir, "index.html"), renderIndexHtml({ manifest, siteConfig }), "utf8");
+  writeFileSync(join(outDir, "index.html"), renderIndexHtml({ manifest, siteConfig, outDir }), "utf8");
   writeFileSync(join(outDir, "404.html"), render404Html({ manifest, siteConfig }), "utf8");
 }
 

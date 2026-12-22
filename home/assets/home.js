@@ -9,7 +9,7 @@
   const RETURN = "bible-interactive:return-folio";
   const INDEX = "bwz-index";
   const ALL = "bwz-all";
-  const COVER_WAIT = 1500;
+  const COVER_WAIT = 1100;
 
   function read(store, key) {
     try { return window[store].getItem(key); } catch { return null; }
@@ -69,6 +69,15 @@
     let theatre = null;
     let timer = null;
     let turnNumber = 0;
+
+    // 索引籤排成一橫條時：還有沒露出來的，那一端就淡掉，看得出可以滑
+    const strip = tabs[0]?.parentElement;
+    function updateStrip() {
+      strip.classList.toggle("has-before", strip.scrollLeft > 6);
+      strip.classList.toggle("has-after", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 6);
+    }
+    strip?.addEventListener("scroll", updateStrip, { passive: true });
+    window.addEventListener("resize", () => strip && updateStrip());
 
     const siteOf = (key) => data.sites[key];
     const title = (id) => panelById.get(id)?.querySelector("h2")?.textContent || "";
@@ -132,10 +141,12 @@
       const site = siteOf(key);
       if (!site || warmed.has("page:" + key)) return;
       warmed.add("page:" + key);
-      const link = document.createElement("link");
-      link.rel = "prefetch";
-      link.href = site.href;
-      document.head.append(link);
+      [site.href, ...site.files].forEach((href) => {
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.href = href;
+        document.head.append(link);
+      });
     }
 
     function siteForPanel(panel) {
@@ -150,23 +161,27 @@
       slot.replaceChildren(theatre.el);
     }
 
-    // 翻過去的那一頁，籤也跟著到另一邊：先縮進頁面底下，再從另一側滑出來
-    function moveTab(tab, side, order) {
+    // 翻過去的那一頁，籤也跟著到另一邊：先縮進頁面底下，再從另一側滑出來。
+    // wait 是翻頁途中要等多久，紙翻過中線才換邊
+    const tabSide = new Map();
+    function moveTab(tab, side, order, wait) {
+      if (tabSide.get(tab) === side) return;
+      tabSide.set(tab, side);
       const old = tab.dataset.side;
-      if (old === side) return;
-      const place = () => { tab.dataset.side = side; };
+      const place = () => { tab.dataset.side = tabSide.get(tab); };
       if (!old || !motion || !tab.getClientRects().length || window.matchMedia("(max-width: 1000px)").matches) { place(); return; }
       const away = (where) => ({ transform: `translateX(${where === "left" ? 60 : -60}%)`, opacity: 0 });
       const still = { transform: "none", opacity: 1 };
       tab.getAnimations().forEach((animation) => animation.cancel());
-      tab.animate([still, away(old)], { duration: 170, easing: "ease-in", fill: "forwards" }).finished.then((animation) => {
+      if (old === side) return;
+      tab.animate([still, away(old)], { duration: 170, delay: wait, easing: "ease-in", fill: "forwards" }).finished.then((animation) => {
         place();
         tab.animate([away(side), still], { duration: 460, delay: 90 + (order % 4) * 40, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
         animation.cancel();
       }, place);
     }
 
-    function updateNavigation(id) {
+    function updateNavigation(id, turning) {
       document.querySelectorAll("[data-select]").forEach((link) => {
         if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
@@ -174,14 +189,14 @@
       const index = sequence.findIndex((panel) => panel.id === id);
       const at = Math.max(0, tabs.findIndex((tab) => tab.dataset.tab.split(" ").includes(id)));
       tabs.forEach((tab, i) => {
-        moveTab(tab, i <= at ? "left" : "right", i);
+        moveTab(tab, i <= at ? "left" : "right", i, turning ? 260 : 0);
         if (i === at && id !== ALL) tab.setAttribute("aria-current", "page");
       });
-      const strip = tabs[0]?.parentElement;
       const mark = tabs.find((tab) => tab.hasAttribute("aria-current"));
       if (strip && mark && strip.scrollWidth > strip.clientWidth) {
         strip.scrollTo({ left: mark.offsetLeft - (strip.clientWidth - mark.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" });
       }
+      if (strip) updateStrip();
       const previous = id === ALL ? INDEX : sequence[index - 1]?.id;
       const next = id === ALL ? null : sequence[index + 1]?.id;
       const back = navigation.querySelector("[data-prev]");
@@ -205,7 +220,7 @@
       // 縮圖不等捲到才載，翻過來就看得到
       Array.from(panel.querySelectorAll("img[loading=lazy]")).slice(0, 24).forEach((image) => { image.loading = "eager"; });
       if (entriesOf(panel).length) pick(panel, picked.get(id));
-      updateNavigation(id);
+      updateNavigation(id, folded);
       if (id !== INDEX && id !== ALL) write("localStorage", RECENT, id);
       updateContinue();
       write("localStorage", VISITED, "1");
@@ -251,7 +266,7 @@
         committed = true;
         renderPanel(id, focus, true);
       };
-      const unfold = () => { commit(); if (number === turnNumber) theatre?.unfold(); };
+      const unfold = () => { commit(); if (number === turnNumber) { theatre?.unfold(); rehearseSoon(1000); } };
       // 紙雕先收平，再翻頁，新的一頁攤平後紙雕立起來
       const folded = from === "cover" ? Promise.resolve() : theatre.fold();
       Promise.all([folded, toTop()]).then(() => {
@@ -280,6 +295,18 @@
         const move = window.BWZBookMotion?.transition(book, { from: "index", to: "cover", direction: "backward", commit: done });
         Promise.resolve(move).catch(() => {});
       });
+    }
+
+    // 進站的鏡頭先彩排一次。彩排時字會稍微變軟，所以趁頁面剛打開就做；第一次來的人要等封面翻開
+    let rehearsed = false;
+    function rehearseSoon(wait) {
+      if (rehearsed || !motion) return;
+      window.setTimeout(() => {
+        if (rehearsed || !motion || book.dataset.view === "cover" || requested !== active || book.classList.contains("bwz-is-binding")) return;
+        rehearsed = true;
+        const site = siteOf(theatre.window.dataset.site) || Object.values(data.sites)[0];
+        window.BWZPassage?.rehearse({ site, from: theatre.window });
+      }, wait);
     }
 
     function enterSite(link) {
@@ -404,6 +431,7 @@
       window.BWZPassage.arrive({ site: siteOf(back.site), layer: back.layer, to: row ? row.querySelector(".bwz-all-thumb") : theatre.window });
     }
     book.classList.add("is-live");
+    if (!back && !(firstVisit && motion)) rehearseSoon(60);
   }
 
   setupTheme();

@@ -114,7 +114,7 @@
     function fold() {
       if (!motion) return Promise.resolve();
       el.classList.add("is-folding", "is-folded");
-      return settle(230);
+      return settle(150);
     }
 
     function unfold() {

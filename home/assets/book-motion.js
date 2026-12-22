@@ -336,7 +336,7 @@
     var spread = opening ? copy(child(book, "bwz-book-spread")) : shot.spread;
     var cover = opening ? shot.cover : copy(child(book, "bwz-book-cover"));
     var narrow = window.matchMedia(NARROW).matches;
-    var tl = new Timeline(opening ? (narrow ? 1000 : 1350) : (narrow ? 800 : 1000), !opening);
+    var tl = new Timeline(opening ? (narrow ? 950 : 1200) : (narrow ? 800 : 1000), !opening);
     var ghost = div("bwz-turn-ghost", {
       left: px(area.x - base.x),
       top: px(area.y - base.y),
