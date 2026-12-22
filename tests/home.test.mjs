@@ -132,6 +132,8 @@ test("依聖經順序、跨卷主題與 readAt 連結邏輯", async () => {
     assert.doesNotMatch(groups[4][0], /摩西五經的律法|耶和華的節期|從亞當到耶穌/);
 
     const allPanel = html.match(/<section class="bwz-folio-panel bwz-all-panel" id="bwz-all"[\s\S]*?<\/section>/)?.[0];
+    assert.match(allPanel, /<nav class="bwz-all-return" aria-label="返回書卷">\s*<a href="#bwz-index" data-select>← 返回目錄<\/a>\s*<a href="#bwz-index" data-select data-all-return-source hidden><\/a>/);
+    assert.ok(allPanel.indexOf("bwz-all-return") < allPanel.indexOf("bwz-site-list"), "返回入口放在索引列表上方");
     const directLinks = [...allPanel.matchAll(/class="bwz-site-name" href="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(directLinks.length, 11);
     assert.equal(new Set(directLinks).size, 11);

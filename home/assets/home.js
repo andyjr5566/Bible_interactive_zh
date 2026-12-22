@@ -7,6 +7,7 @@
   const VISITED = "bible-interactive:opened";
   const RECENT = "bible-interactive:recent-folio";
   const RETURN = "bible-interactive:return-folio";
+  const RETURN_SOURCE = "bible-interactive:return-index-source";
   const INDEX = "bwz-index";
   const ALL = "bwz-all";
 
@@ -64,6 +65,8 @@
     let motion = read("localStorage", MOTION) !== "off";
     let active = INDEX;
     let requested = INDEX;
+    let allSource = null;
+    let displayedAllSource = null;
     let openPreview = null;
     let timer = null;
     let turnNumber = 0;
@@ -80,6 +83,24 @@
 
     function title(id) {
       return panelById.get(id)?.querySelector("h2")?.textContent || "";
+    }
+
+    function validSource(id) {
+      return id !== INDEX && id !== ALL && panelById.has(id) ? id : null;
+    }
+
+    function updateAllReturn() {
+      const link = panelById.get(ALL)?.querySelector("[data-all-return-source]");
+      if (!link) return;
+      displayedAllSource = allSource;
+      link.hidden = !allSource;
+      if (allSource) {
+        link.href = "#" + allSource;
+        link.textContent = "← 返回" + title(allSource);
+      } else {
+        link.href = "#" + INDEX;
+        link.textContent = "";
+      }
     }
 
     function hashTarget() {
@@ -212,6 +233,7 @@
       spread.inert = false;
       active = id;
       renderArt(panel);
+      updateAllReturn();
       updateNavigation(id);
       if (id !== INDEX && id !== ALL) write("localStorage", RECENT, id);
       updateContinue();
@@ -224,9 +246,12 @@
       window.clearTimeout(timer);
       if (historyMode && location.hash !== "#" + id) {
         const method = historyMode === "replace" ? "replaceState" : "pushState";
-        history[method](null, "", "#" + id);
+        const source = book.dataset.view === "cover" ? null : validSource(requested);
+        history[method](id === ALL ? { bwzAllSource: source } : null, "", "#" + id);
       }
+      allSource = id === ALL ? validSource(history.state?.bwzAllSource) : null;
       if (id === requested && book.dataset.view !== "cover" && active === id) {
+        updateAllReturn();
         if (focus) panelById.get(id).querySelector("h2")?.focus({ preventScroll: true });
         return;
       }
@@ -259,6 +284,8 @@
       const url = new URL(href, location.href);
       if (url.origin !== location.origin || !url.pathname.startsWith(location.pathname)) return;
       write("sessionStorage", RETURN, active);
+      if (active === ALL && displayedAllSource) write("sessionStorage", RETURN_SOURCE, displayedAllSource);
+      else remove("sessionStorage", RETURN_SOURCE);
     }
 
     function openCover() {
@@ -318,13 +345,25 @@
     window.addEventListener("popstate", restore);
     window.addEventListener("hashchange", restore);
     window.addEventListener("pageshow", (event) => {
-      if (event.persisted) remove("sessionStorage", RETURN);
+      if (event.persisted) {
+        remove("sessionStorage", RETURN);
+        remove("sessionStorage", RETURN_SOURCE);
+      }
     });
 
     const initialHash = hashTarget();
     const returning = read("sessionStorage", RETURN);
+    const returningSource = read("sessionStorage", RETURN_SOURCE);
     remove("sessionStorage", RETURN);
+    remove("sessionStorage", RETURN_SOURCE);
     const initialId = initialHash || (panelById.has(returning) ? returning : INDEX);
+    if (!initialHash && initialId === ALL) {
+      allSource = validSource(returningSource);
+      // 站內返回的索引仍是獨立歷史項目，往後翻閱可恢復上一卷。
+      history.replaceState({ bwzAllSource: allSource }, "", "#" + ALL);
+    } else if (initialId === ALL) {
+      allSource = validSource(history.state?.bwzAllSource);
+    }
     const firstVisit = !read("localStorage", VISITED) && !initialHash && !returning;
     document.body.classList.add("bwz-ready");
     updateMotion();

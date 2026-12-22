@@ -329,6 +329,10 @@ function renderAllPanel(groups, wide, sites) {
   return `<section class="bwz-folio-panel bwz-all-panel" id="${ALL_ID}" data-panel data-art="index">
     <h2 class="bwz-page-title" tabindex="-1">全部網站</h2>
     <p class="bwz-page-subtitle">共 ${items.length} 個互動網站</p>
+    <nav class="bwz-all-return" aria-label="返回書卷">
+      <a href="#${INDEX_ID}" data-select>← 返回目錄</a>
+      <a href="#${INDEX_ID}" data-select data-all-return-source hidden></a>
+    </nav>
     <ul class="bwz-site-list">${items.map((site) => renderSiteEntry(site, { compact: true })).join("\n")}</ul>
   </section>`;
 }
