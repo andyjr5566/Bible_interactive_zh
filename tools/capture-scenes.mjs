@@ -49,6 +49,11 @@ const pan = (name, distance, seconds) => ({
   then: `document.querySelector('.ag-search-results button')?.click()`,
   at: u => (u === 0 ? press('pointerdown', 700) + ';' : '') + press('pointermove', (700 - distance * u).toFixed(1)) + (u === 1 ? ';' + press('pointerup', 700 - distance) : ''),
 });
+// 士師記地圖：直接跳到某一步，讓路線和支派的光在鏡頭裡亮起來，同時慢慢推近（push 是每一格推多少）
+const judges = (step, seconds, push, warm = 4) => ({
+  seconds, warm,
+  at: () => `if(window.__judges!=='${step}'){window.__judges='${step}';history.replaceState(null,'','#${step}');dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('resize'))}else document.querySelector('.jud-canvas').dispatchEvent(new WheelEvent('wheel',{deltaY:${-push},clientX:640,clientY:400,cancelable:true}))`,
+});
 // 只留一塊畫面，其他的字和按鈕都藏起來
 const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
 
@@ -175,6 +180,17 @@ const SCENES = {
     stillFilter: 'colorchannelmixer=rr=0.62:gg=0.56:bb=0.5', // 標題會壓在人物和樹上，調暗才看得清楚
     still: 'scrollTo(0,0)',
     shots: [{ ...page(0.0, 0.004, 2.8), clip: [180, 60, 900, 563] }, page(0.074, 0.08, 3), page(0.345, 0.352, 3), page(0.495, 0.502, 3)],
+  },
+  judges: {
+    key: '士師記/士師地圖',
+    ready: "!!document.querySelector('#jud-app.is-ready')",
+    settle: 2500,
+    // 文字欄整個拿掉，地圖才會移到畫面正中間；下方留一條空的，路線才不會被紙雕的前景遮到
+    css: '.jud-panel,.jud-top,.jud-zoom,.jud-marks{display:none!important}.jud-strip{visibility:hidden!important;height:180px!important}.jud-strip *{visibility:hidden!important}',
+    // 定格留著原來的版面，揭開時地圖的位置才對得上
+    stillCss: '.jud-panel,.jud-strip,.jud-top,.jud-zoom,.jud-marks{visibility:hidden!important}.jud-panel *,.jud-strip *,.jud-top *,.jud-zoom *,.jud-marks *{visibility:hidden!important}',
+    still: '0',
+    shots: [{ ...judges('deborah/10', 3.4, 0.5, 20), clip: [150, 25, 980, 613] }, judges('gideon', 3.8, 0.3), judges('samson/8', 3, 0.5), { ...judges('benjamin', 3.4, 0.7), clip: [150, 40, 980, 613] }],
   },
 };
 

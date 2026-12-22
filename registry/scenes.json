@@ -9,5 +9,6 @@
   "利未記/第1章": { "id": "offerings", "title": "會幕前的一天", "ref": "利未記 1–9 章", "tone": "#7f705a", "ink": "#fff6e2", "ready": ".court-stage:not(:has(.hero-poster))", "hold": 7000, "files": ["models/courtyard.glb"] },
   "利未記/第11章": { "id": "purity", "title": "潔淨與不潔淨", "ref": "利未記 11–15 章", "tone": "#2a201c", "ink": "#fff6e2", "hold": 6000, "files": ["images/camp-dusk-1920.jpg"] },
   "約書亞記/拈鬮分地": { "id": "allotment", "title": "拈鬮分地", "ref": "約書亞記 13–21 章", "tone": "#7a6b52", "ink": "#fff6e2", "ready": ".jld-map-base", "hold": 9000 },
-  "約書亞記/第24章": { "id": "shechem", "title": "至於我和我家", "ref": "約書亞記 24 章", "tone": "#755e41", "ink": "#fff6e2", "ready": "body:not(:has(#jos-loading:not(.jos-loading-done)))", "hold": 9000 }
+  "約書亞記/第24章": { "id": "shechem", "title": "至於我和我家", "ref": "約書亞記 24 章", "tone": "#755e41", "ink": "#fff6e2", "ready": "body:not(:has(#jos-loading:not(.jos-loading-done)))", "hold": 9000 },
+  "士師記/士師地圖": { "id": "judges", "title": "各人任意而行", "ref": "士師記 1–21 章", "tone": "#0b1216", "ink": "#fff6e2", "ready": "#jud-app.is-ready, #jud-app.is-flat", "hold": 7000, "files": ["map/height.png", "map/slope-x.webp", "map/slope-y.webp", "map/relief.webp"] }
 }
