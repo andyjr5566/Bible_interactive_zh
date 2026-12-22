@@ -117,7 +117,12 @@ test("依聖經順序與跨卷主題排列，章數只當文字", async () => {
     assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]),
       ["bwz-index", "bwz-ia-b-1", "bwz-ia-b-2", "bwz-ia-b-3", "bwz-ia-b-4", "bwz-ia-b-6", "bwz-wide"]);
 
-    assert.match(html, /<input type="range" min="0" max="6" step="1" value="0" aria-label="選書卷" aria-valuetext="目錄">/);
+    const menu = html.match(/<details class="bwz-book-menu">[\s\S]*?<\/details>/)?.[0];
+    assert.match(menu, /<summary>選書卷/);
+    assert.deepEqual([...menu.matchAll(/href="#([^"]+)" data-select/g)].map((m) => m[1]),
+      [...railLinks.map((num) => `bwz-ia-b-${num}`), "bwz-wide"]);
+    assert.doesNotMatch(menu, /bwz-book-menu-heading/);
+    assert.doesNotMatch(html, /<input[^>]*type="range"/);
     const groups = railLinks.map((num) => panel(`bwz-ia-b-${num}`));
     assert.deepEqual(groups.map((group) => [...group.matchAll(/class="bwz-site-name"/g)].length), [3, 4, 4, 4, 2]);
     assert.doesNotMatch(html, /id="bwz-ia-b-5"/, "僅跨書卷主題涵蓋的書卷不新增獨立頁");
@@ -272,13 +277,13 @@ test("無 JS、localStorage 受限與 44px 觸控目標", async () => {
   });
 });
 
-test("40 卷書時目錄分部、每卷一籤、滑桿與錨點完整", async () => {
+test("66 卷書時目錄分部、每卷一籤、選書卷選單與錨點完整", async () => {
   await withTempDir(async (outDir) => {
-    const { BIBLE_BOOKS } = await import("../registry/bibleBooks.mjs");
-    const manifest40 = {
+    const { BIBLE_BOOKS, BOOK_GROUPS } = await import("../registry/bibleBooks.mjs");
+    const manifest66 = {
       version: 1,
       base: siteConfig.base,
-      sites: BIBLE_BOOKS.slice(0, 40).map((book) => ({
+      sites: BIBLE_BOOKS.map((book) => ({
         key: `${book.name}/第1章`,
         title: `${book.name}導覽`,
         description: `${book.name}測試`,
@@ -290,15 +295,22 @@ test("40 卷書時目錄分部、每卷一籤、滑桿與錨點完整", async ()
         readAt: { [book.name]: 1 },
       })),
     };
-    await buildHome({ manifest: manifest40, siteConfig, outDir });
+    manifest66.sites.push(...fixture.sites.filter((site) => site.scope === "wide"));
+    await buildHome({ manifest: manifest66, siteConfig, outDir });
     const html = readFileSync(join(outDir, "index.html"), "utf8");
     const contents = html.match(/<section class="bwz-folio-panel bwz-contents bwz-contents-grouped"[\s\S]*?<\/section>/)?.[0];
     const railIds = [...contents.matchAll(/<li><a href="#(bwz-ia-b-\d+)"/g)].map((m) => m[1]);
-    assert.deepEqual([...contents.matchAll(/class="bwz-contents-part">([^<]+)/g)].map((m) => m[1]), ["摩西五經", "歷史書", "詩歌智慧書", "先知書", "福音書"]);
+    assert.deepEqual([...contents.matchAll(/class="bwz-contents-part">([^<]+)/g)].map((m) => m[1]), BOOK_GROUPS.map((group) => group.name));
     const tabs = html.match(/<nav class="bwz-tabs[^>]*>[\s\S]*?<\/nav>/)?.[0];
-    assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]), ["bwz-index", ...railIds]);
-    assert.match(html, /<input type="range" min="0" max="40" step="1" value="0" aria-label="選書卷" aria-valuetext="目錄">/);
-    assert.equal(railIds.length, 40);
+    assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]), ["bwz-index", ...railIds, "bwz-wide"]);
+    const menu = html.match(/<details class="bwz-book-menu">[\s\S]*?<\/details>/)?.[0];
+    assert.match(menu, /<summary>選書卷/);
+    assert.deepEqual([...menu.matchAll(/class="bwz-book-menu-heading">([^<]+)/g)].map((m) => m[1]), ["舊約", "新約"]);
+    assert.deepEqual([...menu.matchAll(/href="#([^"]+)" data-select>([^<]+)/g)].map((m) => [m[1], m[2]]),
+      [...BIBLE_BOOKS.map((book) => [`bwz-ia-b-${book.num}`, book.name]), ["bwz-wide", "跨書卷主題"]]);
+    assert.doesNotMatch(html, /<input[^>]*type="range"/);
+    assert.equal(railIds.length, 66);
+    assert.ok(html.includes('id="bwz-wide"'));
     for (const id of railIds) {
       assert.ok(html.includes(`id="${id}"`), `缺少書卷錨點 ${id}`);
     }

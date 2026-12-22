@@ -68,7 +68,6 @@
     let theatre = null;
     let timer = null;
     let turnNumber = 0;
-    let openingFromCover = false;
 
     // 索引籤排成一橫條時：還有沒露出來的，那一端就淡掉，看得出可以滑
     const strip = tabs[0]?.parentElement;
@@ -276,92 +275,16 @@
       });
     }
 
-    const slider = document.querySelector(".bwz-book-slider");
-    const range = slider.querySelector("input");
-    const preview = slider.querySelector(".bwz-slider-preview");
-    const sliderName = slider.querySelector(".bwz-slider-name");
-    let keyTimer = null;
-    let hideTimer = null;
-    let keyboard = false;
-    let dragging = false;
-    function syncSlider(id, force = false) {
-      if (!force && (dragging || keyTimer !== null)) return;
-      clearTimeout(keyTimer);
-      keyTimer = null;
-      range.value = Math.max(0, sequence.findIndex((panel) => panel.id === id));
-      const name = title(sequence[Number(range.value)].id);
-      range.setAttribute("aria-valuetext", name);
-      sliderName.textContent = name;
-    }
-    function showPreview(index) {
-      clearTimeout(hideTimer);
-      const count = narrow.matches ? 1 : 2;
-      preview.replaceChildren();
-      for (let i = index - count; i <= index + count; i++) {
-        const name = document.createElement("span");
-        if (i === index) name.className = "is-pointed";
-        name.textContent = sequence[i] ? title(sequence[i].id) : "";
-        preview.append(name);
-      }
-      preview.classList.add("is-visible");
-      const rect = range.getBoundingClientRect();
-      const x = rect.left + 10 + (rect.width - 20) * index / Math.max(1, Number(range.max));
-      const half = preview.offsetWidth / 2;
-      preview.style.left = Math.min(innerWidth - half - 8, Math.max(half + 8, x)) - rect.left + "px";
-    }
-    function hidePreview() {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(() => preview.classList.remove("is-visible"), 240);
-    }
-    function commitSlider() {
-      clearTimeout(keyTimer);
-      keyTimer = null;
-      const id = sequence[Number(range.value)].id;
-      select(id, { historyMode: "push" });
-      hidePreview();
-    }
-    range.addEventListener("pointerdown", () => {
-      clearTimeout(timer);
-      clearTimeout(keyTimer);
-      keyTimer = null;
-      keyboard = false;
-      dragging = true;
-      showPreview(Number(range.value));
+    const menu = document.querySelector(".bwz-book-menu");
+    const menuCard = menu.querySelector(".bwz-book-menu-card");
+    menu.addEventListener("toggle", () => {
+      if (!menu.open || !narrow.matches) return;
+      const current = menuCard.querySelector("[aria-current]");
+      if (!current) return;
+      const cardRect = menuCard.getBoundingClientRect();
+      const linkRect = current.getBoundingClientRect();
+      menuCard.scrollTop += linkRect.top - cardRect.top - (menuCard.clientHeight - linkRect.height) / 2;
     });
-    range.addEventListener("pointerup", () => {
-      dragging = false;
-      // 即使點在原本的位置，也能翻開闔著的封面。
-      if (book.dataset.view === "cover") setTimeout(() => {
-        if (book.dataset.view === "cover" && requested === active) commitSlider();
-      }, 0);
-      hidePreview();
-    });
-    range.addEventListener("pointercancel", () => { dragging = false; hidePreview(); syncSlider(active); });
-    range.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || dragging) return;
-      const rect = range.getBoundingClientRect();
-      const fraction = (event.clientX - rect.left - 10) / Math.max(1, rect.width - 20);
-      showPreview(Math.max(0, Math.min(Number(range.max), Math.round(fraction * Number(range.max)))));
-    });
-    range.addEventListener("pointerleave", () => { if (!dragging) hidePreview(); });
-    range.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) return;
-      event.stopPropagation();
-      clearTimeout(timer);
-      keyboard = true;
-    });
-    range.addEventListener("input", () => {
-      const index = Number(range.value);
-      range.setAttribute("aria-valuetext", title(sequence[index].id));
-      showPreview(index);
-      if (keyboard) {
-        clearTimeout(keyTimer);
-        keyTimer = setTimeout(commitSlider, 250);
-      }
-    });
-    range.addEventListener("change", () => { if (!keyboard) commitSlider(); });
-    range.addEventListener("blur", hidePreview);
-    slider.hidden = false;
 
     function updateNavigation(id, turning) {
       document.querySelectorAll("[data-select]").forEach((link) => {
@@ -370,7 +293,6 @@
       });
       const index = sequence.findIndex((panel) => panel.id === id);
       layoutTabs(id, turning && motion);
-      syncSlider(id);
       const previous = id === ALL ? INDEX : sequence[index - 1]?.id;
       const next = id === ALL ? null : sequence[index + 1]?.id;
       const back = navigation.querySelector("[data-prev]");
@@ -390,7 +312,6 @@
       cover.inert = true;
       spread.inert = false;
       active = id;
-      openingFromCover = false;
       renderTheatre(panel, folded);
       // 縮圖不等捲到才載，翻過來就看得到
       Array.from(panel.querySelectorAll("img[loading=lazy]")).slice(0, 24).forEach((image) => { image.loading = "eager"; });
@@ -419,16 +340,13 @@
       if (historyMode && location.hash !== "#" + id) {
         history[historyMode === "replace" ? "replaceState" : "pushState"](null, "", "#" + id);
       }
-      if (id === requested && (book.dataset.view !== "cover" || openingFromCover)) {
-        syncSlider(id, true);
+      if (id === requested && book.dataset.view !== "cover" && active === id) {
         if (focus) panelById.get(id).querySelector("h2")?.focus({ preventScroll: true });
         return;
       }
       requested = id;
-      syncSlider(id, true);
       const number = ++turnNumber;
       const from = book.dataset.view;
-      openingFromCover = from === "cover";
       const to = id === INDEX ? "index" : "book";
       const order = (panelId) => (panelId === ALL ? 0.5 : sequence.findIndex((panel) => panel.id === panelId));
       const direction = from === "cover" || order(id) > order(active) ? "forward" : "backward";
@@ -457,7 +375,6 @@
 
     // 第一次來會自己翻開；讀者自己闔上的就一直闔著，等他翻開
     function openCover(auto) {
-      openingFromCover = false;
       book.dataset.view = "cover";
       cover.inert = false;
       spread.inert = true;
@@ -500,6 +417,7 @@
     }
 
     document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target)) menu.open = false;
       const anchor = event.target.closest("a");
       const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
       if (event.target.closest("[data-open-book], .bwz-book-cover")) {
@@ -509,6 +427,7 @@
       } else if (anchor && plain) {
         if (anchor.hasAttribute("data-select")) {
           event.preventDefault();
+          menu.open = false;
           select(anchor.hash.slice(1), { historyMode: "push", focus: true });
         } else if (anchor.hasAttribute("data-pick")) {
           event.preventDefault();
@@ -541,7 +460,14 @@
     }, { passive: true }));
 
     document.addEventListener("keydown", (event) => {
-      if (event.target === range) return;
+      if (menu.open) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          menu.open = false;
+          menu.querySelector("summary").focus({ preventScroll: true });
+        }
+        return;
+      }
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || book.dataset.view === "cover") return;
       if (document.body.classList.contains("is-diving")) return;
       const step = event.key === "ArrowRight" ? "[data-next]" : event.key === "ArrowLeft" ? "[data-prev]" : null;

@@ -126,7 +126,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   align-items: center;
   gap: 12px;
   min-height: 44px;
-  margin-right: auto;
   font: 700 clamp(18px, 1.6vw, 23px)/1.2 var(--bwz-serif);
   letter-spacing: 0.06em;
   text-decoration: none;
@@ -170,80 +169,96 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   :root:not([saved-theme="light"]) .bwz-theme-label-light { display: inline; }
 }
 
-/* 書卷刻度尺 */
-.bwz-book-slider {
-  flex: 1 1 auto;
-  min-width: 160px;
-  margin-inline: 24px;
-  color: var(--bwz-gold);
-}
-.bwz-slider-name { display: none; }
-.bwz-slider-track { position: relative; min-width: 0; flex: 1; }
-.bwz-slider-track svg {
-  position: absolute;
-  inset: 10px 10px;
-  width: calc(100% - 20px);
-  height: 24px;
-  pointer-events: none;
-}
-.bwz-slider-track input {
+/* 選書卷 */
+.bwz-book-menu {
   position: relative;
-  display: block;
-  appearance: none;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: none;
+  flex: 0 0 auto;
+  margin-left: 18px;
+  margin-right: auto;
+  color: var(--bwz-ink);
+  font-family: var(--bwz-serif);
 }
-.bwz-slider-track input::-webkit-slider-runnable-track { background: transparent; }
-.bwz-slider-track input::-moz-range-track { background: transparent; }
-.bwz-slider-track input::-webkit-slider-thumb {
-  appearance: none;
-  width: 20px;
-  height: 29px;
-  background: linear-gradient(90deg, #6d1622, #a12f40 48%, #6d1622);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
-}
-.bwz-slider-track input::-moz-range-thumb {
-  width: 20px;
-  height: 29px;
-  border: 0;
-  border-radius: 0;
-  background: linear-gradient(90deg, #6d1622, #a12f40 48%, #6d1622);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 79%, 0 100%);
-}
-.bwz-slider-preview {
-  position: absolute;
-  z-index: 25;
-  top: 100%;
+.bwz-book-menu summary {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: max-content;
-  max-width: calc(100vw - 16px);
-  padding: 12px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
   border: 1px solid var(--bwz-gold);
   border-radius: 6px;
-  background: var(--bwz-paper);
-  color: var(--bwz-ink);
-  box-shadow: 0 5px 18px var(--bwz-shadow);
-  opacity: 0;
-  transform: translate(-50%, -5px);
-  transition: opacity .2s, transform .2s;
-  pointer-events: none;
-}
-.bwz-slider-preview.is-visible { opacity: 1; transform: translate(-50%, 0); transition-duration: .08s; }
-.bwz-slider-preview span {
-  writing-mode: vertical-rl;
-  min-width: 1em;
-  font: 600 15px/1.2 var(--bwz-serif);
+  background: var(--bwz-menu);
+  font-weight: 600;
   white-space: nowrap;
-  opacity: .6;
+  cursor: pointer;
+  list-style: none;
 }
-.bwz-slider-preview .is-pointed { font-size: 21px; color: var(--bwz-accent); opacity: 1; }
+.bwz-book-menu summary::-webkit-details-marker { display: none; }
+.bwz-book-menu summary span {
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--bwz-gold);
+}
+.bwz-book-menu[open] summary span { transform: rotate(180deg); }
+.bwz-book-menu-card {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  max-width: min(calc(100vw - 320px), 1200px);
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid var(--bwz-gold);
+  border-radius: 6px;
+  background: var(--bwz-menu);
+  box-shadow: 0 5px 18px var(--bwz-shadow);
+  animation: bwz-menu-appear .15s ease both;
+}
+@keyframes bwz-menu-appear { from { opacity: 0; } to { opacity: 1; } }
+.bwz-book-menu-heading {
+  margin: 3px 0;
+  color: var(--bwz-ink-muted);
+  font-size: 14px;
+}
+.bwz-book-menu-books {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 4px;
+  max-width: 612px; /* 一列十四卷：舊約三列、新約兩列，不會剩一兩卷落單 */
+}
+/* 舊約、新約、跨書卷主題之間一條細線 */
+.bwz-book-menu-books + .bwz-book-menu-heading,
+.bwz-book-menu-wide { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--bwz-rule, rgba(150, 105, 40, 0.35)); }
+.bwz-book-menu-card a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 600;
+}
+.bwz-book-menu-books a {
+  writing-mode: vertical-rl;
+  justify-content: flex-start;
+  width: 40px;
+  min-height: 44px;
+  padding: 8px 0;
+}
+.bwz-book-menu-wide a { min-height: 44px; padding: 0 5px; }
+.bwz-book-menu-card a:hover { background: var(--bwz-menu-hover); }
+.bwz-book-menu-card a[aria-current] { background: #98293a; color: #fff; }
+@media (min-width: 1001px) and (max-height: 840px) {
+  .bwz-book-menu-card a { font-size: 16px; }
+  .bwz-book-menu-books { gap: 2px; }
+}
 
 /* ── 書口的索引籤 ── */
 
@@ -563,7 +578,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .bwz-home:not(.bwz-ready) .bwz-book-cover,
 .bwz-home:not(.bwz-ready) .bwz-book-page-right,
 .bwz-home:not(.bwz-ready) .bwz-tabs,
-.bwz-home:not(.bwz-ready) .bwz-book-slider,
 .bwz-home:not(.bwz-ready) .bwz-settings { display: none !important; }
 .bwz-home:not(.bwz-ready) .bwz-book,
 .bwz-home:not(.bwz-ready) .bwz-book-spread {
@@ -616,6 +630,27 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @media (max-width: 1000px) {
   .bwz-toolbar { width: calc(100% - 2rem); }
+  .bwz-book-menu { position: static; margin-left: 0; }
+  .bwz-book-menu-card {
+    top: calc(100% + 4px);
+    left: -8px;
+    width: calc(100% + 16px);
+    max-width: none;
+    max-height: calc(100vh - 74px);
+    max-height: calc(100dvh - 74px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .bwz-book-menu-books { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; max-width: none; }
+  .bwz-book-menu-card a { font-size: 16px; }
+  .bwz-book-menu-books a {
+    writing-mode: horizontal-tb;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 0;
+  }
   /* 圖示底下留小字，單看圖示猜不出是什麼 */
   .bwz-home .bwz-settings button {
     flex-direction: column;
@@ -649,25 +684,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .bwz-tabs a[data-tab="bwz-index"] { position: sticky; z-index: 2; flex-grow: 0; }
   .bwz-tabs a[data-side="left"], .bwz-tabs a[data-side="right"], .bwz-tabs a:not([data-side]) { left: auto; right: auto; }
   .bwz-tabs a[data-tab="bwz-index"] { left: 0; }
-  .bwz-book-slider {
-    position: fixed;
-    z-index: 25;
-    inset: auto 0 0;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: calc(56px + env(safe-area-inset-bottom));
-    margin: 0;
-    padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
-    background: var(--bwz-toolbar-veil);
-    border-top: 1px solid var(--bwz-gold);
-    backdrop-filter: blur(12px);
-  }
-  .bwz-slider-name { display: block; color: var(--bwz-ink); font: 700 16px/1.2 var(--bwz-serif); white-space: nowrap; }
-  .bwz-slider-preview { top: auto; bottom: 100%; max-width: calc(100vw - 16px); gap: 8px; }
-  .bwz-slider-preview span { writing-mode: horizontal-tb; font-size: 12px; white-space: normal; text-align: center; }
-  .bwz-slider-preview .is-pointed { font-size: 18px; }
-  .bwz-home.bwz-ready { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
   .bwz-tabs a > span { writing-mode: horizontal-tb; white-space: nowrap; }
   .bwz-tabs a::before, .bwz-tabs a[data-side="left"]::before, .bwz-tabs a[data-side="right"]::before {
     inset: 5px 0 0;
@@ -688,11 +704,22 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 
 @media (max-width: 760px) {
   .bwz-home { --stage: min(76vw, 34svh); }
-  .bwz-home .bwz-settings button { min-width: 44px; font-size: 11px; }
-  .bwz-toolbar { width: calc(100% - 20px); gap: 0; padding: 4px 0 0; }
+  .bwz-home .bwz-settings button { min-width: 48px; font-size: 11px; }
+  .bwz-toolbar { width: calc(100% - 16px); gap: 2px; padding: 4px 0 0; }
+  .bwz-book-menu { margin-left: 6px; }
+  .bwz-book-menu-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bwz-book-menu summary { padding: 0 6px; gap: 4px; font-size: 14px; }
+  .bwz-book-menu summary span { border-width: 4px; border-bottom: 0; }
+  .bwz-settings { gap: 4px; }
+  .bwz-book-menu-card {
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+  }
   .bwz-brand { gap: 6px; font-size: 16px; letter-spacing: 0; }
-  .bwz-brand svg { width: 29px; height: 25px; }
-  .bwz-main-nav > a { padding: 3px 7px; font-size: 14px; }
+  .bwz-brand svg { width: 26px; height: 22px; }
+  .bwz-main-nav > a { padding: 3px 2px; font-size: 14px; }
   .bwz-main-nav > .bwz-wiki-link { display: none; }
   .bwz-ready .bwz-home-footer { display: grid; padding: 0 0 14px; }
   .bwz-home .bwz-book-stage { padding: 0 0 84px; }
@@ -719,6 +746,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .bwz-page-navigation a { top: calc(var(--bk-board-b) + 12px); bottom: auto; color: var(--bwz-toolbar-text); }
   .bwz-page-navigation [data-prev] { left: -4px; }
   .bwz-page-navigation [data-next] { right: -4px; }
+}
+
+@media (max-width: 375px) {
+  .bwz-brand svg { display: none; }
+  .bwz-book-menu-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 761px) and (max-width: 1000px) and (max-height: 500px) {

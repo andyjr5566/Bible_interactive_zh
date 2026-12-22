@@ -274,7 +274,7 @@ function attachCrossReferences(groups, wide) {
 function navigationEntries(groups, wide) {
   return [
     ...groups.map(({ book, items, related }) => ({
-      id: bookAnchorId(book.num), title: book.name, count: items.length + related.length, part: book.group,
+      id: bookAnchorId(book.num), num: book.num, title: book.name, count: items.length + related.length, part: book.group,
     })),
     ...(wide.length ? [{ id: WIDE_ID, title: WORDS.wideHeading, count: wide.length, part: "" }] : []),
   ];
@@ -377,28 +377,29 @@ function renderTabs(entries) {
   </nav>`;
 }
 
-function renderBookSlider(entries) {
-  const stops = [{ title: "目錄", id: INDEX_ID }, ...entries];
-  const max = stops.length - 1;
-  const marks = stops.map((entry, i) => {
-    const x = max ? 1 + 998 * i / max : 1;
-    const major = i === 0 || entry.part !== stops[i - 1].part;
-    return `M${x} 20V${major ? 5 : 10 - (i % 3) * 0.7}`;
-  }).join(" ");
-  return `<div class="bwz-book-slider" hidden>
-    <span class="bwz-slider-name" aria-hidden="true">目錄</span>
-    <div class="bwz-slider-track">
-      <svg viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 20H999 ${marks}" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/></svg>
-      <input type="range" min="0" max="${max}" step="1" value="0" aria-label="選書卷" aria-valuetext="目錄">
-      <div class="bwz-slider-preview" aria-hidden="true"></div>
+function renderBookMenu(entries) {
+  const oldBooks = entries.filter(({ num }) => num <= 39);
+  const newBooks = entries.filter(({ num }) => num > 39);
+  const wide = entries.find(({ id }) => id === WIDE_ID);
+  const both = oldBooks.length && newBooks.length;
+  const link = ({ id, title }) => `<a href="#${id}" data-select>${escapeHtml(title)}</a>`;
+  const section = (books, title) => books.length ? `
+      ${both ? `<p class="bwz-book-menu-heading">${title}</p>` : ""}
+      <div class="bwz-book-menu-books">${books.map(link).join("\n")}</div>` : "";
+  return `<details class="bwz-book-menu">
+    <summary>選書卷<span aria-hidden="true"></span></summary>
+    <div class="bwz-book-menu-card">
+      ${section(oldBooks, "舊約")}
+      ${section(newBooks, "新約")}
+      ${wide ? `<div class="bwz-book-menu-wide">${link(wide)}</div>` : ""}
     </div>
-  </div>`;
+  </details>`;
 }
 
 function renderToolbar(entries, wikiHome) {
   return `<header class="bwz-toolbar">
     <a href="#${INDEX_ID}" data-select class="bwz-brand"><svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M22 9C16 4 9 5 4 7v22c6-2 13-3 18 2 5-5 12-4 18-2V7C35 5 28 4 22 9Zm0 0v22"/><path d="M1.5 30V11M42.5 30V11M1.5 30c7-2 14-2.5 20.5 3 6.5-5.5 13.5-5 20.5-3"/></svg><span>${SITE_TITLE}</span></a>
-    ${renderBookSlider(entries)}
+    ${renderBookMenu(entries)}
     <nav class="bwz-main-nav" aria-label="主要導覽">
       <a href="#${ALL_ID}" data-select>全部網站</a>
       <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}">${WIKI_LINK_TEXT}</a>
