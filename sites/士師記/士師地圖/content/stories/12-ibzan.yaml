@@ -1,0 +1,18 @@
+id: ibzan
+order: 12
+part: 3
+title: 以比讚
+span: 12:8–10
+chapters: [12]
+kind: minor
+lamp: bethlehem-ibzan
+where: 伯利恆
+gloss:
+  bethlehem-ibzan: 以比讚的家鄉
+beats:
+  - head: 和外鄉結親
+    at: [bethlehem-ibzan]
+    view: mid
+    say: 耶弗他以後又有三位士師，也都只有幾節經文。以比讚兒女很多，和外鄉人家結了不少親。
+    refs: [士12:8]
+    quote: { ref: 士12:9, text: 女兒都嫁出去了。他給眾子從外鄉娶了三十個媳婦。他作以色列的士師七年。 }

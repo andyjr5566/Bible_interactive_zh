@@ -1,0 +1,121 @@
+id: deborah
+order: 6
+part: 2
+title: 底波拉和巴拉
+span: 4–5 章
+chapters: [4, 5]
+kind: judge
+lamp: tabor
+where: 他泊山和基順河
+who:
+  - { name: 底波拉, text: 女先知，當時的士師 }
+  - { name: 巴拉, text: 拿弗他利支派的人，負責帶兵 }
+  - { name: 耶賓, text: 在夏瑣作王的迦南王 }
+  - { name: 西西拉, text: 耶賓的將軍 }
+gloss:
+  hazor: 耶賓王的城
+  harosheth: 西西拉住的地方
+  kedesh: 巴拉的家鄉
+foe: { name: 迦南王耶賓和將軍西西拉, ref: 士4:2 }
+came:
+  - { tribe: zebulun, ref: 士5:18 }
+  - { tribe: naphtali, ref: 士5:18 }
+  - { tribe: issachar, ref: 士5:15 }
+  - { tribe: ephraim, ref: 士5:14 }
+  - { tribe: benjamin, ref: 士5:14 }
+  - { tribe: manasseh-w, ref: 士5:14, as: 瑪吉（瑪拿西） }
+absent:
+  - { tribe: reuben, ref: 士5:16 }
+  - { tribe: gad, ref: 士5:17, as: 基列人 }
+  - { tribe: dan, ref: 士5:17 }
+  - { tribe: asher, ref: 士5:17 }
+cycle:
+  evil: { ref: 士4:1 }
+  pressed: { ref: 士4:2 }
+  cry: { ref: 士4:3 }
+  raised: { ref: 士5:7, note: 「我興起作以色列的母」 }
+  rest: { ref: 士5:31 }
+beats:
+  - head: 九百輛鐵車
+    at: [hazor, harosheth]
+    view: wide
+    say: 以笏死後，以色列人又行惡。這次的敵人在北方：迦南王耶賓有九百輛鐵車，由西西拉帶領，欺壓他們二十年。
+    refs: [士4:1, 士4:2, 士4:3]
+    foe: [[hazor, harosheth]]
+  - head: 棕樹下的士師
+    at: [deborah-palm]
+    view: near
+    say: 士師也替百姓審斷糾紛。底波拉就坐在棕樹下，各地的人都來找她。
+    quote: { ref: 士4:5, text: 她住在以法蓮山地拉瑪和伯特利中間，在底波拉的棕樹下。以色列人都上他那裡去聽判斷。 }
+    mark: [deborah-palm, ramah, bethel]
+  - head: 召巴拉出兵
+    at: [kedesh, tabor]
+    view: mid
+    say: 底波拉把北方的巴拉找來，轉告神的命令，叫他帶人上他泊山。
+    quote: { ref: 士4:6, text: 你率領一萬拿弗他利和西布倫人上他泊山去。 }
+    own: [[kedesh, tabor]]
+    came: [naphtali, zebulun]
+    gloss: { tabor: 集合的地方 }
+  - head: 巴拉的條件
+    at: [kedesh]
+    view: mid
+    say: 巴拉要底波拉同去，他才肯去。她答應了，但是說，這一仗的功勞不會歸給他。
+    refs: [士4:8]
+    quote: { ref: 士4:9, text: 耶和華要將西西拉交在一個婦人手裡。 }
+    came: [naphtali, zebulun]
+  - head: 西西拉來了
+    at: [harosheth, tabor]
+    view: mid
+    say: 西西拉聽說巴拉上了他泊山，就帶著九百輛鐵車和全軍，開到基順河。
+    refs: [士4:12, 士4:13]
+    foe: [[harosheth, kishon]]
+    mark: [harosheth, kishon, tabor]
+    came: [naphtali, zebulun]
+    gloss: { tabor: 巴拉的一萬人, kishon: 西西拉的鐵車 }
+  - head: 衝下山去
+    at: [tabor, kishon]
+    view: near
+    say: 鐵車上不了山，在平地上才厲害。底波拉還是叫巴拉帶人衝下平原。
+    quote: { ref: 士4:14, text: 你起來，今日就是耶和華將西西拉交在你手的日子。耶和華豈不在你前頭行嗎？ }
+    own: [[tabor, kishon]]
+    came: [naphtali, zebulun]
+  - head: 河水沖走敵人
+    at: [kishon]
+    view: near
+    say: 西西拉的大軍一下子亂了。底波拉的歌提到基順河，多半是下大雨，河水暴漲，鐵車陷在泥裡。
+    refs: [士4:15, 士5:4]
+    quote: { ref: 士5:21, text: 基順古河把敵人沖沒；我的靈啊，應當努力前行。 }
+    mark: [kishon, megiddo, taanach]
+    gloss: { kishon: 鐵車陷在這裡 }
+  - head: 死在婦人手裡
+    at: [kishon, zaanannim]
+    view: mid
+    say: 西西拉下車逃跑。基尼人和耶賓王交好，他就躲進基尼婦人雅億的帳棚。沒想到他睡著以後，雅億用釘帳棚的橛子殺了他。底波拉說的婦人就是她。
+    refs: [士4:17, 士4:21]
+    foe: [[kishon, zaanannim]]
+    mark: [kishon, zaanannim]
+  - head: 來打仗的支派
+    at: [hazor, bethel]
+    view: wide
+    say: 打完仗，底波拉和巴拉作歌，點名稱讚來打仗的六個支派。
+    refs: [士5:14, 士5:15]
+    quote: { ref: 士5:18, text: 西布倫人是拚命敢死的；拿弗他利人在田野的高處也是如此。 }
+    came: [zebulun, naphtali, issachar, ephraim, benjamin, manasseh-w]
+    mark: []
+  - head: 沒有來的支派
+    at: [laish, hebron]
+    view: wide
+    say: 歌裡也點名沒有來的：河東的流便和基列，海邊的但和亞設。
+    refs: [士5:16]
+    quote: { ref: 士5:17, text: 基列人安居在約但河外。但人為何等在船上？亞設人在海口靜坐，在港口安居。 }
+    came: [zebulun, naphtali, issachar, ephraim, benjamin, manasseh-w]
+    absent: [reuben, gad, dan, asher]
+    mark: []
+  - head: 太平四十年
+    at: [tabor]
+    view: wide
+    say: 耶賓後來被以色列人滅了。歌的最後，他們求神賜福給愛他的人。
+    refs: [士4:24]
+    quote: { ref: 士5:31, text: 願愛你的人如日頭出現，光輝烈烈！這樣，國中太平四十年。 }
+    came: [zebulun, naphtali, issachar, ephraim, benjamin, manasseh-w]
+    mark: []

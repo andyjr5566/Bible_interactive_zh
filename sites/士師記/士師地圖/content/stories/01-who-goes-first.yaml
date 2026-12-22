@@ -1,0 +1,83 @@
+id: who-goes-first
+order: 1
+part: 1
+title: 還沒得到的地
+span: 1 章
+chapters: [1]
+kind: people
+lamp: hebron
+where: 猶大山地，再到各支派的地
+who:
+  - { name: 約書亞, text: 帶以色列人進迦南的領袖 }
+  - { name: 支派, text: 以色列人按祖先分成的十二支 }
+  - { name: 迦南人, text: 原來住在這塊地的人 }
+  - { name: 耶和華, text: 以色列人所信的神的名字 }
+gloss:
+  bezek: 第一場勝仗
+  jerusalem: 耶布斯人的城
+links:
+  - { label: 到〈拈鬮分地〉看每座城的記載, path: 約書亞記/拈鬮分地/#tab-taken }
+beats:
+  - head: 為什麼要打仗
+    at: [laish, beersheba]
+    view: all
+    say: 約書亞帶以色列人進了迦南，把地分給各支派。但很多地方還住著迦南人，要各支派自己去攻取。現在約書亞死了，他們就問神：誰先出兵？
+    refs: [書13:1, 書23:5, 士1:1]
+    tribes: true
+    mark: []
+  - head: 猶大先去
+    at: [hebron, hormah]
+    view: wide
+    say: 神指定猶大支派。猶大找了相鄰的西緬支派同行，說好打完以後，也去幫西緬攻打他們的地。
+    refs: [士1:3]
+    quote: { ref: 士1:2, text: 猶大當先上去，我已將那地交在他手中。 }
+    came: [judah, simeon]
+    mark: []
+  - head: 一路往南
+    at: [bezek, hormah]
+    view: wide
+    say: 他們在比色打了勝仗，又攻下耶路撒冷、希伯崙和底壁，一直打到南邊的何珥瑪。
+    refs: [士1:4, 士1:8, 士1:10, 士1:17]
+    own: [[bezek, jerusalem, hebron, debir, hormah]]
+    mark: [bezek, jerusalem, hebron, debir, hormah]
+    came: [judah, simeon]
+  - head: 平原打不下來
+    at: [philistia, hebron]
+    view: mid
+    say: 鐵車是馬拉的戰車，在平地上步兵很難抵擋。
+    quote: { ref: 士1:19, text: 耶和華與猶大同在，猶大就趕出山地的居民，只是不能趕出平原的居民，因為他們有鐵車。 }
+    came: [judah]
+    cold: [philistia]
+    mark: [hebron, philistia]
+    gloss: { hebron: 山地打下來了, philistia: 平原打不下來 }
+  - head: 耶路撒冷
+    at: [jerusalem]
+    view: near
+    say: 耶路撒冷雖然被猶大打下過，後來還是住著耶布斯人。這城在便雅憫支派的地界裡。
+    quote: { ref: 士1:21, text: 便雅憫人沒有趕出住耶路撒冷的耶布斯人。 }
+    cold: [jerusalem]
+  - head: 其他支派也一樣
+    at: [gezer, sidon]
+    view: wide
+    say: 瑪拿西、以法蓮、西布倫、亞設、拿弗他利，都有城沒有打下來。後來他們強盛了，還是沒有把人趕走。
+    refs: [士1:27, 士1:29, 士1:30, 士1:33]
+    quote: { ref: 士1:28, text: 及至以色列強盛了，就使迦南人做苦工，沒有把他們全然趕出。 }
+    cold: [jerusalem, beth-shean, taanach, dor, ibleam, megiddo, gezer, nahalal, acco, sidon, ahlab, achzib, aphik, rehob, beth-shemesh-naphtali, beth-anath]
+    mark: [beth-shean, megiddo, dor, gezer, acco, sidon]
+  - head: 但支派被趕上山
+    at: [aijalon, zorah]
+    view: near
+    say: 但支派分到西邊的平原，卻被亞摩利人擠到山上。他們後來搬去最北邊，第 18 章會講到。
+    refs: [士18:1]
+    quote: { ref: 士1:34, text: 亞摩利人強逼但人住在山地，不容他們下到平原 }
+    cold: [aijalon, shaalbim]
+    mark: [aijalon, shaalbim, zorah]
+    gloss: { zorah: 但支派住的地方, aijalon: 亞摩利人佔住 }
+  - head: 約書亞的警告
+    at: [laish, beersheba]
+    view: all
+    say: 以色列人就這樣和迦南人住在一起。約書亞生前警告過，不可跟他們通婚，也不可拜他們的神。
+    refs: [書23:7, 書23:12]
+    quote: { ref: 書23:13, text: 他們卻要成為你們的網羅、機檻、肋上的鞭、眼中的刺 }
+    cold: [philistia, sidon, jerusalem, gezer, dor, megiddo, taanach, beth-shean, acco, achzib, rehob]
+    mark: []

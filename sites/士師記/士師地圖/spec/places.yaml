@@ -1,0 +1,115 @@
+# 地點與採用的位置。這裡是手寫的裁決；座標由 scripts/build-places.mjs 產生到 src/data/places.json。
+#   joshua: 沿用〈拈鬮分地〉已考證的地點（geometry-v1.json 的代號），兩站的位置才會一致
+#   ob:     OpenBible 的古地名代號；pick 是採用的候選（沒寫就取分數最高的一個）
+#   at:     直接指定經緯度，用在只是「一片地方」或地圖範圍外的方向點，要寫 why
+#   mode:   point 遺址大致可信／area 只知道在這一帶／region 一片地方／off 在地圖外，只指方向
+#   note:   給讀者看的位置說明
+places:
+  # 第 1 章
+  - { id: bezek, name: 比色, kind: 城, refs: [士1:4], joshua: place-bezek, mode: area }
+  - { id: jerusalem, name: 耶路撒冷, kind: 城, refs: [士1:8, 士1:21], joshua: place-jerusalem, mode: point }
+  - { id: hebron, name: 希伯崙, kind: 城, refs: [士1:10, 士16:3], joshua: place-hebron, mode: point }
+  - { id: debir, name: 底壁, kind: 城, refs: [士1:11], joshua: place-debir, mode: point }
+  - { id: hormah, name: 何珥瑪, kind: 城, refs: [士1:17], ob: ada25df, mode: area }
+  - { id: gaza, name: 迦薩, kind: 城, refs: [士1:18, 士6:4, 士16:1, 士16:21], joshua: place-gaza, mode: point }
+  - { id: ashkelon, name: 亞實基倫, kind: 城, refs: [士1:18, 士14:19], joshua: place-ashkelon, mode: point }
+  - { id: ekron, name: 以革倫, kind: 城, refs: [士1:18], joshua: place-ekron, mode: point }
+  - { id: bethel, name: 伯特利, kind: 城, refs: [士1:22, 士4:5, 士20:18, 士21:2], joshua: place-bethel, mode: point }
+  - { id: beth-shean, name: 伯善, kind: 城, refs: [士1:27], joshua: place-beth-shean, mode: point }
+  - { id: taanach, name: 他納, kind: 城, refs: [士1:27, 士5:19], joshua: place-taanach, mode: point }
+  - { id: dor, name: 多珥, kind: 城, refs: [士1:27], joshua: place-dor, mode: point }
+  - { id: ibleam, name: 以伯蓮, kind: 城, refs: [士1:27], joshua: place-ibleam, mode: point }
+  - { id: megiddo, name: 米吉多, kind: 城, refs: [士1:27, 士5:19], joshua: place-megiddo, mode: point }
+  - { id: gezer, name: 基色, kind: 城, refs: [士1:29], joshua: place-gezer, mode: point }
+  - { id: nahalal, name: 拿哈拉, kind: 城, refs: [士1:30], joshua: place-nahalal, mode: area }
+  - { id: acco, name: 亞柯, kind: 城, refs: [士1:31], ob: a5f4dfc, mode: point }
+  - { id: sidon, name: 西頓, kind: 城, refs: [士1:31, 士18:7], ob: a98e4d7, mode: point }
+  - { id: ahlab, name: 亞黑拉, kind: 城, refs: [士1:31], ob: a36348c, mode: point }
+  - { id: achzib, name: 亞革悉, kind: 城, refs: [士1:31], ob: ad0d82f, mode: point }
+  - { id: aphik, name: 亞弗革, kind: 城, refs: [士1:31], ob: a012133, mode: point }
+  - { id: rehob, name: 利合, kind: 城, refs: [士1:31], ob: ab71288, mode: area }
+  - { id: beth-shemesh-naphtali, name: 伯示麥, kind: 城, refs: [士1:33], joshua: place-beth-shemesh-naphtali, mode: area }
+  - { id: beth-anath, name: 伯亞納, kind: 城, refs: [士1:33], ob: ae6cef8, mode: area }
+  - { id: aijalon, name: 亞雅崙, kind: 城, refs: [士1:35], joshua: place-aijalon, mode: point, alias: 亞雅倫 }
+  - { id: shaalbim, name: 沙賓, kind: 城, refs: [士1:35], ob: ae89331, mode: point }
+
+  # 第 2–3 章
+  - { id: gilgal, name: 吉甲, kind: 城, refs: [士2:1, 士3:19], joshua: place-gilgal, mode: area }
+  - { id: bochim, name: 波金, kind: 地方, refs: [士2:1, 士2:5], ob: a859268, mode: area, note: 確實地點不詳。經文說從吉甲「上到」波金，常被認為在伯特利附近。 }
+  - { id: timnath-heres, name: 亭拿希烈, kind: 城, refs: [士2:9], joshua: place-timnath-serah, mode: point }
+  - { id: mesopotamia, name: 米所波大米, kind: 地區, refs: [士3:8], ob: a43f60f, mode: off }
+  - { id: moab, name: 摩押, kind: 地區, refs: [士3:12], ob: aa0b1d6, mode: region }
+  - { id: jericho, name: 棕樹城, kind: 城, refs: [士3:13], joshua: place-jericho, mode: point, note: 一般認為就是耶利哥。 }
+  - { id: seirah, name: 西伊拉, kind: 地方, refs: [士3:26], ob: a1aff30, mode: area }
+  - { id: ephraim-hills, name: 以法蓮山地, kind: 山地, refs: [士3:27, 士7:24, 士17:1, 士19:1], at: [35.24, 32.09], mode: region, why: 以示羅和亭拿希烈之間的山脊代表整片山地 }
+  - { id: fords-moab, name: 約但河渡口, kind: 渡口, refs: [士3:28], ob: a0d1977, pick: m6b5d69, mode: area, note: 經文沒有寫是哪一個渡口。這裡標在耶利哥東邊，是往摩押去的方向。 }
+
+  # 第 4–5 章
+  - { id: hazor, name: 夏瑣, kind: 城, refs: [士4:2, 士4:17], joshua: place-hazor-naphtali, mode: point }
+  - { id: harosheth, name: 夏羅設, kind: 城, refs: [士4:2, 士4:13, 士4:16], ob: a49c017, mode: area, note: 位置有好幾種說法，大多在耶斯列平原的西邊。 }
+  - { id: deborah-palm, name: 底波拉的棕樹, kind: 地方, refs: [士4:5], at: [35.2365, 31.888], mode: area, why: 士4:5 說在拉瑪和伯特利中間，取兩城連線的中點 }
+  - { id: kedesh, name: 基低斯, kind: 城, refs: [士4:6, 士4:9, 士4:11], ob: a48191b, mode: area, note: 有兩個可能的地點：一個在加利利海西南邊，離他泊山近；另一個在夏瑣北邊。 }
+  - { id: tabor, name: 他泊山, kind: 山, refs: [士4:6, 士4:14, 士8:18], ob: acd63ee, mode: point }
+  - { id: kishon, name: 基順河, kind: 河, refs: [士4:7, 士4:13, 士5:21], at: [35.2, 32.62], mode: region, why: 河道流過平原中段的位置，米吉多與他納北邊 }
+  - { id: zaanannim, name: 雅億的帳棚, kind: 地方, refs: [士4:11, 士4:17], ob: a0c4f5e, pick: m6d35b1, mode: area, note: 經文說在靠近基低斯、撒拿音的橡樹旁，確實地點不詳。 }
+
+  # 第 6–8 章
+  - { id: east-people, name: 東方人, kind: 方向, refs: [士6:3, 士7:12, 士8:10], at: [36.9, 32.15], mode: off, why: 從約但河東的曠野進來，只表示方向 }
+  - { id: ophrah, name: 俄弗拉, kind: 城, refs: [士6:11, 士6:24, 士8:27, 士9:5], ob: abd637f, mode: area, note: 屬瑪拿西的亞比以謝族，確實地點不詳。這裡標的是耶斯列平原上的一個說法。 }
+  - { id: jezreel-valley, name: 耶斯列平原, kind: 平原, refs: [士6:33], ob: aa516c2, mode: region }
+  - { id: harod, name: 哈律泉, kind: 泉, refs: [士7:1], ob: ae3cace, mode: point }
+  - { id: moreh, name: 摩利岡, kind: 山岡, refs: [士7:1], ob: a772880, mode: point }
+  - { id: beth-shittah, name: 伯哈示他, kind: 地方, refs: [士7:22], ob: a83d789, pick: m1d80b6, mode: area }
+  - { id: abel-meholah, name: 亞伯米何拉, kind: 城, refs: [士7:22], ob: a5a1bdd, mode: area }
+  - { id: beth-barah, name: 伯巴拉, kind: 渡口, refs: [士7:24], ob: a0d1977, pick: m5c5bc6, mode: area, note: 經文說以法蓮人把守約但河的渡口「直到伯巴拉」，確實地點不詳。 }
+  - { id: succoth, name: 疏割, kind: 城, refs: [士8:5, 士8:14], joshua: place-succoth, mode: point }
+  - { id: penuel, name: 毘努伊勒, kind: 城, refs: [士8:8, 士8:17], ob: a8a9ff9, mode: point }
+  - { id: jogbehah, name: 約比哈, kind: 城, refs: [士8:11], ob: acf6e00, mode: point }
+
+  # 第 9–10 章
+  - { id: shechem, name: 示劍, kind: 城, refs: [士8:31, 士9:1, 士9:6, 士9:45], joshua: place-shechem, mode: point }
+  - { id: gerizim, name: 基利心山, kind: 山, refs: [士9:7], ob: a30e967, mode: point }
+  - { id: arumah, name: 亞魯瑪, kind: 城, refs: [士9:41], ob: af536fb, mode: point }
+  - { id: thebez, name: 提備斯, kind: 城, refs: [士9:50], ob: a5d1690, mode: point }
+  - { id: shamir, name: 沙密, kind: 城, refs: [士10:1], ob: af6476f, mode: area, note: 在以法蓮山地，確實地點不詳。 }
+  - { id: kamon, name: 加們, kind: 城, refs: [士10:5], ob: a804aeb, mode: area, note: 在基列，確實地點不詳。 }
+
+  # 第 10–12 章
+  - { id: ammon, name: 亞捫, kind: 地區, refs: [士10:7, 士11:4], ob: a6046fa, mode: region }
+  - { id: gilead, name: 基列, kind: 地區, refs: [士10:8, 士11:5, 士12:4], at: [35.79, 32.26], mode: region, why: 雅博河兩岸山地的中間位置 }
+  - { id: mizpah-gilead, name: 米斯巴（基列）, kind: 城, refs: [士10:17, 士11:11, 士11:34], ob: a0f8af9, mode: area, note: 在基列，確實地點不詳。 }
+  - { id: tob, name: 陀伯, kind: 地區, refs: [士11:3], ob: aaff3e1, mode: area }
+  - { id: arnon, name: 亞嫩河, kind: 河, refs: [士11:13, 士11:18], ob: a4cc324, mode: region }
+  - { id: jabbok, name: 雅博河, kind: 河, refs: [士11:13], joshua: place-jabbok, mode: region }
+  - { id: heshbon, name: 希實本, kind: 城, refs: [士11:19, 士11:26], ob: abf2fc1, mode: point }
+  - { id: aroer-ammon, name: 亞羅珥, kind: 城, refs: [士11:33], joshua: place-aroer-rabbah, mode: area }
+  - { id: minnith, name: 米匿, kind: 城, refs: [士11:33], ob: a222545, mode: area }
+  - { id: abel-keramim, name: 亞備勒基拉明, kind: 城, refs: [士11:33], ob: a957c5b, mode: area }
+  - { id: fords-gilead, name: 約但河渡口, kind: 渡口, refs: [士12:5], at: [35.555, 32.2], mode: area, why: 基列往以法蓮山地的方向，疏割西邊的約但河河段；經文沒有指明是哪一個渡口, note: 經文沒有寫是哪一個渡口。這裡標在基列和以法蓮山地之間。 }
+  - { id: bethlehem-ibzan, name: 伯利恆, kind: 城, refs: [士12:8], joshua: place-bethlehem-zebulun, mode: area, note: 可能是西布倫的伯利恆，也有人認為是猶大的伯利恆。 }
+  - { id: aijalon-zebulun, name: 亞雅崙（西布倫）, kind: 城, refs: [士12:12], ob: a2e7975, mode: area }
+  - { id: pirathon, name: 比拉頓, kind: 城, refs: [士12:15], ob: a40647c, mode: point }
+
+  # 第 13–16 章
+  - { id: philistia, name: 非利士, kind: 地區, refs: [士13:1, 士14:4], at: [34.62, 31.68], mode: region, why: 亞實基倫、迦特、以革倫之間的沿海平原 }
+  - { id: zorah, name: 瑣拉, kind: 城, refs: [士13:2, 士13:25, 士16:31, 士18:2], joshua: place-zorah, mode: point }
+  - { id: eshtaol, name: 以實陶, kind: 城, refs: [士13:25, 士16:31, 士18:2], joshua: place-eshtaol, mode: area }
+  - { id: timnah, name: 亭拿, kind: 城, refs: [士14:1, 士15:6], ob: a21f909, mode: point }
+  - { id: etam, name: 以坦磐, kind: 地方, refs: [士15:8, 士15:11], ob: ae05348, mode: area }
+  - { id: lehi, name: 利希, kind: 地方, refs: [士15:9, 士15:14, 士15:19], ob: aeeaca0, mode: area }
+  - { id: sorek, name: 梭烈谷, kind: 谷, refs: [士16:4], ob: a339971, mode: region }
+
+  # 第 17–21 章
+  - { id: bethlehem, name: 伯利恆, kind: 城, refs: [士17:7, 士19:1], ob: a112427, mode: point }
+  - { id: micah-house, name: 米迦的家, kind: 地方, refs: [士17:1, 士18:2], at: [35.21, 32.02], mode: area, why: 經文只說在以法蓮山地，放在伯利恆往北、但人往北都會經過的山脊路上, note: 經文只說在以法蓮山地，沒有寫是哪一座城。 }
+  - { id: kiriath-jearim, name: 基列耶琳, kind: 城, refs: [士18:12], joshua: place-kiriath-jearim, mode: point }
+  - { id: laish, name: 拉億, kind: 城, refs: [士18:7, 士18:27, 士18:29], ob: a513646, mode: point, note: 但人改名叫但。 }
+  - { id: jebus, name: 耶布斯, kind: 城, refs: [士19:10, 士19:11], joshua: place-jerusalem, mode: point, note: 就是耶路撒冷。 }
+  - { id: gibeah, name: 基比亞, kind: 城, refs: [士19:12, 士19:14, 士20:4], joshua: place-gibeah-benjamin, mode: point }
+  - { id: ramah, name: 拉瑪, kind: 城, refs: [士4:5, 士19:13], joshua: place-ramah-benjamin, mode: point }
+  - { id: beersheba, name: 別是巴, kind: 城, refs: [士20:1], joshua: place-beersheba, mode: point }
+  - { id: mizpah, name: 米斯巴, kind: 城, refs: [士20:1, 士21:1], joshua: place-mizpeh-benjamin, mode: point }
+  - { id: rimmon-rock, name: 臨門磐, kind: 地方, refs: [士20:45, 士20:47, 士21:13], ob: a45acc3, pick: m77308e, mode: area }
+  - { id: jabesh-gilead, name: 基列雅比, kind: 城, refs: [士21:8, 士21:12], ob: af92088, mode: point }
+  - { id: shiloh, name: 示羅, kind: 城, refs: [士18:31, 士21:19], joshua: place-shiloh, mode: point }
+  - { id: lebonah, name: 利波拿, kind: 城, refs: [士21:19], ob: ab6bb68, mode: point }

@@ -1,0 +1,18 @@
+id: elon
+order: 13
+part: 3
+title: 以倫
+span: 12:11–12
+chapters: [12]
+kind: minor
+lamp: aijalon-zebulun
+where: 西布倫地的亞雅崙
+gloss:
+  aijalon-zebulun: 以倫葬在這裡
+beats:
+  - head: 作士師十年
+    at: [aijalon-zebulun]
+    view: mid
+    say: 以倫也只有兩節經文，沒有寫他做過什麼事。
+    refs: [士12:12]
+    quote: { ref: 士12:11, text: 以比讚之後，有西布倫人以倫，作以色列的士師十年。 }

@@ -1,0 +1,1615 @@
+{
+  "bezek": {
+    "id": "bezek",
+    "name": "比色",
+    "kind": "城",
+    "refs": [
+      "士1:4"
+    ],
+    "mode": "area",
+    "lon": 35.3725,
+    "lat": 32.35417,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-bezek"
+    }
+  },
+  "jerusalem": {
+    "id": "jerusalem",
+    "name": "耶路撒冷",
+    "kind": "城",
+    "refs": [
+      "士1:8",
+      "士1:21"
+    ],
+    "mode": "point",
+    "lon": 35.23417,
+    "lat": 31.77667,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-jerusalem"
+    }
+  },
+  "hebron": {
+    "id": "hebron",
+    "name": "希伯崙",
+    "kind": "城",
+    "refs": [
+      "士1:10",
+      "士16:3"
+    ],
+    "mode": "point",
+    "lon": 35.10222,
+    "lat": 31.52509,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-hebron"
+    }
+  },
+  "debir": {
+    "id": "debir",
+    "name": "底壁",
+    "kind": "城",
+    "refs": [
+      "士1:11"
+    ],
+    "mode": "point",
+    "lon": 35.01485,
+    "lat": 31.43209,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-debir"
+    }
+  },
+  "hormah": {
+    "id": "hormah",
+    "name": "何珥瑪",
+    "kind": "城",
+    "refs": [
+      "士1:17"
+    ],
+    "mode": "area",
+    "lon": 34.95828,
+    "lat": 31.21229,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "ada25df",
+      "pick": "mcd11f7"
+    }
+  },
+  "gaza": {
+    "id": "gaza",
+    "name": "迦薩",
+    "kind": "城",
+    "refs": [
+      "士1:18",
+      "士6:4",
+      "士16:1",
+      "士16:21"
+    ],
+    "mode": "point",
+    "lon": 34.4644,
+    "lat": 31.504,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-gaza"
+    }
+  },
+  "ashkelon": {
+    "id": "ashkelon",
+    "name": "亞實基倫",
+    "kind": "城",
+    "refs": [
+      "士1:18",
+      "士14:19"
+    ],
+    "mode": "point",
+    "lon": 34.54583,
+    "lat": 31.66389,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-ashkelon"
+    }
+  },
+  "ekron": {
+    "id": "ekron",
+    "name": "以革倫",
+    "kind": "城",
+    "refs": [
+      "士1:18"
+    ],
+    "mode": "point",
+    "lon": 34.85194,
+    "lat": 31.7775,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-ekron"
+    }
+  },
+  "bethel": {
+    "id": "bethel",
+    "name": "伯特利",
+    "kind": "城",
+    "refs": [
+      "士1:22",
+      "士4:5",
+      "士20:18",
+      "士21:2"
+    ],
+    "mode": "point",
+    "lon": 35.24139,
+    "lat": 31.92187,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-bethel"
+    }
+  },
+  "beth-shean": {
+    "id": "beth-shean",
+    "name": "伯善",
+    "kind": "城",
+    "refs": [
+      "士1:27"
+    ],
+    "mode": "point",
+    "lon": 35.50306,
+    "lat": 32.50361,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-beth-shean"
+    }
+  },
+  "taanach": {
+    "id": "taanach",
+    "name": "他納",
+    "kind": "城",
+    "refs": [
+      "士1:27",
+      "士5:19"
+    ],
+    "mode": "point",
+    "lon": 35.21912,
+    "lat": 32.52153,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-taanach"
+    }
+  },
+  "dor": {
+    "id": "dor",
+    "name": "多珥",
+    "kind": "城",
+    "refs": [
+      "士1:27"
+    ],
+    "mode": "point",
+    "lon": 34.91681,
+    "lat": 32.61731,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-dor"
+    }
+  },
+  "ibleam": {
+    "id": "ibleam",
+    "name": "以伯蓮",
+    "kind": "城",
+    "refs": [
+      "士1:27"
+    ],
+    "mode": "point",
+    "lon": 35.292,
+    "lat": 32.4462,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-ibleam"
+    }
+  },
+  "megiddo": {
+    "id": "megiddo",
+    "name": "米吉多",
+    "kind": "城",
+    "refs": [
+      "士1:27",
+      "士5:19"
+    ],
+    "mode": "point",
+    "lon": 35.18444,
+    "lat": 32.58528,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-megiddo"
+    }
+  },
+  "gezer": {
+    "id": "gezer",
+    "name": "基色",
+    "kind": "城",
+    "refs": [
+      "士1:29"
+    ],
+    "mode": "point",
+    "lon": 34.91917,
+    "lat": 31.85917,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-gezer"
+    }
+  },
+  "nahalal": {
+    "id": "nahalal",
+    "name": "拿哈拉",
+    "kind": "城",
+    "refs": [
+      "士1:30"
+    ],
+    "mode": "area",
+    "lon": 35.07006,
+    "lat": 32.7988,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-nahalal"
+    }
+  },
+  "acco": {
+    "id": "acco",
+    "name": "亞柯",
+    "kind": "城",
+    "refs": [
+      "士1:31"
+    ],
+    "mode": "point",
+    "lon": 35.08833,
+    "lat": 32.92111,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a5f4dfc",
+      "pick": "mac4103"
+    }
+  },
+  "sidon": {
+    "id": "sidon",
+    "name": "西頓",
+    "kind": "城",
+    "refs": [
+      "士1:31",
+      "士18:7"
+    ],
+    "mode": "point",
+    "lon": 35.37194,
+    "lat": 33.56099,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a98e4d7",
+      "pick": "mfccaed"
+    }
+  },
+  "ahlab": {
+    "id": "ahlab",
+    "name": "亞黑拉",
+    "kind": "城",
+    "refs": [
+      "士1:31"
+    ],
+    "mode": "point",
+    "lon": 35.24337,
+    "lat": 33.3178,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a36348c",
+      "pick": "m8b49f2"
+    }
+  },
+  "achzib": {
+    "id": "achzib",
+    "name": "亞革悉",
+    "kind": "城",
+    "refs": [
+      "士1:31"
+    ],
+    "mode": "point",
+    "lon": 35.10265,
+    "lat": 33.04828,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "ad0d82f",
+      "pick": "m9f46c4"
+    }
+  },
+  "aphik": {
+    "id": "aphik",
+    "name": "亞弗革",
+    "kind": "城",
+    "refs": [
+      "士1:31"
+    ],
+    "mode": "point",
+    "lon": 35.1119,
+    "lat": 32.8461,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a012133",
+      "pick": "mb6076b"
+    }
+  },
+  "rehob": {
+    "id": "rehob",
+    "name": "利合",
+    "kind": "城",
+    "refs": [
+      "士1:31"
+    ],
+    "mode": "area",
+    "lon": 35.16944,
+    "lat": 32.90139,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "ab71288",
+      "pick": "m0cfe50"
+    }
+  },
+  "beth-shemesh-naphtali": {
+    "id": "beth-shemesh-naphtali",
+    "name": "伯示麥",
+    "kind": "城",
+    "refs": [
+      "士1:33"
+    ],
+    "mode": "area",
+    "lon": 35.33275,
+    "lat": 33.04128,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-beth-shemesh-naphtali"
+    }
+  },
+  "beth-anath": {
+    "id": "beth-anath",
+    "name": "伯亞納",
+    "kind": "城",
+    "refs": [
+      "士1:33"
+    ],
+    "mode": "area",
+    "lon": 35.43306,
+    "lat": 33.20028,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "ae6cef8",
+      "pick": "m914c65"
+    }
+  },
+  "aijalon": {
+    "id": "aijalon",
+    "name": "亞雅崙",
+    "kind": "城",
+    "refs": [
+      "士1:35"
+    ],
+    "mode": "point",
+    "lon": 35.02496,
+    "lat": 31.84061,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-aijalon"
+    }
+  },
+  "shaalbim": {
+    "id": "shaalbim",
+    "name": "沙賓",
+    "kind": "城",
+    "refs": [
+      "士1:35"
+    ],
+    "mode": "point",
+    "lon": 34.98714,
+    "lat": 31.86981,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "ae89331",
+      "pick": "m97b90d"
+    }
+  },
+  "gilgal": {
+    "id": "gilgal",
+    "name": "吉甲",
+    "kind": "城",
+    "refs": [
+      "士2:1",
+      "士3:19"
+    ],
+    "mode": "area",
+    "lon": 35.45883,
+    "lat": 31.88161,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-gilgal"
+    }
+  },
+  "bochim": {
+    "id": "bochim",
+    "name": "波金",
+    "kind": "地方",
+    "refs": [
+      "士2:1",
+      "士2:5"
+    ],
+    "mode": "area",
+    "lon": 35.24139,
+    "lat": 31.92278,
+    "spreadKm": 4,
+    "note": "確實地點不詳。經文說從吉甲「上到」波金，常被認為在伯特利附近。",
+    "source": {
+      "kind": "openbible",
+      "id": "a859268",
+      "pick": "me58522"
+    }
+  },
+  "timnath-heres": {
+    "id": "timnath-heres",
+    "name": "亭拿希烈",
+    "kind": "城",
+    "refs": [
+      "士2:9"
+    ],
+    "mode": "point",
+    "lon": 35.10729,
+    "lat": 32.00806,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-timnath-serah"
+    }
+  },
+  "mesopotamia": {
+    "id": "mesopotamia",
+    "name": "米所波大米",
+    "kind": "地區",
+    "refs": [
+      "士3:8"
+    ],
+    "mode": "off",
+    "lon": 39.03278,
+    "lat": 36.86444,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a43f60f",
+      "pick": "mc9a69d"
+    }
+  },
+  "moab": {
+    "id": "moab",
+    "name": "摩押",
+    "kind": "地區",
+    "refs": [
+      "士3:12"
+    ],
+    "mode": "region",
+    "lon": 35.70139,
+    "lat": 31.18056,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "aa0b1d6",
+      "pick": "mcbaccd"
+    }
+  },
+  "jericho": {
+    "id": "jericho",
+    "name": "棕樹城",
+    "kind": "城",
+    "refs": [
+      "士3:13"
+    ],
+    "mode": "point",
+    "lon": 35.44456,
+    "lat": 31.87172,
+    "spreadKm": 0,
+    "note": "一般認為就是耶利哥。",
+    "source": {
+      "kind": "joshua",
+      "id": "place-jericho"
+    }
+  },
+  "seirah": {
+    "id": "seirah",
+    "name": "西伊拉",
+    "kind": "地方",
+    "refs": [
+      "士3:26"
+    ],
+    "mode": "area",
+    "lon": 35.3332,
+    "lat": 31.9878,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "a1aff30",
+      "pick": "m01c51b"
+    }
+  },
+  "ephraim-hills": {
+    "id": "ephraim-hills",
+    "name": "以法蓮山地",
+    "kind": "山地",
+    "refs": [
+      "士3:27",
+      "士7:24",
+      "士17:1",
+      "士19:1"
+    ],
+    "mode": "region",
+    "lon": 35.24,
+    "lat": 32.09,
+    "spreadKm": 0,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "fords-moab": {
+    "id": "fords-moab",
+    "name": "約但河渡口",
+    "kind": "渡口",
+    "refs": [
+      "士3:28"
+    ],
+    "mode": "area",
+    "lon": 35.5503,
+    "lat": 31.83711,
+    "spreadKm": 29.4,
+    "note": "經文沒有寫是哪一個渡口。這裡標在耶利哥東邊，是往摩押去的方向。",
+    "source": {
+      "kind": "openbible",
+      "id": "a0d1977",
+      "pick": "m6b5d69"
+    }
+  },
+  "hazor": {
+    "id": "hazor",
+    "name": "夏瑣",
+    "kind": "城",
+    "refs": [
+      "士4:2",
+      "士4:17"
+    ],
+    "mode": "point",
+    "lon": 35.56917,
+    "lat": 33.01833,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-hazor-naphtali"
+    }
+  },
+  "harosheth": {
+    "id": "harosheth",
+    "name": "夏羅設",
+    "kind": "城",
+    "refs": [
+      "士4:2",
+      "士4:13",
+      "士4:16"
+    ],
+    "mode": "area",
+    "lon": 35.09027,
+    "lat": 32.75885,
+    "spreadKm": 34,
+    "note": "位置有好幾種說法，大多在耶斯列平原的西邊。",
+    "source": {
+      "kind": "openbible",
+      "id": "a49c017",
+      "pick": "md7c132"
+    }
+  },
+  "deborah-palm": {
+    "id": "deborah-palm",
+    "name": "底波拉的棕樹",
+    "kind": "地方",
+    "refs": [
+      "士4:5"
+    ],
+    "mode": "area",
+    "lon": 35.2365,
+    "lat": 31.888,
+    "spreadKm": 6,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "kedesh": {
+    "id": "kedesh",
+    "name": "基低斯",
+    "kind": "城",
+    "refs": [
+      "士4:6",
+      "士4:9",
+      "士4:11"
+    ],
+    "mode": "area",
+    "lon": 35.55555,
+    "lat": 32.735,
+    "spreadKm": 42,
+    "note": "有兩個可能的地點：一個在加利利海西南邊，離他泊山近；另一個在夏瑣北邊。",
+    "source": {
+      "kind": "openbible",
+      "id": "a48191b",
+      "pick": "m946fef"
+    }
+  },
+  "tabor": {
+    "id": "tabor",
+    "name": "他泊山",
+    "kind": "山",
+    "refs": [
+      "士4:6",
+      "士4:14",
+      "士8:18"
+    ],
+    "mode": "point",
+    "lon": 35.39292,
+    "lat": 32.68625,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "acd63ee",
+      "pick": "m8e169f"
+    }
+  },
+  "kishon": {
+    "id": "kishon",
+    "name": "基順河",
+    "kind": "河",
+    "refs": [
+      "士4:7",
+      "士4:13",
+      "士5:21"
+    ],
+    "mode": "region",
+    "lon": 35.2,
+    "lat": 32.62,
+    "spreadKm": 0,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "zaanannim": {
+    "id": "zaanannim",
+    "name": "雅億的帳棚",
+    "kind": "地方",
+    "refs": [
+      "士4:11",
+      "士4:17"
+    ],
+    "mode": "area",
+    "lon": 35.48123,
+    "lat": 32.73448,
+    "spreadKm": 6.8,
+    "note": "經文說在靠近基低斯、撒拿音的橡樹旁，確實地點不詳。",
+    "source": {
+      "kind": "openbible",
+      "id": "a0c4f5e",
+      "pick": "m6d35b1"
+    }
+  },
+  "east-people": {
+    "id": "east-people",
+    "name": "東方人",
+    "kind": "方向",
+    "refs": [
+      "士6:3",
+      "士7:12",
+      "士8:10"
+    ],
+    "mode": "off",
+    "lon": 36.9,
+    "lat": 32.15,
+    "spreadKm": 0,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "ophrah": {
+    "id": "ophrah",
+    "name": "俄弗拉",
+    "kind": "城",
+    "refs": [
+      "士6:11",
+      "士6:24",
+      "士8:27",
+      "士9:5"
+    ],
+    "mode": "area",
+    "lon": 35.29,
+    "lat": 32.6057,
+    "spreadKm": 4,
+    "note": "屬瑪拿西的亞比以謝族，確實地點不詳。這裡標的是耶斯列平原上的一個說法。",
+    "source": {
+      "kind": "openbible",
+      "id": "abd637f",
+      "pick": "m58175b"
+    }
+  },
+  "jezreel-valley": {
+    "id": "jezreel-valley",
+    "name": "耶斯列平原",
+    "kind": "平原",
+    "refs": [
+      "士6:33"
+    ],
+    "mode": "region",
+    "lon": 35.24194,
+    "lat": 32.59639,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "aa516c2",
+      "pick": "m2b7883"
+    }
+  },
+  "harod": {
+    "id": "harod",
+    "name": "哈律泉",
+    "kind": "泉",
+    "refs": [
+      "士7:1"
+    ],
+    "mode": "point",
+    "lon": 35.35583,
+    "lat": 32.54861,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "ae3cace",
+      "pick": "m6851a6"
+    }
+  },
+  "moreh": {
+    "id": "moreh",
+    "name": "摩利岡",
+    "kind": "山岡",
+    "refs": [
+      "士7:1"
+    ],
+    "mode": "point",
+    "lon": 35.34873,
+    "lat": 32.61764,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a772880",
+      "pick": "m43ae95"
+    }
+  },
+  "beth-shittah": {
+    "id": "beth-shittah",
+    "name": "伯哈示他",
+    "kind": "地方",
+    "refs": [
+      "士7:22"
+    ],
+    "mode": "area",
+    "lon": 35.42624,
+    "lat": 32.55158,
+    "spreadKm": 29.9,
+    "source": {
+      "kind": "openbible",
+      "id": "a83d789",
+      "pick": "m1d80b6"
+    }
+  },
+  "abel-meholah": {
+    "id": "abel-meholah",
+    "name": "亞伯米何拉",
+    "kind": "城",
+    "refs": [
+      "士7:22"
+    ],
+    "mode": "area",
+    "lon": 35.56089,
+    "lat": 32.3743,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "a5a1bdd",
+      "pick": "mfd4ced"
+    }
+  },
+  "beth-barah": {
+    "id": "beth-barah",
+    "name": "伯巴拉",
+    "kind": "渡口",
+    "refs": [
+      "士7:24"
+    ],
+    "mode": "area",
+    "lon": 35.52,
+    "lat": 32.1,
+    "spreadKm": 4,
+    "note": "經文說以法蓮人把守約但河的渡口「直到伯巴拉」，確實地點不詳。",
+    "source": {
+      "kind": "openbible",
+      "id": "a0d1977",
+      "pick": "m5c5bc6"
+    }
+  },
+  "succoth": {
+    "id": "succoth",
+    "name": "疏割",
+    "kind": "城",
+    "refs": [
+      "士8:5",
+      "士8:14"
+    ],
+    "mode": "point",
+    "lon": 35.62118,
+    "lat": 32.1966,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-succoth"
+    }
+  },
+  "penuel": {
+    "id": "penuel",
+    "name": "毘努伊勒",
+    "kind": "城",
+    "refs": [
+      "士8:8",
+      "士8:17"
+    ],
+    "mode": "point",
+    "lon": 35.69211,
+    "lat": 32.18702,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a8a9ff9",
+      "pick": "m222ca7"
+    }
+  },
+  "jogbehah": {
+    "id": "jogbehah",
+    "name": "約比哈",
+    "kind": "城",
+    "refs": [
+      "士8:11"
+    ],
+    "mode": "point",
+    "lon": 35.85575,
+    "lat": 32.01353,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "acf6e00",
+      "pick": "mb4119d"
+    }
+  },
+  "shechem": {
+    "id": "shechem",
+    "name": "示劍",
+    "kind": "城",
+    "refs": [
+      "士8:31",
+      "士9:1",
+      "士9:6",
+      "士9:45"
+    ],
+    "mode": "point",
+    "lon": 35.28194,
+    "lat": 32.21361,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-shechem"
+    }
+  },
+  "gerizim": {
+    "id": "gerizim",
+    "name": "基利心山",
+    "kind": "山",
+    "refs": [
+      "士9:7"
+    ],
+    "mode": "point",
+    "lon": 35.27278,
+    "lat": 32.19944,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a30e967",
+      "pick": "m846c1f"
+    }
+  },
+  "arumah": {
+    "id": "arumah",
+    "name": "亞魯瑪",
+    "kind": "城",
+    "refs": [
+      "士9:41"
+    ],
+    "mode": "point",
+    "lon": 35.32158,
+    "lat": 32.14756,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "af536fb",
+      "pick": "m88b428"
+    }
+  },
+  "thebez": {
+    "id": "thebez",
+    "name": "提備斯",
+    "kind": "城",
+    "refs": [
+      "士9:50"
+    ],
+    "mode": "point",
+    "lon": 35.36861,
+    "lat": 32.32222,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a5d1690",
+      "pick": "m4ff96d"
+    }
+  },
+  "shamir": {
+    "id": "shamir",
+    "name": "沙密",
+    "kind": "城",
+    "refs": [
+      "士10:1"
+    ],
+    "mode": "area",
+    "lon": 35.195,
+    "lat": 32.27611,
+    "spreadKm": 4,
+    "note": "在以法蓮山地，確實地點不詳。",
+    "source": {
+      "kind": "openbible",
+      "id": "af6476f",
+      "pick": "me64af8"
+    }
+  },
+  "kamon": {
+    "id": "kamon",
+    "name": "加們",
+    "kind": "城",
+    "refs": [
+      "士10:5"
+    ],
+    "mode": "area",
+    "lon": 35.7256,
+    "lat": 32.5876,
+    "spreadKm": 85.7,
+    "note": "在基列，確實地點不詳。",
+    "source": {
+      "kind": "openbible",
+      "id": "a804aeb",
+      "pick": "ma1df2b"
+    }
+  },
+  "ammon": {
+    "id": "ammon",
+    "name": "亞捫",
+    "kind": "地區",
+    "refs": [
+      "士10:7",
+      "士11:4"
+    ],
+    "mode": "region",
+    "lon": 35.9343,
+    "lat": 31.9547,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a6046fa",
+      "pick": "m0c1bc5"
+    }
+  },
+  "gilead": {
+    "id": "gilead",
+    "name": "基列",
+    "kind": "地區",
+    "refs": [
+      "士10:8",
+      "士11:5",
+      "士12:4"
+    ],
+    "mode": "region",
+    "lon": 35.79,
+    "lat": 32.26,
+    "spreadKm": 0,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "mizpah-gilead": {
+    "id": "mizpah-gilead",
+    "name": "米斯巴（基列）",
+    "kind": "城",
+    "refs": [
+      "士10:17",
+      "士11:11",
+      "士11:34"
+    ],
+    "mode": "area",
+    "lon": 35.77702,
+    "lat": 32.11851,
+    "spreadKm": 47.9,
+    "note": "在基列，確實地點不詳。",
+    "source": {
+      "kind": "openbible",
+      "id": "a0f8af9",
+      "pick": "m8cb9fa"
+    }
+  },
+  "tob": {
+    "id": "tob",
+    "name": "陀伯",
+    "kind": "地區",
+    "refs": [
+      "士11:3"
+    ],
+    "mode": "area",
+    "lon": 36.24389,
+    "lat": 32.56333,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "aaff3e1",
+      "pick": "m43153c"
+    }
+  },
+  "arnon": {
+    "id": "arnon",
+    "name": "亞嫩河",
+    "kind": "河",
+    "refs": [
+      "士11:13",
+      "士11:18"
+    ],
+    "mode": "region",
+    "lon": 35.57333,
+    "lat": 31.46583,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a4cc324",
+      "pick": "mc95e22"
+    }
+  },
+  "jabbok": {
+    "id": "jabbok",
+    "name": "雅博河",
+    "kind": "河",
+    "refs": [
+      "士11:13"
+    ],
+    "mode": "region",
+    "lon": 35.54306,
+    "lat": 32.11525,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-jabbok"
+    }
+  },
+  "heshbon": {
+    "id": "heshbon",
+    "name": "希實本",
+    "kind": "城",
+    "refs": [
+      "士11:19",
+      "士11:26"
+    ],
+    "mode": "point",
+    "lon": 35.80906,
+    "lat": 31.80081,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "abf2fc1",
+      "pick": "m12c75e"
+    }
+  },
+  "aroer-ammon": {
+    "id": "aroer-ammon",
+    "name": "亞羅珥",
+    "kind": "城",
+    "refs": [
+      "士11:33"
+    ],
+    "mode": "area",
+    "lon": 35.92509,
+    "lat": 31.92457,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-aroer-rabbah"
+    }
+  },
+  "minnith": {
+    "id": "minnith",
+    "name": "米匿",
+    "kind": "城",
+    "refs": [
+      "士11:33"
+    ],
+    "mode": "area",
+    "lon": 35.87468,
+    "lat": 31.82021,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "a222545",
+      "pick": "m99a8a8"
+    }
+  },
+  "abel-keramim": {
+    "id": "abel-keramim",
+    "name": "亞備勒基拉明",
+    "kind": "城",
+    "refs": [
+      "士11:33"
+    ],
+    "mode": "area",
+    "lon": 36.00486,
+    "lat": 31.87561,
+    "spreadKm": 11.1,
+    "source": {
+      "kind": "openbible",
+      "id": "a957c5b",
+      "pick": "m4433dc"
+    }
+  },
+  "fords-gilead": {
+    "id": "fords-gilead",
+    "name": "約但河渡口",
+    "kind": "渡口",
+    "refs": [
+      "士12:5"
+    ],
+    "mode": "area",
+    "lon": 35.555,
+    "lat": 32.2,
+    "spreadKm": 6,
+    "note": "經文沒有寫是哪一個渡口。這裡標在基列和以法蓮山地之間。",
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "bethlehem-ibzan": {
+    "id": "bethlehem-ibzan",
+    "name": "伯利恆",
+    "kind": "城",
+    "refs": [
+      "士12:8"
+    ],
+    "mode": "area",
+    "lon": 35.18556,
+    "lat": 32.73481,
+    "spreadKm": 6,
+    "note": "可能是西布倫的伯利恆，也有人認為是猶大的伯利恆。",
+    "source": {
+      "kind": "joshua",
+      "id": "place-bethlehem-zebulun"
+    }
+  },
+  "aijalon-zebulun": {
+    "id": "aijalon-zebulun",
+    "name": "亞雅崙（西布倫）",
+    "kind": "城",
+    "refs": [
+      "士12:12"
+    ],
+    "mode": "area",
+    "lon": 35.30902,
+    "lat": 32.81409,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "a2e7975",
+      "pick": "m2797e4"
+    }
+  },
+  "pirathon": {
+    "id": "pirathon",
+    "name": "比拉頓",
+    "kind": "城",
+    "refs": [
+      "士12:15"
+    ],
+    "mode": "point",
+    "lon": 35.16583,
+    "lat": 32.19056,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a40647c",
+      "pick": "mcff45c"
+    }
+  },
+  "philistia": {
+    "id": "philistia",
+    "name": "非利士",
+    "kind": "地區",
+    "refs": [
+      "士13:1",
+      "士14:4"
+    ],
+    "mode": "region",
+    "lon": 34.62,
+    "lat": 31.68,
+    "spreadKm": 0,
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "zorah": {
+    "id": "zorah",
+    "name": "瑣拉",
+    "kind": "城",
+    "refs": [
+      "士13:2",
+      "士13:25",
+      "士16:31",
+      "士18:2"
+    ],
+    "mode": "point",
+    "lon": 34.98529,
+    "lat": 31.77399,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-zorah"
+    }
+  },
+  "eshtaol": {
+    "id": "eshtaol",
+    "name": "以實陶",
+    "kind": "城",
+    "refs": [
+      "士13:25",
+      "士16:31",
+      "士18:2"
+    ],
+    "mode": "area",
+    "lon": 34.99803,
+    "lat": 31.78941,
+    "spreadKm": 6,
+    "source": {
+      "kind": "joshua",
+      "id": "place-eshtaol"
+    }
+  },
+  "timnah": {
+    "id": "timnah",
+    "name": "亭拿",
+    "kind": "城",
+    "refs": [
+      "士14:1",
+      "士15:6"
+    ],
+    "mode": "point",
+    "lon": 34.9103,
+    "lat": 31.78483,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a21f909",
+      "pick": "mc7f587"
+    }
+  },
+  "etam": {
+    "id": "etam",
+    "name": "以坦磐",
+    "kind": "地方",
+    "refs": [
+      "士15:8",
+      "士15:11"
+    ],
+    "mode": "area",
+    "lon": 35.02579,
+    "lat": 31.76372,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "ae05348",
+      "pick": "m825b91"
+    }
+  },
+  "lehi": {
+    "id": "lehi",
+    "name": "利希",
+    "kind": "地方",
+    "refs": [
+      "士15:9",
+      "士15:14",
+      "士15:19"
+    ],
+    "mode": "area",
+    "lon": 35.00101,
+    "lat": 31.7488,
+    "spreadKm": 4,
+    "source": {
+      "kind": "openbible",
+      "id": "aeeaca0",
+      "pick": "m5c006c"
+    }
+  },
+  "sorek": {
+    "id": "sorek",
+    "name": "梭烈谷",
+    "kind": "谷",
+    "refs": [
+      "士16:4"
+    ],
+    "mode": "region",
+    "lon": 35.05,
+    "lat": 31.75583,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a339971",
+      "pick": "m845f5a"
+    }
+  },
+  "bethlehem": {
+    "id": "bethlehem",
+    "name": "伯利恆",
+    "kind": "城",
+    "refs": [
+      "士17:7",
+      "士19:1"
+    ],
+    "mode": "point",
+    "lon": 35.20764,
+    "lat": 31.70431,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "a112427",
+      "pick": "m9b8daa"
+    }
+  },
+  "micah-house": {
+    "id": "micah-house",
+    "name": "米迦的家",
+    "kind": "地方",
+    "refs": [
+      "士17:1",
+      "士18:2"
+    ],
+    "mode": "area",
+    "lon": 35.21,
+    "lat": 32.02,
+    "spreadKm": 6,
+    "note": "經文只說在以法蓮山地，沒有寫是哪一座城。",
+    "source": {
+      "kind": "ruling"
+    }
+  },
+  "kiriath-jearim": {
+    "id": "kiriath-jearim",
+    "name": "基列耶琳",
+    "kind": "城",
+    "refs": [
+      "士18:12"
+    ],
+    "mode": "point",
+    "lon": 35.10378,
+    "lat": 31.80896,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-kiriath-jearim"
+    }
+  },
+  "laish": {
+    "id": "laish",
+    "name": "拉億",
+    "kind": "城",
+    "refs": [
+      "士18:7",
+      "士18:27",
+      "士18:29"
+    ],
+    "mode": "point",
+    "lon": 35.652,
+    "lat": 33.249,
+    "spreadKm": 0,
+    "note": "但人改名叫但。",
+    "source": {
+      "kind": "openbible",
+      "id": "a513646",
+      "pick": "mb61c67"
+    }
+  },
+  "jebus": {
+    "id": "jebus",
+    "name": "耶布斯",
+    "kind": "城",
+    "refs": [
+      "士19:10",
+      "士19:11"
+    ],
+    "mode": "point",
+    "lon": 35.23417,
+    "lat": 31.77667,
+    "spreadKm": 0,
+    "note": "就是耶路撒冷。",
+    "source": {
+      "kind": "joshua",
+      "id": "place-jerusalem"
+    }
+  },
+  "gibeah": {
+    "id": "gibeah",
+    "name": "基比亞",
+    "kind": "城",
+    "refs": [
+      "士19:12",
+      "士19:14",
+      "士20:4"
+    ],
+    "mode": "point",
+    "lon": 35.23072,
+    "lat": 31.82311,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-gibeah-benjamin"
+    }
+  },
+  "ramah": {
+    "id": "ramah",
+    "name": "拉瑪",
+    "kind": "城",
+    "refs": [
+      "士4:5",
+      "士19:13"
+    ],
+    "mode": "point",
+    "lon": 35.23161,
+    "lat": 31.85434,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-ramah-benjamin"
+    }
+  },
+  "beersheba": {
+    "id": "beersheba",
+    "name": "別是巴",
+    "kind": "城",
+    "refs": [
+      "士20:1"
+    ],
+    "mode": "point",
+    "lon": 34.84083,
+    "lat": 31.24472,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-beersheba"
+    }
+  },
+  "mizpah": {
+    "id": "mizpah",
+    "name": "米斯巴",
+    "kind": "城",
+    "refs": [
+      "士20:1",
+      "士21:1"
+    ],
+    "mode": "point",
+    "lon": 35.21642,
+    "lat": 31.88514,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-mizpeh-benjamin"
+    }
+  },
+  "rimmon-rock": {
+    "id": "rimmon-rock",
+    "name": "臨門磐",
+    "kind": "地方",
+    "refs": [
+      "士20:45",
+      "士20:47",
+      "士21:13"
+    ],
+    "mode": "area",
+    "lon": 35.29889,
+    "lat": 31.92972,
+    "spreadKm": 9.1,
+    "source": {
+      "kind": "openbible",
+      "id": "a45acc3",
+      "pick": "m77308e"
+    }
+  },
+  "jabesh-gilead": {
+    "id": "jabesh-gilead",
+    "name": "基列雅比",
+    "kind": "城",
+    "refs": [
+      "士21:8",
+      "士21:12"
+    ],
+    "mode": "point",
+    "lon": 35.6823,
+    "lat": 32.40237,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "af92088",
+      "pick": "m234519"
+    }
+  },
+  "shiloh": {
+    "id": "shiloh",
+    "name": "示羅",
+    "kind": "城",
+    "refs": [
+      "士18:31",
+      "士21:19"
+    ],
+    "mode": "point",
+    "lon": 35.28954,
+    "lat": 32.0557,
+    "spreadKm": 0,
+    "source": {
+      "kind": "joshua",
+      "id": "place-shiloh"
+    }
+  },
+  "lebonah": {
+    "id": "lebonah",
+    "name": "利波拿",
+    "kind": "城",
+    "refs": [
+      "士21:19"
+    ],
+    "mode": "point",
+    "lon": 35.2498,
+    "lat": 32.05906,
+    "spreadKm": 0,
+    "source": {
+      "kind": "openbible",
+      "id": "ab6bb68",
+      "pick": "m2ae686"
+    }
+  }
+}

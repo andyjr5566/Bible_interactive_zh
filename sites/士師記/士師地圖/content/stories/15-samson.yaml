@@ -1,0 +1,120 @@
+id: samson
+order: 15
+part: 3
+title: 參孫
+span: 13–16 章
+chapters: [13, 14, 15, 16]
+kind: judge
+lamp: zorah
+where: 瑣拉到迦薩，山地和平原的交界
+who:
+  - { name: 參孫, text: 但支派瑪挪亞的兒子，力氣很大 }
+  - { name: 非利士人, text: 住在西南沿海，有五個首領 }
+  - { name: 拿細耳人, text: 歸給神的人，不喝酒，不剃頭 }
+gloss:
+  zorah: 參孫的家鄉
+  timnah: 新娘的家鄉
+  philistia: 非利士人的地方
+  etam: 參孫躲在這裡的山洞
+  sorek: 大利拉的家
+foe: { name: 非利士人, ref: 士13:1 }
+cycle:
+  evil: { ref: 士13:1 }
+  pressed: { ref: 士13:1 }
+  cry: { ref: null }
+  raised: { ref: 士13:5, note: 還沒出生就定了：「他必起首拯救以色列人」 }
+  rest: { ref: null }
+trace:
+  place: gaza
+  label: 參孫和敵人同死
+  quote: { ref: 士16:30, text: 房子倒塌，壓住首領和房內的眾人。 }
+beats:
+  - head: 沒有人呼求
+    at: [philistia, zorah]
+    view: mid
+    say: 以色列人又行惡，被非利士人統治四十年，比哪一次都久。以前受不了就會呼求神，這次經文沒有寫他們呼求。
+    refs: [士13:1]
+    foe: [[philistia, ekron, timnah, zorah]]
+    mark: [philistia, zorah]
+  - head: 出生前就定了
+    at: [zorah]
+    view: near
+    say: 瑪挪亞的妻子一直不能生育。神的使者告訴她，她會生一個兒子，一出生就歸給神作拿細耳人，不可剃他的頭髮。
+    refs: [士13:2, 士13:3]
+    quote: { ref: 士13:5, text: 他必起首拯救以色列人脫離非利士人的手。 }
+    mark: [zorah, eshtaol]
+  - head: 要娶敵人的女兒
+    at: [zorah, timnah]
+    view: near
+    say: 參孫長大，看上一個非利士女子。父母不贊成，他們不知道，神要藉這件事找機會對付非利士人。
+    refs: [士14:1, 士14:4]
+    quote: { ref: 士14:3, text: 願你給我娶那女子，因我喜悅他。 }
+    own: [[zorah, timnah]]
+  - head: 婚宴上的謎語
+    at: [timnah, ashkelon]
+    view: near
+    say: 參孫在婚宴上出謎語，賭三十套衣裳。客人威脅新娘，套出答案。參孫大怒，到亞實基倫殺了三十個人，拿他們的衣裳來賠。
+    refs: [士14:12, 士14:15, 士14:19]
+    own: [[timnah, ashkelon]]
+  - head: 越鬧越大
+    at: [timnah]
+    view: near
+    say: 岳父把新娘改嫁給別人。參孫把火把綁在三百隻狐狸尾巴上，燒了非利士人的莊稼。非利士人燒死新娘和她父親，參孫又去殺他們報仇。
+    refs: [士15:2, 士15:4, 士15:6, 士15:8]
+  - head: 同胞來綁他
+    at: [lehi, etam]
+    view: near
+    say: 非利士人追到猶大來抓參孫。三千猶大人沒有幫他，反而下到山洞，要綁他交出去。
+    refs: [士15:9, 士15:10, 士15:12]
+    quote: { ref: 士15:11, text: 非利士人轄制我們，你不知道嗎？你向我們行的是什麼事呢？ }
+    mark: [etam]
+  - head: 一塊驢腮骨
+    at: [lehi]
+    view: near
+    say: 他被帶到利希，非利士人圍上來。耶和華的靈臨到他，他掙斷繩子，撿起一塊驢腮骨就打。
+    refs: [士15:14, 士15:15]
+    quote: { ref: 士15:16, text: 我用驢腮骨殺人成堆，用驢腮骨殺了一千人。 }
+    own: [[etam, lehi]]
+    mark: [etam, lehi]
+    gloss: { lehi: 名字的意思是「腮骨」 }
+  - head: 扛走城門
+    at: [gaza, hebron]
+    view: mid
+    say: 參孫到迦薩找妓女。非利士人守在城門，等天亮要殺他。他半夜起來，連城門一起拆走。
+    refs: [士16:1, 士16:2]
+    quote: { ref: 士16:3, text: 將城門的門扇、門框、門閂，一齊拆下來，扛在肩上，扛到希伯崙前的山頂上。 }
+    own: [[gaza, hebron]]
+  - head: 大利拉
+    at: [sorek]
+    view: near
+    say: 參孫愛上大利拉。非利士首領出高價，要她問出他的力氣從哪裡來。她天天逼問，他說了。她趁他睡著，叫人剃掉他的頭髮。
+    refs: [士16:5, 士16:16, 士16:17, 士16:19]
+    quote: { ref: 士16:20, text: 他卻不知道耶和華已經離開他了。 }
+  - head: 在迦薩推磨
+    at: [sorek, gaza]
+    view: mid
+    say: 非利士人抓住參孫，挖掉他的眼睛，關在迦薩的監裡推磨。
+    refs: [士16:21]
+    quote: { ref: 士16:22, text: 然而他的頭髮被剃之後，又漸漸長起來了。 }
+    foe: [[sorek, gaza]]
+    gloss: { gaza: 非利士人的城 }
+  - head: 最後的禱告
+    at: [gaza]
+    view: near
+    say: 非利士人聚在一起，感謝他們的神大袞，又叫參孫出來戲耍取樂。他摸到了撐住房子的兩根柱子。
+    refs: [士16:23, 士16:25, 士16:26]
+    quote: { ref: 士16:28, text: 神啊，求你賜我這一次的力量，使我在非利士人身上報那剜我雙眼的仇。 }
+  - head: 房子塌了
+    at: [gaza]
+    view: near
+    say: 參孫抱住兩根柱子，用力一彎腰，房子塌下來，他和非利士人的首領、眾人一起死了。
+    refs: [士16:29]
+    quote: { ref: 士16:30, text: 這樣，參孫死時所殺的人比活著所殺的還多。 }
+    trace: true
+  - head: 事情還沒完
+    at: [gaza, zorah]
+    view: mid
+    say: 家人把他抬回家鄉安葬。他一個人對付非利士人，沒有支派跟他一起打。經文也沒有寫「國中太平」，非利士人還在。
+    refs: [士16:31, 士13:5]
+    quote: { ref: 士16:31, text: 參孫作以色列的士師二十年。 }
+    own: [[gaza, zorah]]

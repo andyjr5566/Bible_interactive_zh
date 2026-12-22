@@ -1,0 +1,48 @@
+id: othniel
+order: 3
+part: 2
+title: 俄陀聶
+span: 3:7–11
+chapters: [3]
+kind: judge
+lamp: debir
+where: 經文沒有寫戰場在哪裡，地圖標的是他攻取過的底壁
+who:
+  - { name: 俄陀聶, text: 第一位士師，迦勒兄弟基納斯的兒子 }
+  - { name: 迦勒, text: 當年和約書亞一起窺探迦南的人 }
+  - { name: 亞舍拉, text: 迦南人拜的女神 }
+gloss:
+  mesopotamia: 今伊拉克、敘利亞一帶
+  debir: 俄陀聶攻下的城
+foe: { name: 米所波大米王古珊利薩田, ref: 士3:8 }
+cycle:
+  evil: { ref: 士3:7 }
+  pressed: { ref: 士3:8 }
+  cry: { ref: 士3:9 }
+  raised: { ref: 士3:9 }
+  rest: { ref: 士3:11 }
+beats:
+  - head: 遠方來的王
+    at: [laish, debir]
+    view: wide
+    say: 以色列人忘了耶和華，去拜巴力和亞舍拉。神就讓米所波大米王來統治他們，一共八年。
+    refs: [士3:7, 士3:8]
+    foe: [[mesopotamia, hazor]]
+    mark: [mesopotamia]
+  - head: 俄陀聶是誰
+    at: [debir]
+    view: near
+    say: 百姓呼求，神就揀選俄陀聶。他早就打過仗：迦勒說，誰攻下底壁，就把女兒押撒嫁給他，結果是俄陀聶攻下的。
+    refs: [士3:9, 士1:12, 士1:13]
+  - head: 帶兵出戰
+    at: [debir]
+    view: mid
+    say: 俄陀聶打敗了米所波大米王。在哪裡打、怎麼打，經文都沒有寫。
+    quote: { ref: 士3:10, text: 耶和華的靈降在他身上，他就作了以色列的士師，出去爭戰。 }
+  - head: 太平四十年
+    at: [debir]
+    view: mid
+    say: 後面幾位士師的故事，也大致照這個順序：拜別的神、受欺壓、呼求、得救、太平。
+    refs: [士2:18]
+    quote: { ref: 士3:11, text: 於是國中太平四十年。基納斯的兒子俄陀聶死了。 }
+    pattern: true

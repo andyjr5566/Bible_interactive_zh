@@ -1,0 +1,379 @@
+{
+  "who-goes-first": [
+    {
+      "type": "地點",
+      "name": "耶路撒冷",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7"
+    },
+    {
+      "type": "地點",
+      "name": "希伯崙",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%B8%8C%E4%BC%AF%E5%B4%99"
+    },
+    {
+      "type": "地點",
+      "name": "伯善",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E5%96%84"
+    },
+    {
+      "type": "地點",
+      "name": "米吉多",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%B1%B3%E5%90%89%E5%A4%9A"
+    },
+    {
+      "type": "地點",
+      "name": "多珥",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%A4%9A%E7%8F%A5"
+    },
+    {
+      "type": "地點",
+      "name": "基色",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E8%89%B2"
+    },
+    {
+      "type": "地點",
+      "name": "西頓",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%A5%BF%E9%A0%93"
+    },
+    {
+      "type": "地點",
+      "name": "他納",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%96%E7%B4%8D"
+    },
+    {
+      "type": "地點",
+      "name": "以伯蓮",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E4%BC%AF%E8%93%AE"
+    },
+    {
+      "type": "地點",
+      "name": "拿哈拉",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E6%8B%BF%E5%93%88%E6%8B%89"
+    },
+    {
+      "type": "地點",
+      "name": "亞革悉（亞設）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E9%9D%A9%E6%82%89%EF%BC%88%E4%BA%9E%E8%A8%AD%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "伯示麥（猶大）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E7%A4%BA%E9%BA%A5%EF%BC%88%E7%8C%B6%E5%A4%A7%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "亞雅崙（但）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E9%9B%85%E5%B4%99%EF%BC%88%E4%BD%86%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "瑣拉",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%91%A3%E6%8B%89"
+    }
+  ],
+  "bochim": [
+    {
+      "type": "地點",
+      "name": "吉甲",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%90%89%E7%94%B2"
+    },
+    {
+      "type": "地點",
+      "name": "西頓",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%A5%BF%E9%A0%93"
+    },
+    {
+      "type": "地點",
+      "name": "耶路撒冷",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%80%B6%E8%B7%AF%E6%92%92%E5%86%B7"
+    },
+    {
+      "type": "地點",
+      "name": "基色",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E8%89%B2"
+    },
+    {
+      "type": "地點",
+      "name": "多珥",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%A4%9A%E7%8F%A5"
+    },
+    {
+      "type": "地點",
+      "name": "米吉多",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%B1%B3%E5%90%89%E5%A4%9A"
+    },
+    {
+      "type": "地點",
+      "name": "他納",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%96%E7%B4%8D"
+    },
+    {
+      "type": "地點",
+      "name": "伯善",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E5%96%84"
+    },
+    {
+      "type": "地點",
+      "name": "亞革悉（亞設）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E9%9D%A9%E6%82%89%EF%BC%88%E4%BA%9E%E8%A8%AD%EF%BC%89"
+    }
+  ],
+  "othniel": [
+    {
+      "type": "人物",
+      "name": "俄陀聶",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E4%BA%BA%E7%89%A9/%E4%BF%84%E9%99%80%E8%81%B6"
+    },
+    {
+      "type": "地點",
+      "name": "米所波大米",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%B1%B3%E6%89%80%E6%B3%A2%E5%A4%A7%E7%B1%B3"
+    },
+    {
+      "type": "地點",
+      "name": "夏瑣",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%A4%8F%E7%91%A3"
+    }
+  ],
+  "ehud": [
+    {
+      "type": "地點",
+      "name": "希實本",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%B8%8C%E5%AF%A6%E6%9C%AC"
+    },
+    {
+      "type": "地點",
+      "name": "吉甲",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%90%89%E7%94%B2"
+    }
+  ],
+  "shamgar": [],
+  "deborah": [
+    {
+      "type": "地點",
+      "name": "夏瑣",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%A4%8F%E7%91%A3"
+    },
+    {
+      "type": "地點",
+      "name": "拉瑪（便雅憫）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E6%8B%89%E7%91%AA%EF%BC%88%E4%BE%BF%E9%9B%85%E6%86%AB%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "伯特利",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E7%89%B9%E5%88%A9"
+    },
+    {
+      "type": "地點",
+      "name": "基低斯",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E4%BD%8E%E6%96%AF"
+    },
+    {
+      "type": "地點",
+      "name": "他泊山",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%96%E6%B3%8A%E5%B1%B1"
+    },
+    {
+      "type": "地點",
+      "name": "基順河",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E9%A0%86%E6%B2%B3"
+    },
+    {
+      "type": "地點",
+      "name": "米吉多",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%B1%B3%E5%90%89%E5%A4%9A"
+    },
+    {
+      "type": "地點",
+      "name": "他納",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%96%E7%B4%8D"
+    }
+  ],
+  "gideon": [
+    {
+      "type": "地點",
+      "name": "迦薩",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%BF%A6%E8%96%A9"
+    },
+    {
+      "type": "地點",
+      "name": "耶斯列平原",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%80%B6%E6%96%AF%E5%88%97%E5%B9%B3%E5%8E%9F"
+    },
+    {
+      "type": "地點",
+      "name": "伯善",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E5%96%84"
+    },
+    {
+      "type": "地點",
+      "name": "俄弗拉（便雅憫）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BF%84%E5%BC%97%E6%8B%89%EF%BC%88%E4%BE%BF%E9%9B%85%E6%86%AB%EF%BC%89"
+    }
+  ],
+  "abimelech": [
+    {
+      "type": "人物",
+      "name": "亞比米勒",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E4%BA%BA%E7%89%A9/%E4%BA%9E%E6%AF%94%E7%B1%B3%E5%8B%92"
+    },
+    {
+      "type": "地點",
+      "name": "示劍（城）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%A4%BA%E5%8A%8D%EF%BC%88%E5%9F%8E%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "俄弗拉（便雅憫）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BF%84%E5%BC%97%E6%8B%89%EF%BC%88%E4%BE%BF%E9%9B%85%E6%86%AB%EF%BC%89"
+    }
+  ],
+  "tola": [],
+  "jair": [
+    {
+      "type": "人物",
+      "name": "睚珥",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E4%BA%BA%E7%89%A9/%E7%9D%9A%E7%8F%A5"
+    }
+  ],
+  "jephthah": [
+    {
+      "type": "地點",
+      "name": "亭拿（猶大）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%AD%E6%8B%BF%EF%BC%88%E7%8C%B6%E5%A4%A7%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "基列",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E5%88%97"
+    },
+    {
+      "type": "地點",
+      "name": "亞嫩河",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E5%AB%A9%E6%B2%B3"
+    },
+    {
+      "type": "地點",
+      "name": "雅博河",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E9%9B%85%E5%8D%9A%E6%B2%B3"
+    },
+    {
+      "type": "地點",
+      "name": "希實本",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%B8%8C%E5%AF%A6%E6%9C%AC"
+    },
+    {
+      "type": "地點",
+      "name": "亞羅珥",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E7%BE%85%E7%8F%A5"
+    },
+    {
+      "type": "地點",
+      "name": "以法蓮山地",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E6%B3%95%E8%93%AE%E5%B1%B1%E5%9C%B0"
+    }
+  ],
+  "ibzan": [],
+  "elon": [
+    {
+      "type": "人物",
+      "name": "以倫",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E4%BA%BA%E7%89%A9/%E4%BB%A5%E5%80%AB"
+    }
+  ],
+  "abdon": [],
+  "samson": [
+    {
+      "type": "地點",
+      "name": "瑣拉",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%91%A3%E6%8B%89"
+    },
+    {
+      "type": "地點",
+      "name": "以革倫",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E9%9D%A9%E5%80%AB"
+    },
+    {
+      "type": "地點",
+      "name": "亭拿（猶大）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%AD%E6%8B%BF%EF%BC%88%E7%8C%B6%E5%A4%A7%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "以實陶",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E5%AF%A6%E9%99%B6"
+    },
+    {
+      "type": "地點",
+      "name": "亞實基倫",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BA%9E%E5%AF%A6%E5%9F%BA%E5%80%AB"
+    },
+    {
+      "type": "地點",
+      "name": "迦薩",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E8%BF%A6%E8%96%A9"
+    },
+    {
+      "type": "地點",
+      "name": "希伯崙",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%B8%8C%E4%BC%AF%E5%B4%99"
+    }
+  ],
+  "micah-dan": [
+    {
+      "type": "地點",
+      "name": "瑣拉",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%91%A3%E6%8B%89"
+    },
+    {
+      "type": "地點",
+      "name": "以實陶",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E5%AF%A6%E9%99%B6"
+    },
+    {
+      "type": "地點",
+      "name": "基列耶琳",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%9F%BA%E5%88%97%E8%80%B6%E7%90%B3"
+    },
+    {
+      "type": "地點",
+      "name": "示劍（城）",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%A4%BA%E5%8A%8D%EF%BC%88%E5%9F%8E%EF%BC%89"
+    },
+    {
+      "type": "地點",
+      "name": "伯善",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E5%96%84"
+    },
+    {
+      "type": "地點",
+      "name": "夏瑣",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%A4%8F%E7%91%A3"
+    }
+  ],
+  "levite": [
+    {
+      "type": "地點",
+      "name": "以法蓮山地",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BB%A5%E6%B3%95%E8%93%AE%E5%B1%B1%E5%9C%B0"
+    }
+  ],
+  "benjamin": [
+    {
+      "type": "地點",
+      "name": "別是巴",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E5%88%A5%E6%98%AF%E5%B7%B4"
+    },
+    {
+      "type": "地點",
+      "name": "伯特利",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E4%BC%AF%E7%89%B9%E5%88%A9"
+    },
+    {
+      "type": "地點",
+      "name": "示羅",
+      "url": "https://andyjr5566.github.io/Bible_wiki_zh_website/link_folder/%E5%9C%B0%E9%BB%9E/%E7%A4%BA%E7%BE%85"
+    }
+  ]
+}

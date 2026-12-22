@@ -1,0 +1,73 @@
+id: abimelech
+order: 8
+part: 3
+title: 亞比米勒
+span: 9 章
+chapters: [9]
+kind: war
+lamp: shechem
+where: 示劍和附近的山
+who:
+  - { name: 亞比米勒, text: 基甸的兒子，母親是示劍人 }
+  - { name: 約坦, text: 基甸最小的兒子 }
+  - { name: 耶路巴力, text: 基甸的另一個名字 }
+gloss:
+  ophrah: 基甸的家鄉
+  shechem: 亞比米勒母親的家鄉
+  gerizim: 約坦站在這裡喊話
+links:
+  - { label: 到〈至於我和我家〉看約書亞在示劍立約, path: 約書亞記/第24章/ }
+trace:
+  place: shechem
+  label: 全城被殺，撒上鹽
+  quote: { ref: 士9:45, text: 將城奪取，殺了其中的居民，將城拆毀，撒上了鹽。 }
+beats:
+  - head: 想作王的兒子
+    at: [shechem]
+    view: near
+    say: 基甸不肯作王，他的兒子亞比米勒卻想作。基甸有七十個兒子，亞比米勒就回母親的家鄉示劍，叫親戚只支持他一個人。
+    refs: [士8:30, 士8:31, 士9:1, 士9:2]
+  - head: 殺了七十個弟兄
+    at: [shechem, ophrah]
+    view: mid
+    say: 示劍人從巴力廟拿銀子給他。他雇了一批匪徒，回去殺光弟兄，只有最小的約坦躲過。
+    refs: [士9:4]
+    quote: { ref: 士9:5, text: 他往俄弗拉到他父親的家，將他弟兄、耶路巴力的眾子七十人都殺在一塊磐石上 }
+    foe: [[shechem, ophrah]]
+  - head: 在示劍稱王
+    at: [shechem]
+    view: near
+    say: 從前約書亞在示劍的橡樹下，和百姓立約事奉耶和華。現在示劍人在橡樹旁立了一個殺人兇手作王。
+    refs: [書24:25, 書24:26]
+    quote: { ref: 士9:6, text: 示劍人和米羅人都一同聚集，往示劍橡樹旁的柱子那裡，立亞比米勒為王。 }
+  - head: 約坦的比喻
+    at: [gerizim]
+    view: near
+    say: 約坦講了一個比喻：眾樹要找王，橄欖樹、無花果樹、葡萄樹都不肯，只有荊棘肯。荊棘就是亞比米勒，他和示劍人會互相毀滅。
+    refs: [士9:8, 士9:14, 士9:15]
+    quote: { ref: 士9:20, text: 願火從亞比米勒發出，燒滅示劍人和米羅眾人 }
+    mark: [gerizim, shechem]
+  - head: 示劍被毀
+    at: [shechem]
+    view: near
+    say: 三年後，示劍人背叛亞比米勒，他就帶兵回來攻城。撒鹽是要這地方永遠荒廢。
+    refs: [士9:22, 士9:23]
+    quote: { ref: 士9:45, text: 將城奪取，殺了其中的居民，將城拆毀，撒上了鹽。 }
+    mark: [shechem, arumah]
+    foe: [[arumah, shechem]]
+    gloss: { arumah: 亞比米勒住在這裡 }
+    trace: true
+  - head: 一塊磨石
+    at: [shechem, thebez]
+    view: near
+    say: 他又去打提備斯，人都逃上城樓。他靠近樓門要放火，一個婦人從上面拋下磨石，打破他的頭。他叫身邊的少年人殺了他。
+    refs: [士9:51, 士9:52, 士9:53]
+    quote: { ref: 士9:54, text: 免得人議論我說，他為一個婦人所殺。 }
+    foe: [[shechem, thebez]]
+    gloss: { thebez: 亞比米勒死在這裡 }
+  - head: 約坦說中了
+    at: [shechem]
+    view: mid
+    say: 亞比米勒和示劍人果然互相毀滅。這一章沒有外族打進來，死的人都死在內鬥裡。
+    refs: [士9:57]
+    quote: { ref: 士9:56, text: 這樣，神報應亞比米勒向他父親所行的惡，就是殺了弟兄七十個人的惡。 }

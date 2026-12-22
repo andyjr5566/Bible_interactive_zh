@@ -1,0 +1,75 @@
+id: micah-dan
+order: 16
+part: 4
+title: 米迦和但人
+span: 17–18 章
+chapters: [17, 18]
+kind: people
+lamp: laish
+where: 以法蓮山地，一路到最北邊的拉億
+who:
+  - { name: 米迦, text: 住在以法蓮山地的人 }
+  - { name: 利未人, text: 在聖所服事的支派，沒有分到地 }
+  - { name: 但人, text: 但支派的人，第 1 章被趕上山 }
+gloss:
+  zorah: 但支派住的地方
+  bethlehem: 利未人從這裡來
+  laish: 後來改名叫但
+links:
+  - { label: 到〈拈鬮分地〉看但支派分到的地, path: 約書亞記/拈鬮分地/#allot-dan }
+trace:
+  place: laish
+  label: 立了偷來的神像
+  quote: { ref: 士18:30, text: 但人就為自己設立那雕刻的像。 }
+beats:
+  - head: 時間回到前面
+    at: [laish, beersheba]
+    view: all
+    say: 最後五章沒有士師，也沒有外族來攻打，講的是兩件以色列人自己的事。多半發生在約書亞死後不久，比前面的故事早。
+    refs: [士18:30, 士20:27]
+    mark: [micah-house, gibeah]
+    gloss: { micah-house: 第一件事的開頭, gibeah: 第二件事的開頭 }
+  - head: 家裡的神像
+    at: [micah-house]
+    view: near
+    say: 米迦偷了母親的銀子，又還給她。母親說這銀子要獻給耶和華，卻拿去做成神像。十誡明明禁止雕刻偶像。
+    refs: [士17:2, 士17:3, 士17:4, 出20:4]
+    quote: { ref: 士17:5, text: 這米迦有了神堂，又製造以弗得和家中的神像，分派他一個兒子作祭司。 }
+  - head: 全憑自己的意思
+    at: [micah-house, shiloh]
+    view: near
+    say: 那時神的殿在示羅，祭司只能由摩西的哥哥亞倫的子孫擔任。米迦卻在家裡自己設神堂，自己派祭司。
+    refs: [士18:31, 出28:1, 民3:10]
+    quote: { ref: 士17:6, text: 那時以色列中沒有王，各人任意而行。 }
+    gloss: { shiloh: 神的殿在這裡, micah-house: 自己設的神堂 }
+  - head: 雇一個祭司
+    at: [bethlehem, micah-house]
+    view: near
+    say: 一個利未人從伯利恆出來找地方住。米迦給他銀子和吃穿，請他作祭司。利未支派是幫祭司做事的，本來不能當祭司。
+    refs: [士17:8, 士17:10, 民3:6]
+    quote: { ref: 士17:13, text: 現在我知道耶和華必賜福與我，因我有一個利未人作祭司。 }
+    own: [[bethlehem, micah-house]]
+  - head: 但人找新地方
+    at: [zorah, laish]
+    view: wide
+    say: 但支派守不住分到的地，派五個人往北探路。他們在米迦家過夜，再走到最北邊的拉億，看見那裡的人毫無防備。
+    refs: [士18:1, 士18:2]
+    quote: { ref: 士18:7, text: 見那裡的民安居無慮，如同西頓人安居一樣。 }
+    own: [[zorah, micah-house, laish]]
+  - head: 搶走神像和祭司
+    at: [zorah, micah-house]
+    view: near
+    say: 六百個但人帶兵器北上，路過時搶走神像。祭司聽說可以作整個支派的祭司，也高興地跟去。米迦追上來，看他們人多，只好回家。
+    refs: [士18:17, 士18:19, 士18:20, 士18:26]
+    quote: { ref: 士18:24, text: 你們將我所做的神像和祭司都帶了去，我還有所剩的嗎？ }
+    own: [[zorah, kiriath-jearim, micah-house]]
+    mark: [zorah, micah-house]
+  - head: 拉億改名叫但
+    at: [micah-house, laish]
+    view: wide
+    say: 但人殺了拉億的居民，燒了城，重建起來，改名叫但。搶來的神像就立在那裡。作祭司的，是摩西的孫子；摩西就是當年帶以色列人出埃及的人。
+    refs: [士18:27, 士18:28, 士18:29]
+    quote: { ref: 士18:30, text: 但人就為自己設立那雕刻的像。 }
+    own: [[micah-house, shechem, beth-shean, hazor, laish]]
+    mark: [micah-house, laish]
+    trace: true

@@ -1,0 +1,67 @@
+id: bochim
+order: 2
+part: 1
+title: 百姓在波金大哭
+span: 2 章–3:6
+chapters: [2, 3]
+kind: people
+lamp: bochim
+where: 吉甲上到波金
+who:
+  - { name: 使者, text: 替神傳話的，經文稱為「耶和華的使者」 }
+  - { name: 巴力, text: 迦南人拜的神，他們相信它掌管雨水和收成 }
+  - { name: 士師, text: 神興起來拯救以色列人的領袖 }
+gloss:
+  gilgal: 過約但河後的第一個營地
+  bochim: 意思是「哭」
+  timnath-heres: 約書亞的墳墓
+trace:
+  place: bochim
+  label: 百姓放聲大哭
+  quote: { ref: 士2:5, text: 於是給那地方起名叫波金（就是哭的意思）。 }
+beats:
+  - head: 神為什麼責備
+    at: [gilgal, bochim]
+    view: near
+    say: 進迦南以前，神吩咐過以色列人：不可和當地人立約，要拆掉他們的祭壇。這兩樣他們都沒有做到，神就派使者來責備。
+    refs: [申7:2, 申7:5, 士2:2]
+    own: [[gilgal, bochim]]
+    mark: [gilgal, bochim]
+    gloss: { bochim: 使者來到這裡 }
+  - head: 會有什麼後果
+    at: [bochim]
+    view: near
+    say: 神不再替他們趕走這些人。荊棘會刺痛人，網羅是捕獸的陷阱，意思是以後會一直吃苦頭。
+    quote: { ref: 士2:3, text: 我必不將他們從你們面前趕出；他們必作你們肋下的荊棘。他們的神必作你們的網羅。 }
+    gloss: { bochim: 使者來到這裡 }
+  - head: 百姓哭了
+    at: [bochim]
+    view: near
+    say: 百姓聽了放聲大哭。那地方本來沒有這個名字，因為這一哭，才叫作波金。
+    refs: [士2:4]
+    quote: { ref: 士2:5, text: 於是給那地方起名叫波金（就是哭的意思）。眾人在那裡向耶和華獻祭。 }
+    trace: true
+  - head: 換了一代人
+    at: [timnath-heres]
+    view: mid
+    say: 約書亞和同輩的長老還在時，百姓都事奉耶和華。這一代人過世以後，就不同了。
+    refs: [士2:7, 士2:8, 士2:9]
+    quote: { ref: 士2:10, text: 後來有別的世代興起，不知道耶和華，也不知道耶和華為以色列人所行的事。 }
+  - head: 一再重演的事
+    at: [laish, beersheba]
+    view: all
+    say: 他們去拜巴力，神就讓外族來欺壓；他們受不了，向神呼求，神就興起士師救他們。士師一死，又從頭來過。
+    refs: [士2:11, 士2:14, 士2:16]
+    quote: { ref: 士2:19, text: 及至士師死後，他們就轉去行惡，比他們列祖更甚 }
+    pattern: true
+    mark: [mesopotamia, moab, hazor, east-people, ammon, philistia]
+    gloss: { mesopotamia: 欺壓八年, moab: 欺壓十八年, hazor: 迦南王，欺壓二十年, east-people: 米甸人，欺壓七年, ammon: 欺壓十八年, philistia: 欺壓四十年 }
+  - head: 留下來的外族
+    at: [laish, beersheba]
+    view: all
+    say: 神沒有趕走剩下的外族，要看以色列人肯不肯聽他的話。結果兩邊住在一起，成了親家。
+    refs: [士2:22, 士3:4, 士3:5]
+    quote: { ref: 士3:6, text: 娶他們的女兒為妻，將自己的女兒嫁給他們的兒子，並事奉他們的神。 }
+    cold: [philistia, sidon, jerusalem, gezer, dor, megiddo, taanach, beth-shean, acco, achzib, rehob]
+    mark: [philistia, sidon, jerusalem]
+    gloss: { jerusalem: 耶布斯人住在這裡 }

@@ -152,5 +152,19 @@
       ],
       "hash": "#scene-17"
     }
+  },
+  "士師記/士師地圖": {
+    "type": "互動地圖",
+    "deepLink": "#ch={chapter}",
+    "deepLabel": "直接跳到「{book} {chapter} 章」發生的地方",
+    "cover": {
+      "crop": [
+        520,
+        60,
+        880,
+        550
+      ],
+      "hash": "#deborah/10"
+    }
   }
 }

@@ -1,0 +1,18 @@
+id: jair
+order: 10
+part: 3
+title: 睚珥
+span: 10:3–5
+chapters: [10]
+kind: minor
+lamp: kamon
+where: 約但河東的基列
+gloss:
+  kamon: 睚珥葬在這裡
+beats:
+  - head: 三十座城邑
+    at: [kamon]
+    view: mid
+    say: 睚珥是河東的基列人，作士師二十二年。那時有地位的人才騎驢，可見他家很有勢力。
+    refs: [士10:3, 士10:5]
+    quote: { ref: 士10:4, text: 他有三十個兒子，騎著三十匹驢駒。他們有三十座城邑 }

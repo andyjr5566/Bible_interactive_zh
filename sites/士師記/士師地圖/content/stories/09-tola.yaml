@@ -1,0 +1,18 @@
+id: tola
+order: 9
+part: 3
+title: 陀拉
+span: 10:1–2
+chapters: [10]
+kind: minor
+lamp: shamir
+where: 以法蓮山地的沙密
+gloss:
+  shamir: 陀拉住在這裡
+beats:
+  - head: 作士師二十三年
+    at: [shamir]
+    view: mid
+    say: 亞比米勒死後，接連兩位士師都只有幾節經文。陀拉怎樣拯救以色列人，經文沒有寫。
+    refs: [士10:2]
+    quote: { ref: 士10:1, text: 有以薩迦人朵多的孫子、普瓦的兒子陀拉興起，拯救以色列人。他住在以法蓮山地的沙密。 }

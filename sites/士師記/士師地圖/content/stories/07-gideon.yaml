@@ -1,0 +1,120 @@
+id: gideon
+order: 7
+part: 2
+title: 基甸
+span: 6–8 章
+chapters: [6, 7, 8]
+kind: judge
+lamp: ophrah
+where: 耶斯列平原一帶
+who:
+  - { name: 基甸, text: 瑪拿西支派的人，又叫耶路巴力 }
+  - { name: 米甸人, text: 東邊的遊牧民族，騎駱駝 }
+gloss:
+  ophrah: 基甸的家鄉
+  harod: 基甸的營
+  moreh: 米甸人的營
+foe: { name: 米甸人、亞瑪力人和東方人, ref: 士6:3 }
+came:
+  - { tribe: manasseh-w, ref: 士6:35 }
+  - { tribe: asher, ref: 士6:35 }
+  - { tribe: zebulun, ref: 士6:35 }
+  - { tribe: naphtali, ref: 士6:35 }
+  - { tribe: ephraim, ref: 士7:24 }
+cycle:
+  evil: { ref: 士6:1 }
+  pressed: { ref: 士6:1 }
+  cry: { ref: 士6:6 }
+  raised: { ref: 士6:14 }
+  rest: { ref: 士8:28, note: 「國中太平」最後一次出現 }
+trace:
+  place: ophrah
+  label: 大家去拜以弗得
+  quote: { ref: 士8:27, text: 基甸以此製造了一個以弗得，設立在本城俄弗拉。 }
+beats:
+  - head: 收成年年被搶
+    at: [gaza, jezreel-valley]
+    view: wide
+    say: 以色列人又行惡。每年撒了種，米甸人就帶著牲畜駱駝過來，把田裡的東西吃光，一連七年。以色列人只好在山裡挖洞躲藏。
+    refs: [士6:1, 士6:2, 士6:3, 士6:5]
+    foe: [[east-people, beth-shean, jezreel-valley, gaza]]
+  - head: 躲著打麥子
+    at: [ophrah]
+    view: near
+    say: 打麥子要在通風的空地。基甸怕被米甸人看見，躲在榨葡萄的酒醡裡打。神的使者卻來找他，叫他「勇士」。
+    refs: [士6:11]
+    quote: { ref: 士6:12, text: 大能的勇士啊，耶和華與你同在！ }
+  - head: 我是最小的
+    at: [ophrah]
+    view: near
+    say: 神要基甸去救以色列人。基甸說，他家在瑪拿西支派最窮，他在家裡又最小，怎麼救？
+    refs: [士6:14, 士6:15]
+    quote: { ref: 士6:16, text: 我與你同在，你就必擊打米甸人，如擊打一人一樣。 }
+  - head: 先拆家裡的壇
+    at: [ophrah]
+    view: near
+    say: 基甸的父親也拜巴力。神叫基甸先拆掉那座壇，他怕人，半夜才去拆。城裡的人要殺他，父親替他說話。
+    refs: [士6:25, 士6:27, 士6:30]
+    quote: { ref: 士6:31, text: 巴力若果是神，有人拆毀他的壇，讓他為自己爭論吧！ }
+  - head: 召集四個支派
+    at: [ophrah, jezreel-valley]
+    view: wide
+    say: 米甸人又過河來了，在耶斯列平原安營。基甸吹角召人，瑪拿西、亞設、西布倫、拿弗他利四個支派都來了。
+    refs: [士6:33, 士6:34, 士6:35]
+    came: [manasseh-w, asher, zebulun, naphtali]
+    gloss: { jezreel-valley: 米甸人在這裡安營 }
+  - head: 羊毛的記號
+    at: [ophrah]
+    view: near
+    say: 基甸還是不放心，把一團羊毛放在地上，求神給記號：第一夜露水只打濕羊毛，第二夜只打濕地面。兩次神都照他求的做。
+    refs: [士6:37, 士6:38, 士6:40]
+  - head: 只留三百人
+    at: [harod]
+    view: near
+    say: 來了三萬二千人，神說太多。害怕的先回去，剩一萬。再到水邊喝水，跪下喝的回去，用手捧著舔的留下，只有三百。
+    refs: [士7:3, 士7:6, 士7:7]
+    quote: { ref: 士7:2, text: 免得以色列人向我誇大，說：是我們自己的手救了我們。 }
+    mark: [harod, moreh]
+  - head: 半夜進攻
+    at: [harod, moreh]
+    view: near
+    say: 三百人分成三隊，圍住米甸營。每人一支角、一個空瓶，瓶裡藏著火把。半夜一起打破瓶子，吹角吶喊。
+    refs: [士7:16, 士7:19, 士7:20]
+    quote: { ref: 士7:22, text: 三百人就吹角，耶和華使全營的人用刀互相擊殺 }
+  - head: 以法蓮人生氣
+    at: [abel-meholah, beth-barah]
+    view: mid
+    say: 米甸人往約但河逃，以法蓮支派守住渡口，抓到兩個首領。他們卻怪基甸太晚找他們，基甸說了好話才平息。
+    refs: [士7:24, 士7:25, 士8:3]
+    quote: { ref: 士8:1, text: 你去與米甸人爭戰，沒有招我們同去，為什麼這樣待我們呢？ }
+    foe: [[moreh, beth-shittah, abel-meholah, beth-barah]]
+    mark: [moreh, beth-barah]
+    came: [ephraim]
+    gloss: { beth-barah: 以法蓮人守住渡口, moreh: 米甸人從這裡逃走 }
+  - head: 同胞不肯幫忙
+    at: [succoth, penuel]
+    view: mid
+    say: 基甸追過約但河，三百人又餓又累。疏割和毘努伊勒也是以色列人的城，卻不給他們餅吃。基甸打勝回來，責打疏割的長老，殺了毘努伊勒的人。
+    refs: [士8:6, 士8:8, 士8:16, 士8:17]
+    own: [[beth-barah, succoth, penuel, jogbehah]]
+    mark: [succoth, penuel, jogbehah]
+    gloss: { succoth: 不給餅, penuel: 不給餅, jogbehah: 在這附近打敗米甸人 }
+  - head: 不肯作王
+    at: [ophrah]
+    view: mid
+    say: 百姓要基甸和他的子孫管理他們，等於請他作王。基甸沒有答應。
+    refs: [士8:22]
+    quote: { ref: 士8:23, text: 我不管理你們，我的兒子也不管理你們，惟有耶和華管理你們。 }
+  - head: 立了以弗得
+    at: [ophrah]
+    view: near
+    say: 以弗得本來是祭司穿的聖衣。基甸用搶來的金耳環做了一個，放在家鄉，後來大家把它當成神來拜。
+    refs: [出28:4, 士8:24, 士8:26]
+    quote: { ref: 士8:27, text: 後來以色列人拜那以弗得行了邪淫；這就作了基甸和他全家的網羅。 }
+    trace: true
+  - head: 最後一次太平
+    at: [ophrah]
+    view: mid
+    say: 士師記寫「國中太平」，這是最後一次。基甸一死，百姓又去拜巴力，也沒有善待他的家人。
+    refs: [士8:33, 士8:35]
+    quote: { ref: 士8:28, text: 基甸還在的日子，國中太平四十年。 }

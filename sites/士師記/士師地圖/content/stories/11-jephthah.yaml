@@ -1,0 +1,122 @@
+id: jephthah
+order: 11
+part: 3
+title: 耶弗他
+span: 10:6–12:7
+chapters: [10, 11, 12]
+kind: judge
+lamp: mizpah-gilead
+where: 約但河東的基列
+who:
+  - { name: 耶弗他, text: 基列人，很會打仗，母親是妓女 }
+  - { name: 基列, text: 約但河東一帶，也指住在那裡的以色列人 }
+  - { name: 亞捫人, text: 基列東邊的鄰國 }
+gloss:
+  ammon: 基列東邊的鄰國
+  philistia: 西南沿海
+  tob: 耶弗他逃到這裡
+  mizpah-gilead: 耶弗他的家
+foe: { name: 亞捫人；非利士人也同時在另一頭欺壓, ref: 士10:7 }
+came:
+  - { tribe: gad, ref: 士11:11, as: 基列人 }
+absent:
+  - { tribe: ephraim, ref: 士12:2 }
+cycle:
+  evil: { ref: 士10:6 }
+  pressed: { ref: 士10:8 }
+  cry: { ref: 士10:10, note: 神回答說：「我不再救你們了」（士10:13） }
+  raised: { ref: 士11:11, note: 長老去請，百姓立他；之後耶和華的靈降在他身上（士11:29） }
+  rest: { ref: null }
+trace:
+  place: mizpah-gilead
+  label: 哀哭耶弗他的女兒
+  quote: { ref: 士11:40, text: 每年以色列的女子去為基列人耶弗他的女兒哀哭四天。 }
+beats:
+  - head: 兩邊都有敵人
+    at: [ammon, philistia]
+    view: wide
+    say: 以色列人又去拜各國的神。這次西邊有非利士人，東邊有亞捫人，兩邊一起來欺壓。河東的基列人受苦十八年。
+    refs: [士10:6, 士10:7, 士10:8]
+    foe: [[ammon, mizpah-gilead], [philistia, timnah]]
+    mark: [ammon, philistia]
+  - head: 神沒有馬上答應
+    at: [gilead]
+    view: mid
+    say: 百姓又來呼求。神說，每次救了他們，他們又回去拜別的神。
+    refs: [士10:10, 士10:11]
+    quote: { ref: 士10:13, text: 你們竟離棄我，事奉別神！所以我不再救你們了。 }
+  - head: 丟掉別國的神
+    at: [ammon, gilead]
+    view: mid
+    say: 百姓認罪，丟掉別國的神像。這時亞捫人已經在基列安營，基列人還找不到人帶兵。
+    refs: [士10:15, 士10:17, 士10:18]
+    quote: { ref: 士10:16, text: 耶和華因以色列人受的苦難，就心中擔憂。 }
+  - head: 請他回來
+    at: [gilead, tob]
+    view: mid
+    say: 耶弗他的弟兄嫌他是妓女生的，把他趕出家門，他逃到陀伯。現在長老來請他回去帶兵。
+    refs: [士11:2, 士11:3, 士11:5]
+    quote: { ref: 士11:7, text: 從前你們不是恨我、趕逐我出離父家嗎？現在你們遭遇急難為何到我這裡來呢？ }
+    own: [[tob, mizpah-gilead]]
+    mark: [tob, mizpah-gilead]
+  - head: 先講道理
+    at: [arnon, jabbok]
+    view: mid
+    say: 長老答應讓他作首領，他才回來。他先派人和亞捫王談。亞捫王說以色列佔了他的地；耶弗他說，那是從亞摩利王手裡得來的，已經住了三百年。
+    refs: [士11:9, 士11:13, 士11:21, 士11:26]
+    mark: [arnon, jabbok, heshbon]
+    gloss: { arnon: 爭的地從這裡, jabbok: 到這裡, heshbon: 亞摩利王的城 }
+  - head: 許了一個願
+    at: [mizpah-gilead]
+    view: near
+    say: 亞捫王不聽，只好開戰。出發前，耶弗他向耶和華許願，求神讓他打勝。燔祭就是把祭物整個燒掉，獻給神。
+    refs: [士11:28, 士11:30]
+    quote: { ref: 士11:31, text: 無論什麼人，先從我家門出來迎接我，就必歸你，我也必將他獻上為燔祭。 }
+    came: [gad]
+  - head: 打勝亞捫人
+    at: [aroer-ammon, minnith]
+    view: near
+    say: 耶弗他一路追擊，攻下二十座城。
+    quote: { ref: 士11:33, text: 這樣亞捫人就被以色列人制伏了。 }
+    own: [[mizpah-gilead, aroer-ammon, minnith, abel-keramim]]
+    mark: [aroer-ammon, minnith, abel-keramim]
+    came: [gad]
+  - head: 女兒走出門來
+    at: [mizpah-gilead]
+    view: near
+    say: 他回到家，第一個跳著舞出來迎接的，是他唯一的女兒。
+    refs: [士11:34]
+    quote: { ref: 士11:35, text: 哀哉！我的女兒啊，你使我甚是愁苦，叫我作難了；因為我已經向耶和華開口許願，不能挽回。 }
+  - head: 照所許的願做了
+    at: [mizpah-gilead]
+    view: mid
+    say: 女兒求他給兩個月，到山上為自己沒有出嫁哀哭，然後父親照所許的願做了。她是被獻為祭，還是終身不嫁，歷來看法不同。
+    refs: [士11:37, 士11:39]
+    quote: { ref: 士11:40, text: 每年以色列的女子去為基列人耶弗他的女兒哀哭四天。 }
+    trace: true
+  - head: 以法蓮人又生氣
+    at: [gilead, ephraim-hills]
+    view: mid
+    say: 以法蓮人過河來質問，和當年質問基甸一樣。基甸說了好話，耶弗他卻召集基列人，和他們打了起來。
+    refs: [士8:1, 士12:4]
+    quote: { ref: 士12:1, text: 你去與亞捫人爭戰，為什麼沒有招我們同去呢？我們必用火燒你和你的房屋。 }
+    foe: [[ephraim-hills, fords-gilead, gilead]]
+    mark: [ephraim-hills, gilead]
+    gloss: { ephraim-hills: 以法蓮支派, gilead: 耶弗他這邊 }
+  - head: 聽口音認人
+    at: [fords-gilead]
+    view: near
+    say: 以法蓮人打輸要回家。基列人守住渡口，叫每個人說「示播列」，以法蓮人的口音會說成「西播列」，一聽出來就殺。
+    refs: [士12:5]
+    quote: { ref: 士12:6, text: 那時以法蓮人被殺的有四萬二千人。 }
+    came: [gad]
+    target: [ephraim]
+    gloss: { fords-gilead: 基列人守在這裡 }
+  - head: 第三次守渡口
+    at: [fords-moab, fords-gilead]
+    view: mid
+    say: 以色列人三次守住約但河的渡口。以笏攔的是摩押人，基甸攔的是米甸人，耶弗他攔的是自己的同胞。他作士師六年，經文沒有再寫「國中太平」。
+    refs: [士3:28, 士7:24, 士12:5, 士12:7]
+    mark: [fords-moab, beth-barah, fords-gilead]
+    gloss: { fords-moab: 以笏攔摩押人, beth-barah: 基甸攔米甸人, fords-gilead: 耶弗他攔以法蓮人 }
+    target: [ephraim]

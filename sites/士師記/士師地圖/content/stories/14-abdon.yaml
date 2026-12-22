@@ -1,0 +1,18 @@
+id: abdon
+order: 14
+part: 3
+title: 押頓
+span: 12:13–15
+chapters: [12]
+kind: minor
+lamp: pirathon
+where: 以法蓮地的比拉頓
+gloss:
+  pirathon: 押頓的家鄉
+beats:
+  - head: 七十匹驢駒
+    at: [pirathon]
+    view: mid
+    say: 押頓和睚珥一樣，兒孫都有驢可騎，是有勢力的人家。他以後，就是參孫的故事。
+    refs: [士12:13]
+    quote: { ref: 士12:14, text: 他有四十個兒子，三十個孫子，騎著七十匹驢駒。押頓作以色列的士師八年。 }

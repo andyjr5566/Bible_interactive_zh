@@ -1,0 +1,56 @@
+id: levite
+order: 17
+part: 4
+title: 基比亞的一夜
+span: 19 章
+chapters: [19]
+kind: people
+lamp: gibeah
+where: 伯利恆到基比亞
+who:
+  - { name: 利未人, text: 住在以法蓮山地，和米迦家的不是同一個 }
+  - { name: 妾, text: 地位比正妻低的妻子，伯利恆人 }
+gloss:
+  ephraim-hills: 利未人的家
+  bethlehem: 妾的娘家
+  jebus: 就是耶路撒冷
+  gibeah: 便雅憫支派的城
+beats:
+  - head: 去接她回來
+    at: [bethlehem, ephraim-hills]
+    view: mid
+    say: 這是第二件事。以法蓮山地有個利未人，他的妾離開他，回了伯利恆的娘家。過了四個月，利未人去接她。
+    refs: [士19:1, 士19:2, 士19:3]
+    own: [[ephraim-hills, bethlehem]]
+  - head: 天快黑了
+    at: [bethlehem, jebus]
+    view: near
+    say: 岳父一再留客，他們第五天下午才動身，走到耶路撒冷天就快黑了。城裡還住著耶布斯人，就是第 1 章沒有趕走的那些人。
+    refs: [士19:8, 士19:11, 士1:21]
+    quote: { ref: 士19:12, text: 我們不可進不是以色列人住的外邦城，不如過到基比亞去 }
+    own: [[bethlehem, jebus, gibeah]]
+    cold: [jebus]
+  - head: 沒有人接待
+    at: [gibeah]
+    view: near
+    say: 基比亞住的是同胞，是便雅憫支派的人。
+    refs: [士19:14]
+    quote: { ref: 士19:15, text: 他們進入基比亞要在那裡住宿，就坐在城裡的街上，因為無人接他們進家住宿。 }
+  - head: 匪徒圍住房子
+    at: [gibeah]
+    view: near
+    say: 後來有個老人從田裡回來，接他們到家裡。他也是從外地搬來的。夜裡，城中的匪徒圍住房子，要他把客人交出來。
+    refs: [士19:16, 士19:21, 士19:22]
+  - head: 她倒在門口
+    at: [gibeah]
+    view: near
+    say: 利未人把妾拉出去交給他們。她被凌辱了一整夜，天快亮才被放回來。
+    refs: [士19:25, 士19:26]
+    quote: { ref: 士19:27, text: 不料那婦人仆倒在房門前，兩手搭在門檻上 }
+  - head: 消息傳遍全國
+    at: [gibeah, ephraim-hills]
+    view: wide
+    say: 她死了。利未人把她馱回家，切成十二塊，送到以色列各地，要各支派來處理這件事。
+    refs: [士19:28, 士19:29]
+    quote: { ref: 士19:30, text: 從以色列人出埃及地，直到今日，這樣的事沒有行過，也沒有見過。 }
+    own: [[gibeah, ephraim-hills]]

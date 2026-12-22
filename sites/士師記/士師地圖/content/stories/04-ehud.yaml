@@ -1,0 +1,68 @@
+id: ehud
+order: 4
+part: 2
+title: 以笏
+span: 3:12–30
+chapters: [3]
+kind: judge
+lamp: jericho
+where: 棕樹城、以法蓮山地和約但河渡口
+who:
+  - { name: 以笏, text: 便雅憫支派的人，慣用左手 }
+  - { name: 伊磯倫, text: 摩押王 }
+gloss:
+  moab: 死海東邊的國家
+  jericho: 就是耶利哥
+  seirah: 以笏在這裡吹角
+  fords-moab: 水淺，可以過河
+foe: { name: 摩押王伊磯倫、亞捫人和亞瑪力人, ref: 士3:13 }
+cycle:
+  evil: { ref: 士3:12 }
+  pressed: { ref: 士3:14 }
+  cry: { ref: 士3:15 }
+  raised: { ref: 士3:15 }
+  rest: { ref: 士3:30 }
+beats:
+  - head: 摩押人過河來
+    at: [jericho, moab]
+    view: mid
+    say: 俄陀聶死後，以色列人又行惡。摩押王伊磯倫聯合亞捫人和亞瑪力人打過來，佔了棕樹城，統治他們十八年。
+    refs: [士3:12, 士3:13, 士3:14]
+    foe: [[moab, heshbon, jericho]]
+    mark: [moab, jericho]
+  - head: 派以笏去進貢
+    at: [jericho]
+    view: near
+    say: 百姓呼求神。那時他們要派人送禮物給摩押王，派的就是以笏。
+    quote: { ref: 士3:15, text: 耶和華就為他們興起一位拯救者，就是便雅憫人基拉的兒子以笏；他是左手便利的。 }
+  - head: 右腿上的劍
+    at: [jericho]
+    view: near
+    say: 一般人用右手拔劍，劍掛在左邊。以笏用左手，所以把劍綁在右腿上，藏在衣服裡，別人不容易發現。
+    quote: { ref: 士3:16, text: 以笏打了一把兩刃的劍，長一肘，帶在右腿上衣服裡面。 }
+  - head: 單獨見王
+    at: [jericho, gilgal]
+    view: near
+    say: 獻完禮物，以笏離開，走到吉甲附近又折回來，說有機密的事要告訴王。王就叫左右的人都退出去。
+    refs: [士3:18, 士3:19]
+    quote: { ref: 士3:20, text: 以笏說：我奉神的命報告你一件事。王就從座位上站起來。 }
+    gloss: { gilgal: 以笏從這裡折回去 }
+  - head: 刺死摩押王
+    at: [jericho]
+    view: near
+    say: 以笏用左手拔劍，刺死伊磯倫，鎖上樓門走了。僕人以為王在裡面大解，等了很久才拿鑰匙開門，以笏早就逃遠了。
+    refs: [士3:21, 士3:23, 士3:24, 士3:26]
+  - head: 吹角召人
+    at: [jericho, seirah]
+    view: near
+    say: 以笏逃到以法蓮山地，吹角召集以色列人，帶他們下山，趕去約但河邊。
+    refs: [士3:26, 士3:27]
+    quote: { ref: 士3:28, text: 你們隨我來，因為耶和華已經把你們的仇敵摩押人交在你們手中。 }
+    own: [[jericho, seirah]]
+  - head: 守住渡口
+    at: [seirah, fords-moab]
+    view: near
+    say: 摩押人要回家，一定得過約但河。以色列人守住渡口，殺了約一萬人，沒有一個逃掉。
+    refs: [士3:28, 士3:29]
+    quote: { ref: 士3:30, text: 這樣，摩押就被以色列人制伏了。國中太平八十年。 }
+    own: [[seirah, fords-moab]]

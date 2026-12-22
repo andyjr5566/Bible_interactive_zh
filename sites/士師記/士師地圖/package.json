@@ -1,0 +1,34 @@
+{
+  "name": "judges-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "士師記 1–21 章的地圖",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3015 --strictPort",
+    "build": "npm run verify && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4215 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run test",
+    "data": "npm run verses && npm run places && npm run entries",
+    "verses": "node scripts/build-verses.mjs",
+    "places": "node scripts/build-places.mjs",
+    "entries": "node scripts/build-entries.mjs",
+    "terrain": "python -X utf8 -B scripts/build_terrain.py"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "yaml": "^2.6.1"
+  },
+  "overrides": {
+    "rollup": "4.62.4"
+  }
+}

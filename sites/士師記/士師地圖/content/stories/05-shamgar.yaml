@@ -1,0 +1,23 @@
+id: shamgar
+order: 5
+part: 2
+title: 珊迦
+span: "3:31"
+chapters: [3]
+kind: minor
+lamp: philistia
+where: 經文沒有寫地點，地圖標的是非利士地
+gloss:
+  philistia: 西南沿海
+foe: { name: 非利士人, ref: 士3:31 }
+beats:
+  - head: 趕牛的棍子
+    at: [philistia]
+    view: mid
+    say: 摩押人從東邊來，非利士人從西邊來。珊迦手上沒有兵器，拿的是農夫趕牛用的棍子。他的事只有這一節。
+    quote: { ref: 士3:31, text: 有亞拿的兒子珊迦，他用趕牛的棍子打死六百非利士人。他也救了以色列人。 }
+  - head: 路上不安全
+    at: [philistia]
+    view: wide
+    say: 底波拉後來作歌，提到珊迦的時候人都不敢走大路。她就是下一位士師。
+    quote: { ref: 士5:6, text: 在亞拿之子珊迦的時候，又在雅億的日子，大道無人行走，都是繞道而行。 }

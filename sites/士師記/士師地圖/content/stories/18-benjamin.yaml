@@ -1,0 +1,108 @@
+id: benjamin
+order: 18
+part: 4
+title: 以色列的內戰
+span: 20–21 章
+chapters: [20, 21]
+kind: war
+lamp: mizpah
+where: 從但到別是巴，聚集在米斯巴
+who:
+  - { name: 便雅憫, text: 基比亞城所屬的支派 }
+  - { name: 非尼哈, text: 祭司，亞倫的孫子 }
+gloss:
+  laish: 最北邊
+  beersheba: 最南邊
+  mizpah: 各支派聚集的地方
+  gibeah: 出事的城
+  bethel: 在這裡求問神
+trace:
+  place: gibeah
+  label: 全城被燒
+  quote: { ref: 士20:40, text: 便雅憫人回頭觀看，見全城的煙氣沖天。 }
+beats:
+  - head: 各支派都來了
+    at: [laish, beersheba]
+    view: all
+    say: 各支派收到消息，從最北到最南來了四十萬人，要追究基比亞的事。他們起誓：不把女兒嫁給便雅憫人，誰沒有來就要處死。
+    refs: [士20:1, 士20:2, 士21:1, 士21:5]
+    whole: true
+    mark: [laish, beersheba, mizpah]
+  - head: 要打的是弟兄
+    at: [mizpah, gibeah]
+    view: wide
+    say: 底波拉和基甸打外族，只來了幾個支派；現在要打自己人，便雅憫以外的支派都來了。便雅憫不肯交出兇手，也召集軍隊。
+    refs: [士5:14, 士6:35, 士20:14]
+    quote: { ref: 士20:13, text: 便雅憫人卻不肯聽從他們弟兄以色列人的話。 }
+    whole: true
+    target: [benjamin]
+    mark: [mizpah, gibeah]
+  - head: 同一個問題
+    at: [laish, beersheba]
+    view: all
+    say: 他們問神誰先出兵。第 1 章也這樣問過，那時要打的是迦南人。
+    echo: { ref: 士1:1, text: 我們中間誰當首先上去攻擊迦南人，與他們爭戰？ }
+    quote: { ref: 士20:18, text: 我們中間誰當首先上去與便雅憫人爭戰呢？耶和華說：猶大當先上去。 }
+    whole: true
+    target: [benjamin]
+    mark: [bethel]
+  - head: 連輸兩天
+    at: [bethel, gibeah]
+    view: near
+    say: 四十萬人打兩萬多人，卻連輸兩天：第一天死了二萬二千人，第二天死了一萬八千人。
+    refs: [士20:15, 士20:21, 士20:25]
+    target: [benjamin]
+    own: [[bethel, gibeah]]
+    mark: [bethel, gibeah]
+  - head: 第三次求問
+    at: [bethel]
+    view: near
+    say: 他們禁食、獻祭，再去問神。約書亞的時候，各支派也差點打起來，那次是祭司非尼哈去談，後來和解了。
+    refs: [士20:26, 書22:12, 書22:13, 書22:33]
+    quote: { ref: 士20:27, text: 你們當上去，因為明日我必將他們交在你們手中。 }
+    target: [benjamin]
+  - head: 城裡起火
+    at: [gibeah]
+    view: near
+    say: 第三天，以色列人假裝逃跑，把便雅憫人引出城，埋伏的人就進城殺人放火。
+    refs: [士20:32, 士20:37]
+    quote: { ref: 士20:40, text: 便雅憫人回頭觀看，見全城的煙氣沖天。 }
+    target: [benjamin]
+    trace: true
+  - head: 只剩六百人
+    at: [gibeah, rimmon-rock]
+    view: near
+    say: 以色列人接著燒了便雅憫所有的城，見人就殺。整個支派只剩六百個男人，躲在臨門磐四個月。
+    refs: [士20:47, 士20:48]
+    foe: [[gibeah, rimmon-rock]]
+    gloss: { rimmon-rock: 六百人躲在這裡 }
+  - head: 打贏了才後悔
+    at: [bethel]
+    view: mid
+    say: 便雅憫沒有女人了，其他支派又起過誓，不能把女兒嫁給他們。眼看就要少一個支派。
+    refs: [士21:1, 士21:16]
+    quote: { ref: 士21:3, text: 耶和華─以色列的神啊，為何以色列中有這樣缺了一支派的事呢？ }
+  - head: 又殺了一城人
+    at: [jabesh-gilead, bethel]
+    view: wide
+    say: 他們查出基列雅比沒有派人來，就照起過的誓，去殺了那城的人，只留下四百個沒有出嫁的女子，給便雅憫人作妻子。
+    refs: [士21:5, 士21:8, 士21:10, 士21:12]
+    whole: true
+    mark: [jabesh-gilead, mizpah]
+    gloss: { jabesh-gilead: 沒有派人來 }
+  - head: 到示羅搶妻子
+    at: [jabesh-gilead, shiloh]
+    view: mid
+    say: 四百個不夠。長老又叫便雅憫人趁示羅過節，躲在葡萄園裡，搶出來跳舞的女子。神的殿就在示羅。
+    refs: [士21:19, 士21:20, 士18:31]
+    quote: { ref: 士21:21, text: 在示羅的女子中各搶一個為妻，回便雅憫地去。 }
+    own: [[jabesh-gilead, shiloh]]
+    gloss: { shiloh: 神的殿在這裡, jabesh-gilead: 四百個女子從這裡帶走 }
+  - head: 全書最後一句
+    at: [laish, beersheba]
+    view: all
+    say: 士師記結束在這裡。以色列後來怎樣有了王，記在撒母耳記上。
+    refs: [撒上8:5]
+    quote: { ref: 士21:25, text: 那時，以色列中沒有王，各人任意而行。 }
+    mark: []
+    finale: true

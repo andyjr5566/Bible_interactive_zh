@@ -1,0 +1,85 @@
+{
+ "west": 33.6,
+ "east": 37.2,
+ "south": 30.3,
+ "north": 34.2,
+ "kmX": 338.927,
+ "kmY": 432.51,
+ "grid": [
+  424,
+  541
+ ],
+ "tribeCell": [
+  186,
+  238
+ ],
+ "tribes": [
+  "reuben",
+  "gad",
+  "manasseh-e",
+  "judah",
+  "simeon",
+  "benjamin",
+  "dan",
+  "ephraim",
+  "manasseh-w",
+  "issachar",
+  "zebulun",
+  "asher",
+  "naphtali"
+ ],
+ "tribeCenters": {
+  "reuben": [
+   35.8187,
+   31.5411
+  ],
+  "gad": [
+   35.8202,
+   32.0322
+  ],
+  "manasseh-e": [
+   35.8973,
+   32.6597
+  ],
+  "judah": [
+   35.105,
+   31.4046
+  ],
+  "simeon": [
+   34.8663,
+   31.2594
+  ],
+  "benjamin": [
+   35.263,
+   31.891
+  ],
+  "dan": [
+   34.8968,
+   32.0889
+  ],
+  "ephraim": [
+   35.3213,
+   32.0897
+  ],
+  "manasseh-w": [
+   35.2116,
+   32.4106
+  ],
+  "issachar": [
+   35.3782,
+   32.5473
+  ],
+  "zebulun": [
+   35.1849,
+   32.7337
+  ],
+  "asher": [
+   35.2955,
+   33.2289
+  ],
+  "naphtali": [
+   35.4789,
+   33.0468
+  ]
+ }
+}
