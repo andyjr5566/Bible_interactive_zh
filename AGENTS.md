@@ -63,6 +63,8 @@ npm test                         清單、首頁、工具的測試
 4. `npm run manifest` → `npm run build -- <群組>/<網站>` → 用 `npm run preview` 實際看過 → 提交、推送。
 5. 新站上線後才 `npm run manifest:publish`，再到知識庫跑 `python util/build_appendix_links.py`、提交，最後同步 wiki。順序顛倒，讀者會點到還不存在的網頁。
 
+讀者看得到的改變，上線時在 [更新日誌.md](更新日誌.md) 最上面記一筆。
+
 改既有網站的內容或畫面只需要做到第 4 步；標題、說明、涵蓋章節有變，或新增封面檔，才需要第 5 步；重拍同名的封面不用。
 **資料夾名稱就是網址，上線後不要改名**；非改不可，要在舊位置留轉址。
 

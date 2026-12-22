@@ -25,7 +25,7 @@
 1. 在 `registry/scenes.json` 加一行，`id` 是英文短名。
    - 要能穿進去：填 `title`、`ref`、`tone`（定格的主色）、`ink`（標題字色）。`ready` 是網站準備好的選擇器，不填就等頁面載完；`hold` 是最久等幾毫秒。`files` 列出一開場就要用的大檔（模型），讀者手指移到「進入」就先下載。
    - 只要一張靜態畫面：寫 `"passage": false`。
-2. 在 `tools/capture-scenes.mjs` 的 `SCENES` 加一段取景：開場、要藏掉的介面、鏡頭從哪裡走到哪裡。靜態的寫 `photo: true`。
+2. 在 `tools/capture-scenes.mjs` 的 `SCENES` 加一段取景：開場、要藏掉的介面、鏡頭從哪裡走到哪裡。靜態的寫 `photo: true`。網站是文字或淺色底時，定格要調暗（`stillFilter`），進站標題才看得清楚。
 3. `npm run build -- <群組>/<網站>`，開著 `npm run preview`，跑 `node tools/capture-scenes.mjs <id>`。
 4. 看過短片和定格再提交。一段短片控制在 1 MB 以內。畫面全是文字或圖表的網站，定格要模糊（`stillFilter`），標題才不會和字疊在一起。
 
@@ -50,7 +50,7 @@
 
 | 素材 | 來源 |
 | --- | --- |
-| `assets/scenes/genesis-*.webp`、`numbers-*.webp`、`common-*.webp`（通用） | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
+| `assets/scenes/genesis-*.webp`、`numbers-*.webp`、`exodus-*.webp`、`leviticus-*.webp`、`joshua-*.webp`、`common-*.webp`（通用） | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
 | `assets/folio-art/index.webp` | OpenAI ImageGen，2026-12-22 生成。目錄與「全部網站」頁還沒指到哪一卷時，窗裡的紙雕全景。 |
 | `assets/scenes/` 其餘短片與定格 | 由 `tools/capture-scenes.mjs` 錄自本專案各網站，模型與地圖的授權見各站 README。 |
 | `assets/table-light.webp`、`table-dark.webp` | 由 `parchment.webp`、`dark_parchment.webp` 經 `art/prepare_table.py` 模糊、調色。 |
