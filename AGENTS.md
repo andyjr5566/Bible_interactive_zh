@@ -22,9 +22,9 @@
 ```text
 sites/<群組>/<網站>/   各網站（獨立的 Vite 專案）；群組是書卷名，跨卷的用「摩西五經」「全聖經」
 covers/               總覽與章節小卡用的封面，檔名 <群組>-<網站>.webp
-registry/             網站類型、補充章節、封面拍攝設定
-home/                 總覽首頁
-shared/               各網站共用的介面程式（目前是返回選單 backMenu）
+registry/             網站類型、補充章節、封面拍攝設定；scenes.json 首頁的活畫面與進站轉場；papers.json 各卷用哪組紙雕
+home/                 總覽首頁（怎麼運作、怎麼擴充見 home/README.md）
+shared/               各網站共用的介面程式：返回選單 backMenu、進出網站的接續畫面 passage
 materials/            公用素材包：地圖資料、聲音、參考照片（目錄見 materials/README.md）
 tools/                建置、清單、預覽、檢查
 sites.json            產生檔，不手改
@@ -59,7 +59,7 @@ npm test                         清單、首頁、工具的測試
 1. 建 `sites/<群組>/<網站>/`：`package.json`、`src/`、`vite.config.ts`（`base: './'`）、`index.html`（要有 `<title>` 與 meta description），鎖檔 `package-lock.json` 要提交。
    新網站要把 `shared/backMenu` 放進工具列最左邊。
 2. 涵蓋不只一章時加 `appendix-chapters.json`；章數很多、不想列進每一章時寫成 `{"toc_only": true, "chapters": [...]}`。
-3. `registry/overrides.json` 加類型與封面拍攝設定，拍封面放 `covers/`。
+3. `registry/overrides.json` 加類型與封面拍攝設定，拍封面放 `covers/`。首頁會先用封面圖；要讓讀者從書頁裡「穿進」這個網站，照 [home/README.md](home/README.md)〈加一個網站〉登記並錄一段畫面。
 4. `npm run manifest` → `npm run build -- <群組>/<網站>` → 用 `npm run preview` 實際看過 → 提交、推送。
 5. 新站上線後才 `npm run manifest:publish`，再到知識庫跑 `python util/build_appendix_links.py`、提交，最後同步 wiki。順序顛倒，讀者會點到還不存在的網頁。
 

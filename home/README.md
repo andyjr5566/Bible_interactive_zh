@@ -1,30 +1,60 @@
 # 立體聖經首頁
 
-首頁以 `sites.json` 產生書卷目錄、各卷網站入口、相關跨卷主題及全部網站索引。新增網站時仍沿用清單產生流程，書卷與章節對應由清單自動更新。現有 `#bwz-ia-b-1` 等書卷網址、相對網站網址、知識庫章節連結、404、深淺色設定全部保留。
+一本攤開的書。左頁選網站，右頁是紙雕圍成的窗，窗裡播那個網站自己的畫面。按「進入」後鏡頭往窗裡推，穿過紙雕，接上真正的網站；從網站按返回，畫面再收回書頁裡。
 
-`build.mjs` 負責產生靜態 HTML。`assets/home.js` 處理選卷、網址歷史、主題設定、預覽與返回。立體書的實體樣式與翻頁在 `assets/book.css`、`assets/book-motion.js`。不支援動態或無 JavaScript 時仍可使用連結。
+## 檔案
 
-深淺色延續原首頁的羊皮紙材質。白天使用 `parchment.webp`、暖淺紙色與深棕墨色，夜晚使用 `dark_parchment.webp`、深褐紙色與暖象牙墨色。工具列、文字、預覽及縮圖的配色由 `home.css` 的共用色彩變數控制，保留既有本機深淺色偏好。
+| 檔案 | 做什麼 |
+| --- | --- |
+| `build.mjs` | 由 `sites.json`、`registry/papers.json`、`registry/scenes.json` 產生靜態 HTML |
+| `passage-init.js` | 放在 `<head>`：從網站回來時，第一格就先蓋好定格；開關跨頁轉場 |
+| `assets/home.js` | 選卷、選站、網址歷史、主題與動態開關、索引籤 |
+| `assets/book.css`、`book-motion.js` | 書的外觀與翻頁 |
+| `assets/theatre.css`、`theatre.js` | 右頁的紙雕舞台：立起、收平、換畫面、滑鼠景深 |
+| `assets/passage.js` | 進站與回站的鏡頭 |
+| `../shared/passage.js`、`passage.css` | 網站那一側的接續畫面，建置時由 `tools/passage.mjs` 放進各站的 `index.html` |
 
-本階段試作兩卷的立體紙雕與兩站預覽，其他書卷及跨卷主題用既有封面和文字入口。預覽圖僅於讀者開啟時載入，進站按鈕立即可用。關閉動態會直接進站。
+網址 `#bwz-index`、`#bwz-all`、`#bwz-wide`、`#bwz-ia-b-<卷序>` 不能改，外面有連結連進來。沒有 JavaScript 時，整份目錄和各站連結照樣能用。工具列的「動態：關」會停掉翻頁、短片和轉場，直接進站；預設開，不跟作業系統的「減少動態」。
+
+本機瀏覽器存的鍵：`bible-interactive:theme`、`:motion`、`:opened`、`:recent-folio`、`:return-folio`；`sessionStorage` 的 `bible-interactive:passage` 只在進出網站的那一下使用。
+
+## 加一個網站
+
+什麼都不做也會出現在目錄和「全部網站」裡，右頁先用封面圖。要有活畫面：
+
+1. 在 `registry/scenes.json` 加一行，`id` 是英文短名。
+   - 要能穿進去：填 `title`、`ref`、`tone`（定格的主色）、`ink`（標題字色）。`ready` 是網站準備好的選擇器，不填就等頁面載完；`hold` 是最久等幾毫秒。
+   - 只要一張靜態畫面：寫 `"passage": false`。
+2. 在 `tools/capture-scenes.mjs` 的 `SCENES` 加一段取景：開場、要藏掉的介面、鏡頭從哪裡走到哪裡。靜態的寫 `photo: true`。
+3. `npm run build -- <群組>/<網站>`，開著 `npm run preview`，跑 `node tools/capture-scenes.mjs <id>`。
+4. 看過短片和定格再提交。一段短片控制在 1 MB 以內。畫面全是文字或圖表的網站，定格要模糊（`stillFilter`），標題才不會和字疊在一起。
+
+網站的外觀大改之後，短片也要重拍。
+
+## 加一卷書的紙雕
+
+沒有紙雕的書卷用一般紙框，版面不會缺東西。要加：
+
+1. 生兩張透明背景的 PNG：
+   - `<名字>-frame.png`，正方形。中間是空的開口，約寬 10–90%、高 24–70%；外圍留 2–3% 空白。
+   - `<名字>-front.png`，橫式 3:2。前景只佔下面六成，左右滿版，上緣不規則。
+   - 刻紙質感、金箔邊、左上來光，和現有的放在一起要像同一疊紙剪的。不放文字、人物、神或天使的形像。
+2. `python home/art/prepare_papers.py <放原圖的資料夾>`，會存成 WebP、做窗的遮罩，並把窗的位置寫進 `registry/papers.json`。
+3. 在 `registry/papers.json` 的 `pages` 登記書卷名用哪一組。好幾卷可以共用一組。
+
+## 書卷變多之後
+
+書卷到九卷時，目錄自動依聖經分部排成兩欄，書口的索引籤改成一部一枚，工具列多出「選書卷」。門檻是 `build.mjs` 的 `GROUP_FROM`。改版面時用一份六十六卷、上百站的假清單試排過再提交。
 
 ## 素材來源
 
 | 素材 | 來源 |
 | --- | --- |
-| `assets/folio-art/index.webp` | OpenAI ImageGen，2026-12-22 生成，呈現目前互動主題的無字紙雕構圖。 |
-| `assets/folio-art/genesis.webp` | OpenAI ImageGen，2026-12-22 生成，家譜樹、方舟、律法卷軸。 |
-| `assets/folio-art/numbers.webp` | OpenAI ImageGen，2026-12-22 生成，四方營陣、會幕及曠野小徑。 |
-| `assets/folio-art/ark.webp`、`camp.webp` | Blender 5.2.1 由 `home/art/make_previews.py` 自製，幾何與材質由程式生成，無外部模型、貼圖、字型。640×320、1.2 秒單次播放後定格，造型、旗色與比例屬意象。程式依本專案 Apache-2.0。 |
-
-前三張紙雕採專案指定構圖生成，未引入外部素材，畫面的象徵性細節不作史地考證。動畫預覽於專案根目錄依 `home/art/make_previews.py` 檔頭的 Blender 命令，以 `--mode render` 產出 PNG，之後在 PowerShell 執行：
-
-```powershell
-foreach ($scene in 'ark','camp') {
-  ffmpeg -y -framerate 15 -start_number 1 -i ".scratch/popups/$scene/%04d.png" -frames:v 18 -c:v libwebp_anim -quality 83 -compression_level 6 -loop 1 "home/assets/folio-art/$scene.webp"
-}
-```
+| `assets/scenes/genesis-*.webp`、`numbers-*.webp` | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
+| `assets/folio-art/index.webp` | OpenAI ImageGen，2026-12-22 生成。目錄與「全部網站」頁還沒指到哪一卷時，窗裡的紙雕全景。 |
+| `assets/scenes/` 其餘短片與定格 | 由 `tools/capture-scenes.mjs` 錄自本專案各網站，模型與地圖的授權見各站 README。 |
+| `assets/table-light.webp`、`table-dark.webp` | 由 `parchment.webp`、`dark_parchment.webp` 經 `art/prepare_table.py` 模糊、調色。 |
 
 ## 開發與測試
 
-在專案根目錄執行 `node home/build.mjs --out .scratch/home-preview` 可獨立產出首頁，搭配已提交的封面與既有各站建置成果即可瀏覽。完整建置使用根目錄的 `npm run build`，測試使用 `npm test`。
+`node tools/build.mjs --home` 只重建首頁。完整建置用 `npm run build`，測試用 `npm test`。
