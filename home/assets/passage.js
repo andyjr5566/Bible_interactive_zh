@@ -285,8 +285,16 @@
     if (!running) return;
     var last = running;
     running = null;
+    // 沿用原本那張已經解碼的定格；重新建一張會慢幾格，底下的短片就先閃出來
+    var seen = document.querySelector(".bwz-dive .bwz-dive-still");
     clear(last);
-    arrive({ site: last.site, to: last.from.isConnected ? last.from : document.querySelector(".bwz-window") });
+    var layer = buildLayer(last.site);
+    if (seen) {
+      seen.removeAttribute("style");
+      layer.querySelector(".bwz-dive-still").replaceWith(seen);
+    }
+    layer.querySelector(".bwz-dive-still").setAttribute("decoding", "sync");
+    arrive({ site: last.site, layer: layer, to: last.from.isConnected ? last.from : document.querySelector(".bwz-window") });
   });
 
   function clear(last) {
