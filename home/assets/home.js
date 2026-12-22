@@ -52,7 +52,6 @@
     const panels = Array.from(book.querySelectorAll("[data-panel]"));
     const panelById = new Map(panels.map((panel) => [panel.id, panel]));
     if (!panelById.has(INDEX)) return;
-    const menu = document.querySelector(".bwz-book-menu");
     const slot = book.querySelector(".bwz-theatre-slot");
     const navigation = document.querySelector(".bwz-page-navigation");
     const motionButton = document.getElementById("bwz-motion-toggle");
@@ -69,6 +68,7 @@
     let theatre = null;
     let timer = null;
     let turnNumber = 0;
+    let openingFromCover = false;
 
     // 索引籤排成一橫條時：還有沒露出來的，那一端就淡掉，看得出可以滑
     const strip = tabs[0]?.parentElement;
@@ -77,7 +77,7 @@
       strip.classList.toggle("has-after", strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 6);
     }
     strip?.addEventListener("scroll", updateStrip, { passive: true });
-    window.addEventListener("resize", () => strip && updateStrip());
+
 
     const siteOf = (key) => data.sites[key];
     const title = (id) => panelById.get(id)?.querySelector("h2")?.textContent || "";
@@ -161,25 +161,207 @@
       slot.replaceChildren(theatre.el);
     }
 
-    // 翻過去的那一頁，籤也跟著到另一邊：先縮進頁面底下，再從另一側滑出來。
-    // wait 是翻頁途中要等多久，紙翻過中線才換邊
-    const tabSide = new Map();
-    function moveTab(tab, side, order, wait) {
-      if (tabSide.get(tab) === side) return;
-      tabSide.set(tab, side);
-      const old = tab.dataset.side;
-      const place = () => { tab.dataset.side = tabSide.get(tab); };
-      if (!old || !motion || !tab.getClientRects().length || window.matchMedia("(max-width: 1000px)").matches) { place(); return; }
+    const narrow = window.matchMedia("(max-width: 1000px)");
+    const gaps = ["left", "right"].map((side) => {
+      const gap = document.createElement("span");
+      gap.className = "bwz-tab-gap";
+      gap.dataset.side = side;
+      gap.textContent = "⋮";
+      gap.setAttribute("aria-hidden", "true");
+      gap.hidden = true;
+      strip.append(gap);
+      return gap;
+    });
+
+    // 換邊時先收進書口，再從另一側伸出；同側的籤從原位置滑到新位置。
+    function moveTab(tab, old, side) {
+      const now = tab.getBoundingClientRect();
       const away = (where) => ({ transform: `translateX(${where === "left" ? 60 : -60}%)`, opacity: 0 });
       const still = { transform: "none", opacity: 1 };
-      tab.getAnimations().forEach((animation) => animation.cancel());
-      if (old === side) return;
-      tab.animate([still, away(old)], { duration: 170, delay: wait, easing: "ease-in", fill: "forwards" }).finished.then((animation) => {
-        place();
-        tab.animate([away(side), still], { duration: 460, delay: 90 + (order % 4) * 40, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
-        animation.cancel();
-      }, place);
+      if (!old || old.side !== side) {
+        tab.animate([away(side), still], { duration: 300, easing: "ease-out" });
+      } else {
+        tab.animate([{ transform: `translate(${old.rect.left - now.left}px, ${old.rect.top - now.top}px)` }, still],
+          { duration: 300, easing: "ease-out" });
+      }
     }
+
+    function layoutTabs(id, animate = false) {
+      const at = Math.max(0, tabs.findIndex((tab) => tab.dataset.tab === id));
+      const old = new Map();
+      strip.querySelectorAll(".bwz-tab-ghost").forEach((ghost) => ghost.remove());
+      tabs.forEach((tab) => {
+        if (!tab.hidden && tab.dataset.side && !narrow.matches) old.set(tab, { rect: tab.getBoundingClientRect(), side: tab.dataset.side });
+        tab.getAnimations().forEach((animation) => animation.cancel());
+        tab.hidden = false;
+        tab.style.removeProperty("--extra-pad");
+        tab.style.removeProperty("--tab-top");
+      });
+      gaps.forEach((gap) => { gap.hidden = true; });
+      if (narrow.matches) {
+        const mark = tabs[at];
+        if (at === 0) strip.scrollTo({ left: 0, behavior: "auto" });
+        else strip.scrollTo({ left: mark.offsetLeft - (strip.clientWidth + tabs[0].offsetWidth - mark.offsetWidth) / 2, behavior: animate ? "smooth" : "auto" });
+        updateStrip();
+        return;
+      }
+
+      const sizes = tabs.map((tab) => tab.offsetHeight);
+      const available = strip.clientHeight;
+      const spacing = 7;
+      const gapHeight = 18;
+      const shown = new Set();
+      const wide = tabs.at(-1)?.dataset.tab === "bwz-wide";
+      function placeSide(side, candidates, required, gap, gapAfter) {
+        const total = (items) => items.reduce((sum, i) => sum + sizes[i], 0) + Math.max(0, items.length - 1) * spacing;
+        let selected = [...candidates];
+        const omitted = total(selected) > available;
+        if (omitted) {
+          selected = [...required];
+          for (const i of candidates.filter((i) => !required.includes(i))) {
+            if (total([...selected, i]) + gapHeight + spacing > available) break;
+            selected.push(i);
+          }
+        }
+        selected.sort((a, b) => a - b);
+        const extra = omitted ? Math.max(0, (available - total(selected) - gapHeight - spacing) / selected.length) : 0;
+        let top = 0;
+        const gapIndex = side === "left" ? 1 : gapAfter ? selected.length - 1 : selected.length;
+        selected.forEach((i, n) => {
+          if (omitted && n === gapIndex) {
+            gap.hidden = false;
+            gap.style.top = top + "px";
+            top += gapHeight + spacing;
+          }
+          const tab = tabs[i];
+          shown.add(tab);
+          tab.dataset.side = side;
+          tab.style.setProperty("--tab-top", top + "px");
+          tab.style.setProperty("--extra-pad", extra / 2 + "px");
+          top += sizes[i] + extra + spacing;
+        });
+        if (omitted && gapIndex === selected.length) {
+          gap.hidden = false;
+          gap.style.top = top + "px";
+        }
+      }
+      const left = Array.from({ length: at + 1 }, (_, i) => at - i);
+      const right = Array.from({ length: tabs.length - at - 1 }, (_, i) => at + i + 1);
+      placeSide("left", left, at ? [0, at] : [0], gaps[0], false);
+      placeSide("right", right, wide && right.length ? [tabs.length - 1] : [], gaps[1], wide);
+      const stripRect = strip.getBoundingClientRect();
+      function leave(tab, before) {
+        const ghost = tab.cloneNode(true);
+        ghost.removeAttribute("href");
+        ghost.removeAttribute("data-tab");
+        ghost.removeAttribute("data-select");
+        ghost.removeAttribute("aria-current");
+        ghost.setAttribute("aria-hidden", "true");
+        ghost.inert = true;
+        ghost.hidden = false;
+        ghost.classList.add("bwz-tab-ghost");
+        ghost.dataset.side = before.side;
+        ghost.style.top = before.rect.top - stripRect.top + "px";
+        ghost.style.height = before.rect.height + "px";
+        strip.append(ghost);
+        ghost.animate([{ opacity: 1 }, { opacity: 0, transform: `translateX(${before.side === "left" ? 60 : -60}%)` }],
+          { duration: 180, easing: "ease-in" }).finished.then(() => ghost.remove(), () => ghost.remove());
+      }
+      tabs.forEach((tab) => {
+        const before = old.get(tab);
+        tab.hidden = !shown.has(tab);
+        if (!animate || !motion) return;
+        if (before && (tab.hidden || before.side !== tab.dataset.side)) leave(tab, before);
+        if (!tab.hidden) moveTab(tab, before, tab.dataset.side);
+      });
+    }
+
+    const slider = document.querySelector(".bwz-book-slider");
+    const range = slider.querySelector("input");
+    const preview = slider.querySelector(".bwz-slider-preview");
+    const sliderName = slider.querySelector(".bwz-slider-name");
+    let keyTimer = null;
+    let hideTimer = null;
+    let keyboard = false;
+    let dragging = false;
+    function syncSlider(id, force = false) {
+      if (!force && (dragging || keyTimer !== null)) return;
+      clearTimeout(keyTimer);
+      keyTimer = null;
+      range.value = Math.max(0, sequence.findIndex((panel) => panel.id === id));
+      const name = title(sequence[Number(range.value)].id);
+      range.setAttribute("aria-valuetext", name);
+      sliderName.textContent = name;
+    }
+    function showPreview(index) {
+      clearTimeout(hideTimer);
+      const count = narrow.matches ? 1 : 2;
+      preview.replaceChildren();
+      for (let i = index - count; i <= index + count; i++) {
+        const name = document.createElement("span");
+        if (i === index) name.className = "is-pointed";
+        name.textContent = sequence[i] ? title(sequence[i].id) : "";
+        preview.append(name);
+      }
+      preview.classList.add("is-visible");
+      const rect = range.getBoundingClientRect();
+      const x = rect.left + 10 + (rect.width - 20) * index / Math.max(1, Number(range.max));
+      const half = preview.offsetWidth / 2;
+      preview.style.left = Math.min(innerWidth - half - 8, Math.max(half + 8, x)) - rect.left + "px";
+    }
+    function hidePreview() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => preview.classList.remove("is-visible"), 240);
+    }
+    function commitSlider() {
+      clearTimeout(keyTimer);
+      keyTimer = null;
+      const id = sequence[Number(range.value)].id;
+      select(id, { historyMode: "push" });
+      hidePreview();
+    }
+    range.addEventListener("pointerdown", () => {
+      clearTimeout(timer);
+      clearTimeout(keyTimer);
+      keyTimer = null;
+      keyboard = false;
+      dragging = true;
+      showPreview(Number(range.value));
+    });
+    range.addEventListener("pointerup", () => {
+      dragging = false;
+      // 即使點在原本的位置，也能翻開闔著的封面。
+      if (book.dataset.view === "cover") setTimeout(() => {
+        if (book.dataset.view === "cover" && requested === active) commitSlider();
+      }, 0);
+      hidePreview();
+    });
+    range.addEventListener("pointercancel", () => { dragging = false; hidePreview(); syncSlider(active); });
+    range.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || dragging) return;
+      const rect = range.getBoundingClientRect();
+      const fraction = (event.clientX - rect.left - 10) / Math.max(1, rect.width - 20);
+      showPreview(Math.max(0, Math.min(Number(range.max), Math.round(fraction * Number(range.max)))));
+    });
+    range.addEventListener("pointerleave", () => { if (!dragging) hidePreview(); });
+    range.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(event.key)) return;
+      event.stopPropagation();
+      clearTimeout(timer);
+      keyboard = true;
+    });
+    range.addEventListener("input", () => {
+      const index = Number(range.value);
+      range.setAttribute("aria-valuetext", title(sequence[index].id));
+      showPreview(index);
+      if (keyboard) {
+        clearTimeout(keyTimer);
+        keyTimer = setTimeout(commitSlider, 250);
+      }
+    });
+    range.addEventListener("change", () => { if (!keyboard) commitSlider(); });
+    range.addEventListener("blur", hidePreview);
+    slider.hidden = false;
 
     function updateNavigation(id, turning) {
       document.querySelectorAll("[data-select]").forEach((link) => {
@@ -187,16 +369,8 @@
         else link.removeAttribute("aria-current");
       });
       const index = sequence.findIndex((panel) => panel.id === id);
-      const at = Math.max(0, tabs.findIndex((tab) => tab.dataset.tab.split(" ").includes(id)));
-      tabs.forEach((tab, i) => {
-        moveTab(tab, i <= at ? "left" : "right", i, turning ? 260 : 0);
-        if (i === at && id !== ALL) tab.setAttribute("aria-current", "page");
-      });
-      const mark = tabs.find((tab) => tab.hasAttribute("aria-current"));
-      if (strip && mark && strip.scrollWidth > strip.clientWidth) {
-        strip.scrollTo({ left: mark.offsetLeft - (strip.clientWidth - mark.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" });
-      }
-      if (strip) updateStrip();
+      layoutTabs(id, turning && motion);
+      syncSlider(id);
       const previous = id === ALL ? INDEX : sequence[index - 1]?.id;
       const next = id === ALL ? null : sequence[index + 1]?.id;
       const back = navigation.querySelector("[data-prev]");
@@ -216,6 +390,7 @@
       cover.inert = true;
       spread.inert = false;
       active = id;
+      openingFromCover = false;
       renderTheatre(panel, folded);
       // 縮圖不等捲到才載，翻過來就看得到
       Array.from(panel.querySelectorAll("img[loading=lazy]")).slice(0, 24).forEach((image) => { image.loading = "eager"; });
@@ -244,13 +419,16 @@
       if (historyMode && location.hash !== "#" + id) {
         history[historyMode === "replace" ? "replaceState" : "pushState"](null, "", "#" + id);
       }
-      if (id === requested && book.dataset.view !== "cover" && active === id) {
+      if (id === requested && (book.dataset.view !== "cover" || openingFromCover)) {
+        syncSlider(id, true);
         if (focus) panelById.get(id).querySelector("h2")?.focus({ preventScroll: true });
         return;
       }
       requested = id;
+      syncSlider(id, true);
       const number = ++turnNumber;
       const from = book.dataset.view;
+      openingFromCover = from === "cover";
       const to = id === INDEX ? "index" : "book";
       const order = (panelId) => (panelId === ALL ? 0.5 : sequence.findIndex((panel) => panel.id === panelId));
       const direction = from === "cover" || order(id) > order(active) ? "forward" : "backward";
@@ -279,6 +457,7 @@
 
     // 第一次來會自己翻開；讀者自己闔上的就一直闔著，等他翻開
     function openCover(auto) {
+      openingFromCover = false;
       book.dataset.view = "cover";
       cover.inert = false;
       spread.inert = true;
@@ -331,7 +510,6 @@
         if (anchor.hasAttribute("data-select")) {
           event.preventDefault();
           select(anchor.hash.slice(1), { historyMode: "push", focus: true });
-          if (menu) menu.open = false;
         } else if (anchor.hasAttribute("data-pick")) {
           event.preventDefault();
           pick(panelById.get(active), anchor.closest("[data-site]").dataset.site);
@@ -340,7 +518,6 @@
           else write("sessionStorage", RETURN, JSON.stringify({ folio: active, site: anchor.closest("[data-site]")?.dataset.site }));
         }
       }
-      if (menu && !menu.contains(event.target)) menu.open = false;
     });
 
     // 目錄與全部網站：指到哪一列，窗裡就先看到哪一站
@@ -364,10 +541,7 @@
     }, { passive: true }));
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu?.open) {
-        menu.open = false;
-        menu.querySelector("summary").focus({ preventScroll: true });
-      }
+      if (event.target === range) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || book.dataset.view === "cover") return;
       if (document.body.classList.contains("is-diving")) return;
       const step = event.key === "ArrowRight" ? "[data-next]" : event.key === "ArrowLeft" ? "[data-prev]" : null;
@@ -397,6 +571,7 @@
       motion = !motion;
       write("localStorage", MOTION, motion ? "on" : "off");
       updateMotion();
+      layoutTabs(active);
       if (!motion && book.dataset.view === "cover") { select(INDEX, { animate: false }); return; }
       if (requested !== active) { ++turnNumber; renderPanel(requested, false); }
       theatre?.unfold();
@@ -438,6 +613,8 @@
       const row = initialId === ALL && Array.from(panelById.get(ALL).querySelectorAll("[data-site]")).find((item) => item.dataset.site === back.site);
       window.BWZPassage.arrive({ site: siteOf(back.site), layer: back.layer, to: row ? row.querySelector(".bwz-all-thumb") : theatre.window });
     }
+    window.addEventListener("resize", () => layoutTabs(active));
+    document.fonts?.ready.then(() => layoutTabs(active));
     book.classList.add("is-live");
     if (!back && !(firstVisit && motion)) rehearseSoon(60);
   }

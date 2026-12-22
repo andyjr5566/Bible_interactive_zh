@@ -117,6 +117,7 @@ test("依聖經順序與跨卷主題排列，章數只當文字", async () => {
     assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]),
       ["bwz-index", "bwz-ia-b-1", "bwz-ia-b-2", "bwz-ia-b-3", "bwz-ia-b-4", "bwz-ia-b-6", "bwz-wide"]);
 
+    assert.match(html, /<input type="range" min="0" max="6" step="1" value="0" aria-label="選書卷" aria-valuetext="目錄">/);
     const groups = railLinks.map((num) => panel(`bwz-ia-b-${num}`));
     assert.deepEqual(groups.map((group) => [...group.matchAll(/class="bwz-site-name"/g)].length), [3, 4, 4, 4, 2]);
     assert.doesNotMatch(html, /id="bwz-ia-b-5"/, "僅跨書卷主題涵蓋的書卷不新增獨立頁");
@@ -271,7 +272,7 @@ test("無 JS、localStorage 受限與 44px 觸控目標", async () => {
   });
 });
 
-test("40 卷書時目錄分部、索引籤一部一籤、錨點完整", async () => {
+test("40 卷書時目錄分部、每卷一籤、滑桿與錨點完整", async () => {
   await withTempDir(async (outDir) => {
     const { BIBLE_BOOKS } = await import("../registry/bibleBooks.mjs");
     const manifest40 = {
@@ -295,8 +296,8 @@ test("40 卷書時目錄分部、索引籤一部一籤、錨點完整", async ()
     const railIds = [...contents.matchAll(/<li><a href="#(bwz-ia-b-\d+)"/g)].map((m) => m[1]);
     assert.deepEqual([...contents.matchAll(/class="bwz-contents-part">([^<]+)/g)].map((m) => m[1]), ["摩西五經", "歷史書", "詩歌智慧書", "先知書", "福音書"]);
     const tabs = html.match(/<nav class="bwz-tabs[^>]*>[\s\S]*?<\/nav>/)?.[0];
-    assert.equal([...tabs.matchAll(/data-tab=/g)].length, 6, "書卷多的時候一部一籤");
-    assert.match(html, /<details class="bwz-book-menu">/);
+    assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]), ["bwz-index", ...railIds]);
+    assert.match(html, /<input type="range" min="0" max="40" step="1" value="0" aria-label="選書卷" aria-valuetext="目錄">/);
     assert.equal(railIds.length, 40);
     for (const id of railIds) {
       assert.ok(html.includes(`id="${id}"`), `缺少書卷錨點 ${id}`);
