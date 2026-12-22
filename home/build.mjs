@@ -398,11 +398,11 @@ function renderBookMenu(entries) {
 
 function renderToolbar(entries, wikiHome) {
   return `<header class="bwz-toolbar">
+    <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>回${WIKI_LINK_TEXT}</a>
     <a href="#${INDEX_ID}" data-select class="bwz-brand"><svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M22 9C16 4 9 5 4 7v22c6-2 13-3 18 2 5-5 12-4 18-2V7C35 5 28 4 22 9Zm0 0v22"/><path d="M1.5 30V11M42.5 30V11M1.5 30c7-2 14-2.5 20.5 3 6.5-5.5 13.5-5 20.5-3"/></svg><span>${SITE_TITLE}</span></a>
     ${renderBookMenu(entries)}
     <nav class="bwz-main-nav" aria-label="主要導覽">
       <a href="#${ALL_ID}" data-select>全部網站</a>
-      <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}">${WIKI_LINK_TEXT}</a>
     </nav>
     <div class="bwz-settings">
       <button type="button" id="bwz-motion-toggle" class="bwz-motion-toggle" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/><path class="bwz-motion-slash" d="M4 20 20 4"/></svg><span class="bwz-motion-label">動態：開</span></button>
