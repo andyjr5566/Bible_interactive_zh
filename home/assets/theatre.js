@@ -12,6 +12,8 @@
   var LAYERS = [{ name: "frame", depth: 7 }, { name: "front", depth: 18 }];
   var SCENES = "assets/scenes/";
   var FADE = 700;
+  // 讀者開了省流量模式：只放定格，不下載短片
+  var SAVE_DATA = Boolean(navigator.connection && navigator.connection.saveData);
 
   function make(tag, className, attrs) {
     var el = document.createElement(tag);
@@ -27,7 +29,7 @@
     var image = make("img", "bwz-view-image", { alt: "", decoding: "async", draggable: "false" });
     image.src = site.poster || site.still;
     view.appendChild(image);
-    if (site.film && motion) {
+    if (site.film && motion && !SAVE_DATA) {
       var film = make("video", "bwz-view-film", { playsinline: "", loop: "", "aria-hidden": "true", tabindex: "-1", preload: "auto" });
       film.muted = true;
       film.disablePictureInPicture = true;

@@ -347,10 +347,11 @@
       if (link && !link.hidden && !navigation.hidden) select(link.hash.slice(1), { historyMode: "push" });
     });
 
-    // 手機：左右滑就翻頁
+    // 手機：左右滑就翻頁。從螢幕邊緣滑進來是瀏覽器的上一頁，不算
     let touch = null;
     spread.addEventListener("touchstart", (event) => {
-      touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, at: event.timeStamp } : null;
+      const { clientX: x, clientY: y } = event.touches[0];
+      touch = event.touches.length === 1 && x > 28 && x < window.innerWidth - 28 ? { x, y, at: event.timeStamp } : null;
     }, { passive: true });
     spread.addEventListener("touchend", (event) => {
       if (!touch) return;
