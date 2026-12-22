@@ -1,0 +1,904 @@
+/* 首頁的書：環境光、封面、展開的書頁、翻頁用的紙層。
+   工具列、頁內邊距與文字在 home.css；翻頁動作在 book-motion.js。
+   翻頁時會複製頁面內容並去掉 id，頁內樣式請用 class 寫。 */
+
+/* ── 色與尺寸 ─────────────────────────────── */
+
+.bwz-home {
+  /* 環境：白天是暖淺褐的手工羊皮紙 */
+  --bk-env: #e6d1aa;
+  --bk-env-image: url("parchment.webp");
+  --bk-env-filter: saturate(0.8) brightness(0.97);
+  --bk-env-glow: rgba(255, 246, 218, 0.2);
+  --bk-env-band: rgba(249, 237, 210, 0.74);
+  --bk-env-edge: rgba(78, 45, 18, 0.34);
+  --bk-beam: rgba(255, 244, 210, 0.16);
+  --bk-dust: 0.45;
+  --bk-shade: 56, 32, 10;
+
+  /* 內頁：原圖紋理上罩一層紙色，中央濃（字底乾淨）、邊緣淡（露紙紋） */
+  /* 紙色與字色承接 home.css 的 --bwz-*，日夜在那邊切換 */
+  --bk-paper: var(--bwz-paper, #f7ecd4);
+  --bk-veil:rgba(247, 236, 212, 0.92);
+  --bk-veil-edge: rgba(247, 236, 212, 0.36);
+  --bk-page-image: url("parchment.webp");
+  --bk-page-base: #f7ecd4;
+  --bk-page-blend: normal;
+  --bk-page-edge: rgba(255, 252, 240, 0.62);
+  --bk-paper-lit: rgba(255, 251, 236, 0.5);
+  --bk-paper-warm: rgba(166, 116, 56, 0.16);
+  --bk-ink: var(--bwz-ink, #432e22);
+  --bk-fold: 74, 44, 14;
+
+  --bk-art-blend: multiply;
+  --bk-art-filter: contrast(1.03) saturate(0.98);
+  --bk-art-mask:
+    linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+
+  --bk-leather: #14493f;
+  --bk-leather-deep: #08261f;
+  --bk-gilt: #d9b566;
+  --bk-gilt-lit: #fbe9b4;
+  --bk-gilt-deep: #8d6426;
+
+  /* 書板與頁疊超出紙頁的距離；book-motion.js 也讀這幾個值，要用 px */
+  --bk-board-x: 20px;
+  --bk-board-t: 12px;
+  --bk-board-b: 24px;
+  --bk-stack-x: 11px;
+  --bk-stack-b: 14px;
+
+  --bk-w: min(1250px, 92vw);
+  --bk-h: clamp(610px, min(51vw, 100vh - 150px), 840px);
+  --bk-cover-w: clamp(264px, min(82vw, (100vh - 176px) * 0.75), 540px);
+
+  --bk-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='3' seed='7' stitchTiles='stitch'/><feDiffuseLighting lighting-color='%23fff' surfaceScale='2.1' diffuseConstant='.62'><feDistantLight azimuth='235' elevation='56'/></feDiffuseLighting></filter><rect width='300' height='300' filter='url(%23g)'/></svg>");
+  --bk-fibre: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.34' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .52 0 0 0 0 .35 0 0 0 0 .17 .3 0 0 0 -.1'/></filter><rect width='280' height='280' filter='url(%23f)'/></svg>");
+}
+
+@supports (height: 100svh) {
+  .bwz-home {
+    --bk-h: clamp(610px, min(51vw, 100svh - 150px), 840px);
+    --bk-cover-w: clamp(264px, min(82vw, (100svh - 176px) * 0.75), 540px);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([saved-theme="light"]) .bwz-home {
+    --bk-env: #120c08;
+    --bk-env-image: url("dark_parchment.webp");
+    --bk-env-filter: brightness(1.45) sepia(0.28) saturate(1.15);
+    --bk-env-glow: rgba(196, 126, 52, 0.13);
+    --bk-env-band: rgba(16, 10, 6, 0.42);
+    --bk-env-edge: rgba(0, 0, 0, 0.5);
+    --bk-beam: rgba(255, 196, 112, 0.07);
+    --bk-dust: 0.55;
+    --bk-shade: 0, 0, 0;
+    --bk-veil:rgba(45, 32, 24, 0.8);
+    --bk-veil-size: 62% 62%;
+    /* 夜版紙紋：深褐纖維、顆粒稀而淡，不在紙面撒白點 */
+    --bk-fibre: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.018 .026' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .07 0 0 0 0 .04 0 0 0 0 .02 .9 0 0 0 -.3'/></filter><rect width='280' height='280' filter='url(%23f)'/></svg>");
+    --bk-veil-edge: rgba(45, 32, 24, 0.04);
+    --bk-page-image: url("dark_parchment.webp");
+    --bk-page-base: #22170f;
+    --bk-page-blend: screen;
+    --bk-page-edge: rgba(206, 160, 94, 0.36);
+    --bk-paper-lit: rgba(216, 156, 84, 0.11);
+    --bk-paper-warm: rgba(184, 126, 58, 0.16);
+    --bk-fold: 8, 4, 2;
+    --bk-art-blend: normal;
+    --bk-art-filter: brightness(0.8) sepia(0.14) saturate(0.95) contrast(1.04);
+    --bk-art-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.84) 70%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.16) 91%, transparent 100%);
+    --bk-leather: #103d35;
+    --bk-leather-deep: #051c17;
+  }
+}
+
+:root[saved-theme="dark"] .bwz-home {
+  --bk-env: #120c08;
+  --bk-env-image: url("dark_parchment.webp");
+  --bk-env-filter: brightness(1.45) sepia(0.28) saturate(1.15);
+  --bk-env-glow: rgba(196, 126, 52, 0.13);
+  --bk-env-band: rgba(16, 10, 6, 0.42);
+  --bk-env-edge: rgba(0, 0, 0, 0.5);
+  --bk-beam: rgba(255, 196, 112, 0.07);
+  --bk-dust: 0.55;
+  --bk-shade: 0, 0, 0;
+  --bk-veil:rgba(45, 32, 24, 0.8);
+    --bk-veil-size: 62% 62%;
+    /* 夜版紙紋：深褐纖維、顆粒稀而淡，不在紙面撒白點 */
+    --bk-fibre: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='f' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.018 .026' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .07 0 0 0 0 .04 0 0 0 0 .02 .9 0 0 0 -.3'/></filter><rect width='280' height='280' filter='url(%23f)'/></svg>");
+  --bk-veil-edge: rgba(45, 32, 24, 0.04);
+  --bk-page-image: url("dark_parchment.webp");
+  --bk-page-base: #22170f;
+  --bk-page-blend: screen;
+  --bk-page-edge: rgba(206, 160, 94, 0.36);
+  --bk-paper-lit: rgba(216, 156, 84, 0.11);
+  --bk-paper-warm: rgba(184, 126, 58, 0.16);
+  --bk-fold: 8, 4, 2;
+  --bk-art-blend: normal;
+  --bk-art-filter: brightness(0.8) sepia(0.14) saturate(0.95) contrast(1.04);
+  --bk-art-mask: radial-gradient(ellipse 50% 50% at 50% 50%, #000 60%, rgba(0, 0, 0, 0.84) 70%, rgba(0, 0, 0, 0.5) 81%, rgba(0, 0, 0, 0.16) 91%, transparent 100%);
+  --bk-leather: #103d35;
+  --bk-leather-deep: #051c17;
+}
+
+@media (max-width: 760px) {
+  .bwz-home {
+    --bk-board-x: 7px;
+    --bk-board-t: 7px;
+    --bk-board-b: 15px;
+    --bk-stack-x: 4px;
+    --bk-stack-b: 9px;
+  }
+}
+
+/* ── 環境：整張羊皮紙鋪滿畫面，白天日光、夜裡燭光，浮塵 ───── */
+
+.bwz-home {
+  isolation: isolate;
+  background: var(--bk-env);
+}
+
+.bwz-home::before,
+.bwz-home::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 橫向畫面把紙拉到滿版，四邊紙緣與版畫都看得到 */
+.bwz-home::before {
+  inset: 0;
+  background-color: var(--bk-env);
+  background-image: var(--bk-env-image);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: var(--bk-env-filter);
+}
+
+/* 直向畫面不拉扁版畫：靠右裁切留住植物，其餘紙緣用暗角補上 */
+@media (orientation: portrait) {
+  .bwz-home::before {
+    background-size: auto 100%;
+    background-position: right center;
+  }
+}
+
+.bwz-home::after {
+  inset: -90px;
+  opacity: var(--bk-dust);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(255, 236, 190, 0.85) 0 0.8px, transparent 1.9px),
+    radial-gradient(circle at 71% 64%, rgba(255, 226, 164, 0.6) 0 1.1px, transparent 2.6px),
+    radial-gradient(circle at 42% 81%, rgba(255, 244, 214, 0.5) 0 0.6px, transparent 1.5px),
+    radial-gradient(circle at 60% 30%, rgba(255, 226, 164, 0.24) 0 1.6px, transparent 5px),
+    radial-gradient(circle at 86% 12%, rgba(255, 240, 204, 0.6) 0 0.7px, transparent 1.7px);
+  background-size: 337px 391px, 463px 409px, 281px 313px, 619px 547px, 389px 457px;
+  -webkit-mask-image: linear-gradient(118deg, #000 10%, rgba(0, 0, 0, 0.75) 48%, transparent 84%);
+  mask-image: linear-gradient(118deg, #000 10%, rgba(0, 0, 0, 0.75) 48%, transparent 84%);
+  animation: bwz-dust 46s ease-in-out infinite alternate;
+}
+
+.bwz-home:has(.bwz-book[data-motion="off"])::after {
+  animation: none;
+}
+
+@keyframes bwz-dust {
+  from { transform: translate3d(-34px, 40px, 0); }
+  to { transform: translate3d(46px, -58px, 0); }
+}
+
+/* ── 放書的檯面 ───────────────────────────── */
+
+.bwz-book-stage {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: start;
+  padding: clamp(24px, 3.6vh, 40px) 0 88px;
+  /* 翻起的紙會超出左右邊，只截橫向，上下的影子照留 */
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+@supports not (overflow: clip) {
+  .bwz-book-stage { overflow: hidden; }
+}
+
+.bwz-book-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(58% 54% at 46% 42%, var(--bk-env-glow), transparent 74%);
+}
+
+/* 光束、紙緣暗角，以及頂端工具列和底部箭頭下的一抹底色 */
+.bwz-home .bwz-book-stage::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--bk-env-band), transparent 112px, transparent calc(100% - 82px), var(--bk-env-band)),
+    linear-gradient(116deg, transparent 12%, var(--bk-beam) 24%, transparent 33%, transparent 38%, var(--bk-beam) 47%, transparent 60%);
+  box-shadow: inset 0 0 26px var(--bk-env-edge);
+}
+
+.bwz-book {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: var(--bk-w);
+}
+
+.bwz-book[data-view="cover"] {
+  width: var(--bk-cover-w);
+}
+
+.bwz-book[data-view="cover"] > .bwz-book-spread,
+.bwz-book[data-view="index"] > .bwz-book-cover,
+.bwz-book[data-view="book"] > .bwz-book-cover {
+  display: none;
+}
+
+/* ── 絲帶書籤 ─────────────────────────────── */
+
+.bwz-book::before {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: calc(50% - 8px);
+  z-index: 1;
+  width: 16px;
+  height: calc(var(--bk-board-b) + 36px);
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 9px), 0 100%);
+  background:
+    linear-gradient(180deg, rgba(30, 0, 4, 0.62) 0, transparent 12px),
+    linear-gradient(180deg, transparent calc(var(--bk-board-b) - 4px), rgba(30, 0, 4, 0.42) var(--bk-board-b), transparent calc(var(--bk-board-b) + 9px)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #5e0d17 0, #a3202c 16%, #cf4a4c 38%, #a5202d 62%, #7d1420 86%, #4d0a12 100%);
+  transition: opacity 0.28s ease;
+}
+
+.bwz-book[data-view="cover"]::before {
+  top: calc(100% + 5px);
+  left: 64%;
+  z-index: 0;
+  height: 50px;
+}
+
+/* ── 合起來的書：頁疊與封底 ───────────────────── */
+
+.bwz-book[data-view="cover"]::after,
+.bwz-turn-block {
+  content: "";
+  position: absolute;
+  inset: 0 -17px -17px 0;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 17px 100%, 0 calc(100% - 17px));
+  background:
+    /* 封底皮邊與陰影 */
+    linear-gradient(90deg, rgba(20, 10, 0, 0.72) 0, rgba(20, 10, 0, 0.1) 4px, transparent 9px, rgba(20, 10, 0, 0.6) 12px, #1c5a4d 12.6px, #0b3029 17px) right / 17px 100% no-repeat,
+    linear-gradient(180deg, rgba(20, 10, 0, 0.78) 0, rgba(20, 10, 0, 0.16) 4px, transparent 9px, rgba(20, 10, 0, 0.66) 12px, #154a3f 12.6px, #061f1a 17px) bottom / 100% 17px no-repeat,
+    /* 金邊頁疊 */
+    repeating-linear-gradient(90deg, #f7e4ab 0 0.8px, #b98a3a 0.8px 1.6px, #e2c071 1.6px 2.5px) right / 17px 100% no-repeat,
+    repeating-linear-gradient(180deg, #ecd08a 0 0.8px, #966a28 0.8px 1.6px, #cda552 1.6px 2.5px) bottom / 100% 17px no-repeat,
+    linear-gradient(90deg, rgba(var(--bk-fold), 0.4), transparent 22%),
+    var(--bk-paper);
+}
+
+/* ── 封面 ────────────────────────────────── */
+
+.bwz-book-cover {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px 11px 11px 5px;
+  background-color: var(--bk-leather);
+  background-image:
+    url("folio-ornament.svg"),
+    radial-gradient(90% 70% at 26% 10%, rgba(214, 246, 222, 0.27), transparent 68%),
+    radial-gradient(120% 100% at 40% 36%, transparent 46%, rgba(1, 14, 11, 0.62) 100%),
+    var(--bk-grain);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 230px 230px;
+  background-blend-mode: normal, soft-light, normal, overlay;
+  box-shadow:
+    inset 1px 1px 0 rgba(214, 246, 226, 0.26),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.55),
+    inset 3px 3px 5px rgba(200, 240, 220, 0.1),
+    inset -4px -5px 8px rgba(0, 0, 0, 0.36),
+    2px 2px 3px rgba(12, 6, 0, 0.55);
+  transform-origin: 0 50%;
+}
+
+/* 落在檯面上的影子：連書口、絲帶一起投影；翻動時關掉，手機才不會卡 */
+.bwz-book[data-view="cover"]:not(.bwz-is-binding) {
+  filter: drop-shadow(5px 7px 5px rgba(var(--bk-shade), 0.5)) drop-shadow(18px 30px 30px rgba(var(--bk-shade), 0.46));
+}
+
+/* 書脊壓溝與皮面的一道斜光 */
+.bwz-book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0, rgba(216, 246, 228, 0.15) 1.3%, transparent 2.2%, rgba(0, 0, 0, 0.5) 3.2%, rgba(0, 0, 0, 0.26) 3.9%, rgba(216, 246, 228, 0.17) 4.7%, transparent 5.8%),
+    linear-gradient(112deg, transparent 18%, rgba(255, 246, 214, 0.1) 33%, rgba(255, 246, 214, 0.02) 43%, transparent 52%);
+}
+
+.bwz-cover-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  container-type: inline-size;
+  font-family: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "Noto Serif CJK TC", "PMingLiU", serif;
+}
+
+.bwz-cover-content h1 {
+  position: absolute;
+  top: 56.4%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  font: inherit;
+  font-size: 30px;
+  font-size: 10.2cqi;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.07em;
+  text-indent: 0.07em;
+  text-align: center;
+  white-space: nowrap;
+  color: #ecd08a;
+  filter: drop-shadow(0 -1px 0 rgba(1, 14, 11, 0.85)) drop-shadow(0 1px 0 rgba(206, 240, 222, 0.16));
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bwz-cover-content h1 {
+    background: linear-gradient(104deg, #cfa24c 14%, #fbe9b4 32%, #d3a751 47%, #fdf0c6 63%, #c4953f 84%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* 嵌在皮面上的書名籤，四角內凹，燙雙線 */
+.bwz-cover-content button {
+  --notch: 8px;
+  position: absolute;
+  top: 71.8%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  min-width: 142px;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: clamp(18px, 3.7cqi, 21px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: #fbe9b4;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+  background:
+    linear-gradient(#e3c274, #e3c274) 12px 4px / calc(100% - 24px) 1px no-repeat,
+    linear-gradient(#b98a3a, #b98a3a) 12px calc(100% - 4px) / calc(100% - 24px) 1px no-repeat,
+    linear-gradient(#d9b566, #d9b566) 4px 12px / 1px calc(100% - 24px) no-repeat,
+    linear-gradient(#d9b566, #d9b566) calc(100% - 4px) 12px / 1px calc(100% - 24px) no-repeat,
+    radial-gradient(circle at 0 0, #ecd08a 0 9.5px, transparent 10px) 0 0 / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 0, #ecd08a 0 9.5px, transparent 10px) 100% 0 / 50% 50% no-repeat,
+    radial-gradient(circle at 0 100%, #c4953f 0 9.5px, transparent 10px) 0 100% / 50% 50% no-repeat,
+    radial-gradient(circle at 100% 100%, #c4953f 0 9.5px, transparent 10px) 100% 100% / 50% 50% no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.08) 34%, rgba(196, 240, 216, 0.08)),
+    #6d1622;
+  -webkit-mask:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 100% 100% / 51% 51% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent var(--notch), #000 calc(var(--notch) + 0.6px)) 100% 100% / 51% 51% no-repeat;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bwz-cover-content button:hover {
+  color: #fffbe9;
+  background-color: #8f2230;
+}
+
+/* 遮罩會切掉外框線，鍵盤焦點改畫在籤的內側 */
+.bwz-cover-content button:focus-visible {
+  outline: 3px solid #fff6d6;
+  outline-offset: -9px;
+}
+
+.bwz-cover-content button:active {
+  background-color: #56101a;
+}
+
+/* 指到「翻開」時封面先掀起一點 */
+@media (hover: hover) {
+  .bwz-book[data-motion="on"] > .bwz-book-cover {
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .bwz-book[data-motion="on"] > .bwz-book-cover:has(button:hover) {
+    transform: perspective(2600px) rotateY(-6deg);
+  }
+}
+
+/* ── 展開的書 ─────────────────────────────── */
+
+.bwz-book-spread {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bk-h);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+/* 皮面書板，邊上一道燙金 */
+.bwz-book-spread::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--bk-board-t) * -1) calc(var(--bk-board-x) * -1) calc(var(--bk-board-b) * -1);
+  z-index: -2;
+  border-radius: 9px 9px 11px 11px;
+  pointer-events: none;
+  background-color: var(--bk-leather);
+  background-image:
+    linear-gradient(90deg, transparent calc(50% - 26px), rgba(0, 0, 0, 0.6) calc(50% - 20px), rgba(200, 240, 218, 0.16) calc(50% - 9px), rgba(200, 240, 218, 0.24) 50%, rgba(200, 240, 218, 0.1) calc(50% + 9px), rgba(0, 0, 0, 0.62) calc(50% + 20px), transparent calc(50% + 26px)),
+    linear-gradient(180deg, rgba(208, 244, 224, 0.2), transparent 9%, transparent 82%, rgba(0, 8, 6, 0.55)),
+    var(--bk-grain);
+  background-size: 100% 100%, 100% 100%, 230px 230px;
+  background-blend-mode: normal, normal, overlay;
+  box-shadow:
+    inset 0 1px 0 rgba(214, 246, 226, 0.34),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 4px rgba(217, 181, 102, 0.82),
+    inset 0 0 0 5px rgba(0, 0, 0, 0.3),
+    0 3px 3px rgba(var(--bk-shade), 0.55),
+    0 18px 24px -8px rgba(var(--bk-shade), 0.52),
+    0 46px 60px -22px rgba(var(--bk-shade), 0.68);
+}
+
+/* 金邊頁疊：左右看到書口，下緣看到一頁頁的厚度 */
+.bwz-book-spread::after {
+  content: "";
+  position: absolute;
+  inset: -3px calc(var(--bk-stack-x) * -1) calc(var(--bk-stack-b) * -1);
+  z-index: -1;
+  border-radius: 4px 4px 7px 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 60px), rgba(58, 32, 6, 0.62) 50%, transparent calc(50% + 60px)) bottom / 100% calc(var(--bk-stack-b) + 6px) no-repeat,
+    linear-gradient(180deg, rgba(58, 32, 6, 0.55), transparent 5px) bottom / 100% var(--bk-stack-b) no-repeat,
+    repeating-linear-gradient(180deg, #fbebbd 0 1px, #b18236 1px 1.8px, #e6c67a 1.8px 3px, #c99c48 3px 3.6px) bottom / 100% var(--bk-stack-b) no-repeat,
+    linear-gradient(90deg, rgba(58, 32, 6, 0.28), transparent 40%, rgba(58, 32, 6, 0.5)) left / var(--bk-stack-x) 100% no-repeat,
+    linear-gradient(270deg, rgba(58, 32, 6, 0.42), transparent 40%, rgba(58, 32, 6, 0.5)) right / var(--bk-stack-x) 100% no-repeat,
+    repeating-linear-gradient(90deg, #fbebbd 0 1px, #b18236 1px 1.8px, #e6c67a 1.8px 3px, #c99c48 3px 3.6px) left / var(--bk-stack-x) 100% no-repeat,
+    repeating-linear-gradient(270deg, #fbebbd 0 1px, #a97b32 1px 1.8px, #dcb866 1.8px 3px, #c0913f 3px 3.6px) right / var(--bk-stack-x) 100% no-repeat,
+    #c9a25a;
+  box-shadow: 0 2px 5px rgba(var(--bk-shade), 0.6), 0 0 2px rgba(var(--bk-shade), 0.55);
+}
+
+.bwz-book-page {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  color: var(--bk-ink);
+  background-color: var(--bk-paper);
+}
+
+/* 紙從書溝拱起再往書口平下去：靠溝處暗，隆起處受光，書口微暖 */
+.bwz-book-page-left {
+  border-radius: 5px 46px 46px 6px / 5px 7px 8px 6px;
+  background-image:
+    linear-gradient(270deg, rgba(var(--bk-fold), 0.56) 0, rgba(var(--bk-fold), 0.27) 1.8%, rgba(var(--bk-fold), 0.12) 5.5%, rgba(var(--bk-fold), 0.035) 12%, transparent 19%),
+    linear-gradient(90deg, var(--bk-paper-warm) 0, transparent 9%),
+    linear-gradient(90deg, transparent 38%, var(--bk-paper-lit) 72%, transparent 92%),
+    radial-gradient(120% 90% at 40% 30%, transparent 58%, var(--bk-paper-warm) 100%),
+    var(--bk-fibre),
+    radial-gradient(var(--bk-veil-size, 76% 68%) at 52% 48%, var(--bk-veil) 62%, var(--bk-veil-edge) 100%),
+    var(--bk-page-image);
+  /* 左右兩頁各取原圖的一半，攤開時接成一張紙 */
+  background-size: auto, auto, auto, auto, 280px 280px, 100% 100%, 200% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, left center;
+  background-blend-mode: normal, normal, normal, normal, normal, normal, var(--bk-page-blend);
+  background-color: var(--bk-page-base);
+  box-shadow: inset 1px 1px 0 var(--bk-page-edge), inset 0 0 22px var(--bk-paper-warm), inset 0 -1px 0 rgba(var(--bk-fold), 0.26);
+}
+
+.bwz-book-page-right {
+  display: flex;
+  flex-direction: column;
+  border-radius: 46px 5px 6px 46px / 7px 5px 6px 8px;
+  background-image:
+    linear-gradient(270deg, var(--bk-paper-warm) 0, transparent 9%),
+    linear-gradient(90deg, transparent 6%, var(--bk-paper-lit) 24%, transparent 58%),
+    radial-gradient(120% 90% at 60% 30%, transparent 58%, var(--bk-paper-warm) 100%),
+    var(--bk-fibre),
+    radial-gradient(var(--bk-veil-size, 76% 68%) at 48% 48%, var(--bk-veil) 54%, var(--bk-veil-edge) 100%),
+    var(--bk-page-image);
+  background-size: auto, auto, auto, 280px 280px, 100% 100%, 200% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, right center;
+  background-blend-mode: normal, normal, normal, normal, normal, var(--bk-page-blend);
+  background-color: var(--bk-page-base);
+  box-shadow: inset -1px 1px 0 var(--bk-page-edge), inset 0 0 22px var(--bk-paper-warm), inset 0 -1px 0 rgba(var(--bk-fold), 0.26);
+}
+
+/* 右頁的溝影蓋在圖上，圖才像印在同一張紙裡 */
+.bwz-book-page-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--bk-fold), 0.5) 0, rgba(var(--bk-fold), 0.22) 1.8%, rgba(var(--bk-fold), 0.09) 5.5%, rgba(var(--bk-fold), 0.025) 11%, transparent 17%);
+}
+
+/* ── 紙雕圖：融進紙面，不加框 ───────────────────── */
+
+.bwz-book-art {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  margin: 0;
+}
+
+/* 紙雕背後的一圈柔光 */
+.bwz-book-art::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--bk-paper-lit), transparent);
+}
+
+.bwz-book-art > img {
+  display: block;
+  width: min(100%, var(--bk-h));
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+  mix-blend-mode: var(--bk-art-blend);
+  filter: var(--bk-art-filter);
+  -webkit-mask-image: var(--bk-art-mask);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--bk-art-mask);
+  mask-composite: intersect;
+}
+
+/* ── 手機：一張直書紙，上圖下文，書脊在左 ───────────── */
+
+@media (max-width: 760px) {
+  .bwz-book-stage {
+    padding: 20px 0 72px;
+  }
+
+  .bwz-book-spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    min-height: 0;
+  }
+
+  .bwz-book-page-right { grid-area: 1 / 1; }
+  .bwz-book-page-left { grid-area: 2 / 1; }
+
+  .bwz-book-spread::before {
+    border-radius: 4px 8px 9px 4px;
+    background-image:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(200, 240, 218, 0.2) 3px, rgba(0, 0, 0, 0.4) 8px, transparent 14px),
+      linear-gradient(180deg, rgba(208, 244, 224, 0.2), transparent 6%, transparent 92%, rgba(0, 8, 6, 0.55)),
+      var(--bk-grain);
+    box-shadow:
+      inset 0 1px 0 rgba(214, 246, 226, 0.34),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.12),
+      inset 0 0 0 3px rgba(217, 181, 102, 0.8),
+      0 3px 3px rgba(var(--bk-shade), 0.55),
+      0 20px 30px -10px rgba(var(--bk-shade), 0.66);
+  }
+
+  .bwz-book-spread::after {
+    left: 0;
+  }
+
+  .bwz-book-page-right,
+  .bwz-book-page-left {
+    background-image:
+      linear-gradient(90deg, transparent 8%, var(--bk-paper-lit) 34%, transparent 70%),
+      linear-gradient(270deg, var(--bk-paper-warm), transparent 9%),
+      var(--bk-fibre),
+      radial-gradient(var(--bk-veil-size, 80% 72%) at 50% 50%, var(--bk-veil) 62%, var(--bk-veil-edge) 100%),
+      var(--bk-page-image);
+    background-size: auto, auto, 280px 280px, 100% 100%, auto 100%;
+    background-position: 0 0, 0 0, 0 0, 0 0, left center;
+    background-blend-mode: normal, normal, normal, normal, var(--bk-page-blend);
+  }
+
+  /* 上方圖頁放整張紙 */
+  .bwz-book-page-right {
+    background-image:
+      linear-gradient(270deg, var(--bk-paper-warm), transparent 9%),
+      var(--bk-fibre),
+      radial-gradient(var(--bk-veil-size, 80% 72%) at 50% 50%, var(--bk-veil) 48%, var(--bk-veil-edge) 100%),
+      var(--bk-page-image);
+    background-size: auto, 280px 280px, 100% 100%, 100% 100%;
+    background-position: 0 0;
+    background-blend-mode: normal, normal, normal, var(--bk-page-blend);
+  }
+
+  .bwz-book-page-left {
+    border-radius: 0 0 6px 14px / 0 0 6px 5px;
+    box-shadow: inset -1px 0 0 var(--bk-page-edge), inset 0 -1px 0 rgba(var(--bk-fold), 0.26);
+  }
+
+  .bwz-book-page-right {
+    border-radius: 14px 5px 0 0 / 5px 5px 0 0;
+    box-shadow: inset -1px 1px 0 var(--bk-page-edge);
+  }
+
+  .bwz-book-page-right::after,
+  .bwz-book-page-left::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(var(--bk-fold), 0.4) 0, rgba(var(--bk-fold), 0.15) 5px, rgba(var(--bk-fold), 0.05) 14px, transparent 28px);
+  }
+
+  .bwz-book-art > img {
+    width: auto;
+    height: clamp(180px, 32vh, 350px);
+    height: clamp(180px, 32svh, 350px);
+  }
+
+  .bwz-book:not([data-view="cover"])::before {
+    left: auto;
+    right: 13%;
+    width: 13px;
+    height: calc(var(--bk-board-b) + 26px);
+  }
+}
+
+/* 沒有 JavaScript 時封面翻不開，直接給展開的書 */
+@media (scripting: none) {
+  .bwz-book[data-view="cover"]:not(.bwz-is-binding) {
+    width: var(--bk-w);
+    filter: none;
+  }
+  .bwz-book[data-view="cover"] > .bwz-book-cover,
+  .bwz-book[data-view="cover"]::after { display: none; }
+  .bwz-book[data-view="cover"] > .bwz-book-spread { display: grid; }
+}
+
+/* ── 翻頁用的紙層（book-motion.js 臨時放進來，翻完就清掉） ── */
+
+.bwz-book-turn {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.bwz-book-turn:empty { display: none; }
+
+.bwz-book-turn * {
+  pointer-events: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 開合封面時由紙層演出，真正的書先隱形，位置與操作都在 */
+.bwz-book.bwz-is-binding > .bwz-book-spread,
+.bwz-book.bwz-is-binding > .bwz-book-cover,
+.bwz-book.bwz-is-binding::before,
+.bwz-book.bwz-is-binding::after {
+  opacity: 0;
+}
+
+.bwz-turn-ghost,
+.bwz-turn-half,
+.bwz-turn-scene,
+.bwz-turn-leaf,
+.bwz-turn-strip,
+.bwz-turn-board,
+.bwz-turn-face,
+.bwz-turn-shade,
+.bwz-turn-cast {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+.bwz-turn-ghost {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.bwz-turn-half,
+.bwz-turn-scene {
+  inset: 0;
+}
+
+/* 封面與跟著翻的紙要在同一個立體空間，前後遮擋才對 */
+.bwz-turn-scene { transform-style: preserve-3d; }
+
+.bwz-turn-leaf,
+.bwz-turn-strip,
+.bwz-turn-board {
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+}
+
+.bwz-turn-strip,
+.bwz-turn-board {
+  top: 0;
+  will-change: transform;
+}
+
+.bwz-turn-face {
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.bwz-turn-face--back { transform: rotateY(180deg); }
+
+.bwz-turn-face--blank {
+  background-color: var(--bk-page-base);
+  background-image:
+    var(--bk-fibre),
+    radial-gradient(var(--bk-veil-size, 76% 68%) at 50% 50%, var(--bk-veil) 58%, var(--bk-veil-edge) 100%),
+    var(--bk-page-image);
+  background-size: 280px 280px, 100% 100%, 200% 100%;
+  background-position: 0 0, 0 0, left center;
+  background-blend-mode: normal, normal, var(--bk-page-blend);
+}
+
+.bwz-turn-shade {
+  inset: 0;
+  opacity: 0;
+  background: #3a2208;
+}
+
+/* 紙片上的漸層影子，深的一邊在左或在右 */
+.bwz-turn-shade.bwz-turn-ramp--l {
+  background: linear-gradient(90deg, #3a2208, rgba(58, 34, 8, 0));
+}
+
+.bwz-turn-shade.bwz-turn-ramp--r {
+  background: linear-gradient(270deg, #3a2208, rgba(58, 34, 8, 0));
+}
+
+/* 扉頁正中的燙金藏書印：只取封面紋樣中央的圓章，用它的形狀透出金色 */
+.bwz-turn-bookplate { display: none; }
+
+@supports (mask-size: 100%) or (-webkit-mask-size: 100%) {
+  .bwz-turn-bookplate {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(46%, 260px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    opacity: 0.34;
+    background: linear-gradient(118deg, #8d6426, #c99c48 34%, #e9cb82 50%, #b98a3a 68%, #8d6426);
+    -webkit-mask: url("folio-ornament.svg") 50% 22.36% / 258.6% 344.8% no-repeat;
+    mask: url("folio-ornament.svg") 50% 22.36% / 258.6% 344.8% no-repeat;
+  }
+}
+
+.bwz-turn-board .bwz-turn-shade {
+  border-radius: 5px 11px 11px 5px;
+  background: #02110e;
+}
+
+/* 紙離開頁面時投下的影子 */
+.bwz-turn-cast {
+  top: 0;
+  bottom: 0;
+  opacity: 0;
+}
+
+.bwz-turn-cast--right {
+  background: linear-gradient(90deg, rgba(52, 28, 4, 0.62), rgba(52, 28, 4, 0.26) 46%, transparent 94%);
+}
+
+.bwz-turn-cast--left {
+  background: linear-gradient(270deg, rgba(52, 28, 4, 0.62), rgba(52, 28, 4, 0.26) 46%, transparent 94%);
+}
+
+/* 紙層裡的書頁：只留紙，不帶書板與頁疊 */
+.bwz-book-turn .bwz-book-spread {
+  position: absolute;
+  margin: 0;
+  min-height: 0;
+}
+
+.bwz-turn-sheet::before,
+.bwz-turn-sheet::after {
+  display: none;
+}
+
+.bwz-book-turn .bwz-book-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: auto;
+  transform-origin: 0 0;
+}
+
+/* 書封的板子有厚度：正面在前，襯裡在後，書口露出皮邊 */
+.bwz-turn-board > .bwz-turn-face--front { transform: translateZ(5.5px); }
+
+.bwz-turn-board > .bwz-turn-face--back {
+  transform: translateZ(1.5px) rotateY(180deg);
+}
+
+.bwz-turn-board > .bwz-turn-face--lining {
+  overflow: visible;
+  clip-path: inset(-70px 0 -70px -70px);
+}
+
+.bwz-turn-board > .bwz-turn-face--blank {
+  border: 7px solid var(--bk-leather);
+  border-radius: 11px 5px 5px 11px;
+}
+
+.bwz-turn-edge {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(90deg, #2a6e5f, #0b3029);
+  transform-origin: 0 50%;
+  transform: translateZ(5.5px) rotateY(90deg);
+}
+
+.bwz-turn-block { inset: auto; z-index: auto; }

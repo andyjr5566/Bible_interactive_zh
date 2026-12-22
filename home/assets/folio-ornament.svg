@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" preserveAspectRatio="none">
+  <!-- 首頁書封的燙金紋樣，專案自繪。同一組圖形畫兩次：先壓一層暗痕，再上金，做出燙金凹線。 -->
+  <defs>
+    <linearGradient id="gilt" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="580" y2="800">
+      <stop offset="0" stop-color="#a97b32"/>
+      <stop offset=".12" stop-color="#f0d692"/>
+      <stop offset=".26" stop-color="#c4953f"/>
+      <stop offset=".38" stop-color="#fbe9b4"/>
+      <stop offset=".52" stop-color="#c99c48"/>
+      <stop offset=".68" stop-color="#e9cb82"/>
+      <stop offset=".84" stop-color="#a87830"/>
+      <stop offset="1" stop-color="#dcb866"/>
+    </linearGradient>
+
+    <path id="leaf" d="M0 0C6-8 19-9 30 0C19 9 6 8 0 0Z"/>
+    <path id="grain" d="M0 0C3-5.4 11-6.4 17 0C11 6.4 3 5.4 0 0Z"/>
+
+    <!-- 實心：葉、穗、樹幹 -->
+    <g id="corner-solid">
+      <use href="#leaf" transform="translate(69 69) rotate(45)"/>
+      <use href="#leaf" transform="translate(70 68) rotate(12) scale(.8)"/>
+      <use href="#leaf" transform="translate(68 70) rotate(78) scale(.8)"/>
+      <use href="#leaf" transform="translate(114 114) rotate(45) scale(.95)"/>
+      <use href="#leaf" transform="translate(136 101) rotate(-26) scale(.55)"/>
+      <use href="#leaf" transform="translate(148 98) rotate(36) scale(.66)"/>
+      <use href="#leaf" transform="translate(184 105) rotate(-10) scale(.86)"/>
+      <use href="#leaf" transform="translate(101 136) rotate(116) scale(.55)"/>
+      <use href="#leaf" transform="translate(98 148) rotate(54) scale(.66)"/>
+      <use href="#leaf" transform="translate(105 184) rotate(100) scale(.86)"/>
+      <circle cx="180" cy="120" r="3"/>
+      <circle cx="120" cy="180" r="3"/>
+      <circle cx="146" cy="146" r="2.4"/>
+    </g>
+    <g id="tree-half-solid">
+      <g>
+        <use href="#leaf" transform="translate(18 -2) rotate(-62) scale(.46)"/>
+        <use href="#leaf" transform="translate(26 -4) rotate(52) scale(.46)"/>
+        <use href="#leaf" transform="translate(35 -5) rotate(-52) scale(.48)"/>
+        <use href="#leaf" transform="translate(43 -5) rotate(48) scale(.46)"/>
+        <use href="#leaf" transform="translate(50 -3) rotate(-42) scale(.46)"/>
+        <use href="#leaf" transform="translate(56 -2) rotate(8) scale(.5)"/>
+        <use href="#leaf" transform="translate(11 -18) rotate(-84) scale(.42)"/>
+        <use href="#leaf" transform="translate(19 -25) rotate(24) scale(.46)"/>
+        <use href="#leaf" transform="translate(27 -30) rotate(-78) scale(.44)"/>
+        <use href="#leaf" transform="translate(35 -34) rotate(30) scale(.46)"/>
+        <use href="#leaf" transform="translate(42 -35) rotate(-62) scale(.44)"/>
+        <use href="#leaf" transform="translate(50 -36) rotate(-10) scale(.5)"/>
+        <use href="#leaf" transform="translate(8 -42) rotate(4) scale(.42)"/>
+        <use href="#leaf" transform="translate(14 -49) rotate(-94) scale(.42)"/>
+        <use href="#leaf" transform="translate(20 -55) rotate(0) scale(.42)"/>
+        <use href="#leaf" transform="translate(28 -60) rotate(-48) scale(.42)"/>
+        <use href="#leaf" transform="translate(0 -46) rotate(-58) scale(.4)"/>
+      </g>
+      <circle cx="33" cy="9" r="2.4"/>
+      <circle cx="60" cy="13" r="2.2"/>
+      <circle cx="32" cy="-17" r="2.2"/>
+      <circle cx="62" cy="-22" r="2.2"/>
+    </g>
+    <g id="wheat-half-solid">
+      <use href="#grain" transform="rotate(78) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(78) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(67) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(67) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(56) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(56) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(45) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(45) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(34) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(34) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(23) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(23) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(12) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(12) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(1) translate(114 0) rotate(-56)"/>
+      <use href="#grain" transform="rotate(1) translate(114 0) rotate(-122) scale(.8)"/>
+      <use href="#grain" transform="rotate(-10) translate(114 0) rotate(-58)"/>
+      <use href="#grain" transform="rotate(-10) translate(114 0) rotate(-120) scale(.8)"/>
+      <use href="#grain" transform="rotate(-19) translate(114 0) rotate(-90) scale(1.1)"/>
+    </g>
+    <g id="side-solid">
+      <path d="M78 382L87 400L78 418L69 400Z"/>
+      <use href="#leaf" transform="translate(90 400) scale(.72)"/>
+      <use href="#leaf" transform="translate(88 394) rotate(-52) scale(.56)"/>
+      <use href="#leaf" transform="translate(88 406) rotate(52) scale(.56)"/>
+      <circle cx="78" cy="374" r="2.2"/>
+      <circle cx="78" cy="426" r="2.2"/>
+    </g>
+    <g id="foot-half-solid">
+      <use href="#leaf" transform="translate(302 700) rotate(-58) scale(.86)"/>
+      <use href="#leaf" transform="translate(304 702) rotate(-24) scale(.76)"/>
+      <use href="#leaf" transform="translate(340 697) rotate(-34) scale(.5)"/>
+      <use href="#leaf" transform="translate(376 702) rotate(-14) scale(.62)"/>
+      <use href="#leaf" transform="translate(316 512) scale(.62)"/>
+      <circle cx="418" cy="512" r="2.4"/>
+    </g>
+
+    <!-- 刻線 -->
+    <g id="corner-line" fill="none" stroke-linecap="round">
+      <path stroke-width="1.8" d="M112 112C134 97 162 93 184 105C197 113 194 130 180 129C169 128 169 113 180 113"/>
+      <path stroke-width="1.8" d="M112 112C97 134 93 162 105 184C113 197 130 194 129 180C128 169 113 169 113 180"/>
+      <path stroke-width=".8" d="M124 78A46 46 0 0 1 78 124"/>
+    </g>
+    <g id="tree-half-line" fill="none" stroke-linecap="round">
+      <path stroke-width="2.6" d="M3 12C12-4 34-6 56-2"/>
+      <path stroke-width="2.2" d="M2 2C8-20 28-34 50-36"/>
+      <path stroke-width="1.8" d="M0-16C4-36 14-50 28-60"/>
+      <path stroke-width=".9" d="M33-5V7M60-1V11M32-32V-19M62-37V-24"/>
+      <path stroke-width="1" d="M10 72C20 77 32 76 44 70M8 78C16 81 24 81 32 79"/>
+    </g>
+    <g id="foot-half-line" fill="none" stroke-linecap="round">
+      <path stroke-width="1.8" d="M300 706C328 706 350 688 374 700C388 708 380 720 369 715"/>
+      <path stroke-width="1.2" d="M340 512H410"/>
+    </g>
+
+    <g id="solids">
+      <use href="#corner-solid"/>
+      <use href="#corner-solid" transform="translate(600 0) scale(-1 1)"/>
+      <use href="#corner-solid" transform="translate(0 800) scale(1 -1)"/>
+      <use href="#corner-solid" transform="translate(600 800) scale(-1 -1)"/>
+      <use href="#side-solid"/>
+      <use href="#side-solid" transform="translate(600 0) scale(-1 1)"/>
+      <g transform="translate(300 236)">
+        <path d="M-7 58C-4 40-5 22-6 6C-4 0 4 0 6 6C5 22 4 40 7 58C14 63 24 64 36 61C25 70 12 70 5 66L0 76L-5 66C-12 70-25 70-36 61C-24 64-14 63-7 58Z"/>
+        <use href="#leaf" transform="translate(0 -60) rotate(-90) scale(.54)"/>
+        <use href="#tree-half-solid"/>
+        <use href="#tree-half-solid" transform="scale(-1 1)"/>
+        <use href="#wheat-half-solid"/>
+        <use href="#wheat-half-solid" transform="scale(-1 1)"/>
+        <path d="M0 104L8 114L0 124L-8 114Z"/>
+        <path d="M5 118C12 123 15 131 23 134C17 137 9 134 2 124Z"/>
+        <path d="M-5 118C-12 123-15 131-23 134C-17 137-9 134-2 124Z"/>
+      </g>
+      <use href="#foot-half-solid"/>
+      <use href="#foot-half-solid" transform="translate(600 0) scale(-1 1)"/>
+      <use href="#leaf" transform="translate(300 700) rotate(-90) scale(1.05)"/>
+      <path d="M300 503L308 512L300 521L292 512Z"/>
+    </g>
+
+    <g id="lines" fill="none">
+      <rect x="36" y="36" width="528" height="728" rx="7" stroke-width="3.2"/>
+      <rect x="43" y="43" width="514" height="714" rx="4" stroke-width="1"/>
+      <rect x="53" y="53" width="494" height="694" rx="2" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0 9.9"/>
+      <rect x="63" y="63" width="474" height="674" stroke-width="1"/>
+      <path stroke-width="2" d="M118 78H482A40 40 0 0 0 522 118V682A40 40 0 0 0 482 722H118A40 40 0 0 0 78 682V118A40 40 0 0 0 118 78Z"/>
+      <use href="#corner-line"/>
+      <use href="#corner-line" transform="translate(600 0) scale(-1 1)"/>
+      <use href="#corner-line" transform="translate(0 800) scale(1 -1)"/>
+      <use href="#corner-line" transform="translate(600 800) scale(-1 -1)"/>
+      <g transform="translate(300 236)">
+        <circle r="91" stroke-width="2.4"/>
+        <circle r="85.5" stroke-width=".8"/>
+        <circle r="98.5" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 8.596"/>
+        <path stroke-width="2.6" stroke-linecap="round" d="M0 10V-62"/>
+        <use href="#tree-half-line"/>
+        <use href="#tree-half-line" transform="scale(-1 1)"/>
+        <path stroke-width="1.6" d="M4 113.9A114 114 0 0 0 107.8-37.1"/>
+        <path stroke-width="1.6" d="M-4 113.9A114 114 0 0 1-107.8-37.1"/>
+      </g>
+      <use href="#foot-half-line"/>
+      <use href="#foot-half-line" transform="translate(600 0) scale(-1 1)"/>
+    </g>
+  </defs>
+
+  <!-- 下緣受光、上緣壓痕 -->
+  <g transform="translate(0 1.5)" opacity=".2">
+    <use href="#lines" stroke="#c8e6d6"/>
+    <use href="#solids" fill="#c8e6d6"/>
+  </g>
+  <g transform="translate(0 -1.3)" opacity=".62">
+    <use href="#lines" stroke="#02110e"/>
+    <use href="#solids" fill="#02110e"/>
+  </g>
+  <!-- 金色整面鋪一次再用紋樣當遮罩，光澤才會連貫地掃過整張封面 -->
+  <mask id="tooling" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="800">
+    <use href="#lines" stroke="#fff"/>
+    <use href="#solids" fill="#fff"/>
+  </mask>
+  <rect width="600" height="800" fill="url(#gilt)" mask="url(#tooling)"/>
+</svg>
