@@ -106,7 +106,7 @@ const SCENES = {
     ready: "!!document.querySelector('.lm-hero')",
     settle: 1500,
     prep: "document.querySelector('.lm-coach-head button')?.click()",
-    css: '.lm-top,.lm-coach,.lm-coach-pin{visibility:hidden!important}',
+    css: '.lm-top,.lm-coach,.lm-coach-pin{visibility:hidden!important}.lm-block-head{visibility:hidden!important}.lm-questions{transform:translateX(95px)}.lm-where{transform:translateX(45px) scale(.84)}', // 內容往窗的中間收，字才不會被紙雕遮到
     still: 'scrollTo(0,0)',
     stillFilter: DIM(12),
     clip: [225, 0, 980, 613],
