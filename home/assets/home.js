@@ -277,18 +277,19 @@
       });
     }
 
-    function openCover() {
+    // 第一次來會自己翻開；讀者自己闔上的就一直闔著，等他翻開
+    function openCover(auto) {
       book.dataset.view = "cover";
       cover.inert = false;
       spread.inert = true;
       navigation.hidden = true;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => select(INDEX), COVER_WAIT);
+      if (auto) timer = window.setTimeout(() => select(INDEX), COVER_WAIT);
     }
 
     function closeCover() {
       window.clearTimeout(timer);
-      const done = () => { openCover(); cover.querySelector("[data-open-book]")?.focus({ preventScroll: true }); };
+      const done = () => { openCover(false); cover.querySelector("[data-open-book]")?.focus({ preventScroll: true }); };
       const number = ++turnNumber;
       theatre.fold().then(() => {
         if (number !== turnNumber) return;
@@ -322,7 +323,7 @@
     document.addEventListener("click", (event) => {
       const anchor = event.target.closest("a");
       const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-      if (event.target.closest("[data-open-book]")) {
+      if (event.target.closest("[data-open-book], .bwz-book-cover")) {
         select(INDEX, { focus: true });
       } else if (event.target.closest("[data-replay-cover]")) {
         closeCover();
@@ -432,7 +433,7 @@
     renderPanel(initialId, false);
     if (firstVisit && motion) {
       requested = INDEX;
-      openCover();
+      openCover(true);
     } else if (back) {
       const row = initialId === ALL && Array.from(panelById.get(ALL).querySelectorAll("[data-site]")).find((item) => item.dataset.site === back.site);
       window.BWZPassage.arrive({ site: siteOf(back.site), layer: back.layer, to: row ? row.querySelector(".bwz-all-thumb") : theatre.window });
