@@ -96,7 +96,7 @@ const SCENES = {
     prep: "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('直接看'))?.click()",
     css: '.ag-header,.ag-footer,.ag-canvas-legend-panel,.ag-tour-layer,.ag-modal-layer,.ag-info-card,.ag-rd-panel{visibility:hidden!important;opacity:0!important}',
     still: `(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));const i=document.querySelector('.ag-search-input');i.focus();i.value='大衛';i.dispatchEvent(new Event('input',{bubbles:true}));await wait(700);document.querySelector('.ag-search-results button')?.click();await wait(1200)})()`,
-    stillFilter: DIM(2.5),
+    stillFilter: DIM(9),
     clip: [107, 108, 1066, 666],
     crf: 30,
     shots: [pan('亞當', 420, 3.4), pan('雅各', 300, 3.2), pan('大衛', 420, 3.4)],

@@ -7,8 +7,7 @@
 .bwz-home {
   /* 環境：白天是暖淺褐的手工羊皮紙 */
   --bk-env: #e6d1aa;
-  --bk-env-image: url("parchment.webp");
-  --bk-env-filter: saturate(0.8) brightness(0.97);
+  --bk-env-image: url("table-light.webp");
   --bk-env-glow: rgba(255, 246, 218, 0.2);
   --bk-env-edge: rgba(78, 45, 18, 0.34);
   --bk-beam: rgba(255, 244, 210, 0.16);
@@ -61,8 +60,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([saved-theme="light"]) .bwz-home {
     --bk-env: #120c08;
-    --bk-env-image: url("dark_parchment.webp");
-    --bk-env-filter: brightness(1.45) sepia(0.28) saturate(1.15);
+    --bk-env-image: url("table-dark.webp");
     --bk-env-glow: rgba(196, 126, 52, 0.13);
     --bk-env-edge: rgba(0, 0, 0, 0.5);
     --bk-beam: rgba(255, 196, 112, 0.07);
@@ -87,8 +85,7 @@
 
 :root[saved-theme="dark"] .bwz-home {
   --bk-env: #120c08;
-  --bk-env-image: url("dark_parchment.webp");
-  --bk-env-filter: brightness(1.45) sepia(0.28) saturate(1.15);
+  --bk-env-image: url("table-dark.webp");
   --bk-env-glow: rgba(196, 126, 52, 0.13);
   --bk-env-edge: rgba(0, 0, 0, 0.5);
   --bk-beam: rgba(255, 196, 112, 0.07);
@@ -141,7 +138,8 @@
   pointer-events: none;
 }
 
-/* 橫向畫面把紙拉到滿版，四邊紙緣與版畫都看得到 */
+/* 橫向畫面把紙拉到滿版，四邊紙緣與版畫都看得到。
+   模糊與色調已做進圖裡（home/art/prepare_table.py），不要改回 filter：上面的微塵一直在動，每一格都會重算 */
 .bwz-home::before {
   inset: 0;
   background-color: var(--bk-env);
@@ -149,7 +147,6 @@
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
-  filter: var(--bk-env-filter) blur(3px);
   transform: scale(1.32);
 }
 

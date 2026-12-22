@@ -1,8 +1,8 @@
 /* 右頁的紙雕舞台，以及進出網站時的全螢幕畫面。動作在 theatre.js、passage.js。 */
 
 .bwz-home {
-  /* 舞台的邊長：不超過一頁的寬，上下留一點紙 */
-  --stage: min(var(--bk-w) * 0.462, var(--bk-h) - 76px);
+  /* 舞台的邊長：不超過一頁的寬；前景紙雕往下多出 9%，底下還要留 48px 給翻頁的字 */
+  --stage: min(var(--bk-w) * 0.462, (var(--bk-h) - 62px) / 1.125);
   --spring: cubic-bezier(0.2, 1.1, 0.3, 1);
   --glide: cubic-bezier(0.3, 0, 0.15, 1);
   --paper-light: none;
@@ -30,7 +30,7 @@
 .bwz-theatre-slot > .bwz-theatre {
   position: sticky;
   top: 24px;
-  margin: calc((var(--bk-h) - var(--stage)) / 2 - 10px) auto;
+  margin: min((var(--bk-h) - var(--stage)) / 2 - 10px, var(--bk-h) - 48px - var(--stage) * 1.09) auto;
 }
 
 /* 紙雕立起來之前，頁面上只有一枚壓印 */
