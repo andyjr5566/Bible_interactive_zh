@@ -32,6 +32,9 @@ test("buildHome 產生 index.html、404.html 與 assets/", async () => {
       "404.html",
       "assets/home.css",
       "assets/home.js",
+      "assets/theatre.css",
+      "assets/theatre.js",
+      "assets/passage.js",
       "assets/parchment.webp",
       "assets/dark_parchment.webp",
       "assets/icon.png",
@@ -58,91 +61,99 @@ test("buildHome 產生 index.html、404.html 與 assets/", async () => {
     assert.match(html, /<body class="bwz-home">/);
     assert.match(html, /<link rel="stylesheet" href="assets\/book.css">/);
     assert.match(html, /<script defer src="assets\/book-motion.js"><\/script>/);
-    assert.match(html, /data-open-book aria-label="翻開聖經，略過片頭">翻開聖經<\/button>/);
-    assert.equal([...html.matchAll(/data-open-book/g)].length, 1, "封面只留一顆可立即略過片頭的翻開按鈕");
-    assert.match(html, /data-replay-cover hidden>重看開書<\/button>/);
+    assert.match(html, /data-open-book>翻開聖經<\/button>/);
+    assert.equal([...html.matchAll(/data-open-book/g)].length, 1, "封面只有一顆翻開按鈕");
+    assert.match(html, /data-replay-cover hidden>闔上書<\/button>/);
 
     const wikiLinks = html.match(
       /href="https:\/\/andyjr5566\.github\.io\/Bible_wiki_zh_website\/"/g,
     );
     assert.equal(wikiLinks?.length, 2, "頁首與頁尾都應有連回知識庫的連結");
+    assert.equal(html.match(/href="https:\/\/andyjr5566\.github\.io\/Bible_wiki_zh_website\/[^"]/g), null, "首頁不放連到知識庫章節頁的連結");
     assert.ok(html.includes("聖經研讀知識庫"));
     assert.ok(!html.includes("target=\"_blank\""), "首頁網站連結應在同一分頁開啟");
     assert.ok(!html.includes("會開新分頁"), "介紹文字不可再寫會開新分頁");
   });
 });
 
-test("封面、網站相對網址與圖片屬性正確", async () => {
+test("還沒拍場景畫面的新網站先用封面圖，網址都是相對的", async () => {
   await withTempDir(async (outDir) => {
-    await buildHome({ manifest: fixture, siteConfig, outDir });
+    const manifest = structuredClone(fixture);
+    const site = manifest.sites.find((s) => s.key === "創世記/第6章");
+    Object.assign(site, { key: "創世記/第3章", chapters: ["創世記/第3章"] });
+    await buildHome({ manifest, siteConfig, outDir });
     const html = readFileSync(join(outDir, "index.html"), "utf8");
 
     assert.match(
       html,
       /<img src="covers\/%E5%89%B5%E4%B8%96%E8%A8%98-%E7%AC%AC6%E7%AB%A0\.webp" alt="" loading="lazy" decoding="async" width="640" height="400">/,
     );
-    assert.match(
-      html,
-      /href="%E5%89%B5%E4%B8%96%E8%A8%98\/%E7%AC%AC6%E7%AB%A0\/"/,
-    );
-    assert.ok(!html.includes('src="https://'), "封面圖應使用相對網址 covers/...");
+    assert.match(html, /href="%E5%89%B5%E4%B8%96%E8%A8%98\/%E7%AC%AC3%E7%AB%A0\/"/);
+    const data = JSON.parse(html.match(/<script id="bwz-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(data.sites["創世記/第3章"].joined, false, "沒有定格就直接進站，不接轉場");
+    assert.match(data.sites["創世記/第3章"].still, /^covers\//);
+    assert.ok(!html.includes('src="https://'), "圖片應使用相對網址");
     assert.ok(!html.includes("/dist/index.html"), "網站連結不可包含 /dist/index.html");
   });
 });
 
-test("依聖經順序、跨卷主題與 readAt 連結邏輯", async () => {
+test("依聖經順序與跨卷主題排列，章數只當文字", async () => {
   await withTempDir(async (outDir) => {
-    const customManifest = structuredClone(fixture);
-    const lev1 = customManifest.sites.find((s) => s.key === "利未記/第1章");
-    lev1.readAt = {};
-
-    await buildHome({ manifest: customManifest, siteConfig, outDir });
+    await buildHome({ manifest: fixture, siteConfig, outDir });
     const html = readFileSync(join(outDir, "index.html"), "utf8");
+    const panel = (id) => html.match(new RegExp(`<section class="bwz-folio-panel[^"]*" id="${id}"[\\s\\S]*?</section>`))?.[0];
 
-    const widePanel = html.match(/<section class="bwz-folio-panel bwz-book-panel" id="bwz-wide"[\s\S]*?<\/section>/)?.[0];
+    const widePanel = panel("bwz-wide");
     assert.ok(widePanel);
-    assert.match(widePanel, /<p class="bwz-page-subtitle">書名旁的數字表示涵蓋幾章。<\/p>/);
     const lawIdx = widePanel.indexOf("摩西五經的律法");
     const geneIdx = widePanel.indexOf("從亞當到耶穌");
     const feastIdx = widePanel.indexOf("耶和華的節期");
     assert.ok(lawIdx > 0 && lawIdx < geneIdx && geneIdx < feastIdx, "跨卷網站依首章順序排列");
 
-    assert.match(
-      html,
-      /<a class="bwz-ia-ch" href="https:\/\/andyjr5566\.github\.io\/Bible_wiki_zh_website\/01-%E5%89%B5%E4%B8%96%E8%A8%98\/%E7%AC%AC6%E7%AB%A0">創世記 6–9 章<\/a>/,
-    );
-    assert.match(
-      html,
-      /<span class="bwz-ia-ch">利未記 1–9 章<\/span>/,
-      "readAt 沒有該書卷時只顯示文字，不可加連結",
-    );
-
     const contents = html.match(/<ol class="bwz-contents-list">[\s\S]*?<\/ol>/)?.[0];
     const railLinks = [...contents.matchAll(/href="#bwz-ia-b-(\d+)"/g)].map((m) => Number(m[1]));
     assert.deepEqual(railLinks, [1, 2, 3, 4, 6]);
+    const tabs = html.match(/<nav class="bwz-tabs[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.deepEqual([...tabs.matchAll(/data-tab="([^"]+)"/g)].map((m) => m[1]),
+      ["bwz-index", "bwz-ia-b-1", "bwz-ia-b-2", "bwz-ia-b-3", "bwz-ia-b-4", "bwz-ia-b-6", "bwz-wide"]);
 
-    const groups = [...html.matchAll(/<section class="bwz-folio-panel bwz-book-panel" id="bwz-ia-b-(\d+)"[\s\S]*?<\/section>/g)];
-    assert.deepEqual(groups.map((m) => [...m[0].matchAll(/class="bwz-site-name"/g)].length), [3, 4, 4, 4, 2]);
-    assert.deepEqual(groups.map((m) => Number(m[0].match(/全書 (\d+) 章/)[1])), [50, 40, 27, 36, 24]);
+    const groups = railLinks.map((num) => panel(`bwz-ia-b-${num}`));
+    assert.deepEqual(groups.map((group) => [...group.matchAll(/class="bwz-site-name"/g)].length), [3, 4, 4, 4, 2]);
     assert.doesNotMatch(html, /id="bwz-ia-b-5"/, "僅跨書卷主題涵蓋的書卷不新增獨立頁");
-    assert.match(groups[0][0], /從亞當到耶穌/);
-    assert.doesNotMatch(groups[0][0], /耶和華的節期/);
-    assert.match(groups[1][0], /從亞當到耶穌/);
-    assert.match(groups[1][0], /耶和華的節期/);
-    assert.doesNotMatch(groups[4][0], /摩西五經的律法|耶和華的節期|從亞當到耶穌/);
+    assert.match(groups[0], /<span class="bwz-ia-ch">6–9 章<\/span>/);
+    assert.match(groups[0], /從亞當到耶穌/);
+    assert.doesNotMatch(groups[0], /耶和華的節期/);
+    assert.match(groups[1], /耶和華的節期/);
+    assert.doesNotMatch(groups[4], /摩西五經的律法|耶和華的節期|從亞當到耶穌/);
+    for (const group of groups) {
+      assert.equal([...group.matchAll(/data-pick/g)].length, [...group.matchAll(/data-enter>進入〈/g)].length, "每一站都有進入按鈕");
+    }
 
-    const allPanel = html.match(/<section class="bwz-folio-panel bwz-all-panel" id="bwz-all"[\s\S]*?<\/section>/)?.[0];
-    assert.match(allPanel, /<nav class="bwz-all-return" aria-label="返回書卷">\s*<a href="#bwz-index" data-select>← 返回目錄<\/a>\s*<a href="#bwz-index" data-select data-all-return-source hidden><\/a>/);
-    assert.ok(allPanel.indexOf("bwz-all-return") < allPanel.indexOf("bwz-site-list"), "返回入口放在索引列表上方");
-    const directLinks = [...allPanel.matchAll(/class="bwz-site-name" href="([^"]+)"/g)].map((m) => m[1]);
+    const allPanel = panel("bwz-all");
+    const directLinks = [...allPanel.matchAll(/class="bwz-all-item" href="([^"]+)" data-enter/g)].map((m) => m[1]);
     assert.equal(directLinks.length, 11);
     assert.equal(new Set(directLinks).size, 11);
-    assert.doesNotMatch(allPanel, /data-preview=/, "全部網站保持直達");
-    assert.equal([...html.matchAll(/data-preview-art="/g)].length, 2, "兩站預覽試作");
-    assert.match(html, /data-preview-art="ark"/);
-    assert.match(html, /data-preview-art="camp"/);
-    assert.doesNotMatch(html, /src="assets\/folio-art\/(ark|camp)\.webp"/, "預覽圖片只在讀者開啟時載入");
     assert.equal([...html.matchAll(/<section[^>]*data-panel[^>]*hidden/g)].length, 0, "無腳本仍提供完整目錄與網站入口");
+  });
+});
+
+test("窗裡的畫面、進站定格與紙雕都有檔案", async () => {
+  await withTempDir(async (outDir) => {
+    await buildHome({ manifest: JSON.parse(readFileSync(join(REPO_ROOT, "sites.json"), "utf8")), siteConfig, outDir });
+    const html = readFileSync(join(outDir, "index.html"), "utf8");
+    const data = JSON.parse(html.match(/<script id="bwz-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    for (const site of Object.values(data.sites)) {
+      for (const field of ["film", "poster", "still", "stillTall"]) {
+        if (site[field].startsWith("assets/")) assert.ok(existsSync(join(outDir, site[field])), `${site.title} 缺少 ${site[field]}`);
+      }
+      assert.ok(site.poster, `${site.title} 沒有畫面可以放進窗裡`);
+      assert.ok(site.ref);
+    }
+    for (const paper of Object.values(data.papers)) {
+      assert.equal(paper.window.length, 4);
+      for (const part of ["frame", "front", "window"]) assert.ok(existsSync(join(outDir, `assets/scenes/${paper.name}-${part}.webp`)), `缺少紙雕 ${paper.name}-${part}`);
+    }
+    assert.ok(data.papers["bwz-ia-b-1"] && data.papers["bwz-ia-b-4"] && data.papers["bwz-index"]);
   });
 });
 
@@ -221,15 +232,9 @@ test("支援直接以 CLI 執行 node home/build.mjs --out", () => {
   });
 });
 
-test("無 JS、localStorage 受限、readAt 邊界與 44px 觸控目標", async () => {
+test("無 JS、localStorage 受限與 44px 觸控目標", async () => {
   await withTempDir(async (outDir) => {
-    const customManifest = structuredClone(fixture);
-    const gen6 = customManifest.sites.find((s) => s.key === "創世記/第6章");
-    gen6.readAt = { 創世記: 999 };
-    const ex25 = customManifest.sites.find((s) => s.key === "出埃及記/第25章");
-    ex25.readAt = Object.create({ 出埃及記: 25 });
-
-    await buildHome({ manifest: customManifest, siteConfig, outDir });
+    await buildHome({ manifest: fixture, siteConfig, outDir });
     const html = readFileSync(join(outDir, "index.html"), "utf8");
     const notFound = readFileSync(join(outDir, "404.html"), "utf8");
     const css = readFileSync(join(outDir, "assets/home.css"), "utf8");
@@ -254,13 +259,10 @@ test("無 JS、localStorage 受限、readAt 邊界與 44px 觸控目標", async 
     );
     assert.match(js, /try \{ return window\[store\]\.getItem\(key\); \} catch/);
 
-    assert.match(html, /<span class="bwz-ia-ch">創世記 6–9 章<\/span>/, "超出書卷章數的 readAt 不可產生連結");
-    assert.match(html, /<span class="bwz-ia-ch">出埃及記 25–27 章<\/span>/, "繼承屬性不可當作 readAt");
-
     assert.match(css, /\.bwz-main-nav > a,[\s\S]*?min-height:\s*44px;/);
     assert.match(css, /\.bwz-contents-list a\s*\{[^}]*min-height:\s*60px;/);
     assert.match(css, /\.bwz-site-name\s*\{[^}]*min-height:\s*44px;/);
-    assert.match(css, /a\.bwz-ia-ch\s*\{[^}]*min-height:\s*44px;/);
+    assert.match(css, /\.bwz-enter-site\s*\{[^}]*min-height:\s*48px;/);
     assert.ok(!css.includes("--gray:"), "不可保留未使用的 --gray 變數");
     assert.ok(!css.includes("--bwz-ia-top"), "不可保留未使用的 --bwz-ia-top 變數");
 
@@ -269,7 +271,7 @@ test("無 JS、localStorage 受限、readAt 邊界與 44px 觸控目標", async 
   });
 });
 
-test("40 卷書時書卷列與錨點完整產生", async () => {
+test("40 卷書時目錄分部、索引籤一部一籤、錨點完整", async () => {
   await withTempDir(async (outDir) => {
     const { BIBLE_BOOKS } = await import("../registry/bibleBooks.mjs");
     const manifest40 = {
@@ -289,8 +291,12 @@ test("40 卷書時書卷列與錨點完整產生", async () => {
     };
     await buildHome({ manifest: manifest40, siteConfig, outDir });
     const html = readFileSync(join(outDir, "index.html"), "utf8");
-    const contents = html.match(/<ol class="bwz-contents-list">[\s\S]*?<\/ol>/)?.[0];
-    const railIds = [...contents.matchAll(/href="#(bwz-ia-b-\d+)"/g)].map((m) => m[1]);
+    const contents = html.match(/<section class="bwz-folio-panel bwz-contents bwz-contents-grouped"[\s\S]*?<\/section>/)?.[0];
+    const railIds = [...contents.matchAll(/<li><a href="#(bwz-ia-b-\d+)"/g)].map((m) => m[1]);
+    assert.deepEqual([...contents.matchAll(/class="bwz-contents-part">([^<]+)/g)].map((m) => m[1]), ["摩西五經", "歷史書", "詩歌智慧書", "先知書", "福音書"]);
+    const tabs = html.match(/<nav class="bwz-tabs[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.equal([...tabs.matchAll(/data-tab=/g)].length, 6, "書卷多的時候一部一籤");
+    assert.match(html, /<details class="bwz-book-menu">/);
     assert.equal(railIds.length, 40);
     for (const id of railIds) {
       assert.ok(html.includes(`id="${id}"`), `缺少書卷錨點 ${id}`);

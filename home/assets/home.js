@@ -1,15 +1,15 @@
 "use strict";
 
-// 書卷與網址由 HTML 提供；腳本增強翻頁與預覽。
+// 書卷、網站與網址都在 HTML 裡；腳本負責翻頁、選站、進出網站的鏡頭。
 (function () {
   const THEME = "bible-interactive:theme";
   const MOTION = "bible-interactive:motion";
   const VISITED = "bible-interactive:opened";
   const RECENT = "bible-interactive:recent-folio";
   const RETURN = "bible-interactive:return-folio";
-  const RETURN_SOURCE = "bible-interactive:return-index-source";
   const INDEX = "bwz-index";
   const ALL = "bwz-all";
+  const COVER_WAIT = 1500;
 
   function read(store, key) {
     try { return window[store].getItem(key); } catch { return null; }
@@ -37,9 +37,10 @@
     sync();
     button.addEventListener("click", () => {
       const next = theme() === "dark" ? "light" : "dark";
-      root.setAttribute("saved-theme", next);
+      const apply = () => { root.setAttribute("saved-theme", next); sync(); };
       write("localStorage", THEME, next);
-      sync();
+      if (document.startViewTransition && read("localStorage", MOTION) !== "off") document.startViewTransition(apply);
+      else apply();
     });
     media.addEventListener?.("change", sync);
   }
@@ -47,60 +48,40 @@
   function setupBook() {
     const book = document.getElementById("bwz-book");
     if (!book) return;
+    const data = JSON.parse(document.getElementById("bwz-data").textContent);
     const panels = Array.from(book.querySelectorAll("[data-panel]"));
     const panelById = new Map(panels.map((panel) => [panel.id, panel]));
     if (!panelById.has(INDEX)) return;
     const menu = document.querySelector(".bwz-book-menu");
-    const figure = book.querySelector(".bwz-book-art");
+    const slot = book.querySelector(".bwz-theatre-slot");
     const navigation = document.querySelector(".bwz-page-navigation");
     const motionButton = document.getElementById("bwz-motion-toggle");
     const cover = book.querySelector(".bwz-book-cover");
     const spread = book.querySelector(".bwz-book-spread");
+    const tabs = Array.from(book.querySelectorAll("[data-tab]"));
     const sequence = panels.filter((panel) => panel.id !== ALL);
-    const artNames = {
-      index: "聖經互動主題紙雕",
-      genesis: "創世記的方舟、家譜樹及律法卷軸",
-      numbers: "民數記的營陣與曠野旅程",
-    };
+    // 目錄的窗先放一張總圖，指到哪一卷就換成那一卷的畫面
+    const overview = { key: "", title: "", tone: "#d9b878", poster: "assets/folio-art/index.webp", film: "" };
+    const picked = new Map();
     let motion = read("localStorage", MOTION) !== "off";
     let active = INDEX;
     let requested = INDEX;
-    let allSource = null;
-    let displayedAllSource = null;
-    let openPreview = null;
+    let theatre = null;
     let timer = null;
     let turnNumber = 0;
 
+    const siteOf = (key) => data.sites[key];
+    const title = (id) => panelById.get(id)?.querySelector("h2")?.textContent || "";
+    const entriesOf = (panel) => Array.from(panel.querySelectorAll(".bwz-site-entry"));
+
     function updateMotion() {
       book.dataset.motion = motion ? "on" : "off";
-      motionButton.textContent = motion ? "動態開啟" : "動態關閉";
+      const join = document.getElementById("bwz-page-join");
+      if (join) join.disabled = !motion;
+      motionButton.querySelector(".bwz-motion-label").textContent = motion ? "動態：開" : "動態：關";
       motionButton.setAttribute("aria-pressed", String(motion));
-      document.querySelectorAll("[data-preview] .bwz-preview-hint").forEach((hint) => {
-        hint.hidden = !motion;
-      });
+      motionButton.setAttribute("aria-label", motion ? "動態已開啟，按一下關閉" : "動態已關閉，按一下開啟");
       book.querySelector("[data-replay-cover]").hidden = !motion;
-    }
-
-    function title(id) {
-      return panelById.get(id)?.querySelector("h2")?.textContent || "";
-    }
-
-    function validSource(id) {
-      return id !== INDEX && id !== ALL && panelById.has(id) ? id : null;
-    }
-
-    function updateAllReturn() {
-      const link = panelById.get(ALL)?.querySelector("[data-all-return-source]");
-      if (!link) return;
-      displayedAllSource = allSource;
-      link.hidden = !allSource;
-      if (allSource) {
-        link.href = "#" + allSource;
-        link.textContent = "← 返回" + title(allSource);
-      } else {
-        link.href = "#" + INDEX;
-        link.textContent = "";
-      }
     }
 
     function hashTarget() {
@@ -118,86 +99,71 @@
       link.hidden = !valid;
       if (valid) {
         link.href = "#" + recent;
-        link.textContent = "繼續看" + title(recent) + " →";
+        link.textContent = "上次看到" + title(recent) + "，接著看";
       }
     }
 
-    function closePreview(focus = false) {
-      if (!openPreview) return;
-      const preview = openPreview;
-      preview.hidden = true;
-      const area = preview.querySelector(".bwz-preview-image");
-      Array.from(area.children).filter((child) => child.tagName !== "TEMPLATE").forEach((child) => child.remove());
-      const triggers = Array.from(document.querySelectorAll("[data-preview]"))
-        .filter((link) => link.dataset.preview === preview.id);
-      triggers.forEach((link) => link.setAttribute("aria-expanded", "false"));
-      openPreview = null;
-      if (focus) triggers[0]?.focus({ preventScroll: true });
-    }
-
-    function showPreview(trigger) {
-      const preview = document.getElementById(trigger.dataset.preview);
-      if (!preview) return;
-      if (preview === openPreview) {
-        closePreview(true);
-        return;
-      }
-      closePreview();
-      const area = preview.querySelector(".bwz-preview-image");
-      const image = document.createElement("img");
-      image.alt = preview.closest("li").querySelector(".bwz-site-name > span").textContent;
-      image.width = 640;
-      image.height = 320;
-      image.addEventListener("error", () => {
-        if (image.isConnected) image.replaceWith(area.querySelector("template").content.cloneNode(true));
-      }, { once: true });
-      image.src = "assets/" + "folio-art/" + area.dataset.previewArt + ".webp";
-      area.append(image);
-      preview.hidden = false;
-      openPreview = preview;
-      document.querySelectorAll("[data-preview]").forEach((link) => {
-        if (link.dataset.preview === preview.id) link.setAttribute("aria-expanded", "true");
+    // 選一站：左頁展開那一格，右頁的窗換成那一站的畫面
+    function pick(panel, key, { focus = false } = {}) {
+      const entries = entriesOf(panel);
+      const chosen = entries.find((entry) => entry.dataset.site === key) || entries[0];
+      if (!chosen) return;
+      picked.set(panel.id, chosen.dataset.site);
+      entries.forEach((entry) => {
+        const on = entry === chosen;
+        entry.classList.toggle("is-picked", on);
+        entry.querySelector("[data-pick]").setAttribute("aria-expanded", String(on));
+        entry.querySelector(".bwz-site-more").inert = !on;
       });
-      if (figure.contains(trigger)) preview.querySelector(".bwz-enter-site")?.focus({ preventScroll: true });
+      if (panel.id === active || panel.id === requested) theatre?.show(siteOf(chosen.dataset.site));
+      if (focus) chosen.querySelector("[data-pick]").focus({ preventScroll: true });
+      warm(chosen.dataset.site);
     }
 
-    function renderArt(panel) {
-      figure.replaceChildren();
-      const art = panel.dataset.art;
-      const gallery = panel.querySelector("[data-gallery]");
-      figure.dataset.art = art || "gallery";
-      if (!art) {
-        if (gallery) figure.append(gallery.content.cloneNode(true));
-        return;
-      }
-      const image = document.createElement("img");
-      image.alt = artNames[art] || "";
-      image.width = 1254;
-      image.height = 1254;
-      image.addEventListener("error", () => {
-        if (!image.isConnected) return;
-        image.remove();
-        if (gallery) {
-          figure.dataset.art = "gallery";
-          figure.prepend(gallery.content.cloneNode(true));
-        }
-      }, { once: true });
-      image.src = "assets/" + "folio-art/" + art + ".webp";
-      figure.append(image);
-      const siteTrigger = panel.querySelector("[data-preview]");
-      if (siteTrigger) {
-        const caption = document.createElement("figcaption");
-        const link = siteTrigger.cloneNode(false);
-        link.className = "bwz-art-preview";
-        link.textContent = siteTrigger.querySelector("span").textContent;
-        const hint = document.createElement("span");
-        hint.className = "bwz-preview-hint";
-        hint.hidden = !motion;
-        hint.textContent = "預覽";
-        link.append(hint);
-        caption.append(link);
-        figure.append(caption);
-      }
+    // 進站要用的定格先載好，按下去才不用等
+    const warmed = new Set();
+    function warm(key) {
+      const site = siteOf(key);
+      if (!site || warmed.has(key)) return;
+      warmed.add(key);
+      new Image().src = window.innerWidth / window.innerHeight < 0.75 ? site.stillTall : site.still;
+    }
+    function prefetch(key) {
+      const site = siteOf(key);
+      if (!site || warmed.has("page:" + key)) return;
+      warmed.add("page:" + key);
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.href = site.href;
+      document.head.append(link);
+    }
+
+    function siteForPanel(panel) {
+      const first = entriesOf(panel)[0];
+      return first ? siteOf(picked.get(panel.id) || first.dataset.site) : overview;
+    }
+
+    function renderTheatre(panel, folded) {
+      theatre?.destroy();
+      theatre = window.BWZTheatre.create({ paper: data.papers[panel.id], site: siteForPanel(panel), motion });
+      if (folded) theatre.el.classList.add("is-folded");
+      slot.replaceChildren(theatre.el);
+    }
+
+    // 翻過去的那一頁，籤也跟著到另一邊：先縮進頁面底下，再從另一側滑出來
+    function moveTab(tab, side, order) {
+      const old = tab.dataset.side;
+      if (old === side) return;
+      const place = () => { tab.dataset.side = side; };
+      if (!old || !motion || !tab.getClientRects().length || window.matchMedia("(max-width: 1000px)").matches) { place(); return; }
+      const away = (where) => ({ transform: `translateX(${where === "left" ? 60 : -60}%)`, opacity: 0 });
+      const still = { transform: "none", opacity: 1 };
+      tab.getAnimations().forEach((animation) => animation.cancel());
+      tab.animate([still, away(old)], { duration: 170, easing: "ease-in", fill: "forwards" }).finished.then((animation) => {
+        place();
+        tab.animate([away(side), still], { duration: 460, delay: 90 + (order % 4) * 40, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
+        animation.cancel();
+      }, place);
     }
 
     function updateNavigation(id) {
@@ -206,34 +172,39 @@
         else link.removeAttribute("aria-current");
       });
       const index = sequence.findIndex((panel) => panel.id === id);
-      const previous = sequence[index - 1]?.id;
-      const next = sequence[index + 1]?.id;
+      const at = Math.max(0, tabs.findIndex((tab) => tab.dataset.tab.split(" ").includes(id)));
+      tabs.forEach((tab, i) => {
+        moveTab(tab, i <= at ? "left" : "right", i);
+        if (i === at && id !== ALL) tab.setAttribute("aria-current", "page");
+      });
+      const strip = tabs[0]?.parentElement;
+      const mark = tabs.find((tab) => tab.hasAttribute("aria-current"));
+      if (strip && mark && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: mark.offsetLeft - (strip.clientWidth - mark.offsetWidth) / 2, behavior: motion ? "smooth" : "auto" });
+      }
+      const previous = id === ALL ? INDEX : sequence[index - 1]?.id;
+      const next = id === ALL ? null : sequence[index + 1]?.id;
       const back = navigation.querySelector("[data-prev]");
       const forward = navigation.querySelector("[data-next]");
       back.hidden = !previous;
-      forward.hidden = !next || id === ALL;
-      if (previous) {
-        back.href = "#" + previous;
-        back.textContent = "← " + title(previous);
-      }
-      if (next) {
-        forward.href = "#" + next;
-        forward.textContent = title(next) + " →";
-      }
-      navigation.hidden = !(previous || next) || id === ALL;
+      forward.hidden = !next;
+      if (previous) { back.href = "#" + previous; back.textContent = title(previous); }
+      if (next) { forward.href = "#" + next; forward.textContent = title(next); }
+      navigation.hidden = !(previous || next);
     }
 
-    function renderPanel(id, focus) {
+    function renderPanel(id, focus, folded = false) {
       const panel = panelById.get(id);
-      closePreview();
       panels.forEach((item) => { item.hidden = item !== panel; });
       book.dataset.view = id === INDEX ? "index" : "book";
       book.dataset.folio = id;
       cover.inert = true;
       spread.inert = false;
       active = id;
-      renderArt(panel);
-      updateAllReturn();
+      renderTheatre(panel, folded);
+      // 縮圖不等捲到才載，翻過來就看得到
+      Array.from(panel.querySelectorAll("img[loading=lazy]")).slice(0, 24).forEach((image) => { image.loading = "eager"; });
+      if (entriesOf(panel).length) pick(panel, picked.get(id));
       updateNavigation(id);
       if (id !== INDEX && id !== ALL) write("localStorage", RECENT, id);
       updateContinue();
@@ -241,17 +212,24 @@
       if (focus) panel.querySelector("h2")?.focus({ preventScroll: true });
     }
 
+    // 在書頁下面按了翻頁：先回到頁首，新的一頁才從頭看起
+    function toTop() {
+      if (window.scrollY < 40) return Promise.resolve();
+      window.scrollTo({ top: 0, behavior: motion ? "smooth" : "auto" });
+      return new Promise((resolve) => {
+        const limit = performance.now() + 520;
+        const check = () => (window.scrollY < 4 || performance.now() > limit ? resolve() : requestAnimationFrame(check));
+        check();
+      });
+    }
+
     function select(id, { historyMode, focus = false, animate = true } = {}) {
       if (!panelById.has(id)) return;
       window.clearTimeout(timer);
       if (historyMode && location.hash !== "#" + id) {
-        const method = historyMode === "replace" ? "replaceState" : "pushState";
-        const source = book.dataset.view === "cover" ? null : validSource(requested);
-        history[method](id === ALL ? { bwzAllSource: source } : null, "", "#" + id);
+        history[historyMode === "replace" ? "replaceState" : "pushState"](null, "", "#" + id);
       }
-      allSource = id === ALL ? validSource(history.state?.bwzAllSource) : null;
       if (id === requested && book.dataset.view !== "cover" && active === id) {
-        updateAllReturn();
         if (focus) panelById.get(id).querySelector("h2")?.focus({ preventScroll: true });
         return;
       }
@@ -259,33 +237,29 @@
       const number = ++turnNumber;
       const from = book.dataset.view;
       const to = id === INDEX ? "index" : "book";
-      const previousIndex = sequence.findIndex((panel) => panel.id === active);
-      const nextIndex = sequence.findIndex((panel) => panel.id === id);
-      const direction = from === "cover" || nextIndex > previousIndex ? "forward" : "backward";
+      const order = (panelId) => (panelId === ALL ? 0.5 : sequence.findIndex((panel) => panel.id === panelId));
+      const direction = from === "cover" || order(id) > order(active) ? "forward" : "backward";
+      const moving = motion && animate && window.BWZBookMotion?.transition;
+      if (!moving) {
+        renderPanel(id, focus);
+        if (animate) toTop();
+        return;
+      }
       let committed = false;
-      function commit() {
+      const commit = () => {
         if (committed || number !== turnNumber) return;
         committed = true;
-        renderPanel(id, focus);
-      }
-      if (motion && animate && window.BWZBookMotion?.transition) {
+        renderPanel(id, focus, true);
+      };
+      const unfold = () => { commit(); if (number === turnNumber) theatre?.unfold(); };
+      // 紙雕先收平，再翻頁，新的一頁攤平後紙雕立起來
+      const folded = from === "cover" ? Promise.resolve() : theatre.fold();
+      Promise.all([folded, toTop()]).then(() => {
+        if (number !== turnNumber) return;
         try {
-          Promise.resolve(window.BWZBookMotion.transition(book, { from, to, direction, commit }))
-            .then(commit, commit);
-        } catch { commit(); }
-      } else {
-        commit();
-      }
-    }
-
-    function recordReturn(link) {
-      const href = link.getAttribute("href");
-      if (!href || href.startsWith("#")) return;
-      const url = new URL(href, location.href);
-      if (url.origin !== location.origin || !url.pathname.startsWith(location.pathname)) return;
-      write("sessionStorage", RETURN, active);
-      if (active === ALL && displayedAllSource) write("sessionStorage", RETURN_SOURCE, displayedAllSource);
-      else remove("sessionStorage", RETURN_SOURCE);
+          Promise.resolve(window.BWZBookMotion.transition(book, { from, to, direction, commit, onSettling: unfold })).then(unfold, unfold);
+        } catch { unfold(); }
+      });
     }
 
     function openCover() {
@@ -294,86 +268,141 @@
       spread.inert = true;
       navigation.hidden = true;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => select(INDEX), 1000);
+      timer = window.setTimeout(() => select(INDEX), COVER_WAIT);
+    }
+
+    function closeCover() {
+      window.clearTimeout(timer);
+      const done = () => { openCover(); cover.querySelector("[data-open-book]")?.focus({ preventScroll: true }); };
+      const number = ++turnNumber;
+      theatre.fold().then(() => {
+        if (number !== turnNumber) return;
+        const move = window.BWZBookMotion?.transition(book, { from: "index", to: "cover", direction: "backward", commit: done });
+        Promise.resolve(move).catch(() => {});
+      });
+    }
+
+    function enterSite(link) {
+      const key = link.dataset.site || link.closest("[data-site]")?.dataset.site;
+      const site = siteOf(key);
+      if (!site || !motion || !window.BWZPassage) return false;
+      const thumb = link.querySelector(".bwz-all-thumb");
+      const from = thumb && thumb.getClientRects().length ? thumb : theatre.window;
+      write("sessionStorage", RETURN, JSON.stringify({ folio: active, site: key }));
+      window.BWZPassage.enter({ site, from });
+      return true;
     }
 
     document.addEventListener("click", (event) => {
       const anchor = event.target.closest("a");
       const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
       if (event.target.closest("[data-open-book]")) {
-        select(INDEX, { focus: true, animate: false });
+        select(INDEX, { focus: true });
       } else if (event.target.closest("[data-replay-cover]")) {
-        openCover();
-        cover.querySelector("[data-open-book]")?.focus({ preventScroll: true });
-      } else if (event.target.closest("[data-close-preview]")) {
-        closePreview(true);
+        closeCover();
       } else if (anchor && plain) {
         if (anchor.hasAttribute("data-select")) {
           event.preventDefault();
           select(anchor.hash.slice(1), { historyMode: "push", focus: true });
-          menu.open = false;
-        } else if (motion && anchor.hasAttribute("data-preview")) {
+          if (menu) menu.open = false;
+        } else if (anchor.hasAttribute("data-pick")) {
           event.preventDefault();
-          showPreview(anchor);
-        } else {
-          recordReturn(anchor);
+          pick(panelById.get(active), anchor.closest("[data-site]").dataset.site);
+        } else if (anchor.hasAttribute("data-enter") || anchor.classList.contains("bwz-window")) {
+          if (enterSite(anchor)) event.preventDefault();
+          else write("sessionStorage", RETURN, JSON.stringify({ folio: active, site: anchor.closest("[data-site]")?.dataset.site }));
         }
       }
-      if (!menu.contains(event.target)) menu.open = false;
+      if (menu && !menu.contains(event.target)) menu.open = false;
     });
+
+    // 目錄與全部網站：指到哪一列，窗裡就先看到哪一站
+    let hover = 0;
+    function peek(event) {
+      const row = event.target.closest?.(".bwz-contents-list a, .bwz-all-item");
+      window.clearTimeout(hover);
+      if (!row || !book.contains(row)) return;
+      hover = window.setTimeout(() => {
+        const panel = row.hash && panelById.get(row.hash.slice(1));
+        const site = panel ? siteForPanel(panel) : siteOf(row.dataset.site);
+        if (site && (active === INDEX || active === ALL)) theatre?.show(site);
+      }, event.type === "focusin" ? 0 : 130);
+    }
+    if (window.matchMedia("(hover: hover)").matches) book.addEventListener("pointerover", peek);
+    book.addEventListener("focusin", peek);
+    ["pointerover", "focusin", "touchstart"].forEach((type) => document.addEventListener(type, (event) => {
+      const link = event.target.closest?.("[data-enter], .bwz-window");
+      const key = link && (link.dataset.site || link.closest("[data-site]")?.dataset.site);
+      if (key) { warm(key); prefetch(key); }
+    }, { passive: true }));
+
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (menu.open) {
+      if (event.key === "Escape" && menu?.open) {
         menu.open = false;
         menu.querySelector("summary").focus({ preventScroll: true });
-      } else if (openPreview) closePreview(true);
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || book.dataset.view === "cover") return;
+      const step = event.key === "ArrowRight" ? "[data-next]" : event.key === "ArrowLeft" ? "[data-prev]" : null;
+      const link = step && navigation.querySelector(step);
+      if (link && !link.hidden && !navigation.hidden) select(link.hash.slice(1), { historyMode: "push" });
     });
+
+    // 手機：左右滑就翻頁
+    let touch = null;
+    spread.addEventListener("touchstart", (event) => {
+      touch = event.touches.length === 1 ? { x: event.touches[0].clientX, y: event.touches[0].clientY, at: event.timeStamp } : null;
+    }, { passive: true });
+    spread.addEventListener("touchend", (event) => {
+      if (!touch) return;
+      const dx = event.changedTouches[0].clientX - touch.x;
+      const dy = event.changedTouches[0].clientY - touch.y;
+      const quick = event.timeStamp - touch.at < 700;
+      touch = null;
+      if (!quick || Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+      const link = navigation.querySelector(dx < 0 ? "[data-next]" : "[data-prev]");
+      if (!link.hidden && !navigation.hidden) select(link.hash.slice(1), { historyMode: "push" });
+    }, { passive: true });
+
     motionButton.addEventListener("click", () => {
       motion = !motion;
       write("localStorage", MOTION, motion ? "on" : "off");
       updateMotion();
-      if (!motion) {
-        closePreview();
-        if (book.dataset.view === "cover") select(INDEX, { animate: false });
-        else if (requested !== active) {
-          ++turnNumber;
-          renderPanel(requested, false);
-        }
-      }
-    });
-    function restore() { select(hashTarget() || INDEX, { animate: false }); }
-    window.addEventListener("popstate", restore);
-    window.addEventListener("hashchange", restore);
-    window.addEventListener("pageshow", (event) => {
-      if (event.persisted) {
-        remove("sessionStorage", RETURN);
-        remove("sessionStorage", RETURN_SOURCE);
-      }
+      if (!motion && book.dataset.view === "cover") { select(INDEX, { animate: false }); return; }
+      if (requested !== active) { ++turnNumber; renderPanel(requested, false); }
+      theatre?.unfold();
+      theatre?.setMotion(motion);
     });
 
-    const initialHash = hashTarget();
-    const returning = read("sessionStorage", RETURN);
-    const returningSource = read("sessionStorage", RETURN_SOURCE);
+    const restore = () => select(hashTarget() || INDEX);
+    window.addEventListener("popstate", restore);
+
+    let last = null;
+    try { last = JSON.parse(read("sessionStorage", RETURN)); } catch {}
     remove("sessionStorage", RETURN);
-    remove("sessionStorage", RETURN_SOURCE);
-    const initialId = initialHash || (panelById.has(returning) ? returning : INDEX);
-    if (!initialHash && initialId === ALL) {
-      allSource = validSource(returningSource);
-      // 站內返回的索引仍是獨立歷史項目，往後翻閱可恢復上一卷。
-      history.replaceState({ bwzAllSource: allSource }, "", "#" + ALL);
-    } else if (initialId === ALL) {
-      allSource = validSource(history.state?.bwzAllSource);
+    const back = window.BWZReturn;
+    const initialHash = hashTarget();
+    let initialId = initialHash || (panelById.has(last?.folio) ? last.folio : INDEX);
+    // 直接打開網站、沒有經過首頁的人，回來時翻到收錄那一站的那一卷
+    if (back && !last) {
+      const home = panels.find((panel) => entriesOf(panel).some((entry) => entry.dataset.site === back.site));
+      if (home && !initialHash) initialId = home.id;
     }
-    const firstVisit = !read("localStorage", VISITED) && !initialHash && !returning;
+    const lastSite = back?.site || last?.site;
+    if (lastSite && siteOf(lastSite)) picked.set(initialId, lastSite);
+
+    const firstVisit = !read("localStorage", VISITED) && !initialHash && !last && !back;
     document.body.classList.add("bwz-ready");
     updateMotion();
+    requested = initialId;
+    renderPanel(initialId, false);
     if (firstVisit && motion) {
-      renderPanel(INDEX, false);
+      requested = INDEX;
       openCover();
-    } else {
-      requested = initialId;
-      renderPanel(initialId, false);
+    } else if (back) {
+      const row = initialId === ALL && Array.from(panelById.get(ALL).querySelectorAll("[data-site]")).find((item) => item.dataset.site === back.site);
+      window.BWZPassage.arrive({ site: siteOf(back.site), layer: back.layer, to: row ? row.querySelector(".bwz-all-thumb") : theatre.window });
     }
+    book.classList.add("is-live");
   }
 
   setupTheme();

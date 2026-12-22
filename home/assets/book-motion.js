@@ -1,6 +1,6 @@
 /* 首頁書本的翻頁動作。
  *
- *   BWZBookMotion.transition(book, { from, to, direction, commit }) → Promise
+ *   BWZBookMotion.transition(book, { from, to, direction, commit, onSettling }) → Promise
  *
  * 做法：先複製舊畫面，馬上 commit，再把紙層疊在新畫面上翻過去。
  * 內容在動作開始前就已經是新的，所以動作被打斷只需要清掉紙層，不會蓋回舊狀態。
@@ -48,13 +48,18 @@
 
   // 腳本用來認按鈕和頁面的屬性；複製品拿掉，才不會被當成真的
   var HOOKS = ["name", "autofocus", "data-open-book", "data-panel", "data-select",
-    "data-preview", "data-close-preview", "data-replay-cover"];
+    "data-pick", "data-enter", "data-site", "data-replay-cover"];
+
+  // 書頁上的立體紙雕翻頁前已經收平，不必複製（裡面還有影片）
+  function flat(el) {
+    return el.tagName === "TEMPLATE" || el.tagName === "VIDEO" || el.hasAttribute("hidden") || el.classList.contains("bwz-theatre");
+  }
 
   // 只複製畫面上的東西：收起的頁和模板整棵跳過，裡面的圖才不會被拉去下載。
   // 複製品也不可帶 id，免得跟真正的內容撞在一起。
   function copy(el) {
     if (el.nodeType === 3) return el.cloneNode(false);
-    if (el.nodeType !== 1 || el.tagName === "TEMPLATE" || el.hasAttribute("hidden")) return null;
+    if (el.nodeType !== 1 || flat(el)) return null;
     var node = el.cloneNode(false);
     if (node.id && !node.ownerSVGElement) node.removeAttribute("id");
     HOOKS.forEach(function (name) { node.removeAttribute(name); });
@@ -90,7 +95,7 @@
   function Timeline(duration, reversed) {
     this.duration = duration;
     this.reversed = reversed;
-    this.steps = 24;
+    this.steps = 36;
     this.queue = [];
   }
 
@@ -223,7 +228,7 @@
     var fresh = copy(spread);
     var earlier = forward ? shot.spread : fresh;
     var later = forward ? fresh : shot.spread;
-    var tl = new Timeline(narrow ? 520 : 620, !forward);
+    var tl = new Timeline(narrow ? 700 : 860, !forward);
     var ghost = div("bwz-turn-ghost", {
       left: px(area.x - base.x),
       top: px(area.y - base.y),
@@ -331,7 +336,7 @@
     var spread = opening ? copy(child(book, "bwz-book-spread")) : shot.spread;
     var cover = opening ? shot.cover : copy(child(book, "bwz-book-cover"));
     var narrow = window.matchMedia(NARROW).matches;
-    var tl = new Timeline(opening ? (narrow ? 900 : 1150) : (narrow ? 700 : 850), !opening);
+    var tl = new Timeline(opening ? (narrow ? 1000 : 1350) : (narrow ? 800 : 1000), !opening);
     var ghost = div("bwz-turn-ghost", {
       left: px(area.x - base.x),
       top: px(area.y - base.y),
@@ -457,8 +462,10 @@
     book.classList.remove("bwz-is-binding");
   }
 
-  function run(book, turn, tl) {
+  function run(book, turn, tl, onSettling) {
     var animations = tl.play();
+    // 往前翻的紙過了中線，右頁就露出來了：通知首頁可以讓紙雕立起來
+    var settling = onSettling ? setTimeout(onSettling, tl.duration * 0.5) : 0;
     return new Promise(function (resolve) {
       var ended = false;
       var width = window.innerWidth;
@@ -477,6 +484,7 @@
         if (ended) return;
         ended = true;
         clearTimeout(timer);
+        clearTimeout(settling);
         watcher.disconnect();
         window.removeEventListener("resize", onResize);
         if (active === me) active = null;
@@ -542,10 +550,11 @@
     try {
       turn.setAttribute("inert", "");
       turn.textContent = "";
-      var tl = o.from === "cover" || o.to === "cover"
+      var binding = o.from === "cover" || o.to === "cover";
+      var tl = binding
         ? stageBinding(book, turn, shot, o.from === "cover")
         : stageTurn(book, turn, shot, o.direction !== "backward");
-      if (tl) return run(book, turn, tl);
+      if (tl) return run(book, turn, tl, !binding && o.direction !== "backward" ? o.onSettling : null);
     } catch (error) {
       // 動作做不出來就停在已經換好的新畫面
     }

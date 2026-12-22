@@ -1,7 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { BIBLE_BOOKS, folderSlug } from "../registry/bibleBooks.mjs";
+import { BIBLE_BOOKS, BOOK_GROUPS } from "../registry/bibleBooks.mjs";
 
 const HOME_DIR = dirname(fileURLToPath(import.meta.url));
 const ASSETS_SRC = join(HOME_DIR, "assets");
@@ -16,6 +16,7 @@ const NOT_FOUND_TITLE = "找不到這個網頁";
 const WORDS = {
   skipLink: "跳到主要內容",
   wideHeading: "跨書卷主題",
+  relatedHeading: "也寫到這卷書的跨卷主題",
   chapterUnit: " 章",
   homeLink: "回首頁",
 };
@@ -23,8 +24,15 @@ const WORDS = {
 const INDEX_ID = "bwz-index";
 const WIDE_ID = "bwz-wide";
 const ALL_ID = "bwz-all";
-const ART_BY_BOOK = { 1: "genesis", 4: "numbers" };
-const PREVIEW_ART = new Map([["創世記/第6章", "ark"], ["民數記/第2章", "camp"]]);
+const WIDE_REF_BOOKS = 4;
+// 書卷再多也要排得下：超過這個數目，索引籤改成一部一籤，目錄也分部排列，工具列多一個「選書卷」。
+const GROUP_FROM = 9;
+
+// 哪一頁用哪一組紙雕。還沒有紙雕的書卷先用一般的紙框，補了紙雕只要改 registry/papers.json。
+const PAPERS = JSON.parse(readFileSync(join(REPO_ROOT, "registry", "papers.json"), "utf8"));
+
+// 各網站自己的畫面（tools/capture-scenes.mjs 拍的），進站與回站的轉場也用它。
+const SCENES = JSON.parse(readFileSync(join(REPO_ROOT, "registry", "scenes.json"), "utf8"));
 
 const BOOK_BY_NUM = new Map(BIBLE_BOOKS.map((book) => [book.num, book]));
 const BOOK_BY_NAME = new Map(BIBLE_BOOKS.map((book) => [book.name, book]));
@@ -193,32 +201,52 @@ function renderTypeCover(site) {
   }</span>`;
 }
 
-function renderCoverArt(site) {
-  const filename = coverFilename(site.cover);
-  const inner = filename
-    ? `<img src="covers/${escapeHtml(filename)}" alt="" loading="lazy" decoding="async" width="640" height="400">`
-    : renderTypeCover(site);
-  return inner;
-}
-
 function bookAnchorId(bookNum) {
   return `bwz-ia-b-${bookNum}`;
 }
 
-function renderChapterMarker(book, chapters, site, wikiBase) {
-  const label = `${book.name} ${formatRanges(chapters)}${WORDS.chapterUnit}`;
-  const readChapter =
-    site.readAt && Object.hasOwn(site.readAt, book.name) ? site.readAt[book.name] : null;
-  if (
-    Number.isInteger(readChapter) &&
-    readChapter > 0 &&
-    readChapter <= book.chapters &&
-    wikiBase
-  ) {
-    const href = `${wikiBase}/${encodeURIComponent(folderSlug(book))}/${encodeURIComponent(`第${readChapter}章`)}`;
-    return `<a class="bwz-ia-ch" href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+function sceneOf(site) {
+  const scene = Object.hasOwn(SCENES, site.key) ? SCENES[site.key] : null;
+  if (!scene) return null;
+  const asset = (name) => (existsSync(join(ASSETS_SRC, "scenes", name)) ? `assets/scenes/${name}` : "");
+  return {
+    ...scene,
+    film: asset(`${scene.id}.mp4`),
+    poster: asset(`${scene.id}.webp`),
+    still: asset(`${scene.id}-still.webp`),
+    stillTall: asset(`${scene.id}-still-tall.webp`),
+  };
+}
+
+// 首頁腳本要的資料：窗裡放什麼、進站時蓋什麼畫面、標題寫什麼。
+function siteData(site) {
+  const scene = sceneOf(site);
+  const filename = coverFilename(site.cover);
+  const cover = filename ? `covers/${filename}` : "";
+  return {
+    key: site.key,
+    href: siteRelativeHref(site),
+    title: scene?.title ?? site.title,
+    ref: scene?.ref ?? wholeReference(site),
+    tone: scene?.tone ?? "#2a1d12",
+    ink: scene?.ink ?? "#fff6e2",
+    film: scene?.film ?? "",
+    poster: scene?.poster || scene?.still || cover,
+    still: scene?.still || cover,
+    stillTall: scene?.stillTall || scene?.still || cover,
+    joined: Boolean(scene?.still) && scene.passage !== false,
+  };
+}
+
+function wholeReference(site) {
+  const covered = coverageByBook(site._chapters);
+  if (site.scope === "wide") {
+    const names = covered.slice(0, WIDE_REF_BOOKS).map(({ book }) => book.name).join("、");
+    return covered.length > WIDE_REF_BOOKS ? `${names}等 ${covered.length} 卷` : names;
   }
-  return `<span class="bwz-ia-ch">${escapeHtml(label)}</span>`;
+  return covered
+    .map(({ book }) => `${book.name} ${formatRanges(chaptersInBook(site._chapters, book.num))}${WORDS.chapterUnit}`)
+    .join("、");
 }
 
 function attachCrossReferences(groups, wide) {
@@ -234,124 +262,134 @@ function attachCrossReferences(groups, wide) {
 function navigationEntries(groups, wide) {
   return [
     ...groups.map(({ book, items, related }) => ({
-      id: bookAnchorId(book.num), title: book.name, count: items.length + related.length,
+      id: bookAnchorId(book.num), title: book.name, count: items.length + related.length, part: book.group,
     })),
-    ...(wide.length ? [{ id: WIDE_ID, title: WORDS.wideHeading, count: wide.length }] : []),
+    ...(wide.length ? [{ id: WIDE_ID, title: WORDS.wideHeading, count: wide.length, part: "" }] : []),
   ];
 }
 
+// 依「摩西五經、歷史書、福音書…」分部；跨書卷主題自成一部，沒有標題。
+function inParts(entries) {
+  return [...BOOK_GROUPS, { id: "", name: "" }]
+    .map(({ id, name }) => ({ name, entries: entries.filter((entry) => entry.part === id) }))
+    .filter((part) => part.entries.length);
+}
+
 function renderContents(entries) {
-  return `<section class="bwz-folio-panel bwz-contents" id="${INDEX_ID}" data-panel data-art="index">
-    <h2 class="bwz-page-title" tabindex="-1">目錄</h2>
-    <ol class="bwz-contents-list">
-      ${entries.map(({ id, title, count }, index) => `<li><a href="#${id}" data-select>
-        <span class="bwz-contents-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+  const grouped = entries.length >= GROUP_FROM;
+  const list = (rows) => `<ol class="bwz-contents-list">
+      ${rows.map(({ id, title, count }) => `<li><a href="#${id}" data-select>
         <span class="bwz-contents-name">${escapeHtml(title)}</span>
-        <span class="bwz-contents-count">${count} 個主題</span><span class="bwz-arrow" aria-hidden="true">→</span>
+        <span class="bwz-contents-dots" aria-hidden="true"></span>
+        <span class="bwz-contents-count">${count}<span class="bwz-contents-unit"> 個網站</span></span>
       </a></li>`).join("\n")}
-    </ol>
-    <a class="bwz-continue" href="#${INDEX_ID}" data-select hidden></a>
-    <a class="bwz-contents-all" href="#${ALL_ID}" data-select>瀏覽全部網站 <span aria-hidden="true">→</span></a>
-    <button type="button" class="bwz-replay-cover" data-replay-cover hidden>重看開書</button>
+    </ol>`;
+  const body = grouped
+    ? inParts(entries).map((part) => `${part.name ? `<h3 class="bwz-contents-part">${part.name}</h3>` : ""}${list(part.entries)}`).join("\n")
+    : list(entries);
+  return `<section class="bwz-folio-panel bwz-contents${grouped ? " bwz-contents-grouped" : ""}" id="${INDEX_ID}" data-panel>
+    <h2 class="bwz-page-title" tabindex="-1">目錄</h2>
+    <p class="bwz-contents-lead">選一卷書，看看經文裡的場景和地圖。</p>
+    ${body}
+    <p class="bwz-contents-foot">
+      <a class="bwz-continue" href="#${INDEX_ID}" data-select hidden></a>
+      <a class="bwz-contents-all" href="#${ALL_ID}" data-select>全部網站</a>
+      <button type="button" class="bwz-replay-cover" data-replay-cover hidden>闔上書</button>
+    </p>
   </section>`;
 }
 
-function renderSiteEntry(site, { book, chapters, wikiBase, preview = false, compact = false } = {}) {
-  const href = siteRelativeHref(site);
-  const previewId = preview ? `preview-${book.num}-${site.key.split("/").at(-1)}` : "";
-  const coverage = book
-    ? renderChapterMarker(book, chapters, site, wikiBase)
-    : `<span class="bwz-site-coverage" aria-label="涵蓋的書卷與章數">${escapeHtml(coverageByBook(site._chapters).map(({ book: covered, count }) => `${covered.short} ${count} 章`).join("、"))}</span>`;
-  return `<li class="bwz-site-entry${compact ? " bwz-site-entry-compact" : ""}">
-    <div class="bwz-site-line">
-      <a class="bwz-site-name" href="${escapeHtml(href)}"${preview ? ` data-preview="${escapeHtml(previewId)}" aria-controls="${escapeHtml(previewId)}" aria-expanded="false"` : ""}>
-        <span>${escapeHtml(site.title)}</span><span class="bwz-preview-hint" ${preview ? "" : "hidden"}>預覽</span><span class="bwz-arrow" aria-hidden="true">→</span>
-      </a>
-      <div class="bwz-site-meta">${coverage}
-        ${site.description?.trim() && !compact ? `<details class="bwz-site-about"><summary>簡介</summary><p>${escapeHtml(site.description.trim())}</p></details>` : ""}
-      </div>
-    </div>
-    ${preview ? `<div class="bwz-preview" id="${escapeHtml(previewId)}" hidden>
-      <div class="bwz-preview-image" data-preview-art="${PREVIEW_ART.get(site.key)}"><template>${renderCoverArt(site)}</template></div>
-      <div class="bwz-preview-actions">
-        <a class="bwz-enter-site" href="${escapeHtml(href)}">進入〈${escapeHtml(site.title)}〉 <span aria-hidden="true">→</span></a>
-        <button type="button" data-close-preview>收合</button>
-      </div>
-    </div>` : ""}
+// 一個網站在書頁上的一格：站名、章數、簡介、進入按鈕。
+// 沒有腳本時全部展開；有腳本時一次展開一格，右頁的窗跟著換成那一站。
+// 跨卷的網站章數很長，寫在展開的內容裡（where），不擠在站名旁邊。
+function renderSiteEntry(site, { reference = "", where = "" }) {
+  const href = escapeHtml(siteRelativeHref(site));
+  const intro = site.description?.trim();
+  return `<li class="bwz-site-entry" data-site="${escapeHtml(site.key)}">
+    <h3 class="bwz-site-head"><a class="bwz-site-name" href="${href}" data-pick>
+      <span class="bwz-site-title">${escapeHtml(site.title)}</span>
+      ${reference ? `<span class="bwz-ia-ch">${escapeHtml(reference)}</span>` : ""}
+    </a></h3>
+    <div class="bwz-site-more"><div class="bwz-site-body">
+      ${where ? `<p class="bwz-site-where">${escapeHtml(where)}</p>` : ""}
+      ${intro ? `<p class="bwz-site-intro">${escapeHtml(intro)}</p>` : ""}
+      <a class="bwz-enter-site" href="${href}" data-enter>進入〈${escapeHtml(site.title)}〉</a>
+    </div></div>
   </li>`;
 }
 
-function renderBookPanel(group, wikiBase) {
+function renderBookPanel(group) {
   const { book, items, related } = group;
-  const id = bookAnchorId(book.num);
-  const art = ART_BY_BOOK[book.num];
-  const list = (entries, preview) => entries.map(({ site, chapters }) => renderSiteEntry(site, {
-    book, chapters, wikiBase, preview: preview && PREVIEW_ART.has(site.key),
-  })).join("\n");
-  return `<section class="bwz-folio-panel bwz-book-panel" id="${id}" data-panel${art ? ` data-art="${art}"` : ""}>
+  const range = (chapters) => `${formatRanges(chapters)}${WORDS.chapterUnit}`;
+  const own = items.map(({ site, chapters }) => renderSiteEntry(site, { reference: range(chapters) }));
+  const shared = related.map(({ site, chapters }) => renderSiteEntry(site, { where: `${book.name} ${range(chapters)}` }));
+  return `<section class="bwz-folio-panel bwz-book-panel" id="${bookAnchorId(book.num)}" data-panel>
     <h2 class="bwz-page-title" tabindex="-1">${escapeHtml(book.name)}</h2>
-    <p class="bwz-page-subtitle">全書 ${book.chapters} 章</p>
-    <ul class="bwz-site-list">${list(items, Boolean(art))}</ul>
-    ${related.length ? `<h3 class="bwz-related-title">相關跨卷主題</h3><ul class="bwz-site-list bwz-related-list">${list(related, false)}</ul>` : ""}
-    <template data-gallery>${renderGallery(items.map(({ site }) => site))}</template>
+    <ul class="bwz-site-list">${own.join("\n")}</ul>
+    ${shared.length ? `<p class="bwz-related-title">${WORDS.relatedHeading}</p><ul class="bwz-site-list bwz-related-list">${shared.join("\n")}</ul>` : ""}
   </section>`;
-}
-
-function renderGallery(sites) {
-  return `<div class="bwz-book-gallery">${sites.map((site) => `<a class="bwz-gallery-item" href="${escapeHtml(siteRelativeHref(site))}">
-    ${renderCoverArt(site)}<span>${escapeHtml(site.title)} <span aria-hidden="true">→</span></span>
-  </a>`).join("\n")}</div>`;
 }
 
 function renderWidePanel(wide) {
   if (!wide.length) return "";
   return `<section class="bwz-folio-panel bwz-book-panel" id="${WIDE_ID}" data-panel>
     <h2 class="bwz-page-title" tabindex="-1">${WORDS.wideHeading}</h2>
-    <p class="bwz-page-subtitle">書名旁的數字表示涵蓋幾章。</p>
-    <ul class="bwz-site-list">${wide.map((site) => renderSiteEntry(site)).join("\n")}</ul>
-    <template data-gallery>${renderGallery(wide)}</template>
+    <ul class="bwz-site-list">${wide.map((site) => renderSiteEntry(site, { where: wholeReference(site) })).join("\n")}</ul>
   </section>`;
 }
 
-function renderAllPanel(groups, wide, sites) {
-  const seen = new Set();
-  const items = [];
-  for (const { items: groupItems } of groups) {
-    for (const { site } of groupItems) if (!seen.has(site.key)) {
-      seen.add(site.key);
-      items.push(site);
-    }
-  }
-  for (const site of [...wide, ...sites]) if (!seen.has(site.key)) {
-    seen.add(site.key);
-    items.push(site);
-  }
-  return `<section class="bwz-folio-panel bwz-all-panel" id="${ALL_ID}" data-panel data-art="index">
+function allInOrder(groups, wide, sites) {
+  const ordered = [...groups.flatMap(({ items }) => items.map(({ site }) => site)), ...wide, ...sites];
+  return [...new Map(ordered.map((site) => [site.key, site])).values()];
+}
+
+function renderAllPanel(items) {
+  return `<section class="bwz-folio-panel bwz-all-panel" id="${ALL_ID}" data-panel>
     <h2 class="bwz-page-title" tabindex="-1">全部網站</h2>
-    <p class="bwz-page-subtitle">共 ${items.length} 個互動網站</p>
-    <nav class="bwz-all-return" aria-label="返回書卷">
-      <a href="#${INDEX_ID}" data-select>← 返回目錄</a>
-      <a href="#${INDEX_ID}" data-select data-all-return-source hidden></a>
-    </nav>
-    <ul class="bwz-site-list">${items.map((site) => renderSiteEntry(site, { compact: true })).join("\n")}</ul>
+    <ul class="bwz-all-list">${items.map((site) => {
+      const { poster } = siteData(site);
+      return `<li><a class="bwz-all-item" href="${escapeHtml(siteRelativeHref(site))}" data-enter data-site="${escapeHtml(site.key)}">
+        <span class="bwz-all-thumb">${poster ? `<img src="${escapeHtml(poster)}" alt="" loading="lazy" decoding="async" width="640" height="400">` : renderTypeCover(site)}</span>
+        <span class="bwz-all-name">${escapeHtml(site.title)}</span>
+        <span class="bwz-ia-ch">${escapeHtml(site.scope === "wide" ? `${coverageByBook(site._chapters).length} 卷書` : wholeReference(site))}</span>
+      </a></li>`;
+    }).join("\n")}</ul>
   </section>`;
+}
+
+// 書口的索引籤：看過的在左邊，還沒翻到的在右邊，跟真的聖經一樣。
+// 書卷多的時候一部一籤，按下去翻到那一部的第一卷。
+function renderTabs(entries) {
+  const parts = entries.length >= GROUP_FROM;
+  const marks = !parts
+    ? entries.map(({ id, title }) => ({ title, ids: [id] }))
+    : inParts(entries).map((part) => ({ title: part.name || part.entries[0].title, ids: part.entries.map(({ id }) => id) }));
+  const tabs = [{ title: "目錄", ids: [INDEX_ID] }, ...marks];
+  // 籤上的字是直排，全部加起來要排進書的高度，字級由這個總長度決定
+  const length = tabs.reduce((sum, { title }) => sum + title.length * 1.16 + (parts ? 1.15 : 1.7), 0);
+  return `<nav class="bwz-tabs${parts ? " bwz-tabs-parts" : ""}" aria-label="選書卷" style="--tabs-length:${length.toFixed(2)}">
+    ${tabs.map(({ title, ids }) => `<a href="#${ids[0]}" data-select data-tab="${ids.join(" ")}"><span>${escapeHtml(title)}</span></a>`).join("\n")}
+  </nav>`;
+}
+
+function renderBookMenu(entries) {
+  if (entries.length < GROUP_FROM) return "";
+  return `<details class="bwz-book-menu">
+        <summary>選書卷 <span aria-hidden="true"></span></summary>
+        <ul>${entries.map(({ id, title }) => `<li><a href="#${id}" data-select>${escapeHtml(title)}</a></li>`).join("\n")}</ul>
+      </details>`;
 }
 
 function renderToolbar(entries, wikiHome) {
   return `<header class="bwz-toolbar">
     <a href="#${INDEX_ID}" data-select class="bwz-brand"><svg viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M22 9C16 4 9 5 4 7v22c6-2 13-3 18 2 5-5 12-4 18-2V7C35 5 28 4 22 9Zm0 0v22"/><path d="M1.5 30V11M42.5 30V11M1.5 30c7-2 14-2.5 20.5 3 6.5-5.5 13.5-5 20.5-3"/></svg><span>${SITE_TITLE}</span></a>
     <nav class="bwz-main-nav" aria-label="主要導覽">
-      <details class="bwz-book-menu">
-        <summary>選書卷 <span aria-hidden="true"></span></summary>
-        <ul><li><a href="#${INDEX_ID}" data-select>目錄</a></li>
-          ${entries.map(({ id, title }) => `<li><a href="#${id}" data-select>${escapeHtml(title)}</a></li>`).join("\n")}
-        </ul>
-      </details>
+      ${renderBookMenu(entries)}
       <a href="#${ALL_ID}" data-select>全部網站</a>
-      <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}">${WIKI_LINK_TEXT} <span aria-hidden="true">↗</span></a>
+      <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}">${WIKI_LINK_TEXT}</a>
     </nav>
     <div class="bwz-settings">
-      <button type="button" id="bwz-motion-toggle" aria-pressed="true">動態開啟</button>
+      <button type="button" id="bwz-motion-toggle" class="bwz-motion-toggle" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/><path class="bwz-motion-slash" d="M4 20 20 4"/></svg><span class="bwz-motion-label">動態：開</span></button>
       ${renderThemeToggleButton()}
     </div>
   </header>`;
@@ -368,6 +406,15 @@ function renderThemeToggleButton() {
 
 const THEME_INIT_SCRIPT =
   '<script>(function(){var t=null;try{t=localStorage.getItem("bible-interactive:theme");}catch(e){}if(t==="light"||t==="dark"){document.documentElement.setAttribute("saved-theme",t);}})();</script>';
+
+function jsonForHtml(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+// 從網站回來時，第一格就要是那一站的畫面，所以寫在 <head> 裡，不等外部檔案。
+function passageInit() {
+  return readFileSync(join(HOME_DIR, "passage-init.js"), "utf8").trim();
+}
 
 const NO_JS_STYLE = "<noscript><style>.bwz-theme-toggle{display:none}</style></noscript>";
 
@@ -396,6 +443,13 @@ function renderIndexHtml({ manifest, siteConfig }) {
   const groups = attachCrossReferences(axisGroups(sites), wide);
   const entries = navigationEntries(groups, wide);
   const ogImage = pickOgImage(sites, base);
+  const all = allInOrder(groups, wide, sites);
+  const data = {
+    sites: Object.fromEntries(all.map((site) => [site.key, siteData(site)])),
+    papers: Object.fromEntries([[INDEX_ID, "目錄"], [ALL_ID, "全部網站"], ...entries.map(({ id, title }) => [id, title])]
+      .filter(([, title]) => PAPERS.pages[title])
+      .map(([id, title]) => [id, { name: PAPERS.pages[title], window: PAPERS.windows[PAPERS.pages[title]] }])),
+  };
 
   const extraMeta = [
     canonical ? `<link rel="canonical" href="${escapeHtml(canonical)}">` : "",
@@ -420,9 +474,14 @@ ${extraMeta ? `${extraMeta}\n` : ""}<link rel="icon" type="image/png" href="asse
 ${THEME_INIT_SCRIPT}
 ${FONT_LINKS}
 <link rel="stylesheet" href="assets/book.css">
+<link rel="stylesheet" href="assets/theatre.css">
 <link rel="stylesheet" href="assets/home.css">
 ${NO_JS_STYLE}
+<script id="bwz-data" type="application/json">${jsonForHtml(data)}</script>
+<script>${passageInit()}</script>
 <script defer src="assets/book-motion.js"></script>
+<script defer src="assets/theatre.js"></script>
+<script defer src="assets/passage.js"></script>
 <script defer src="assets/home.js"></script>
 </head>
 <body class="bwz-home">
@@ -432,29 +491,30 @@ ${NO_JS_STYLE}
   <main id="main" tabindex="-1">
     <div class="bwz-book-stage">
       <div class="bwz-book" id="bwz-book" data-view="index" data-motion="on">
+        ${renderTabs(entries)}
         <div class="bwz-book-cover">
           <div class="bwz-cover-content"><h1>${SITE_TITLE}</h1>
-            <button type="button" data-open-book aria-label="翻開聖經，略過片頭">翻開聖經</button>
+            <button type="button" data-open-book>翻開聖經</button>
           </div>
         </div>
         <div class="bwz-book-spread">
           <section class="bwz-book-page bwz-book-page-left" id="bwz-page-left">
             ${renderContents(entries)}
-            ${groups.map((group) => renderBookPanel(group, wikiBase)).join("\n")}
+            ${groups.map(renderBookPanel).join("\n")}
             ${renderWidePanel(wide)}
-            ${renderAllPanel(groups, wide, sites)}
+            ${renderAllPanel(all)}
           </section>
-          <section class="bwz-book-page bwz-book-page-right" id="bwz-page-right" aria-label="書卷插畫">
-            <figure class="bwz-book-art"></figure>
+          <section class="bwz-book-page bwz-book-page-right" id="bwz-page-right" aria-label="網站畫面">
+            <div class="bwz-theatre-slot"></div>
           </section>
         </div>
+        <nav class="bwz-page-navigation" aria-label="前後翻頁" hidden>
+          <a href="#${INDEX_ID}" data-select data-prev></a>
+          <a href="#${INDEX_ID}" data-select data-next></a>
+        </nav>
         <div class="bwz-book-turn" aria-hidden="true"></div>
       </div>
     </div>
-    <nav class="bwz-page-navigation" aria-label="翻閱書卷" hidden>
-      <a href="#${INDEX_ID}" data-select data-prev>← 目錄</a>
-      <a href="#${INDEX_ID}" data-select data-next>下一卷 →</a>
-    </nav>
   </main>
   <footer class="bwz-home-footer">
     <a class="bwz-wiki-link" href="${escapeHtml(wikiHome)}">${WIKI_LINK_TEXT}</a>

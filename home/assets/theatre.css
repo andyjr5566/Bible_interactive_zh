@@ -1,0 +1,292 @@
+/* 右頁的紙雕舞台，以及進出網站時的全螢幕畫面。動作在 theatre.js、passage.js。 */
+
+.bwz-home {
+  /* 舞台的邊長：不超過一頁的寬，上下留一點紙 */
+  --stage: min(var(--bk-w) * 0.462, var(--bk-h) - 76px);
+  --spring: cubic-bezier(0.2, 1.1, 0.3, 1);
+  --glide: cubic-bezier(0.3, 0, 0.15, 1);
+  --paper-light: none;
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  .bwz-home {
+    --spring: linear(0, 0.013, 0.05 5%, 0.204 11.4%, 0.612 24%, 0.786 31%, 0.915 39%, 0.99 47.5%, 1.026 57%, 1.03 64%, 1.012 79%, 1);
+  }
+}
+
+:root[saved-theme="dark"] .bwz-home { --paper-light: brightness(0.82) saturate(0.95); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([saved-theme="light"]) .bwz-home { --paper-light: brightness(0.82) saturate(0.95); }
+}
+
+/* 左頁很長的時候，畫面留在眼前 */
+.bwz-theatre-slot {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bwz-theatre-slot > .bwz-theatre {
+  position: sticky;
+  top: 24px;
+  margin: calc((var(--bk-h) - var(--stage)) / 2 - 10px) auto;
+}
+
+/* 紙雕立起來之前，頁面上只有一枚壓印 */
+.bwz-theatre-slot::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--bk-h) / 2);
+  left: 50%;
+  width: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.2;
+  background: var(--bk-gilt-deep);
+  -webkit-mask: url("folio-ornament.svg") 50% 22.36% / 258.6% 344.8% no-repeat;
+  mask: url("folio-ornament.svg") 50% 22.36% / 258.6% 344.8% no-repeat;
+}
+
+.bwz-theatre {
+  --px: 0;
+  --py: 0;
+  width: var(--stage);
+  aspect-ratio: 1;
+}
+
+/* ── 窗 ── */
+
+.bwz-window {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.6s var(--glide) 0.12s, transform 0.9s var(--spring) 0.06s;
+}
+
+.bwz-window[href] { cursor: pointer; }
+
+/* 位置和形狀跟著各組紙雕走，由 theatre.js 依 registry/papers.json 設定。
+   窗比紙面低一層：四邊壓一圈紙的影子 */
+.bwz-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 12px 34px rgba(32, 16, 2, 0.5), inset 0 0 70px rgba(32, 16, 2, 0.32);
+}
+
+.bwz-views {
+  position: absolute;
+  inset: -2%;
+  translate: calc(var(--px) * -7px) calc(var(--py) * -5px);
+  transition: scale 0.9s var(--glide);
+}
+
+.bwz-view,
+.bwz-view > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bwz-view > * { object-fit: cover; }
+.bwz-view-film { opacity: 0; transition: opacity 0.5s ease; }
+.bwz-view-film.is-playing { opacity: 1; }
+
+/* 進站時蓋在短片上的定格，大小由 passage.js 算 */
+.bwz-window-still {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+.bwz-window-sign {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  padding: 0.62em 1.3em;
+  border-radius: 999px;
+  background: rgba(30, 17, 8, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(251, 233, 180, 0.6);
+  color: #fff3d8;
+  font: 600 17px/1.4 var(--bwz-serif);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: translate(-50%, -30%);
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.5s var(--glide);
+}
+
+.bwz-window-sign:empty { display: none; }
+
+@media (hover: hover) {
+  .bwz-window[href]:hover .bwz-views { scale: 1.045; }
+  .bwz-window[href]:hover .bwz-window-sign { opacity: 1; transform: translate(-50%, -50%); }
+  .bwz-window[href]:hover ~ .bwz-paper-front { transform: translateY(5%) scale(1.03); }
+}
+
+.bwz-window:focus-visible { outline: none; }
+.bwz-window:focus-visible .bwz-window-sign {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  outline: 2px solid #fff3d8;
+  outline-offset: 4px;
+}
+
+/* ── 紙雕 ── */
+
+.bwz-paper {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transition: transform 1s var(--spring), opacity 0.4s ease;
+}
+
+.bwz-paper-frame { inset: -3.5%; }
+
+.bwz-paper-front {
+  right: -5%;
+  bottom: -9%;
+  left: -5%;
+  transition-delay: 0.14s;
+}
+
+.bwz-paper-drift { translate: calc(var(--px) * var(--depth, 0px)) calc(var(--py) * var(--depth, 0px) * 0.6); }
+
+.bwz-paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 7px 7px rgba(48, 24, 4, 0.42)) var(--paper-light);
+}
+
+.bwz-book[data-motion="on"] .bwz-paper-front img {
+  transform-origin: 50% 100%;
+  animation: bwz-sway 9s ease-in-out infinite alternate;
+}
+
+@keyframes bwz-sway {
+  from { transform: translateY(0.6%) rotate(-0.35deg); }
+  to { transform: translateY(-0.9%) rotate(0.35deg); }
+}
+
+/* 收平：整組紙往後倒在頁面上 */
+.bwz-theatre.is-folded .bwz-paper {
+  transform: perspective(1300px) rotateX(76deg);
+  opacity: 0;
+}
+
+.bwz-theatre.is-folded .bwz-window {
+  transform: scale(0.94);
+  opacity: 0;
+}
+
+.bwz-theatre.is-folding .bwz-paper,
+.bwz-theatre.is-folding .bwz-window {
+  transition: transform 0.22s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.2s ease 0.03s;
+}
+
+.bwz-book[data-motion="off"] .bwz-theatre * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* 還沒有紙雕的書卷：一般的紙框 */
+.bwz-theatre-slot > .bwz-theatre-plain {
+  width: calc(var(--stage) * 0.86);
+  aspect-ratio: 8 / 5.6;
+  margin-top: calc((var(--bk-h) - var(--stage) * 0.6) / 2);
+}
+
+.bwz-theatre-plain .bwz-window {
+  inset: 0;
+  border-radius: 5px;
+  box-shadow: 0 0 0 9px var(--bwz-card), 0 0 0 10px rgba(137, 89, 31, 0.6), 0 14px 26px 6px rgba(48, 24, 4, 0.3);
+}
+
+/* ── 進出網站：畫面長到整個螢幕 ──
+   標題的字級、位置與 shared/passage.css 相同，換頁時兩邊才接得起來 */
+
+.bwz-dive {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.bwz-dive-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform, opacity;
+}
+
+.bwz-dive-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.52), transparent 70%);
+}
+
+.bwz-dive-caption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  line-height: normal;
+}
+
+.bwz-dive-title {
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 84px);
+  letter-spacing: 0.12em;
+}
+
+.bwz-dive-ref {
+  margin-top: 0.5em;
+  font-weight: 500;
+  font-size: clamp(14px, 1.3vw, 19px);
+  letter-spacing: 0.18em;
+  opacity: 0.85;
+}
+
+.bwz-home.is-diving .bwz-home-layout { overflow: clip; pointer-events: none; }
+
+.bwz-toolbar,
+.bwz-tabs,
+.bwz-page-navigation { transition: opacity 0.3s ease; }
+
+.bwz-home.is-diving .bwz-toolbar,
+.bwz-home.is-diving .bwz-tabs,
+.bwz-home.is-diving .bwz-page-navigation,
+.bwz-home.is-diving .bwz-window-sign { opacity: 0 !important; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+
+/* ── 手機：舞台放在上半頁 ── */
+
+@media (max-width: 760px) {
+  .bwz-home { --stage: min(86vw, 45svh); }
+  .bwz-theatre-slot::before { top: 50%; width: 32%; }
+  .bwz-theatre-slot > .bwz-theatre { position: relative; top: 0; margin: 1vw auto 8.5vw; }
+  .bwz-theatre-slot > .bwz-theatre-plain { width: 84%; margin: 24px auto 16px; }
+  .bwz-window-sign { display: none; }
+}

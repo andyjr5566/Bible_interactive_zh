@@ -1,0 +1,266 @@
+// 首頁書頁裡的「活畫面」：到各網站自己的場景裡取景，錄成短片與進站用的定格。
+//
+//   npm run preview                                       先開著成品
+//   node tools/capture-scenes.mjs [id…]                   不給 id 就全部重拍
+//   node tools/capture-scenes.mjs ark --stills            只拍定格
+//
+// 加一個新網站：在 registry/scenes.json 登記 id，下面的 SCENES 加一段「怎麼取景」。
+// 只要一張靜態畫面（registry 寫 "passage": false）的，寫 photo: true 就好。
+//
+// 產出 home/assets/scenes/<id>.mp4、<id>.webp（短片第一格）、<id>-still.webp、<id>-still-tall.webp。
+// 拍的時候把網頁的時鐘接管過來，一格一格往前走，所以電腦再慢，短片也不會掉格。
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { REPO_ROOT } from './vault.mjs';
+
+const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const BASE = process.env.SCENE_BASE || 'http://127.0.0.1:4300/Bible_interactive_zh/';
+const OUT = join(REPO_ROOT, 'home', 'assets', 'scenes');
+const FPS = 25;
+const FADE = 0.7;
+const sleep = ms => new Promise(done => setTimeout(done, ms));
+
+const CLOCK = `(()=>{const rp=performance.now.bind(performance),rd=Date.now.bind(Date),rr=window.requestAnimationFrame.bind(window),rc=window.cancelAnimationFrame.bind(window);
+let manual=false,t=0,base=0,n=1e7;const q=new Map();
+performance.now=()=>manual?t:rp();Date.now=()=>manual?Math.round(base+t):rd();
+window.requestAnimationFrame=cb=>{if(!manual)return rr(ts=>cb(manual?t:ts));const id=++n;q.set(id,cb);return id;};
+window.cancelAnimationFrame=id=>{q.delete(id)||rc(id);};
+window.__clock={freeze(){t=rp();base=rd()-t;manual=true;},step(ms){t+=ms;const c=[...q.values()];q.clear();c.forEach(f=>{try{f(t)}catch(e){}});}};})();`;
+
+const hide = css => `(()=>{const s=document.createElement('style');s.id='bi-shoot';s.textContent=${JSON.stringify(css)};document.head.append(s)})()`;
+const scrollInto = (selector, p) => `(()=>{const d=document.documentElement;d.style.scrollBehavior='auto';const s=document.querySelector(${JSON.stringify(selector)});const r=s.getBoundingClientRect();const top=r.top+scrollY;scrollTo(0,top+(r.height-innerHeight)*${p});})()`;
+
+// 每一段：at(u) 回傳要在網頁裡跑的程式，u 由 0 到 1；warm 是正式開拍前先走幾格，讓鏡頭就位。
+const ark = (id, from, to, seconds) => ({ seconds, warm: 60, at: u => `__gen6.go('${id}',${(from + (to - from) * u).toFixed(4)})` });
+const story = (from, to, seconds, warm = 70) => ({ seconds, warm, at: u => scrollInto('.story', (from + (to - from) * u).toFixed(5)) });
+const page = (from, to, seconds, warm = 90) => ({ seconds, warm, at: u => `(document.documentElement.style.scrollBehavior='auto',scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*${(from + (to - from) * u).toFixed(6)}))` });
+
+// 家譜圖要用拖的才會畫出新的人物；從某個人開始，往下拖 distance 像素
+const press = (type, y) => `document.querySelector('.ag-canvas').dispatchEvent(new PointerEvent('${type}',{bubbles:true,cancelable:true,pointerId:7,pointerType:'mouse',button:0,buttons:1,isPrimary:true,clientX:640,clientY:${y}}))`;
+const pan = (name, distance, seconds) => ({
+  seconds, warm: 40,
+  before: `(()=>{const i=document.querySelector('.ag-search-input');i.focus();i.value='${name}';i.dispatchEvent(new Event('input',{bubbles:true}))})()`,
+  then: `document.querySelector('.ag-search-results button')?.click()`,
+  at: u => (u === 0 ? press('pointerdown', 700) + ';' : '') + press('pointermove', (700 - distance * u).toFixed(1)) + (u === 1 ? ';' + press('pointerup', 700 - distance) : ''),
+});
+// 只留一塊畫面，其他的字和按鈕都藏起來
+const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
+
+const NUM_HIDE = '.topbar,.story-steps,.story-scrim,.story-rail,.shud,.story-tools,.sskip,.story-loading,.three-bar,.three-hud,.tl3,.three-labels{visibility:hidden!important;opacity:0!important}.story-stage::after{display:none!important}';
+
+const DIM = blur => `gblur=sigma=${blur},colorchannelmixer=rr=0.54:gg=0.47:bb=0.38`;
+
+const SCENES = {
+  ark: {
+    key: '創世記/第6章',
+    ready: "!!document.querySelector('.stage.ready')",
+    settle: 2500,
+    css: '.topbar,.story,.srail,.explore,.stage-veil,.labels3d{visibility:hidden!important}',
+    still: "__gen6.go('hero',0)",
+    crf: 31,
+    shots: [ark('animals', 0.25, 0.7, 3.2), ark('lifted', 0.2, 0.62, 2.8), ark('bow', 0.35, 0.8, 3.2)],
+  },
+  camp: {
+    key: '民數記/第2章',
+    ready: "!!document.querySelector('.story-stage.is-live')",
+    settle: 2500,
+    css: NUM_HIDE,
+    still: scrollInto('.story', 0),
+    shots: [story(0.03, 0.09, 3), story(0.4, 0.47, 3), story(0.235, 0.3, 2.8)],
+  },
+  stations: {
+    key: '民數記/第33章',
+    ready: 'document.readyState === "complete"',
+    settle: 1500,
+    css: NUM_HIDE,
+    still: scrollInto('.story', 0),
+    shots: [story(0.0, 0.05, 2.2), story(0.2, 0.42, 3.6), story(0.44, 0.62, 3.2), story(0.78, 0.92, 2.6)],
+  },
+  feasts: {
+    key: '摩西五經/耶和華的節期',
+    ready: "document.documentElement.classList.contains('jf-ready')",
+    settle: 1500,
+    prep: "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('略過'))?.click()",
+    css: '#jf-app{opacity:0!important}',
+    still: 'scrollTo(0,0)',
+    crf: 34,
+    shots: [page(0.0, 0.006, 2.8), page(0.05, 0.058, 2.8), page(0.262, 0.268, 2.8), page(0.4775, 0.482, 2.6)],
+  },
+  // 這兩站是圖表和文字，進站時標題要壓得住，定格先模糊、調暗
+  genealogy: {
+    key: '全聖經/亞當到耶穌',
+    ready: "!!document.querySelector('.ag-canvas .ag-scene')",
+    settle: 1500,
+    prep: "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('直接看'))?.click()",
+    css: '.ag-header,.ag-footer,.ag-canvas-legend-panel,.ag-tour-layer,.ag-modal-layer,.ag-info-card,.ag-rd-panel{visibility:hidden!important;opacity:0!important}',
+    still: `(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));const i=document.querySelector('.ag-search-input');i.focus();i.value='大衛';i.dispatchEvent(new Event('input',{bubbles:true}));await wait(700);document.querySelector('.ag-search-results button')?.click();await wait(1200)})()`,
+    stillFilter: DIM(2.5),
+    clip: [107, 108, 1066, 666],
+    crf: 30,
+    shots: [pan('亞當', 420, 3.4), pan('雅各', 300, 3.2), pan('大衛', 420, 3.4)],
+  },
+  law: {
+    key: '摩西五經/律法地圖',
+    ready: "!!document.querySelector('.lm-hero')",
+    settle: 1500,
+    prep: "document.querySelector('.lm-coach-head button')?.click()",
+    css: '.lm-top,.lm-coach,.lm-coach-pin{visibility:hidden!important}',
+    still: 'scrollTo(0,0)',
+    stillFilter: DIM(12),
+    crf: 30,
+    shots: [page(0.004, 0.02, 3.6, 30), page(0.12, 0.15, 3.4, 30), page(0.5, 0.53, 3.4, 30)],
+  },
+  // 以下只有一張靜態畫面
+  tabernacle: { photo: true, key: '出埃及記/第25章', settle: 5000, css: onlyShow('canvas'), clip: [510, 150, 900, 562] },
+  offerings: { photo: true, key: '利未記/第1章', settle: 5000, css: onlyShow('canvas'), clip: [240, 130, 1180, 738] },
+  purity: { photo: true, key: '利未記/第11章', settle: 5000, css: onlyShow('.hero-camp canvas,.hero-render'), clip: [72, 105, 1296, 795] },
+  allotment: { photo: true, key: '約書亞記/拈鬮分地', settle: 4000, css: onlyShow('.jld-map-frame,.jld-map-base,.jld-map-base *,.jld-map-dynamic,.jld-map-dynamic *'), clip: [598, 90, 824, 515] },
+  shechem: { photo: true, key: '約書亞記/第24章', settle: 6000, css: onlyShow('.jos-canvas'), clip: [0, 0, 1440, 900] },
+};
+
+async function launch(width, height, dpr = 1) {
+  const profile = mkdtempSync(join(tmpdir(), 'bi-scenes-'));
+  const port = 9900 + Math.floor(Math.random() * 90);
+  const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`,
+    '--no-first-run', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio', 'about:blank'], { stdio: 'ignore' });
+  let target;
+  for (let i = 0; i < 150 && !target; i += 1) {
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t => t.type === 'page'); } catch { await sleep(200); }
+  }
+  if (!target) throw new Error('Chrome 沒有起來');
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((done, fail) => { socket.onopen = done; socket.onerror = fail; });
+  const waiting = new Map();
+  let id = 0;
+  socket.onmessage = event => {
+    const message = JSON.parse(event.data);
+    const wait = waiting.get(message.id);
+    if (!wait) return;
+    waiting.delete(message.id);
+    if (message.error) wait.fail(new Error(message.error.message)); else wait.done(message.result);
+  };
+  const send = (method, params = {}) => new Promise((done, fail) => {
+    waiting.set(++id, { done, fail });
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  await send('Page.enable');
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: dpr, mobile: false });
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'no-preference' }] });
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: CLOCK });
+  const run = async expression => {
+    const result = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
+    return result.result.value;
+  };
+  const shoot = async (file, quality = 92, clip = null) => {
+    const { data } = await send('Page.captureScreenshot', {
+      format: 'jpeg', quality, ...(clip ? { clip: { x: clip[0], y: clip[1], width: clip[2], height: clip[3], scale: 1 } } : {}),
+    });
+    writeFileSync(file, Buffer.from(data, 'base64'));
+  };
+  const close = async () => {
+    try { await send('Browser.close'); } catch { /* 已經關了 */ }
+    socket.close();
+    await sleep(500);
+    try { rmSync(profile, { recursive: true, force: true }); } catch { /* Chrome 還沒放開檔案 */ }
+  };
+  return { send, run, shoot, close };
+}
+
+async function open(scene, width, height, dpr) {
+  const tab = await launch(width, height, dpr);
+  await tab.send('Page.navigate', { url: BASE + scene.key.split('/').map(encodeURIComponent).join('/') + '/' });
+  for (let i = 0; i < 120; i += 1) {
+    await sleep(250);
+    try { if (await tab.run(scene.ready ?? 'document.readyState === "complete"')) break; } catch { /* 還在換頁 */ }
+  }
+  await sleep(scene.settle);
+  if (scene.prep) { await tab.run(scene.prep); await sleep(700); }
+  await tab.run(hide(scene.css));
+  return tab;
+}
+
+function ffmpeg(args) {
+  const result = spawnSync('ffmpeg', ['-loglevel', 'error', '-y', ...args], { encoding: 'utf8' });
+  if (result.status !== 0) throw new Error(result.stderr);
+}
+
+async function still(name, scene, tall) {
+  const tab = await open(scene, tall ? 480 : 1440, tall ? 1000 : 900, tall ? 1.6 : 1.15);
+  const file = join(tmpdir(), `bi-still-${name}${tall ? '-tall' : ''}.jpg`);
+  await tab.run(scene.still);
+  await sleep(2200);
+  await tab.shoot(file, 96);
+  await tab.close();
+  ffmpeg(['-i', file, ...(scene.stillFilter ? ['-vf', scene.stillFilter] : []), '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', join(OUT, `${name}-still${tall ? '-tall' : ''}.webp`)]);
+}
+
+async function photo(name, scene) {
+  const tab = await open(scene, 1440, 900, 1.4);
+  const file = join(tmpdir(), `bi-photo-${name}.jpg`);
+  await sleep(600);
+  await tab.shoot(file, 96, scene.clip);
+  await tab.close();
+  ffmpeg(['-i', file, '-vf', 'scale=1280:-2:flags=lanczos', '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', join(OUT, `${name}-still.webp`)]);
+}
+
+async function film(name, scene) {
+  const work = mkdtempSync(join(tmpdir(), `bi-film-${name}-`));
+  const tab = await open(scene, 1280, 800, 1);
+  await tab.run('__clock.freeze()');
+  for (const [index, shot] of scene.shots.entries()) {
+    const total = Math.round(shot.seconds * FPS);
+    for (const step of [shot.before, shot.then]) {
+      if (!step) continue;
+      await tab.run(step);
+      for (let i = 0; i < 40; i += 1) await tab.run('__clock.step(40)');
+      await sleep(900);
+    }
+    await tab.run(shot.at(0));
+    for (let i = 0; i < shot.warm; i += 1) {
+      await tab.run('__clock.step(40)');
+      if (i % 12 === 0) await tab.shoot(join(work, 'warm.jpg'), 30); // 讓瀏覽器真的更新一次捲動位置
+    }
+    for (let i = 0; i < total; i += 1) {
+      await tab.run(shot.at(i / (total - 1)) + `;__clock.step(${1000 / FPS})`);
+      await tab.shoot(join(work, `s${index}-${String(i).padStart(3, '0')}.jpg`), 92, scene.clip);
+    }
+  }
+  await tab.close();
+  // 各段交叉淡接，最後一段再淡回第一段的開頭，循環時看不出接縫
+  const shots = scene.shots.length;
+  const inputs = [...scene.shots.keys(), 0].flatMap(i => ['-framerate', String(FPS), '-i', join(work, `s${i}-%03d.jpg`)]);
+  let graph = '';
+  let last = '0:v';
+  let length = scene.shots[0].seconds;
+  for (let i = 1; i <= shots; i += 1) {
+    const next = scene.shots[i % shots].seconds;
+    graph += `[${last}][${i}:v]xfade=transition=fade:duration=${FADE}:offset=${(length - FADE).toFixed(3)}[x${i}];`;
+    last = `x${i}`;
+    length += next - FADE;
+  }
+  const end = length - scene.shots[0].seconds + FADE;
+  graph += `[${last}]trim=start=${FADE}:end=${end.toFixed(3)},setpts=PTS-STARTPTS,scale=960:600:flags=lanczos,format=yuv420p[v]`;
+  const movie = join(OUT, `${name}.mp4`);
+  ffmpeg([...inputs, '-filter_complex', graph, '-map', '[v]', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', String(scene.crf ?? 27), '-movflags', '+faststart', '-an', movie]);
+  ffmpeg(['-i', movie, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', join(OUT, `${name}.webp`)]);
+  rmSync(work, { recursive: true, force: true });
+}
+
+const args = process.argv.slice(2);
+const only = args.find(arg => arg === '--stills' || arg === '--films');
+const wanted = args.filter(arg => !arg.startsWith('--'));
+const unknown = wanted.filter(id => !SCENES[id]);
+if (unknown.length) throw new Error('沒有這個場景：' + unknown.join('、'));
+mkdirSync(OUT, { recursive: true });
+const known = Object.values(JSON.parse(readFileSync(join(REPO_ROOT, 'registry', 'scenes.json'), 'utf8'))).map(scene => scene.id);
+const results = await Promise.allSettled((wanted.length ? wanted : Object.keys(SCENES)).map(async id => {
+  if (!known.includes(id)) throw new Error(id + ' 不在 registry/scenes.json');
+  if (SCENES[id].photo) { await photo(id, SCENES[id]); console.log('完成 ' + id); return; }
+  if (only !== '--films') { await still(id, SCENES[id], false); await still(id, SCENES[id], true); }
+  if (only !== '--stills') await film(id, SCENES[id]);
+  console.log('完成 ' + id);
+}));
+for (const result of results) if (result.status === 'rejected') { console.error(result.reason); process.exitCode = 1; }
