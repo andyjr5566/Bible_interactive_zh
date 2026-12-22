@@ -68,7 +68,7 @@ const SCENES = {
     settle: 2500,
     css: NUM_HIDE,
     still: scrollInto('.story', 0),
-    shots: [story(0.03, 0.09, 3), story(0.4, 0.47, 3), story(0.235, 0.3, 2.8)],
+    shots: [story(0.03, 0.09, 2.8), story(0.225, 0.3, 3.6), story(0.445, 0.478, 2.6)],
   },
   stations: {
     key: '民數記/第33章',
@@ -109,6 +109,7 @@ const SCENES = {
     css: '.lm-top,.lm-coach,.lm-coach-pin{visibility:hidden!important}',
     still: 'scrollTo(0,0)',
     stillFilter: DIM(12),
+    clip: [290, 0, 940, 588],
     crf: 30,
     shots: [page(0.004, 0.02, 3.6, 30), page(0.12, 0.15, 3.4, 30), page(0.5, 0.53, 3.4, 30)],
   },

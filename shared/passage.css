@@ -33,6 +33,13 @@
   opacity: 1;
 }
 
+/* 等網站載入時，鏡頭繼續緩緩往前。用動畫不用程式計時：3D 載入會卡住程式，卡不住這個 */
+.bi-passage-arriving .bi-passage-still { animation: bi-passage-drift 9s cubic-bezier(.25, .5, .5, 1) both; }
+
+@keyframes bi-passage-drift {
+  to { transform: scale(1.07); }
+}
+
 .bi-passage .bi-passage-still[hidden],
 .bi-passage .bi-passage-still[hidden] + .bi-passage-shade { display: none; }
 
@@ -76,7 +83,7 @@
   transform: translateX(-50%);
   overflow: hidden;
   opacity: 0;
-  transition: opacity 300ms;
+  animation: bi-passage-show 500ms linear 900ms both;
 }
 
 .bi-passage .bi-passage-line::after {
@@ -86,10 +93,12 @@
   height: 100%;
   background: linear-gradient(90deg, transparent, currentColor, transparent);
   transform: translateX(-100%);
+  animation: bi-passage-sweep 1800ms linear 900ms infinite;
 }
 
-.bi-passage-waiting .bi-passage-line { opacity: 1; }
-.bi-passage-waiting .bi-passage-line::after { animation: bi-passage-sweep 2400ms linear infinite; }
+@keyframes bi-passage-show {
+  to { opacity: 1; }
+}
 
 @keyframes bi-passage-sweep {
   to { transform: translateX(100%); }
@@ -108,7 +117,6 @@
 }
 
 .bi-passage.bi-passage-release .bi-passage-still {
-  transform: scale(1.08);
   transition: transform 1100ms cubic-bezier(.4, 0, .2, 1) 300ms;
 }
 

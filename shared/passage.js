@@ -32,7 +32,7 @@ function biPassage(config) {
 
   function makeVeil(withTitle) {
     const layer = document.createElement('div');
-    layer.className = 'bi-passage' + (withTitle ? '' : ' bi-passage-out');
+    layer.className = 'bi-passage' + (withTitle ? ' bi-passage-arriving' : ' bi-passage-out');
     layer.setAttribute('role', 'status');
     layer.style.setProperty('--bi-passage-tone', config.tone);
     layer.style.setProperty('--bi-passage-ink', config.ink);
@@ -75,7 +75,16 @@ function biPassage(config) {
     if (!holding) return;
     holding = false;
     const layer = veil;
+    const still = layer.querySelector('.bi-passage-still');
+    // 從鏡頭目前的位置接著往前推，不跳回原位
+    const at = still ? getComputedStyle(still).transform : 'none';
+    if (still) {
+      still.style.animation = 'none';
+      still.style.transform = at;
+      still.getBoundingClientRect();
+    }
     layer.classList.add('bi-passage-release');
+    if (still) still.style.transform = 'scale(1.15)';
     setTimeout(() => { if (veil === layer) removeVeil(); }, 1400);
   }
 
@@ -103,9 +112,21 @@ function biPassage(config) {
 
     setTimeout(checkReady, 0);
     setTimeout(() => { if (veil === layer) release(); }, Math.max(0, (config.hold === undefined ? 6000 : config.hold) - (Date.now() - started)));
-    setTimeout(() => {
-      if (holding && veil === layer) layer.classList.add('bi-passage-waiting');
-    }, Math.max(0, 1600 - (Date.now() - started)));
+  }
+
+  // 讀者剛從首頁進來：退回還留在瀏覽器裡的首頁，馬上就能收回書頁，不必整頁重載
+  function goHome(target, home) {
+    try {
+      const here = window.navigation.currentEntry.index;
+      const entries = window.navigation.entries();
+      let i = here - 1;
+      while (i >= 0 && new URL(entries[i].url).pathname === location.pathname) i -= 1;
+      if (i >= 0 && [home.pathname, home.pathname + 'index.html'].includes(new URL(entries[i].url).pathname)) {
+        window.navigation.traverseTo(entries[i].key);
+        return;
+      }
+    } catch {}
+    location.href = target.href;
   }
 
   document.addEventListener('keydown', event => {
@@ -136,7 +157,7 @@ function biPassage(config) {
     function navigate() {
       if (veil !== layer || !navigating) return;
       navigating = false;
-      location.href = target.href;
+      goHome(target, home);
     }
     setTimeout(navigate, 900);
 
