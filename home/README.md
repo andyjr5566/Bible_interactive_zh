@@ -50,7 +50,7 @@
 
 | 素材 | 來源 |
 | --- | --- |
-| `assets/scenes/genesis-*.webp`、`numbers-*.webp`、`exodus-*.webp`、`leviticus-*.webp`、`joshua-*.webp`、`common-*.webp`（通用） | OpenAI ImageGen，2026-12-22 生成，由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
+| `assets/scenes/genesis-*.webp`、`numbers-*.webp`、`exodus-*.webp`、`leviticus-*.webp`、`joshua-*.webp`、`judges-*.webp`、`common-*.webp`（通用） | OpenAI ImageGen，2026-12-22 生成（`judges-*` 為 2026-12-23），由 `art/prepare_papers.py` 去雜點、修邊、做遮罩。圖中細節不作史地考證。 |
 | `assets/folio-art/index.webp` | OpenAI ImageGen，2026-12-22 生成。目錄與「全部網站」頁還沒指到哪一卷時，窗裡的紙雕全景。 |
 | `assets/scenes/` 其餘短片與定格 | 由 `tools/capture-scenes.mjs` 錄自本專案各網站，模型與地圖的授權見各站 README。 |
 | `assets/table-light.webp`、`table-dark.webp` | 由 `parchment.webp`、`dark_parchment.webp` 經 `art/prepare_table.py` 模糊、調色。 |
