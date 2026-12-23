@@ -54,6 +54,11 @@ const judges = (step, seconds, push, warm = 4) => ({
   seconds, warm,
   at: () => `if(window.__judges!=='${step}'){window.__judges='${step}';history.replaceState(null,'','#${step}');dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('resize'))}else document.querySelector('.jud-canvas').dispatchEvent(new WheelEvent('wheel',{deltaY:${-push},clientX:640,clientY:400,cancelable:true}))`,
 });
+// 祭司聖衣：停在某一段，時間自己往前走
+const garment = (id, from, to, seconds) => ({
+  seconds, warm: 50, before: `__story.goF('${id}',${from})`,
+  at: u => `__story.goF('${id}',${(from + (to - from) * u).toFixed(5)})`,
+});
 // 只留一塊畫面，其他的字和按鈕都藏起來
 const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
 
@@ -191,6 +196,15 @@ const SCENES = {
     stillCss: '.jud-panel,.jud-strip,.jud-top,.jud-zoom,.jud-marks{visibility:hidden!important}.jud-panel *,.jud-strip *,.jud-top *,.jud-zoom *,.jud-marks *{visibility:hidden!important}',
     still: '0',
     shots: [{ ...judges('deborah/10', 3.4, 0.5, 20), clip: [150, 25, 980, 613] }, judges('gideon', 3.8, 0.3), judges('samson/8', 3, 0.5), { ...judges('benjamin', 3.4, 0.7), clip: [150, 40, 980, 613] }],
+  },
+  garments: {
+    key: '摩西五經/祭司聖衣',
+    ready: "document.documentElement.dataset.ready==='1'",
+    settle: 3000,
+    css: '.story-copy{display:none!important}.story-shell *{visibility:hidden!important}.story-shell canvas{visibility:visible!important}',
+    stillCss: '.story-shell *{visibility:hidden!important}.story-shell canvas{visibility:visible!important}',
+    still: '0',
+    shots: [garment('14', 0.35, 0.5, 3.2), garment('22', 0.3, 0.42, 3), garment('26', 0.3, 0.45, 3.2), garment('37', 0.6, 0.75, 3.2)],
   },
 };
 

@@ -594,6 +594,37 @@
         "民數記": 9,
         "申命記": 15
       }
+    },
+    {
+      "key": "摩西五經/祭司聖衣",
+      "title": "進幔子以前",
+      "description": "古代以色列的祭司穿什麼、怎麼做、照什麼次序穿，一件一件看。",
+      "type": "場景導覽",
+      "scope": "wide",
+      "tocOnly": false,
+      "chapters": [
+        "出埃及記/第28章",
+        "出埃及記/第29章",
+        "出埃及記/第39章",
+        "利未記/第8章",
+        "利未記/第16章",
+        "民數記/第20章"
+      ],
+      "appendixChapters": [
+        "出埃及記/第28章",
+        "出埃及記/第29章",
+        "出埃及記/第39章",
+        "利未記/第8章",
+        "利未記/第16章",
+        "民數記/第20章"
+      ],
+      "url": "https://andyjr5566.github.io/Bible_interactive_zh/%E6%91%A9%E8%A5%BF%E4%BA%94%E7%B6%93/%E7%A5%AD%E5%8F%B8%E8%81%96%E8%A1%A3/",
+      "cover": "https://andyjr5566.github.io/Bible_interactive_zh/covers/%E6%91%A9%E8%A5%BF%E4%BA%94%E7%B6%93-%E7%A5%AD%E5%8F%B8%E8%81%96%E8%A1%A3.webp",
+      "readAt": {
+        "出埃及記": 28,
+        "利未記": 8,
+        "民數記": 20
+      }
     }
   ]
 }
