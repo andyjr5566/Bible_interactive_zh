@@ -118,46 +118,7 @@ export interface OfferingKeys {
 const ls = (who: Lane, label: string, ref: Ref, q?: string): LaneStep => ({ who, label, fact: f(label, 'explicit', [ref], q) });
 
 export const OFFERING_KEYS: Partial<Record<OfferingId, OfferingKeys>> = {
-  burnt: {
-    offering: 'burnt',
-    read: [
-      { ch: 1, from: 1, to: 17, title: '利未記第 1 章：燔祭（獻祭的人這邊）' },
-      { ch: 6, from: 8, to: 13, title: '利未記 6:8-13：燔祭的條例（祭司這邊）' },
-    ],
-    cards: [
-      { id: 'when', title: '什麼時候獻', lines: [
-        f('自願的。經文說「若有人獻」，沒有指定要為哪一件事獻。', 'explicit', ['利1:2'], '你們中間若有人獻供物給耶和華'),
-        f('獻上以後，「燔祭便蒙悅納，為他贖罪」。', 'explicit', ['利1:4'], '燔祭便蒙悅納，為他贖罪'),
-      ] },
-      { id: 'bring', title: '帶什麼來', lines: [
-        f('三種，由大到小：公牛；公綿羊或公山羊；斑鳩或雛鴿。', 'explicit', ['利1:3', '利1:10', '利1:14']),
-        f('牛和羊都要公的、沒有殘疾；鳥的段落沒有這兩項要求。', 'synthesis', ['利1:3', '利1:10', '利1:14']),
-      ] },
-      { id: 'who', title: '誰做什麼', lines: [
-        f('宰殺、剝皮、切塊，是獻祭的人自己做的；血和壇上的事，歸祭司。', 'explicit', ['利1:5-9'], '他要在耶和華面前宰公牛'),
-      ] },
-      { id: 'where', title: '最後去了哪裡', lines: [
-        f('整隻燒在壇上，只有皮留下，歸主持的那位祭司。', 'explicit', ['利1:9', '利7:8'], '要親自得他所獻那燔祭牲的皮'),
-        f('獻祭的人什麼都不留。', 'synthesis', ['利1:9']),
-        f('第二天早晨，祭司把灰拿到營外潔淨的地方。', 'explicit', ['利6:10-11'], '把灰拿到營外潔淨之處'),
-      ] },
-    ],
-    lanes: {
-      caption: '以公牛為例（利1:3-9）',
-      steps: [
-        ls('offerer', '牽到會幕門口', '利1:3', '在會幕門口獻一隻沒有殘疾的公牛'),
-        ls('offerer', '按手在牛頭上', '利1:4', '他要按手在燔祭牲的頭上'),
-        ls('offerer', '宰牛', '利1:5', '他要在耶和華面前宰公牛'),
-        ls('priest', '把血灑在壇的周圍', '利1:5', '把血灑在會幕門口、壇的周圍'),
-        ls('offerer', '剝皮、切塊', '利1:6', '那人要剝去燔祭牲的皮'),
-        ls('priest', '放火、擺柴', '利1:7', '把火放在壇上，把柴擺在火上'),
-        ls('priest', '擺上肉塊、頭、脂油', '利1:8', '要把肉塊和頭並脂油擺在壇上火的柴上'),
-        ls('unstated', '臟腑和腿用水洗', '利1:9', '但燔祭的臟腑與腿要用水洗'),
-        ls('priest', '全部燒在壇上', '利1:9', '祭司就要把一切全燒在壇上'),
-      ],
-      foot: f('獻鳥的時候不一樣：從揪頭、放血到焚燒，幾乎全由祭司做。', 'synthesis', ['利1:15-17'], '祭司要把鳥拿到壇前'),
-    },
-  },
+  // 燔祭改成滿版故事，文字在 src/burnt/notes.js
   grain: {
     offering: 'grain',
     read: [

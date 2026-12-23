@@ -107,8 +107,8 @@ export function buildOffering(id: OfferingId): HTMLElement {
   /* ---------------- 重點層 */
   const byId = Object.fromEntries(keys.cards.map((c) => [c.id, c])) as Record<KeyCard['id'], KeyCard>;
   // 「帶什麼來」：三種由大到小，點一種直接打開那一種的步驟
-  const tiers = h('div', { class: 'tiers' }, ...o.axes[0].options.map((op, i) => h('button', {
-    class: 'tier', type: 'button', style: `--s:${id === 'burnt' ? 1.25 - i * 0.18 : 1}`,
+  const tiers = h('div', { class: 'tiers' }, ...o.axes[0].options.map((op) => h('button', {
+    class: 'tier', type: 'button', style: '--s:1',
     onclick: () => {
       theater.choose({ [o.axes[0].id]: op.id });
       sim?.choose({ [o.axes[0].id]: op.id });

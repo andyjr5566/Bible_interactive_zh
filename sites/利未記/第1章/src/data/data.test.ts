@@ -123,7 +123,6 @@ describe('分支結構', () => {
 
 describe('verses.json', () => {
   it.skipIf(!IN_VAULT)('和 raw_scripture 完全一致（改了經文檔要重跑 npm run verses）', async () => {
-    // @ts-expect-error — plain .mjs helper without types
     const { buildVerses } = await import('../../scripts/build-verses.mjs');
     const onDisk = JSON.parse(readFileSync(resolve(__dirname, 'verses.json'), 'utf8'));
     expect(onDisk).toEqual(buildVerses());

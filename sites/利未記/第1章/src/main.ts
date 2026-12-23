@@ -6,6 +6,7 @@ import { emit, on } from './ui/dom';
 import { buildIntro } from './ui/scene-intro';
 import { buildAbout, buildPlaceholder, buildVoices } from './ui/scene-misc';
 import { buildEighth, buildManual, buildOrdination, buildReview } from './ui/scene-later';
+import { buildBurnt } from './ui/scene-burnt';
 import { buildOffering } from './ui/scene-offering';
 import { currentScene, mountShell, sceneHref } from './ui/shell';
 
@@ -23,6 +24,7 @@ function build(id: SceneId | 'about'): HTMLElement {
   if (id === 'ordination') return buildOrdination();
   if (id === 'eighth') return buildEighth();
   if (id === 'review') return buildReview();
+  if (id === 'burnt') return buildBurnt();
   return buildOffering(id as OfferingId);
 }
 
