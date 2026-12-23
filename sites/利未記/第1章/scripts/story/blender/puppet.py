@@ -12,9 +12,9 @@ def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * 
 
 # ---------------------------------------------------------------- 身材
 S = {   # 高度都是公尺；hs 手的大小
- 'father': dict(H=1.72, head=.132, hip=.92, waist=1.04, sh=1.39, shw=.185, neck=1.45, hc=1.585, ua=.275, fa=.25, hs=1.10, hem=.13, tunicR=.235, sleeve=.80, thick=1.0),
- 'priest': dict(H=1.70, head=.128, hip=.92, waist=1.04, sh=1.38, shw=.178, neck=1.44, hc=1.572, ua=.275, fa=.25, hs=1.08, hem=.07, tunicR=.225, sleeve=.92, thick=.96),
- 'boy':    dict(H=1.14, head=.124, hip=.56, waist=.645, sh=.865, shw=.122, neck=.91, hc=1.030, ua=.172, fa=.155, hs=.74, hem=.27, tunicR=.170, sleeve=.60, thick=.72),
+ 'father': dict(H=1.72, head=.132, hip=.92, waist=1.04, sh=1.39, shw=.185, neck=1.45, hc=1.585, ua=.275, fa=.25, hs=1.10, hem=.13, tunicR=.235, sleeve=.84, thick=1.0),
+ 'priest': dict(H=1.70, head=.128, hip=.92, waist=1.04, sh=1.38, shw=.178, neck=1.44, hc=1.572, ua=.275, fa=.25, hs=1.08, hem=.07, tunicR=.225, sleeve=.88, thick=.96),
+ 'boy':    dict(H=1.14, head=.124, hip=.56, waist=.645, sh=.865, shw=.122, neck=.91, hc=1.030, ua=.172, fa=.155, hs=.74, hem=.27, tunicR=.170, sleeve=.82, thick=.72),
 }[WHO]
 A = math.radians(33)   # 手臂自然張開的角度
 def armdir(s): return V((s * math.sin(A), 0, -math.cos(A)))
@@ -124,7 +124,7 @@ for s, n in ((1, 'L'), (-1, 'R')):
 # ---------------------------------------------------------------- 身體（布料靠著它垂下來，不匯出）
 k = S['thick']; bm = bmesh.new()
 cap(bm, V((0, 0, S['hip'] - .02)), V((0, 0, S['waist'] + .02)), .125 * k, .112 * k); ell(bm, V((0, 0, S['sh'] - .13 * k)), (.165 * k, .110 * k, .19 * k)); ell(bm, V((0, .005, S['sh'] - .015)), (S['shw'] + .012, .070 * k, .058 * k))
-for n in 'LR': cap(bm, J['up' + n], J['fore' + n], .052 * k, .044 * k); cap(bm, J['fore' + n], J['hand' + n], .043 * k, .030 * k); cap(bm, J['leg' + n], J['foot' + n], .075 * k, .045 * k)
+for n in 'LR': cap(bm, J['leg' + n], J['foot' + n], .075 * k, .045 * k)
 cap(bm, V((0, .01, S['sh'])), V((0, .01, S['neck'] + .05)), .062 * k, .058 * k)
 print('PARTS', round(time.time() - T0, 1), flush=True); body = obj('body', bm); m = body.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = .012 * k; m = body.modifiers.new('s', 'SMOOTH'); m.iterations = 4; apply(body)
 
@@ -243,7 +243,7 @@ def pleat(R, n, amp, z0=wz):   # 腰帶把布收成一摺一摺
         a = math.atan2(p.y, p.x * .8); r = R + amp * (.5 + .5 * math.sin(a * n + 2 * math.sin(a * 3))); return V((math.cos(a) * r * 1.10, math.sin(a) * r * .88, z0 + (p.z - z0) * .8))
     return f
 col = {'father': (.60, .48, .33), 'boy': (.66, .52, .34), 'priest': (.86, .84, .78)}[WHO]
-o = tunic('tunic', S['tunicR'], S['hem'], zt, S['sleeve'])
+o = tunic('tunic', S['tunicR'], S['hem'], zt, 0)
 def pintunic(p):   # 腰、肩線、袖口固定住，袖子才不會被腰帶扯上去
     if abs(p.z - wz) < .012 and abs(p.x) < S['tunicR'] * 1.10: return 1
     s = 1 if p.x > 0 else -1; o0 = J['up' + ('L' if s > 0 else 'R')]; d = armdir(s); u = (p - o0).dot(d); L = (S['ua'] + S['fa']) * S['sleeve']
@@ -251,7 +251,28 @@ def pintunic(p):   # 腰、肩線、袖口固定住，袖子才不會被腰帶�
     return .25 if p.z > S['sh'] + .03 * k else 0
 drape(o, 60 if FAST else 95, pin=pintunic, move=pleat(belt, 17 if WHO != 'boy' else 13, .016 * k), bend=.35 if WHO == 'priest' else .7)
 print('TUNIC', len(o.data.vertices), round(time.time() - T0, 1), flush=True)
-relax(o, 2); cloths.append(finish(o, wcloth(), mat('tunic', col)))
+relax(o, 2); cloths.append(finish(o, wcloth(False), mat('tunic', col)))
+# 袖子：自己一管布，肩膀那頭是圓的，套在衣服裡面；手怎麼舉都不會把衣服扯破。手肘那一圈跟著 elb（轉一半）
+def sleeve(s, n):
+    o0 = J['up' + n]; d = armdir(s); fw = V((0, -1, 0)); ot = d.cross(fw).normalized() * s; L = (S['ua'] + S['fa']) * S['sleeve']; r0 = .073 * k; bm = bmesh.new(); seg = 36; rows = []; us = []
+    for j in range(1, 8): t = j / 8 * math.pi / 2; rows.append((-r0 * math.cos(t), r0 * math.sin(t))); 
+    m = int(L / (.0075 * k ** .5))
+    for j in range(m + 1):
+        t = j / m; u = L * t; rows.append((u, (.073 - .012 * ss(0, .45, t) + (.020 if WHO == 'priest' else .013) * ss(.62, 1, t)) * k))
+    R = []
+    for u, rr in rows:
+        ring = []; el = math.exp(-((u - S['ua']) / (.055 * k)) ** 2); cu = ss(.72 * L, L, u)
+        for i in range(seg):
+            a = i / seg * 2 * math.pi; c = d * u + (fw * math.cos(a) + ot * math.sin(a)) * rr
+            w = 1 + (.030 + .035 * el) * math.sin(u / (.030 * k) + 1.7 * math.sin(a + s) + 2.2 * noise.noise(c * 9 / k)) * ss(0, .05, u) + (.020 + .055 * cu) * math.sin(5 * a + 2.5 * noise.noise(c * 5 / k + V((3, 1, s))))
+            ring.append(o0 + d * u + (fw * math.cos(a) + ot * math.sin(a)) * rr * w - V((0, 0, 1)) * .010 * k * ss(.3 * L, L, u))
+        R.append(ring)
+    grid(bm, R, True, lambda j, i: (i / seg * .42 * k + 3, rows[j][0])); bmesh.ops.contextual_create(bm, geom=[v for v in bm.verts if (v.co - o0).dot(d) < -r0 * .97]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    o = obj('sleeve' + n, bm); mo = o.modifiers.new('sol', 'SOLIDIFY'); mo.thickness = .003; mo.offset = -1; apply(o)
+    def wt(p):
+        u = (p - o0).dot(d) - S['ua']; a = ss(-.060 * k, -.012 * k, u); b = ss(.012 * k, .060 * k, u); return [q for q in (('up' + n, 1 - a), ('elb' + n, a * (1 - b)), ('fore' + n, a * b)) if q[1] > 0]
+    return finish(o, wt, mat('tunic', col))
+for s_, n_ in ((1, 'L'), (-1, 'R')): cloths.append(sleeve(s_, n_))
 
 # 腰帶：繞一圈，前面打結垂下兩條
 def band(name, z, R, hgt, col, bone, tails=(), dy=.88, thick=.006, wob=.004):
@@ -336,7 +357,7 @@ def bone(n, a, parent, b=None):
     if parent: e.parent = ad.edit_bones[parent]
 bone('root', J['root'], None); bone('hips', J['hips'], 'root'); bone('chest', J['chest'], 'hips'); bone('head', J['head'], 'chest')
 for n in 'LR':
-    bone('up' + n, J['up' + n], 'chest'); bone('fore' + n, J['fore' + n], 'up' + n); bone('hand' + n, J['hand' + n], 'fore' + n)
+    bone('up' + n, J['up' + n], 'chest'); bone('fore' + n, J['fore' + n], 'up' + n); bone('elb' + n, J['fore' + n], 'up' + n); bone('hand' + n, J['hand' + n], 'fore' + n)
     bone('leg' + n, J['leg' + n], 'hips'); bone('shin' + n, J['shin' + n], 'leg' + n); bone('foot' + n, J['foot' + n], 'shin' + n)
 for n, (a, b, p) in FB.items(): bone(n, a, p)
 for i in range(8): a = i / 8 * 2 * math.pi; bone(f'sk{i}', V((math.cos(a) * .11 * k, math.sin(a) * .09 * k, S['hip'] + .02)), 'hips')

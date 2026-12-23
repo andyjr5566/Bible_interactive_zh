@@ -118,43 +118,7 @@ export interface OfferingKeys {
 const ls = (who: Lane, label: string, ref: Ref, q?: string): LaneStep => ({ who, label, fact: f(label, 'explicit', [ref], q) });
 
 export const OFFERING_KEYS: Partial<Record<OfferingId, OfferingKeys>> = {
-  // 燔祭改成滿版故事，文字在 src/burnt/notes.js
-  grain: {
-    offering: 'grain',
-    read: [
-      { ch: 2, from: 1, to: 16, title: '利未記第 2 章：素祭（獻祭的人這邊）' },
-      { ch: 6, from: 14, to: 23, title: '利未記 6:14-23：素祭的條例（祭司這邊）' },
-    ],
-    cards: [
-      { id: 'when', title: '什麼時候獻', lines: [
-        f('自願的。經文說「若有人獻素祭」，沒有指定場合。', 'explicit', ['利2:1'], '若有人獻素祭為供物給耶和華'),
-        f('五種祭裡，只有素祭不用牲畜、不流血。', 'synthesis', ['利2:1-16']),
-      ] },
-      { id: 'bring', title: '帶什麼來', lines: [
-        f('細麵、油、乳香；或在爐中、鐵鏊上、煎盤裡做好的無酵餅；或初熟的禾穗。', 'explicit', ['利2:1', '利2:4', '利2:5', '利2:7', '利2:14']),
-        f('不可有酵、不可有蜜；一定要加鹽。', 'explicit', ['利2:11', '利2:13'], '一切的供物都要配鹽而獻'),
-      ] },
-      { id: 'who', title: '誰做什麼', lines: [
-        f('獻祭的人把素祭帶到祭司那裡；祭司從中取出一把，作為紀念燒在壇上。', 'explicit', ['利2:2'], '帶到亞倫子孫作祭司的那裡'),
-      ] },
-      { id: 'where', title: '最後去了哪裡', lines: [
-        f('一把細麵、些油和所有的乳香燒在壇上。', 'explicit', ['利2:2'], '取出一把來，並取些油和所有的乳香'),
-        f('剩下的歸亞倫和他的子孫，是至聖的。', 'explicit', ['利2:3'], '素祭所剩的要歸給亞倫和他的子孫'),
-        f('祭司為自己獻的素祭例外：全部燒掉，不可吃。', 'explicit', ['利6:23'], '祭司的素祭都要燒了，卻不可吃'),
-      ] },
-    ],
-    lanes: {
-      caption: '以生細麵為例（利2:1-3）',
-      steps: [
-        ls('offerer', '細麵澆油、加乳香', '利2:1', '要用細麵澆上油，加上乳香'),
-        ls('offerer', '帶到祭司那裡', '利2:2', '帶到亞倫子孫作祭司的那裡'),
-        ls('priest', '取出一把作為紀念', '利2:2', '取出一把來，並取些油和所有的乳香'),
-        ls('priest', '燒在壇上', '利2:2', '燒在壇上'),
-        ls('priest', '剩下的歸祭司', '利2:3', '素祭所剩的要歸給亞倫和他的子孫'),
-      ],
-      foot: f('祭司自己獻的素祭不一樣：全部燒給耶和華，祭司不可吃。', 'explicit', ['利6:22-23'], '要全燒給耶和華'),
-    },
-  },
+  // 燔祭與素祭改成滿版故事，文字在 src/acts/ 各幕的 notes.js
   peace: {
     offering: 'peace',
     read: [

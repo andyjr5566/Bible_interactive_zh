@@ -6,7 +6,8 @@ import { emit, on } from './ui/dom';
 import { buildIntro } from './ui/scene-intro';
 import { buildAbout, buildPlaceholder, buildVoices } from './ui/scene-misc';
 import { buildEighth, buildManual, buildOrdination, buildReview } from './ui/scene-later';
-import { buildBurnt } from './ui/scene-burnt';
+import { buildFilm } from './ui/scene-film';
+import { filmMeta } from './acts';
 import { buildOffering } from './ui/scene-offering';
 import { currentScene, mountShell, sceneHref } from './ui/shell';
 
@@ -17,6 +18,7 @@ import { currentScene, mountShell, sceneHref } from './ui/shell';
 function build(id: SceneId | 'about'): HTMLElement {
   if (id === 'about') return buildAbout();
   const s = SCENE_BY_ID[id];
+  if (filmMeta(id)) return buildFilm(id);
   if (!s.ready) return buildPlaceholder(s);
   if (id === 'intro') return buildIntro();
   if (id === 'voices') return buildVoices();
@@ -24,7 +26,6 @@ function build(id: SceneId | 'about'): HTMLElement {
   if (id === 'ordination') return buildOrdination();
   if (id === 'eighth') return buildEighth();
   if (id === 'review') return buildReview();
-  if (id === 'burnt') return buildBurnt();
   return buildOffering(id as OfferingId);
 }
 
@@ -33,5 +34,7 @@ mountShell(build);
 // 器具說明裡的「走一次某祭」：換到那一幕，打開一步一步看
 on('choose-offering', (d: { offering: OfferingId }) => {
   if (currentScene() !== d.offering) location.hash = sceneHref(d.offering);
+  else if (filmMeta(d.offering)) document.querySelector('.scene-film .lb')?.scrollIntoView({ block: 'start' });
+  if (filmMeta(d.offering)) return;
   setTimeout(() => emit('open-steps'), 50);
 });
