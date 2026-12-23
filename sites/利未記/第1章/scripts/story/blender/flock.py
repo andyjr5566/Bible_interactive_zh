@@ -1,8 +1,8 @@
-# 木雕的羊：blender … -P flock.py -- ram|goat 。自己雕、自己的骨頭，骨頭名字和牛一樣，網頁共用 Bull 的程式。公尺、面向 -y。
-# ram 肥尾的公綿羊（捲角、垂耳、厚毛）；goat 公山羊（往後彎的長角、鬍子、短毛）
+# 木雕的羊：blender … -P flock.py -- ram|goat|ewe 。自己雕、自己的骨頭，骨頭名字和牛一樣，網頁共用 Bull 的程式。公尺、面向 -y。
+# ram 肥尾的公綿羊（捲角、垂耳、厚毛）；ewe 母綿羊（沒有角、身形小一點、肥尾巴更寬）；goat 公山羊（往後彎的長角、鬍子、短毛）
 import bpy,bmesh,os,math,sys
 from mathutils import Vector as V, Matrix, noise, Quaternion as Q
-K=sys.argv[-1]; RAM=K=='ram'; HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.normpath(os.path.join(HERE,'..','raw',K+'.glb'))
+K=sys.argv[-1]; EWE=K=='ewe'; RAM=K in ('ram','ewe'); HERE=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.normpath(os.path.join(HERE,'..','raw',K+'.glb'))
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 def ss(a,b,x): t=max(0,min(1,(x-a)/(b-a))); return t*t*(3-2*t)
 def ell(bm,c,r,rot=None,seg=28): bmesh.ops.create_uvsphere(bm,u_segments=seg,v_segments=seg*2//3,radius=1,matrix=Matrix.Translation(V(c))@(rot or Matrix())@Matrix.Diagonal((*r,1)))
@@ -44,7 +44,8 @@ for s in (1,-1): ell(bm,(.105*g*s,.26,.49),(.082 if RAM else .062,.13,.13)); ell
 o=obj('body',bm,'s_wool' if RAM else 's_coat',body_w); carve(o,.012 if RAM else .014,.55 if RAM else .22,wool=.030 if RAM else 0)
 # 尾巴
 bm=bmesh.new()
-if RAM: ell(bm,(0,.440,.51),(.105,.065,.150)); ell(bm,(0,.470,.39),(.045,.035,.060))
+if EWE: ell(bm,(-.055,.445,.50),(.092,.066,.165)); ell(bm,(.055,.445,.50),(.092,.066,.165)); ell(bm,(0,.450,.56),(.110,.060,.110)); ell(bm,(0,.480,.345),(.034,.028,.055))   # 兩瓣，寬寬垂著
+elif RAM: ell(bm,(0,.440,.51),(.105,.065,.150)); ell(bm,(0,.470,.39),(.045,.035,.060))
 else: cap(bm,(0,.42,.68),(0,.50,.755),.030,.012)
 o=obj('tail',bm,'s_wool' if RAM else 's_coat',one('Tail1')); carve(o,.011,.6 if RAM else .4,wool=.022 if RAM else 0)
 # ---------------------------------------------------------------- 頭
@@ -70,7 +71,7 @@ def tube(P,R,ridge,n=14):
         else: bm.faces.new(ring[::-1])
         prev=ring
     bm.faces.new(prev); return bm
-for s in (1,-1):
+for s in (1,-1) if not EWE else ():
     P=[];R=[]; M=64
     for i in range(M+1):
         t=i/M

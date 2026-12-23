@@ -1,7 +1,7 @@
 import { U, NOISE_GLSL } from '../../film/craft.js';
 import { rnd, clamp } from '../../film/kit.js';
 
-function materials(T, craft, wood) {
+export function materials(T, craft, wood) {
   const metal = (colors, metalness) => {
     const m = craft('metal', colors);
     m.metalness = metalness;

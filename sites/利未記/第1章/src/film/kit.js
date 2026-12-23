@@ -13,7 +13,7 @@ export const nods = (t, c) => c && t > c[0] && t < c[1] ? Math.sin((t - c[0]) * 
 /** 排時間：say(台詞, 後面停多久)、wait(秒, 名字)、stop(名字) 停下來等讀者 */
 export function cues(D, start = .8) {
   let t = start; const S = {}, stops = [];
-  return { S, stops, get t() { return t; }, say(id, gap = .7) { if (!(id in D)) throw new Error('沒有這句台詞 ' + id); S[id] = [t, t + D[id]]; t += D[id] + gap; return S[id]; }, wait(d, id) { const a = t; t += d; if (id) S[id] = [a, t]; return [a, t]; }, stop(o) { S[o.id] = [t, t]; stops.push({ ...o, at: t }); t += .05; return t; } };
+  return { S, stops, get t() { return t; }, say(id, gap = .7) { if (!(id in D)) throw new Error('沒有這句台詞 ' + id); S[id] = [t, t + D[id]]; t += D[id] + gap; return S[id]; }, wait(d, id) { const a = t; t += d; if (id) S[id] = [a, t]; return [a, t]; }, stop(o) { if (o.g in S) throw new Error('停下來時會自己唸這句，前面不要再 say：' + o.g); S[o.id] = [t, t]; stops.push({ ...o, at: t }); t += .05; return t; } };
 }
 
 /** 一條路：pts 是 [x, z]，轉彎會走成圓弧 */

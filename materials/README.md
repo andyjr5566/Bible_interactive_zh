@@ -90,7 +90,7 @@
 | 會走路、手會動、會換衣服的人物，和工坊、器物、煙火等場景程式 | `sites/摩西五經/祭司聖衣/src/story/`（`cast.js`、`rig.js`、`props.js`、`fx.js`） | 本專案程式 |
 | 至聖所幔子、以弗得、腰帶的織紋貼圖 | `sites/摩西五經/祭司聖衣/public/tex/` | 本專案自製 |
 | 鈴、布、火、敲金子、剪、赤腳腳步、織布機七段音效 | `sites/摩西五經/祭司聖衣/public/audio/` | CC0，逐檔見該站 README〈素材來源〉 |
-| 木偶人（爸爸、孩子、祭司，穿布衣、關節會動）、公牛、公綿羊、公山羊、鴿子、會幕院子和燔祭器具；細麵、油瓶、烤爐、鐵鏊、煎盤、餅、麥穗 | `sites/利未記/第1章/public/film/models/`（Blender 腳本在同站 `scripts/story/blender/`） | 本專案自製；公牛改自 Quaternius，CC0 |
+| 木偶人（爸爸、媽媽、孩子、祭司，穿布衣、關節會動；換顏色就是鄰居一家）、公牛、公綿羊、母綿羊、公山羊、鴿子、會幕院子和燔祭器具；細麵、油瓶、烤爐、鐵鏊、煎盤、餅、麥穗；餅籃、羊肉、脂油、餐墊、大盤、杯子、油燈、火堆、帳棚 | `sites/利未記/第1章/public/film/models/`（Blender 腳本在同站 `scripts/story/blender/`） | 本專案自製；公牛改自 Quaternius，CC0 |
 | 木偶故事的播放器：停下來等讀者點、三種速度、旁白和配樂、木偶動作（關節不會轉過頭，`arm.js`、`rig.js`）、壓縮模型的打包 | `sites/利未記/第1章/src/film/`、`scripts/story/pack.mjs` | 本專案程式 |
 | 旁白錄音（文字變成語音和每句時間）、字幕切句、播放與停下來等讀者 | `sites/摩西五經/祭司聖衣/tools/voice.mjs`、`src/story/say.js`、`src/story/guide.js` | 本專案程式；語音 Kokoro，Apache-2.0 |
 | 羊叫、關門、營火、收割、麥田風、夜晚蟲鳴、哭聲、牲畜隊伍等 12 段音效與一首配樂 | `sites/摩西五經/耶和華的節期/public/audio/` | CC0，逐檔見該站 `data/audio-sources.yaml` |

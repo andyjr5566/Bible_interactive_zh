@@ -35,7 +35,8 @@ export class Puppet {
   reset() { this.p = { x: 0, y: 0, z: 0, yaw: 0, lean: 0, bend: 0, twist: 0, roll: 0, look: [0, 0], tilt: 0, breath: 0, walk: null, hands: {}, curl: { L: .35, R: .35 }, spread: { L: 0, R: 0 }, crouch: 0, kneel: 0 }; }
   /** 照 this.p 擺好姿勢 */
   pose(dt = 0, snap = false) {
-    const { p, b, k, rest } = this, w = p.walk; this.root.position.set(p.x, p.y, p.z); this.root.rotation.set(0, p.yaw, 0);
+    const { p, b, k, rest } = this, w = p.walk, o0 = this.was; if (!o0 || Math.hypot(p.x - o0[0], p.z - o0[1]) > .3 || Math.abs(p.kneel - o0[2]) > .3 || Math.abs(p.lean - o0[3]) > .3) snap = true; this.was = [p.x, p.z, p.kneel, p.lean];   // 剛出場、換鏡頭跳了位置：衣服直接到位，不從舊的樣子盪回來
+    this.root.position.set(p.x, p.y, p.z); this.root.rotation.set(0, p.yaw, 0);
     for (const n in b) { b[n].quaternion.identity(); b[n].position.copy(this.base[n]); b[n].scale.setScalar(1); }
     const bob = w ? Math.abs(Math.sin(w.phase * Math.PI)) * .018 * w.amt * k : 0, swing = w ? Math.sin(w.phase * Math.PI) * w.amt : 0;
     // 跪著往前彎，屁股會往腳跟坐回去；站著往前彎，屁股會往後退。這樣重心才在膝蓋或腳上。那一段自己排了腳的位置（stance）就照它的
@@ -66,14 +67,13 @@ export class Puppet {
       const st = p.stance?.[n]; if (st) { ft.x += st[0]; ft.z += st[1]; }
       const T0 = this.root.localToWorld(ft.clone()); this.limb('leg' + n, 'shin' + n, V(0, -1, 0), V(0, 0, 1), this.len.th, this.len.sh, T0, this.dir(V(s * .12 + (st ? st[0] : 0), 0, 1)), true);
       this.world('foot' + n, this.root.getWorldQuaternion(Q()).multiply(Q().setFromAxisAngle(V(1, 0, 0), toe)));
-      const hip = this.root.worldToLocal(b['leg' + n].getWorldPosition(V())), kn = this.root.worldToLocal(b['shin' + n].getWorldPosition(V())), fo = ft, a = kn.clone().sub(hip), c = fo.clone().sub(hip); lean.push([Math.max(a.z / -a.y, c.z / -c.y), Math.min(a.z / -a.y, c.z / -c.y), s, a.x / -a.y - (rest['shin' + n].x - rest['leg' + n].x) / this.len.th]);
+      const hip = this.root.worldToLocal(b['leg' + n].getWorldPosition(V())), kn = this.root.worldToLocal(b['shin' + n].getWorldPosition(V())), fo = ft, a = kn.clone().sub(hip), c = fo.clone().sub(hip); const ay = Math.max(.05, -a.y), cy = Math.max(.05, -c.y); lean.push([Math.max(a.z / ay, c.z / cy), Math.min(a.z / ay, c.z / cy), s, a.x / ay - (rest['shin' + n].x - rest['leg' + n].x) / this.len.th]);
     }
     // 下襬：被腿頂到的那邊往外，其他地方慢慢跟
     for (let i = 0; i < 8; i++) {
       const a = i / 8 * Math.PI * 2, dx = Math.cos(a), dz = -Math.sin(a); let o = 0;
       for (const [mx, mn, s, sd] of lean) { const side = .5 + .5 * clamp(dx * s * 1.6, -1, 1); o = Math.max(o, (dz > 0 ? mx * dz : mn * dz) * (.35 + .65 * side), sd * dx * .8); }
-      this.skT[i] = Math.atan(o) + (w ? .03 * w.amt : 0) + lean0 * dz * .9 + (p.wind ?? 0) * dx * .5; const q = snap || !dt ? 1 : 1 - Math.exp(-dt * (this.skT[i] > this.sk[i] ? 26 : 7)); this.sk[i] += (this.skT[i] - this.sk[i]) * q;
-      b['sk' + i].quaternion.setFromAxisAngle(V(-dz * -1, 0, -dx).normalize(), this.sk[i]);
+      this.skT[i] = Math.atan(Math.min(o, 1.6)) + (w ? .03 * w.amt : 0) + lean0 * dz * .9 + (p.wind ?? 0) * dx * .5; const q = snap || !dt ? 1 : 1 - Math.exp(-dt * (this.skT[i] > this.sk[i] ? 26 : 7)); this.sk[i] = q === 1 ? this.skT[i] : this.sk[i] + (this.skT[i] - this.sk[i]) * q;
       b['sk' + i].quaternion.setFromUnitVectors(V(0, -1, 0), V(dx * Math.sin(this.sk[i]), -Math.cos(this.sk[i]), dz * Math.sin(this.sk[i])));
     }
     // 手
@@ -90,7 +90,7 @@ export class Puppet {
       const tc = Array.isArray(c) ? c[4] : c; b['ta' + n].quaternion.setFromAxisAngle(ax, tc * .55); b['tb' + n].quaternion.setFromAxisAngle(ax, tc * .6);
     }
     this.root.updateMatrixWorld(true); this.lean = lean0; const low = clamp(Math.max(Math.abs(lean0), p.crouch, p.kneel) * 12); if (low > 0) drape(this, .03, low);
-    if (p.kneel) { for (const n of 'LR') b['leg' + n].scale.set(1 - .42 * p.kneel, 1, 1 - .42 * p.kneel); this.root.updateMatrixWorld(true); }   // 跪坐時大腿在衣服裡收細，才不會穿出來
+    if (p.kneel) { const deep = clamp((Math.max(0, lean0) + .6 * Math.max(0, bend0) - .3) * 2.5), q = 1 - (.42 + .56 * deep) * p.kneel; for (const n of 'LR') { b['leg' + n].scale.set(q, 1, q); b['leg' + n].position.z -= .085 * this.k * deep * p.kneel; } this.root.updateMatrixWorld(true); }   // 跪坐時大腿在衣服裡收細；身體壓得越低收得越多，才不會從腰側穿出來
   }
   toWorld(v) { return v.multiplyScalar(1).applyAxisAngle(V(0, 1, 0), this.p.yaw).add(V(this.p.x, this.p.y, this.p.z)); }
   vec(v) { return v.applyAxisAngle(V(0, 1, 0), this.p.yaw).normalize(); }

@@ -2,7 +2,7 @@
 
 利未記 1–9 章的互動導覽：五祭（燔祭、素祭、平安祭、贖罪祭、贖愆祭）與承接聖職、第八天首次獻祭。技術為 Vite、TypeScript、three.js。非商業研經用途。
 
-網站照利未記自己的順序分成十一幕（開場、五種祭、給祭司的條例、承接聖職、第八天、複習、各家怎麼讀），網址 `#/burnt` 這樣切換。每一幕上層是「重點」，下層是可展開的「細節」；註釋家的分歧集中在最後一幕。燔祭這一幕是滿版的木偶故事（公牛、羊、鳥），有旁白，下面接整理。其他各祭與第 8–9 章都有 3D 演練：在院子裡把步驟演出來（宰殺只用象徵式演出，不畫傷口）。
+網站照利未記自己的順序分成十一幕（開場、五種祭、給祭司的條例、承接聖職、第八天、複習、各家怎麼讀），網址 `#/burnt` 這樣切換。每一幕上層是「重點」，下層是可展開的「細節」；註釋家的分歧集中在最後一幕。燔祭（公牛、羊、鳥）、素祭、平安祭是滿版的木偶故事，有旁白，下面接整理。其他各祭與第 8–9 章都有 3D 演練：在院子裡把步驟演出來（宰殺只用象徵式演出，不畫傷口）。
 
 ## 本機啟動
 
@@ -49,7 +49,7 @@ npm run preview    # http://127.0.0.1:4181/
 
 - 入口 `src/ui/scene-film.ts`；`src/film/` 的播放器、舞台、聲音與整理版面各幕共用。模型放 `public/film/models/`，音效放 `public/film/audio/`，進幕時按需要載入。
 - 新幕放 `src/acts/<幕>/`：`meta.js` 放標題、範圍和介紹，`act.js` 列出模型組、預熱的東西、故事、場景以及註釋的章（`chapters`）；每段一個單字母檔放 `scenes/`。`notes.js` 放整理。畫面只由第幾段、第幾秒算出來。自己的模型組用 `ownKits`，可以另寫 `kits.js`。
-- 播放器的 class 和 id 都用 `lb-` 開頭。換幕或往下看整理會停，回來保留進度。停下來可以用 `look`、`tap`、`each`、`choice`，場景用 `W.did` 看讀者點過什麼。
+- 播放器的 class 和 id 都用 `lb-` 開頭。換幕或往下看整理會停，回來保留進度。停下來可以用 `look`、`tap`、`each`、`choice`，場景用 `W.did` 看讀者點過什麼。停點的 `g` 那句播放器停下來時會自己唸，場景裡不可再 `say`（會報錯）。
 - 每幕的 `voice.json` 是每句旁白的長度，`voices.json` 是每句在合併音檔裡的位置，和 `public/film/<幕>/voice*.mp3` 一起換。整理的圖片及海報放在該幕的 `notes/`。
 - `src/acts/acts.test.ts` 核對各幕的經文、註釋原話、錄音和場景，建置前一定會跑。
 - 旁白用 Kokoro 產生。音效與配樂都是 CC0：bgm〈Ruins of an Ancient Culture〉（Umplix，OpenGameArt）；freesound：wind 827840 Sassaby，fire、flare 800660 Sadiquecat，steps 767052 ThabzMalik，cloth、scoop 103993 RutgerMuller，log、thud 319222 worthahep88，pour、splash 677397 AugustSandberg；pat 是自製的。

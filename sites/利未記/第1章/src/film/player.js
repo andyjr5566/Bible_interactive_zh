@@ -69,7 +69,7 @@ async function open(a, slot) {
 }
 function pose(dt, snap) {
   const f = FILM[si]; W.reset(); W.world.light(f.lightAt?.(t) ?? f.light); r.toneMappingExposure = W.world.exp; f.act(t, clock, W, f.S);
-  for (const p of W.people) if (p.root.visible) p.pose(dt, snap); f.late?.(t, clock, W, f.S); W.world.tick(clock);
+  for (const p of W.people) if (p.root.visible) p.pose(dt, snap); else p.was = null; f.late?.(t, clock, W, f.S); W.world.tick(clock);
   view.k += ((view.on ? 1 : 0) - view.k) * (dt ? 1 - Math.exp(-dt * 2.6) : 0); const c = camera(f.shots, t, f.len, cam, stage.clientWidth / stage.clientHeight, W, view.at && { ...view.at, k: view.k }), id = si + ':' + c.shot; ap = c.ap; if (id !== lastShot || snap) { focus = c.focus; lastShot = id; } else focus += (c.focus - focus) * Math.min(1, dt * 4);
   const sh = c.shade ?? f.shade ?? [4.2, 0]; W.world.shade(...(typeof sh === 'function' ? sh() : sh));
   const next = after(si); $('veil').style.opacity = Math.max(f.join || (!FILM[si - 1] && !started) ? 0 : 1 - sp(0, .7, t), next?.join ? 0 : sp(f.len - .7, f.len - .05, t) * (next ? 1 : 0));
@@ -152,7 +152,7 @@ function step(dt) {
   if (stop) { const b = [...$('spots').querySelectorAll('.lb-spot')], w = stage.clientWidth, h = stage.clientHeight; (stop.spots ?? []).forEach((p, i) => { box.copy(typeof p.at === 'function' ? p.at(W) : new T.Vector3(...p.at)).project(cam); const x = Math.max(44, Math.min(w - 44, (box.x * .5 + .5) * w)), y = Math.max(50, Math.min(h - 120, (-box.y * .5 + .5) * h)), off = box.z > 1 || Math.abs(box.x) > 1.25; b[i].style.left = x + 'px'; b[i].style.top = y + 'px'; b[i].style.visibility = off ? 'hidden' : ''; if (i === 0) { const a = $('spots').querySelector('.lb-arrow'); if (a) { a.style.left = x + 'px'; a.style.top = y + 'px'; } } }); }
 }
 function frame(now) {
-  requestAnimationFrame(frame); if (!ready || !active || window.__hold) return; const raw = (now - prev) / 1000, dt = Math.min(.1, raw); prev = now; if (document.hidden || !inView || !stage.clientWidth || !stage.clientHeight) return; step(dt); draw();
+  requestAnimationFrame(frame); if (!ready || !active || window.__hold) return; const raw = (now - prev) / 1000, dt = Math.max(0, Math.min(.1, raw)); prev = now; if (document.hidden || !inView || !stage.clientWidth || !stage.clientHeight) return; step(dt); draw();
   if (raw < .5) { slow = slow * .95 + raw * .05; if (slow > .040 && quality > .55 && clock > 2) { quality *= .85; slow = .02; resize(); draw(); } }
 }
 function head() { return FILM.findIndex((f) => f.film === FILM[si].film); }

@@ -1,4 +1,4 @@
-# 木偶：木雕的頭、手、腳和真布的衣服，同一組骨頭。blender -b --factory-startup -P puppet.py -- father|boy|priest
+# 木偶：木雕的頭、手、腳和真布的衣服，同一組骨頭。blender -b --factory-startup -P puppet.py -- father|boy|priest|mother
 # 座標（Blender）：人面向 -y、左手在 +x、z 朝上，公尺。匯出後面向 +z。
 import bpy, bmesh, sys, math, os, random, time
 import numpy as np
@@ -14,6 +14,7 @@ def ss(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return t * t * (3 - 2 * 
 S = {   # 高度都是公尺；hs 手的大小
  'father': dict(H=1.72, head=.132, hip=.92, waist=1.04, sh=1.39, shw=.185, neck=1.45, hc=1.585, ua=.275, fa=.25, hs=1.10, hem=.13, tunicR=.235, sleeve=.84, thick=1.0),
  'priest': dict(H=1.70, head=.128, hip=.92, waist=1.04, sh=1.38, shw=.178, neck=1.44, hc=1.572, ua=.275, fa=.25, hs=1.08, hem=.07, tunicR=.225, sleeve=.88, thick=.96),
+ 'mother': dict(H=1.62, head=.124, hip=.87, waist=.985, sh=1.31, shw=.150, neck=1.368, hc=1.494, ua=.258, fa=.235, hs=1.00, hem=.075, tunicR=.226, sleeve=.86, thick=.90),
  'boy':    dict(H=1.14, head=.124, hip=.56, waist=.645, sh=.865, shw=.122, neck=.91, hc=1.030, ua=.172, fa=.155, hs=.74, hem=.27, tunicR=.170, sleeve=.82, thick=.72),
 }[WHO]
 A = math.radians(33)   # 手臂自然張開的角度
@@ -69,7 +70,7 @@ cap(bm, V((0, .012, S['neck'] - .05)), hc + V((0, .02, -.5 * h)), .055 * S['thic
 parts.append(finish(carve(obj('head', bm), h / 15, 300, 2, lv=2), 'head', WOOD))
 def grooves(o, f, amp):   # 一條一條的刀痕
     for v in o.data.vertices: v.co += v.normal * f(v.co - hc) * amp
-if WHO != 'boy':
+if WHO in ('father', 'priest'):
     bm = bmesh.new(); old = WHO == 'father'
     ell(bm, hc + V((0, -.44 * h, -.82 * h)), (.60 * h, .46 * h, .47 * h)); ell(bm, hc + V((0, -.58 * h, -1.28 * h)), (.38 * h, .27 * h, .54 * h))
     for s in (1, -1): ell(bm, hc + V((s * .62 * h, -.18 * h, -.50 * h)), (.18 * h, .32 * h, .50 * h), Quaternion((0, 1, 0), s * .30))
@@ -83,7 +84,9 @@ else:
     bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation(hc + V((0, -.98 * h, -.62 * h))) @ Matrix.Rotation(-.18, 4, 'X') @ Matrix.Diagonal((1.62 * h, 1.7 * h, 2.0 * h, 1))); c = obj('cut', bm)
     m = o.modifiers.new('b', 'BOOLEAN'); m.object = c; m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; apply(o); bpy.data.objects.remove(c)
     carve(o, h / 26, 760, 1, lv=2)
-    grooves(o, lambda p: math.sin(math.atan2(p.x, p.y + .3 * h) * 19 + 3 * noise.noise(p * 11)), .0030)
+    grooves(o, lambda p: math.sin(math.atan2(p.x, p.y + .3 * h) * 19 + 3 * noise.noise(p * 11)), .0012 if WHO == 'mother' else .0030)
+    if WHO == 'mother':   # 頭巾底下的頭髮壓平，才不會穿出來
+        for v in o.data.vertices: q = v.co - hc; v.co = hc + V((q.x * .94, q.y * .93, q.z * (.88 if q.z > 0 else 1)))
     parts.append(finish(o, 'head', DARK))
 
 # ---------------------------------------------------------------- 手：手掌一塊、手指每節一塊，關節看得見
@@ -242,7 +245,7 @@ def pleat(R, n, amp, z0=wz):   # 腰帶把布收成一摺一摺
         if abs(p.z - z0) > .020: return p
         a = math.atan2(p.y, p.x * .8); r = R + amp * (.5 + .5 * math.sin(a * n + 2 * math.sin(a * 3))); return V((math.cos(a) * r * 1.10, math.sin(a) * r * .88, z0 + (p.z - z0) * .8))
     return f
-col = {'father': (.60, .48, .33), 'boy': (.66, .52, .34), 'priest': (.86, .84, .78)}[WHO]
+col = {'father': (.60, .48, .33), 'boy': (.66, .52, .34), 'priest': (.86, .84, .78), 'mother': (.42, .50, .60)}[WHO]
 o = tunic('tunic', S['tunicR'], S['hem'], zt, 0)
 def pintunic(p):   # 腰、肩線、袖口固定住，袖子才不會被腰帶扯上去
     if abs(p.z - wz) < .012 and abs(p.x) < S['tunicR'] * 1.10: return 1
@@ -254,11 +257,11 @@ print('TUNIC', len(o.data.vertices), round(time.time() - T0, 1), flush=True)
 relax(o, 2); cloths.append(finish(o, wcloth(False), mat('tunic', col)))
 # 袖子：自己一管布，肩膀那頭是圓的，套在衣服裡面；手怎麼舉都不會把衣服扯破。手肘那一圈跟著 elb（轉一半）
 def sleeve(s, n):
-    o0 = J['up' + n]; d = armdir(s); fw = V((0, -1, 0)); ot = d.cross(fw).normalized() * s; L = (S['ua'] + S['fa']) * S['sleeve']; r0 = .073 * k; bm = bmesh.new(); seg = 36; rows = []; us = []
+    o0 = J['up' + n]; d = armdir(s); fw = V((0, -1, 0)); ot = d.cross(fw).normalized() * s; L = (S['ua'] + S['fa']) * S['sleeve']; top = .060 if WHO == 'mother' else .073; r0 = top * k; bm = bmesh.new(); seg = 36; rows = []; us = []
     for j in range(1, 8): t = j / 8 * math.pi / 2; rows.append((-r0 * math.cos(t), r0 * math.sin(t))); 
     m = int(L / (.0075 * k ** .5))
     for j in range(m + 1):
-        t = j / m; u = L * t; rows.append((u, (.073 - .012 * ss(0, .45, t) + (.020 if WHO == 'priest' else .013) * ss(.62, 1, t)) * k))
+        t = j / m; u = L * t; rows.append((u, (top - .012 * ss(0, .45, t) * (top > .07) + (.020 if WHO == 'priest' else .013) * ss(.62, 1, t)) * k))
     R = []
     for u, rr in rows:
         ring = []; el = math.exp(-((u - S['ua']) / (.055 * k)) ** 2); cu = ss(.72 * L, L, u)
@@ -291,6 +294,7 @@ def beltw(p):
     t = ss(S['waist'] - .06, S['waist'] - .30, p.z); return [('hips', 1 - t), ('sk6', t)] if t < 1 else [('sk6', 1)]
 if WHO == 'father': cloths.append(band('belt', wz, belt + .016 * k, .052, mat('belt', (.30, .13, .07)), beltw, ((.02, .20, .036, .10), (-.02, .24, .036, -.08))))
 if WHO == 'boy': cloths.append(band('belt', wz, belt + .015 * k, .024, mat('belt', (.36, .22, .12)), beltw, ((.012, .15, .014, .10), (-.012, .12, .014, -.14)), thick=.007))
+if WHO == 'mother': cloths.append(band('belt', wz + .004, belt + .030 * k, .056, mat('belt', (.45, .20, .16)), beltw, ((.018, .34, .030, .06), (-.018, .40, .030, -.05))))
 if WHO == 'priest': cloths.append(band('belt', wz + .03, belt + .014 * k, .085, mat('sash', (.25, .2, .5)), beltw, ((.024, .62, .050, .05), (-.026, .68, .050, -.03))))
 
 if WHO == 'father':
@@ -301,22 +305,23 @@ if WHO == 'father':
     print('COAT', len(o.data.vertices), round(time.time() - T0, 1), flush=True)
     relax(o, 2); m = o.modifiers.new('sol', 'SOLIDIFY'); m.thickness = .005; m.offset = 1; apply(o); cloths.append(finish(o, wcloth(False), mat('coat', (.30, .17, .10))))
 def headcloth():
-    bm = bmesh.new(); n = 72; rows = []; c = hc + V((0, .02 * h, .16 * h)); R = 1.07 * h; L = 1.95 * h
+    bm = bmesh.new(); n = 72; rows = []; c = hc + V((0, .02 * h, .16 * h)); R = 1.07 * h; L = (2.75 if WHO == 'mother' else 1.95) * h
     for j in range(1, 40):
         t = j / 39; arc = t * (math.pi / 2 * R + L); a = min(arc / R, math.pi / 2); drop = max(0, arc - math.pi / 2 * R)
         rows.append([V((c.x + math.cos(b) * (R * math.sin(a) + drop * (.16 + .42 * max(0, math.sin(b)))) * .95, c.y + math.sin(b) * (R * math.sin(a) + drop * (.16 + .42 * max(0, math.sin(b)))) * 1.05, c.z + R * math.cos(a) * 1.0 - drop)) for b in [i / n * 2 * math.pi for i in range(n)]])
     grid(bm, rows, True, lambda j, i: (i / n * 2 * math.pi * R, j * .012)); bmesh.ops.contextual_create(bm, geom=[v for v in bm.verts if v.co.z > c.z + R * .997])
-    cut = [v for v in bm.verts if v.co.z < c.z + .34 * h and v.co.y < c.y - .30 * h - .10 * max(0, (c.z - v.co.z))]   # 臉的開口
+    cut = [v for v in bm.verts if v.co.z < c.z + .34 * h and v.co.y < c.y - (.62 if WHO == 'mother' else .30) * h - .10 * max(0, (c.z - v.co.z))]   # 臉的開口
     bmesh.ops.delete(bm, geom=cut, context='VERTS')
     for _ in range(8):
         mv = {v: sum((e.other_vert(v).co for e in v.link_edges if e.is_boundary), V()) / 2 for v in bm.verts if sum(e.is_boundary for e in v.link_edges) == 2}
         for v, q in mv.items(): v.co = v.co.lerp(q, .5)
     return obj('scarf', bm), c, R
-if WHO == 'father':
+if WHO in ('father', 'mother'):
     for o in parts:
-        if o.name in ('head', 'beard'): collider(o, .004)
+        if o.name in ('head', 'beard', 'hair'): collider(o, .004)
+    if WHO == 'mother': collider(cloths[0], .010)
     collider(cloths[-1], .012); o, c, R = headcloth()
-    drape(o, 60 if FAST else 90, pin=lambda p: 1 if p.z > c.z + .36 * h else 0, bend=.5, mass=.3); relax(o, 2)
+    drape(o, 60 if FAST else 90, pin=lambda p: 1 if p.z > c.z + (.80 if WHO == 'mother' else .36) * h else 0, bend=.5, mass=.3); relax(o, 2)
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); trees = [BVHTree.FromObject(q, dg) for q in (body, cloths[0], cloths[-1])]
     for _ in range(4):   # 不要陷進外衣裡：從身體中心往外量，永遠在最外面
@@ -333,13 +338,14 @@ if WHO == 'father':
     def ws(p): t = ss(hc.z - .9 * h, hc.z - 1.7 * h, p.z); return [('head', 1 - .75 * t), ('chest', .75 * t)]
     cloths.append(finish(o, ws, mat('scarf', (.74, .66, .52))))
     bm = bmesh.new()   # 頭箍：兩股搓在一起
-    for ph in (0, math.pi):
+    for ph in (0, math.pi) if WHO == 'father' else ():
         n = 120; rows = []
         for i in range(n):
             a = i / n * 2 * math.pi; tw = a * 14 + ph; cc = V((math.cos(a) * R * .935, math.sin(a) * R * 1.03, 0)) + V((math.cos(a), math.sin(a), 0)) * (.0045 * math.cos(tw)); cc.z = .0055 * math.sin(tw) + math.sin(a) * -.012; ux = V((math.cos(a), math.sin(a), 0))
             rows.append([c + V((0, 0, .42 * h)) + cc + ux * .0075 * math.cos(g) + V((0, 0, .0075 * math.sin(g))) for g in [q / 8 * 2 * math.pi for q in range(8)]])
         rows.append(rows[0]); grid(bm, rows, True, lambda j, i: (i * .006, j * .006))
-    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); cloths.append(finish(obj('cord', bm), 'head', mat('belt', (.30, .13, .07))))
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); 
+    if bm.verts: cloths.append(finish(obj('cord', bm), 'head', mat('belt', (.30, .13, .07))))
 if WHO == 'priest':   # 裹頭巾：一圈一圈纏上去
     bm = bmesh.new(); c = hc + V((0, .02 * h, .30 * h)); turns = 5; n = 60
     for q in range(turns):

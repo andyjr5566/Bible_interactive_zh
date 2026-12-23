@@ -82,6 +82,6 @@ const THINGS = [
 
 const READ = [{ title: '獻燔祭的人要做的', ch: 1, from: 1, to: 17 }, { title: '祭司要做的', ch: 6, from: 8, to: 13 }];
 
-const SOURCES = ['經文：和合本。', '各家看法整理自黃迦勒、丁良才、《舊約聖經背景註釋》、《聖經精讀本》、《啟導本》、《雷氏研讀本》、KingComments、BibleHub。引號裡是原話；KingComments 是英文，引號裡是翻譯。', '故事裡的父子是虛構的。院子和器具照經文寫的尺寸做，經文沒寫的地方是想像。'];
+const SOURCES = ['經文：和合本。', '各家看法整理自黃迦勒、丁良才、《舊約聖經背景註釋》、《聖經精讀本》、《啟導本》、《雷氏研讀本》、KingComments、BibleHub。引號裡是原話；KingComments 是英文，引號裡是翻譯。', '院子和器具照經文寫的尺寸做，經文沒寫的地方是想像。'];
 
 export default { lead: LEAD, table: { title: '三種燔祭，放在一起看', cols: KINDS, rows: ROWS }, asks: { title: '經文沒有說清楚的五件事', list: ASKS }, things: { title: '院子裡的東西', list: THINGS }, read: READ, sources: SOURCES };

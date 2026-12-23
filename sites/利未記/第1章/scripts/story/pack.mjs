@@ -18,7 +18,7 @@ for (const f of readdirSync(raw).filter((n) => n.endsWith('.glb'))) {
   const dest = join(out, 'models', f);
   if (!allModels && existsSync(dest) && statSync(join(raw, f)).mtimeMs <= statSync(dest).mtimeMs) continue;
   // 牛和羊有走路動畫，取樣用每秒 24 格
-  const walk = ['bull.glb', 'ram.glb', 'goat.glb'].includes(f) ? ['-af', '24'] : [];
+  const walk = ['bull.glb', 'ram.glb', 'goat.glb', 'ewe.glb'].includes(f) ? ['-af', '24'] : [];
   const r = spawnSync(process.execPath, [cli, '-i', join(raw, f), '-o', join(out, 'models', f), '-kn', '-km', '-kv', '-cc', '-vpf', '-vtf', ...walk], { encoding: 'utf8' });
   if (r.error || r.status !== 0) throw new Error(f + (r.error ?? r.stderr));
   console.log(f, statSync(join(raw, f)).size >> 10, '→', statSync(join(out, 'models', f)).size >> 10, 'KB');
