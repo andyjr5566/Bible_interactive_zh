@@ -14,7 +14,7 @@ const STAGE = `
     <div id="lb-spots"></div>
     <div class="lb-say" id="lb-say" aria-live="polite"></div>
     <div class="lb-ask" id="lb-ask"><span id="lb-askt" aria-live="polite"></span><div id="lb-picks"></div><button type="button" id="lb-skip">繼續</button></div>
-    <div class="lb-open" id="lb-open"><small></small><h1>獻燔祭</h1><button type="button" id="lb-start" disabled>載入中…</button><div id="lb-orbox" hidden><span>也可以直接看</span><div id="lb-or"></div></div><em>公牛約五分鐘，羊和鳥各約一分鐘，有聲音。故事裡的父子是虛構的。</em></div>
+    <div class="lb-open" id="lb-open"><small></small><h1>獻燔祭</h1><button type="button" id="lb-start" disabled>載入中…</button><div id="lb-orbox" hidden><span>也可以直接看</span><div id="lb-or"></div></div></div>
     <div class="lb-done" id="lb-done"><div id="lb-more"></div><button type="button" id="lb-tonotes">看整理</button><button type="button" id="lb-again">再看一次</button></div>
     <nav id="lb-films" aria-label="選故事"></nav>
   </div>
