@@ -47,7 +47,7 @@
 
 | 曲子 | 作者與出處 | 氣氛 |
 | --- | --- | --- |
-| Ruins of an Ancient Culture | Umplix，<https://opengameart.org/node/138647> | 古老、肅穆，用於序幕 |
+| Ruins of an Ancient Culture | Umplix，<https://opengameart.org/node/138647> | 古老、肅穆，用於序幕；〈進幔子以前〉整站配樂 |
 | Sunset Plains | Yoiyami，<https://opengameart.org/content/sunset-plains> | 遼闊、平靜 |
 | Epic Endgame Cinematic | cynicmusic，<https://opengameart.org/content/epic-endgame-cinematic> | 史詩、合唱 |
 | Determined Pursuit | Emma_MA，<https://opengameart.org/content/determined-pursuit-epic-orchestra-loop> | 追趕、緊張 |
@@ -86,6 +86,11 @@
 | 十七種動物 | `sites/創世記/第6章/public/models/animals/` | CC0；大象、長頸鹿、獅子、駱駝是 CC BY 3.0，**要署名**，見該站 `src/data/credits.ts` |
 | 會幕全景、約櫃、燈臺、陳設餅桌、銅壇 | `sites/出埃及記/第25章/public/models/` | CC BY-NC 4.0，**要署名、不可商用**，見該站 `src/data/credits.ts` |
 | 人物底模、頭髮、鬍子 | `sites/約書亞記/第24章/scripts/blender/assets/ubc/` | CC0，見同資料夾上層的 `ASSETS.md` |
+| 祭司的衣服十二件（褲子、內袍、腰帶、裹頭巾、藍外袍、以弗得兩種、胸牌、冠冕、金牌等）與人偶 | `sites/摩西五經/祭司聖衣/public/models/`（較小的在 `lo/`；原檔和 Blender 腳本在同站 `raw/`） | 衣服自製；人偶底模 Quaternius，CC0 |
+| 會走路、手會動、會換衣服的人物，和工坊、器物、煙火等場景程式 | `sites/摩西五經/祭司聖衣/src/story/`（`cast.js`、`rig.js`、`props.js`、`fx.js`） | 本專案程式 |
+| 至聖所幔子、以弗得、腰帶的織紋貼圖 | `sites/摩西五經/祭司聖衣/public/tex/` | 本專案自製 |
+| 鈴、布、火、敲金子、剪、赤腳腳步、織布機七段音效 | `sites/摩西五經/祭司聖衣/public/audio/` | CC0，逐檔見該站 README〈素材來源〉 |
+| 旁白錄音（文字變成語音和每句時間）、字幕切句、播放與停下來等讀者 | `sites/摩西五經/祭司聖衣/tools/voice.mjs`、`src/story/say.js`、`src/story/guide.js` | 本專案程式；語音 Kokoro，Apache-2.0 |
 | 羊叫、關門、營火、收割、麥田風、夜晚蟲鳴、哭聲、牲畜隊伍等 12 段音效與一首配樂 | `sites/摩西五經/耶和華的節期/public/audio/` | CC0，逐檔見該站 `data/audio-sources.yaml` |
 
 〈約書亞記第 24 章〉`lab/assets-codex/`、`lab/assets-gemini/` 有一批 AI 生成的人物與場景圖（列祖、出埃及、過紅海、曠野營地、過約但河等），是為那個網站的構圖和畫風畫的，所以留在原處。只在本機，沒有放上 GitHub；做相同題材時可以參考。
