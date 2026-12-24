@@ -22,6 +22,11 @@ export class Post {
   }
   size(w, h) { this.a.setSize(w, h); this.b.setSize(w >> 2, h >> 2); this.c.setSize(w >> 2, h >> 2); this.w = w; this.h = h; }
   pass(m, to) { this.q.material = m; this.r.setRenderTarget(to); this.r.render(this.s, this.k); }
+  // 先備好要用的著色程式。設定要和下面 render 畫主畫面時一樣，不然會白做一次，第一格還是卡住
+  prepare(scene, cam) {
+    const r = this.r, tm = r.toneMapping, to = r.getRenderTarget(); r.setRenderTarget(this.a); r.toneMapping = T.NoToneMapping;
+    try { return r.compileAsync(scene, cam); } finally { r.toneMapping = tm; r.setRenderTarget(to); }
+  }
   render(scene, cam, focus, ap, time) {
     const r = this.r, tm = r.toneMapping; r.setRenderTarget(this.a); r.toneMapping = T.NoToneMapping; r.render(scene, cam);
     this.down.uniforms.t.value = this.a.texture; this.down.uniforms.px.value.set(1 / this.w, 1 / this.h); this.pass(this.down, this.b);

@@ -56,7 +56,7 @@ async function open(a, slot) {
     if (mine !== ticket) return;
     if (!warmed.has(a.id)) {
       W.reset(); for (const n of a.lights) W.world.light(n); for (const p of a.warm) W.prop(p); resize(); W.show(...W.people, ...W.bulls);
-      const compile = Promise.race([r.compileAsync(scene, cam), new Promise((q) => setTimeout(q, 12000))]); compiling = compile.catch(() => {}); await compile;
+      const compile = Promise.race([post.prepare(scene, cam), new Promise((q) => setTimeout(q, 12000))]); compiling = compile.catch(() => {}); await compile;
       if (mine !== ticket) return; warmed.add(a.id);
       if (stage.clientWidth && stage.clientHeight) draw();
     }
