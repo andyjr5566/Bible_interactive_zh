@@ -6,6 +6,7 @@ import { craft, water } from './craft.js';
 import { Puppet, Bull, Rope, V } from './rig.js';
 import { makeSky, makeWorld, Puffs } from './world.js';
 import { KIT_FILES } from './kit-names.js';
+import { tent } from './tent.js';
 
 const wood = (o) => craft('wood', { a: '#cda06c', b: '#a87443', c: '#8f6038', ring: 44, cut: 34, ...o }), dark = (seed) => craft('wood', { a: '#4a2c18', b: '#2c180c', c: '#1c0f08', ring: 50, cut: 30, chip: .4, seed });
 const leather = craft('cloth', { a: '#3a2113', b: '#54331f', w: 60 }), cord = craft('cloth', { a: '#5e2f1c', b: '#8c4e30', w: 150, fuzz: .3 }), D2 = { side: T.DoubleSide };
@@ -62,6 +63,7 @@ export function makeStage(r, scene) {
       const R = { s: 1, step: .66, top: 's_face', topZ: .61, lid: 's_face', eye: 's_eye', low: .17 }; W.ram = new Bull(g.ram, flockMat(71, '#e3cda0', '#c2a473'), R); W.flock = [new Bull(g.ram, flockMat(73, '#d3b98a', '#ab8c5e', '#5b3a22'), R), new Bull(g.ram, flockMat(75, '#e8d6b0', '#c9ae80', '#3d2716'), R), new Bull(g.goat, flockMat(77, '#4a3020', '#2f1d12', '#6a4529'), R), new Bull(g.goat, flockMat(79, '#a9764a', '#80532f', '#b98656'), R)]; W.bulls.push(W.ram, ...W.flock);
     } },
     bird: { files: KIT_FILES.bird, build(W, g) { addProps(g.bird); } },
+    tent,
   };
   // 同一檔只下載一次；每次的進度只算這次缺的檔案。
   W.need = async (names, step = () => {}, own = {}, act = '') => {

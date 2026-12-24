@@ -9,6 +9,10 @@ export const LIGHT = {
   morning: { dir: V(.80, .47, .30), top: RGB(.14, .34, .66), mid: RGB(.55, .66, .76), low: RGB(.66, .66, .70), hot: RGB(1.05, .72, .42), cloud: [RGB(.93, .88, .84), RGB(1.15, .95, .74)], sun: ['#ffe0b8', 3.9], sky: ['#c6d6ea', '#c9a273', 1.0], env: .95, fog: '#cdb79f', hill: ['#8f7c78', '#a99a9c'], exp: 1.38, puff: ['#cfc9cc', '#fffaf0'] },
   day: { dir: V(.36, .84, .42), top: RGB(.12, .33, .70), mid: RGB(.52, .68, .82), low: RGB(.74, .76, .78), hot: RGB(.95, .82, .62), cloud: [RGB(.95, .93, .92), RGB(1.1, 1.04, .96)], sun: ['#fff0d8', 4.1], sky: ['#cfe0f2', '#d2b086', 1.05], env: 1, fog: '#d3c4b0', hill: ['#97898a', '#b0a6aa'], exp: 1.26, puff: ['#d8d6da', '#ffffff'] },
   dusk: { dir: V(-.84, .19, .46), top: RGB(.13, .20, .44), mid: RGB(.58, .46, .52), low: RGB(.66, .46, .44), hot: RGB(1.5, .68, .26), fill: 1.25, cloud: [RGB(.60, .44, .50), RGB(1.45, .74, .42)], sun: ['#ffab62', 3.5], sky: ['#9aa4cc', '#b27e58', .80], env: .82, fog: '#c08f72', hill: ['#6d5560', '#94737a'], exp: 1.42, puff: ['#a4888c', '#ffcf9c'] },
+  // 晚上：月光從後面來，只看得到輪廓，暖光由燈和火給
+  night: { dir: V(-.52, .55, -.50), top: RGB(.012, .022, .066), mid: RGB(.026, .042, .10), low: RGB(.050, .062, .12), hot: RGB(.075, .085, .15), fill: .10, cloud: [RGB(.03, .04, .08), RGB(.07, .08, .13)], sun: ['#8ea6e0', .62], sky: ['#3d4f86', '#2a2028', .34], env: .50, fog: '#141a30', hill: ['#10142a', '#1a2038'], exp: 1.45, puff: ['#2a3050', '#8088a8'] },
+  // 會幕裡面：外面的光進不來，只剩燈臺
+  tent: { dir: V(.90, .34, .10), top: RGB(.10, .07, .05), mid: RGB(.12, .08, .05), low: RGB(.14, .09, .05), hot: RGB(.30, .19, .09), cloud: [RGB(.1, .08, .06), RGB(.2, .14, .08)], sun: ['#ffd9a8', .5], sky: ['#6b4c30', '#3a2616', .34], env: .62, fog: '#1c120b', hill: ['#2a1c14', '#33241a'], exp: 1.42, puff: ['#4a3a2c', '#a88860'] },
 }; for (const k in LIGHT) LIGHT[k].dir.normalize();
 
 const SKY = /* glsl */`${NOISE_GLSL}

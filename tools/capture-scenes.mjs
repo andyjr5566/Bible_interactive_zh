@@ -54,6 +54,8 @@ const judges = (step, seconds, push, warm = 4) => ({
   seconds, warm,
   at: () => `if(window.__judges!=='${step}'){window.__judges='${step}';history.replaceState(null,'','#${step}');dispatchEvent(new Event('hashchange'));dispatchEvent(new Event('resize'))}else document.querySelector('.jud-canvas').dispatchEvent(new WheelEvent('wheel',{deltaY:${-push},clientX:640,clientY:400,cancelable:true}))`,
 });
+// 會幕前的一天：某一段從第幾秒走到第幾秒
+const puppet = (id, from, to, seconds) => ({ seconds, warm: 4, at: u => `__lev.seek('${id}',${(from + (to - from) * u).toFixed(4)})` });
 // 祭司聖衣：停在某一段，時間自己往前走
 const garment = (id, from, to, seconds) => ({
   seconds, warm: 50, before: `__story.goF('${id}',${from})`,
@@ -140,20 +142,15 @@ const SCENES = {
   },
   offerings: {
     key: '利未記/第1章',
-    ready: "!!document.querySelector('.court-stage canvas')&&!document.querySelector('.court-stage .hero-poster')",
+    ready: "!!document.querySelector('.lb.ready')",
     settle: 2500,
-    css: onlyShow('.court-stage canvas,.th-stage,.th-canvas,.th-canvas canvas'),
-    stillCss: '.topbar{visibility:hidden!important}',
+    css: onlyShow('#lb-c') + '.topbar,.lb-bar,#lb-peek{display:none!important}.lb{--lb-top:0px!important}',
+    stillCss: '.topbar,.lb-bar,#lb-peek,.lb-open{visibility:hidden!important}html,body{background:#17120d!important}',
     stillFilter: DIM(9),
     still: 'scrollTo(0,0)',
-    clip: [220, 140, 1040, 650],
-    // 院子全景，接燔祭的演練：獻祭的人牽牛到壇前、按手。停在宰殺之前
-    shots: [closer('.court-stage canvas', 1, 1.12, 3.2), {
-      seconds: 6.4, warm: 125, clip: [60, 185, 820, 513],
-      before: "location.hash='#/burnt'",
-      then: "document.documentElement.style.scrollBehavior='auto';document.querySelector('.theater').scrollIntoView({block:'center'});[...document.querySelectorAll('.theater button')].find(b=>b.textContent.includes('開始演練')).click()",
-      at: () => '0',
-    }],
+    clip: [40, 0, 1200, 750],
+    // 開場：雲彩遮蓋會幕、夜裡的火光、神從會幕中呼叫摩西
+    shots: [puppet('a', 2, 5.2, 3.2), puppet('b', 3, 6, 3), puppet('c', 3, 6.2, 3.2)],
   },
   purity: {
     key: '利未記/第11章',

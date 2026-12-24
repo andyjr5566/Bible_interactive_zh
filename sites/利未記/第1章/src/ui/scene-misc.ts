@@ -1,11 +1,7 @@
 import type { Scene, SceneId } from '../data/story';
 import type { OfferingId } from '../data/types';
 import { h } from './dom';
-import { TWO_BIRDS_VOICE } from '../data/debates';
-import { EIGHTH_DAY_ORDER_VOICES } from '../data/priesthood';
-import { badge, interpHeading, voiceBlock } from './evidence';
-import { mountDebates } from './debates';
-import { OFFERING_STYLE, STATUS_HELP } from './meta';
+import { OFFERING_STYLE } from './meta';
 import { sceneHref, sceneNav } from './shell';
 import { omark } from './simulator';
 
@@ -27,39 +23,19 @@ export function buildPlaceholder(s: Scene): HTMLElement {
       sceneNav(s.id)));
 }
 
-export function buildVoices(): HTMLElement {
-  const host = h('div');
-  mountDebates(host);
-  return h('article', { class: 'scene scene-voices' },
-    h('div', { class: 'wrap' },
-      head('附錄', '各家怎麼讀', null,
-        '前面各幕只講經文寫了什麼。經文沒有給理由、或讀法不一的地方，四套註釋的看法都收在這裡，網站不替它們下結論。'),
-      host,
-      h('h3', { style: 'margin-top:30px' }, '其他兩處讀法'),
-      h('div', { class: 'deb-grid', style: 'margin-top:10px' },
-        h('div', { class: 'card', style: 'padding:14px 16px;border-top:3px solid var(--priest)' },
-          h('h3', { style: 'font-size:1.02em' }, '第八天為什麼先為自己、再為百姓？'), interpHeading(), ...EIGHTH_DAY_ORDER_VOICES.map(voiceBlock)),
-        h('div', { class: 'card', style: 'padding:14px 16px;border-top:3px solid var(--sin)' },
-          h('h3', { style: 'font-size:1.02em' }, '窮人贖罪，為什麼要帶「兩隻」鳥？'), interpHeading(), voiceBlock(TWO_BIRDS_VOICE))),
-      sceneNav('voices')));
-}
-
 export function buildAbout(): HTMLElement {
   return h('article', { class: 'scene' },
     h('div', { class: 'wrap' },
       head('關於', '這個網站怎麼做的'),
       h('div', { class: 'about-grid' },
-        h('div', { class: 'card' }, h('h3', null, '標記'), h('p', null, '沒有標記的句子，經文直接這樣寫。其他三種：'),
-          h('div', { class: 'evlist' }, ...(['synthesis', 'not_stated', 'interpretation'] as const).map((st) => h('div', null, badge(st), ' ', STATUS_HELP[st])))),
-        h('div', { class: 'card' }, h('h3', null, '資料從哪裡來'),
-          h('p', null, '經文：和合本。點任何經節（例如 利1:5）都會顯示經文，引號裡的摘句會標出來。'),
-          h('p', null, '註釋家的讀法：取自本知識庫《利未記》1–9 章主檔的「本章整理」，那些整理讀過四套註釋：CT、GT（ccbiblestudy 的兩套）、KC（KingComments）、BH（BibleHub Study）。引號裡的話都是註釋家原話，沒有引號的是轉述。')),
-        h('div', { class: 'card' }, h('h3', null, '圖和模型'),
-          h('p', null, '燔祭的故事用木偶演，故事裡的父子是虛構的。旁白是電腦合成的聲音，配樂和音效是公開授權（CC0）的素材。'),
-          h('p', null, '流程地圖是示意圖，未按比例；方位照出埃及記 27、40 章。祭物用符號和標籤表示，不畫寫實的宰殺畫面。'),
-          h('p', null, '3D 院子用 Blender 依出埃及記 26–30 章的尺寸建模：院子 100×50 肘、燔祭壇 5×5×3 肘、香壇 1×1×2 肘。經文沒給尺寸的部分（會幕的外觀、洗濯盆的形狀）都是示意重建。')),
-        h('div', { class: 'card' }, h('h3', null, '自動檢查'),
-          h('p', null, '網站建置前會自動比對：每一段引號裡的經文都必須逐字出現在所引的經節；每一句註釋家原話都必須逐字出現在主檔的引號裡。對不上，網站就不會建置。')),
+        h('div', { class: 'card' }, h('h3', null, '經文'),
+          h('p', null, '經文用和合本。點句子後面的章節，例如 1:5，就會出現那一節。')),
+        h('div', { class: 'card' }, h('h3', null, '各家看法'),
+          h('p', null, '整理自黃迦勒、丁良才、《啟導本》、《雷氏研讀本》、《聖經精讀本》、《串珠聖經註釋》、《舊約聖經背景註釋》、KingComments、BibleHub。引號裡是原話；英文的書，引號裡是翻譯。')),
+        h('div', { class: 'card' }, h('h3', null, '故事'),
+          h('p', null, '故事用木偶演。旁白是電腦合成的聲音，配樂和音效都是公開授權（CC0）的素材。')),
+        h('div', { class: 'card' }, h('h3', null, '會幕和器具'),
+          h('p', null, '尺寸照出埃及記 26–30 章：院子長 100 肘、寬 50 肘，祭壇長寬各 5 肘、高 3 肘。一肘大約 44 公分。經文沒有寫的樣子，例如洗濯盆的形狀，是想像的。')),
         h('div', { class: 'card' }, h('h3', null, '同一系列'),
           h('p', null, '這座會幕是怎麼造的，尺寸和材料在出埃及記 25–27 章：'),
           h('a', { href: '../../出埃及記/第25章/' }, '照山上的樣式：出埃及記 25–27 章')),

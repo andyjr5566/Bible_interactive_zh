@@ -32,6 +32,7 @@ export function mountCourt(): { el: HTMLElement; focus(node: string): void } {
   const el = h('div', { class: 'court card' }, stage, controls, hint);
 
   let court: Courtyard | null = null;
+  let wanted = '';   // 還沒載好就點了某件器具，載好再轉過去
   const canWebGL = (() => {
     try {
       const c = document.createElement('canvas');
@@ -54,6 +55,7 @@ export function mountCourt(): { el: HTMLElement; focus(node: string): void } {
         const o = OBJECTS.find((x) => x.id === LABEL_OBJECT[id]);
         if (o) openObject(o);
       }, { reducedMotion: motionOff(), instantCamera: animOff, lowPower });
+      if (wanted) court.focus(wanted);
       poster.remove();
       roofBtn.hidden = false;
       overviewBtn.hidden = false;
@@ -79,6 +81,7 @@ export function mountCourt(): { el: HTMLElement; focus(node: string): void } {
   return {
     el,
     focus(node: string) {
+      wanted = node;
       court?.focus(node);
       roofBtn.setAttribute('aria-pressed', String(node === 'incense_altar' || node === 'veil'));
     },

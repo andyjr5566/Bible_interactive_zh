@@ -18,7 +18,7 @@ interface Fact { text: string; refs: string[]; q?: string[]; no?: number }
 interface View { who: string; quote?: string; en?: string }
 interface Line { id: string; s: string; text: string; verse?: string }
 interface Act {
-  id: string; title: string; chapters: number[]; kits: string[]; ownKits?: Record<string, unknown>;
+  id: string; title: string; chapters: (number | [string, number])[]; kits: string[]; ownKits?: Record<string, unknown>;
   scenes: { id: string }[]; films: { of: string }[]; lines: Line[];
   dur: Record<string, number>; voices: Record<string, Record<string, number[]>>;
 }
@@ -68,7 +68,7 @@ describe(`${act.title}：故事下面的整理`, () => {
 
   it.skipIf(!IN_VAULT)('註釋家的原話逐字在原始註釋檔裡', () => {
     const views = asks.flatMap((a) => a.views);
-    expect(views.filter((v) => { const q = v.en ?? v.quote; return v.quote && q && !act.chapters.some((ch) => inCommentary('leviticus', ch, q)); }).map((v) => `${v.who}：${v.quote}`)).toEqual([]);
+    expect(views.filter((v) => { const q = v.en ?? v.quote; return v.quote && q && !act.chapters.some((ch) => (Array.isArray(ch) ? inCommentary(ch[0], ch[1], q) : inCommentary('leviticus', ch, q))); }).map((v) => `${v.who}：${v.quote}`)).toEqual([]);
   });
 });
 
@@ -102,3 +102,17 @@ describe(`${act.title}：故事的台詞`, () => {
   });
 });
 }
+
+describe('複習', () => {
+  const r = notes['./review/notes.js'] as Notes & { court: { list: { facts: Fact[] }[] }; quiz: { to: number; pic: string; say: Fact }[] };
+  const facts = [...r.table!.rows.flatMap((x) => x.cells), ...r.asks!.list.map((a) => a.say), ...r.court.list.flatMap((s) => s.facts), ...r.quiz.map((x) => x.say)];
+  it('每一句附的原句都逐字在經文裡', () => {
+    const bad = facts.flatMap((f) => { const t = f.refs.map(refText).join('\n'); return !f.q && !f.no ? [f.text] : (f.q ?? []).filter((q) => !t.includes(q)); });
+    expect(bad).toEqual([]);
+  });
+  it('答案和圖都在', () => {
+    expect(r.quiz.every((x) => [0, 1, 2].includes(x.to))).toBe(true);
+    const pics = [...r.quiz.map((x) => x.pic), ...(r.table!.cols as { pic: string }[]).map((c) => c.pic)];
+    expect(pics.filter((p) => !existsSync(resolve('public/film', p.replace('/', '/notes/') + '.webp')))).toEqual([]);
+  });
+});

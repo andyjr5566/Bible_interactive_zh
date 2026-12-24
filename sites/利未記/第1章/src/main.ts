@@ -4,8 +4,9 @@ import { SCENE_BY_ID, type SceneId } from './data/story';
 import type { OfferingId } from './data/types';
 import { emit, on } from './ui/dom';
 import { buildIntro } from './ui/scene-intro';
-import { buildAbout, buildPlaceholder, buildVoices } from './ui/scene-misc';
-import { buildEighth, buildManual, buildOrdination, buildReview } from './ui/scene-later';
+import { buildAbout, buildPlaceholder } from './ui/scene-misc';
+import { buildReview, buildVoices } from './ui/scene-end';
+import { buildEighth, buildManual, buildOrdination } from './ui/scene-later';
 import { buildFilm } from './ui/scene-film';
 import { filmMeta } from './acts';
 import { buildOffering } from './ui/scene-offering';
@@ -37,4 +38,11 @@ on('choose-offering', (d: { offering: OfferingId }) => {
   else if (filmMeta(d.offering)) document.querySelector('.scene-film .lb')?.scrollIntoView({ block: 'start' });
   if (filmMeta(d.offering)) return;
   setTimeout(() => emit('open-steps'), 50);
+});
+
+// 器具說明裡的「在 3D 院子裡看」：院子在複習那一幕
+on('focus-3d', (node: string) => {
+  if (!filmMeta('intro')) return;
+  location.hash = sceneHref('review');
+  setTimeout(() => emit('court-focus', node), 300);
 });

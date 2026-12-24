@@ -2,6 +2,7 @@ import { buildNotes } from '../film/notes-ui.js';
 import '../film/notes.css';
 import '../film/play.css';
 import { filmMeta, filmNotes, loadAct } from '../acts';
+import { introGuide } from './scene-intro';
 import { neighbors, type SceneId } from '../data/story';
 import { h, motionOff, on } from './dom';
 import { sceneNav } from './shell';
@@ -35,6 +36,14 @@ const glide = (to: HTMLElement) => scrollTo({
 const toNotes = () => { const page = pages.get(shown); if (page) glide(page.notes); };
 player.querySelector<HTMLButtonElement>('#lb-peek')!.onclick = toNotes;
 
+/** 網址寫成 #/burnt/3，就打開那一幕的第 3 個問題（〈各家怎麼讀〉的連結用） */
+function openAsk(notes: HTMLElement) {
+  const want = notes.querySelector<HTMLDetailsElement>(`[data-ask="${Number(location.hash.split('/')[2]) || 0}"]`);
+  if (!want) return;
+  notes.querySelectorAll<HTMLDetailsElement>('[data-ask]').forEach((d) => { d.open = d === want; });
+  scrollTo({ top: want.getBoundingClientRect().top + scrollY - (bar()?.offsetHeight ?? 0) - 20, behavior: 'instant' as ScrollBehavior });
+}
+
 // 換幕的事件在頁面已經接上之後才發出。播放器跟著移過去。
 on('scene', async (id: string) => {
   const mine = ++turn;
@@ -43,6 +52,7 @@ on('scene', async (id: string) => {
   const page = pages.get(id), meta = filmMeta(id);
   if (!page || !meta) return;
   page.slot.append(player);
+  openAsk(page.notes);
   player.className = 'lb';
   player.style.setProperty('--lb-poster', `url(./film/${meta.id}/notes/poster.webp)`);
   player.querySelector('.lb-open h1')!.textContent = meta.title;
@@ -63,8 +73,10 @@ on('scene', async (id: string) => {
 export function buildFilm(id: SceneId): HTMLElement {
   const slot = h('div');
   const notes = h('div', { class: 'lb-notes' });
-  pages.set(id, { slot, notes });
-  const el = h('article', { class: 'scene scene-film' }, slot, notes, h('div', { class: 'wrap' }, sceneNav(id)));
+  // 開場先放五種祭和路線圖，再接整理
+  const guide = id === 'intro' ? h('div', { class: 'wrap' }, ...introGuide()) : null;
+  pages.set(id, { slot, notes: guide ?? notes });
+  const el = h('article', { class: 'scene scene-film' }, slot, guide, notes, h('div', { class: 'wrap' }, sceneNav(id)));
 
   // 播放器佔滿標題列以下的畫面，標題列多高就讓出多高
   const header = bar();

@@ -39,7 +39,7 @@ const BODY = {
     c*=mix(.93,.72+.38*th,f*.8); c*=.86+.22*dirt; H=th*.0007*f+slub*.0009+fbm(vB*38.)*.0016; rough=.92; col=c;`,
   metal: /* glsl */`
     vec3 p=vB; float ch=chisel(p*13.); float st=fbm(p*5.); float sm=fbm(p*vec3(2.,5.,2.)+4.);
-    col=mix(uA,uB,smoothstep(.35,.7,st)); col=mix(col,uC,smoothstep(.50,.80,sm)*.75); H=ch*.010+vn(p*160.)*.0004; rough=mix(.34,.72,smoothstep(.35,.75,sm+.15*st));`,
+    col=mix(uA,uB,smoothstep(.35,.7,st)); col=mix(col,uC,smoothstep(.50,.80,sm)*.75); H=ch*.010*uChip+vn(p*160.)*.0004; rough=mix(.34,.72,smoothstep(.35,.75,sm+.15*st));`,
 };
 const STRIPES = {
   none: '',

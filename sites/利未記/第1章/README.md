@@ -2,7 +2,7 @@
 
 利未記 1–9 章的互動導覽：五祭（燔祭、素祭、平安祭、贖罪祭、贖愆祭）與承接聖職、第八天首次獻祭。技術為 Vite、TypeScript、three.js。非商業研經用途。
 
-網站照利未記自己的順序分成十一幕（開場、五種祭、給祭司的條例、承接聖職、第八天、複習、各家怎麼讀），網址 `#/burnt` 這樣切換。每一幕上層是「重點」，下層是可展開的「細節」；註釋家的分歧集中在最後一幕。燔祭（公牛、羊、鳥）、素祭、平安祭是滿版的木偶故事，有旁白，下面接整理。其他各祭與第 8–9 章都有 3D 演練：在院子裡把步驟演出來（宰殺只用象徵式演出，不畫傷口）。
+網站照利未記自己的順序分成十一幕（開場、五種祭、給祭司的條例、承接聖職、第八天、複習、各家怎麼讀），網址 `#/burnt` 這樣切換。每一幕上層是「重點」，下層是可展開的「細節」；註釋家的分歧集中在最後一幕。開場、五種祭、給祭司的條例、承接聖職、第八天都是滿版的木偶故事，有旁白，下面接整理（宰殺只用象徵式演出，不畫傷口）。複習有院子的立體圖和小練習，各家怎麼讀是一張問題清單。
 
 ## 本機啟動
 
@@ -52,7 +52,7 @@ npm run preview    # http://127.0.0.1:4181/
 - 播放器的 class 和 id 都用 `lb-` 開頭。換幕或往下看整理會停，回來保留進度。停下來可以用 `look`、`tap`、`each`、`choice`，場景用 `W.did` 看讀者點過什麼。停點的 `g` 那句播放器停下來時會自己唸，場景裡不可再 `say`（會報錯）。
 - 每幕的 `voice.json` 是每句旁白的長度，`voices.json` 是每句在合併音檔裡的位置，和 `public/film/<幕>/voice*.mp3` 一起換。整理的圖片及海報放在該幕的 `notes/`。
 - `src/acts/acts.test.ts` 核對各幕的經文、註釋原話、錄音和場景，建置前一定會跑。
-- 旁白用 Kokoro 產生。音效與配樂都是 CC0：bgm〈Ruins of an Ancient Culture〉（Umplix，OpenGameArt）；freesound：wind 827840 Sassaby，fire、flare 800660 Sadiquecat，steps 767052 ThabzMalik，cloth、scoop 103993 RutgerMuller，log、thud 319222 worthahep88，pour、splash 677397 AugustSandberg；pat 是自製的。
+- 旁白用 Kokoro 產生。音效與配樂都是 CC0：bgm〈Ruins of an Ancient Culture〉（Umplix，OpenGameArt）；freesound：wind 827840 Sassaby，fire、flare 800660 Sadiquecat，steps 767052 ThabzMalik，cloth、scoop 103993 RutgerMuller，log、thud 319222 worthahep88，pour、splash 677397 AugustSandberg；pat 是自製的；crowd-surge 取自 `materials/audio`（freesound 764323、764162 ShangusBurger，725697 mglennsound，CC0）。
 - 公牛的模型改自〈創世記第 6 章〉的 `bull.glb`；其他人物、羊、鳥、器具由 Blender 腳本產生。
 
 ## 3D 模型

@@ -1,7 +1,6 @@
 import { DEST_LABEL, PORTIONS, type Dest } from '../data/compare';
-import { BRING, WHY, resolveEntry, type BringId, type WhyId } from '../data/entry';
-import { EIGHTH, EIGHTH_VARIANT, MANUAL, ORDAIN, QUESTIONS, type Card } from '../data/later';
-import { OFFERINGS, OFFERING_BY_ID } from '../data/offerings';
+import { EIGHTH, EIGHTH_VARIANT, MANUAL, ORDAIN, type Card } from '../data/later';
+import { OFFERINGS } from '../data/offerings';
 import { EIGHTH_DAY, ORDINATION, SEVEN_DAYS } from '../data/priesthood';
 import { SCENES, SCENE_BY_ID, type SceneId } from '../data/story';
 import { h, svg } from './dom';
@@ -103,45 +102,4 @@ export function buildEighth(): HTMLElement {
       layer('細節', '想多知道一點，再點開', h('div', { class: 'mores' }, readingMore(EIGHTH.read))),
       voicesLink('次序的意思、那把火從哪裡來，各家註釋讀法不同', '例如：為什麼先為自己、再為百姓？'),
       sceneNav('eighth')));
-}
-
-/* ============================================================ 複習 */
-
-export function buildReview(): HTMLElement {
-  // 填空測驗：讀完前面各幕，再來試
-  let bring: BringId | '' = '';
-  let why: WhyId | '' = '';
-  const result = h('div', { class: 'quiz-result', 'aria-live': 'polite' });
-  const sel = <T extends string>(label: string, opts: readonly { id: T; label: string }[], set: (v: T | '') => void) => {
-    const s = h('select', { class: 'quiz-sel', 'aria-label': label }, h('option', { value: '' }, '選一樣'), ...opts.map((o) => h('option', { value: o.id }, o.label)));
-    s.addEventListener('change', () => { set(s.value as T | ''); update(); });
-    return s;
-  };
-  function update() {
-    if (!bring || !why) { result.replaceChildren(h('span', { style: 'color:var(--ink-3)' }, '兩格都選好，看經文怎麼說。')); return; }
-    const r = resolveEntry(bring, why);
-    if (r.ok) {
-      const o = OFFERING_BY_ID[r.offering];
-      result.replaceChildren(h('a', { class: 'quiz-name', href: sceneHref(r.offering), style: `--c:${OFFERING_STYLE[r.offering].color}` }, omark(r.offering), o.name, ' →'),
-        h('div', null, factLine(r.fact)));
-    } else result.replaceChildren(h('b', null, '經文沒有這樣獻的。'), h('div', null, factLine(r.fact)));
-  }
-  update();
-  const quiz = h('div', { class: 'card quiz' },
-    h('p', { class: 'quiz-line' }, '我帶著', sel('帶著什麼', BRING, (v) => (bring = v)), '來到會幕門口，因為', sel('因為什麼', WHY, (v) => (why = v)), '。'),
-    result);
-
-  const qs = h('div', { class: 'mores' }, ...QUESTIONS.map((q, i) => more(`${i + 1}. ${q.q}`, '先想一想，再點開看答案', () => h('div', null,
-    h('ul', { class: 'key-lines' }, ...q.answers.map((a) => h('li', null, factLine(a)))),
-    h('p', { style: 'margin:10px 0 0;font-size:.9em' }, '回到：', ...q.scenes.map((id) => h('a', { href: sceneHref(id as SceneId), style: 'margin-right:10px' }, SCENE_BY_ID[id as SceneId].short)))))));
-
-  const compareHost = h('div');
-  mountCompare(compareHost);
-  return h('article', { class: 'scene' },
-    h('div', { class: 'wrap' },
-      head('review', '複習', '利未記 1–9 章走完了。用一張總表、一個填空和六個問題，看看自己記得多少。'),
-      layer('五種祭總表', '點任何一格看經文；點祭名可以標亮那一欄', compareHost),
-      layer('填空：我帶著什麼來？', '選錯了也沒關係，經文會告訴你為什麼', quiz),
-      layer('讀完答得出來嗎？', null, qs),
-      sceneNav('review')));
 }

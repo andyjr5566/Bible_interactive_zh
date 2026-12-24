@@ -6,7 +6,7 @@
   "摩西五經/律法地圖": { "id": "law", "title": "摩西五經的律法", "ref": "創世記到申命記", "tone": "#836f57", "ink": "#fff6e2", "hold": 6000 },
   "摩西五經/耶和華的節期": { "id": "feasts", "title": "耶和華的節期", "ref": "出埃及記到申命記", "tone": "#1a1713", "ink": "#fff6e2", "ready": "html.jf-ready", "hold": 9000 },
   "出埃及記/第25章": { "id": "tabernacle", "title": "照山上的樣式", "ref": "出埃及記 25–27 章", "tone": "#7c6b52", "ink": "#fff6e2", "ready": ".tour-stage:not(:has(.stage-poster:not(.gone)))", "hold": 9000, "files": ["models/tabernacle-main.glb"] },
-  "利未記/第1章": { "id": "offerings", "title": "會幕前的一天", "ref": "利未記 1–9 章", "tone": "#7f705a", "ink": "#fff6e2", "ready": ".court-stage:not(:has(.hero-poster))", "hold": 7000, "files": ["models/courtyard.glb"] },
+  "利未記/第1章": { "id": "offerings", "title": "會幕前的一天", "ref": "利未記 1–9 章", "tone": "#3a2c1f", "ink": "#fff6e2", "ready": ".lb.ready", "hold": 9000, "files": ["film/intro/notes/poster.webp", "film/models/set.glb", "film/models/father.glb", "film/models/boy.glb", "film/models/props.glb"] },
   "利未記/第11章": { "id": "purity", "title": "潔淨與不潔淨", "ref": "利未記 11–15 章", "tone": "#2a201c", "ink": "#fff6e2", "hold": 6000, "files": ["images/camp-dusk-1920.jpg"] },
   "約書亞記/拈鬮分地": { "id": "allotment", "title": "拈鬮分地", "ref": "約書亞記 13–21 章", "tone": "#7a6b52", "ink": "#fff6e2", "ready": ".jld-map-base", "hold": 9000 },
   "約書亞記/第24章": { "id": "shechem", "title": "至於我和我家", "ref": "約書亞記 24 章", "tone": "#755e41", "ink": "#fff6e2", "ready": "body:not(:has(#jos-loading:not(.jos-loading-done)))", "hold": 9000 },

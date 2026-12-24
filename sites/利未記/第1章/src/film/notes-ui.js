@@ -12,11 +12,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') opened?.cl
 addEventListener('resize', () => opened?.close());
 document.addEventListener('scroll', (e) => { if (e.target.closest?.('.lb-table-scroll')) opened?.close(); }, true);
 
-/** play(第幾個故事)：由播放器提供 */
-export function buildNotes(root, data, id, { play, top }) {
+/** play(第幾個故事)、top（回到故事）由播放器提供；before 可以在最前面多放幾區（複習頁用） */
+export function buildNotes(root, data, id, /** @type {any} */ { play, top, before } = {}) {
   if (!data) return;
   const { lead, table: spec, asks: questions, things: objects, read: reading, sources, more } = data;
-  const pic = (n, alt) => n ? Object.assign(el('img'), { src: `./film/${id}/notes/${n}.webp`, alt: alt ?? '', width: 800, height: 600, loading: 'lazy', decoding: 'async' }) : null;
+  const pic = (n, alt) => n ? Object.assign(el('img'), { src: `./film/${n.includes('/') ? n.replace('/', '/notes/') : `${id}/notes/${n}`}.webp`, alt: alt ?? '', width: 800, height: 600, loading: 'lazy', decoding: 'async' }) : null;
   /* 點章節，旁邊出現那一節經文 */
   const card = el('div', 'vcard'); card.hidden = true; card.id = `lb-vcard-${id}`; let from = null;
   const close = (back) => { if (card.hidden) return; card.hidden = true; from?.setAttribute('aria-expanded', 'false'); if (back) from?.focus(); from = null; if (opened?.card === card) opened = null; };
@@ -41,13 +41,13 @@ export function buildNotes(root, data, id, { play, top }) {
   }
 
   /* 各家看法 */
-  const asks = (questions?.list ?? []).map((a, i) => { const d = el('details', '', el('summary', '', el('span', '', a.q)), fact(a.say, 'p', 'say1'), el('div', 'views', ...a.views.map((v) => el('div', '', el('b', '', v.head), el('p', '', v.text), v.quote ? el('blockquote', '', `「${v.quote}」`) : null, el('cite', '', v.who))))); d.open = i === 0; return d; });
+  const asks = (questions?.list ?? []).map((a, i) => { const d = el('details', '', el('summary', '', el('span', '', a.q)), fact(a.say, 'p', 'say1'), !a.views.length ? null : el('div', 'views', ...a.views.map((v) => el('div', '', el('b', '', v.head), el('p', '', v.text), v.quote ? el('blockquote', '', `「${v.quote}」`) : null, el('cite', '', v.who))))); d.open = i === 0 && !questions.closed; d.dataset.ask = i + 1; return d; });
 
   const things = el('div', 'things', ...(objects?.list ?? []).map((t) => el('div', '', pic(t.pic, t.alt), el('h3', '', t.name), ...t.facts.map((f) => fact(f)))));
   const read = (reading ?? []).map((r) => { const p = el('p', 'text'); for (let v = r.from; v <= r.to; v++) p.append(el('sup', '', String(v)), verse(`${r.book ?? ''}${r.ch}:${v}`)); return el('details', '', el('summary', '', el('span', '', r.title, el('small', '', full(`${r.book ?? ''}${r.ch}:${r.from}-${r.to}`)))), p); });
 
-  const up = el('button', 'up', '回到故事'); up.onclick = top;
-  root.append(el('div', 'wrap', spec ? part(spec.title, lead ? fact(lead, 'p', 'lead') : null, table) : lead ? fact(lead, 'p', 'lead') : null,
+  const up = top ? el('button', 'up', '回到故事') : null; if (up) up.onclick = top;
+  root.append(el('div', 'wrap', ...(before?.({ el, pic, fact, part }) ?? []), spec ? part(spec.title, lead ? fact(lead, 'p', 'lead') : null, table) : lead ? fact(lead, 'p', 'lead') : null,
     questions ? part(questions.title, ...asks) : null, objects ? part(objects.title, things) : null, reading?.length ? part('讀經文', ...read) : null,
     ...(more ?? []).map((m) => el('p', '', Object.assign(el('a', '', m.text), { href: m.href }), m.note ? ' ' + m.note : null)),
     sources?.length ? el('div', 'src', ...sources.map((s) => el('p', '', s))) : null, up));

@@ -18,7 +18,7 @@ const W = makeStage(r, scene), saved = new Map(), warmed = new Set();
 let compiling = Promise.resolve();
 let act, FILM = [], FILMS = [], TOTAL = 0, LINE = {}, ticket = 0, active = false;
 let si = 0, t = 0, clock = 0, running = false, started = false, ended = false, stop = null, passed = new Set(), lastShot = '', focus = 5, ap = 1, quality = 1, ready = false, speed = 1; const view = { k: 0, on: false, at: null };
-let clicks = new Map(), skipped = new Set(), picked = new Set(), answer = '', correct = false, lastPick = -1;
+let clicks = new Map(), skipped = new Set(), picked = new Set(), answer = '', correct = false, lastPick = -1, tapAt = 0, backAt = 0;
 const key = (id, i = si) => `${i}:${id}`;
 function skipBefore(i) { FILM.forEach((f, j) => { if (j < i && f.film === FILM[i].film) for (const s of f.stops) skipped.add(key(s.id, j)); }); }
 W.did = (id, n) => {
@@ -26,6 +26,8 @@ W.did = (id, n) => {
   const k = key(id, i), at = clicks.get(k)?.get(n);
   return skipped.has(k) ? 1e6 : at != null ? Math.max(.001, clock - at) : 0;
 };
+/** 讀者現在正靠近看哪一個：[第幾個, 看了幾秒]；沒有就是 null */
+W.near = (id) => (stop?.id === id && view.on && lastPick >= 0 ? [lastPick, Math.max(.001, clock - tapAt)] : null);
 function pause() { if (running) state(false); else sound.pause(); }
 function close() {
   if (active && ready) saved.set(act.id, { si, t, clock, started, ended, stop, passed, seen, clicks, skipped, picked, answer, correct, lastPick, view: { ...view } });
@@ -59,7 +61,7 @@ async function open(a, slot) {
     }
     if (old) {
       enter(old.si, old.t); ({ clock, started, ended, passed, seen, clicks, skipped } = old); Object.assign(view, old.view);
-      if (old.stop) { halt(old.stop, true); picked = old.picked; answer = old.answer; correct = old.correct; lastPick = old.lastPick; restorePicks(); }
+      if (old.stop) { halt(old.stop, true); picked = old.picked; answer = old.answer; correct = old.correct; lastPick = old.lastPick; restorePicks(); if (view.on && canBack(stop)) backAt = clock + 3; }
       root.classList.toggle('going', started); root.classList.toggle('ended', ended); marks();
     }
     if (!stop) speak(); verse();
@@ -98,7 +100,7 @@ const warm = () => sound.warm([...FILM[si].lines, ...(after(si)?.lines ?? [])].m
 function enter(i, at = 0) { si = i; t = at; line = null; passed = new Set(FILM[i].stops.filter((s) => s.at < at).map((s) => s.id)); for (const s of FILM[i].stops) if (s.at < at) skipped.add(key(s.id, i)); halt(null); view.on = false; view.k = 0; view.at = null; caption(null); $('name').textContent = FILM[i].name; $('prev').disabled = FILM[i - 1]?.film !== FILM[i].film; $('next').disabled = !after(i); bars(); marks(); sound.level({ wind: .32, fire: .1, bgm: .3, ...FILM[i].bed }); if (started) warm(); }
 /** 停下來等讀者：點亮圈，或按繼續 */
 function halt(s, silent = false) {
-  stop = s; root.classList.toggle('asking', !!s); root.classList.toggle('tapping', s?.kind === 'tap'); $('spots').replaceChildren(); $('picks').replaceChildren(); root.classList.toggle('looking', s?.kind === 'look'); root.classList.toggle('each', s?.kind === 'each'); root.classList.toggle('choosing', s?.kind === 'choice'); picked = new Set(); answer = ''; correct = false; lastPick = -1; if (!s) return;
+  stop = s; root.classList.toggle('asking', !!s); root.classList.toggle('tapping', s?.kind === 'tap'); $('spots').replaceChildren(); $('picks').replaceChildren(); root.classList.toggle('looking', s?.kind === 'look'); root.classList.toggle('each', s?.kind === 'each'); root.classList.toggle('choosing', s?.kind === 'choice'); root.classList.toggle('seq', !!s?.seq); root.classList.remove('picked'); picked = new Set(); answer = ''; correct = false; lastPick = -1; backAt = 0; if (!s) return;
   passed.add(s.id); $('skip').classList.remove('hot'); line = null; caption(null); $('askt').textContent = s.text; if (!silent) sound.say(s.g, 0);
   if (s.kind === 'choice') {
     s.options.forEach((p, i) => { const b = document.createElement('button'); b.textContent = p.text; b.onclick = () => tap(p, i); $('picks').append(b); }); return;
@@ -107,24 +109,30 @@ function halt(s, silent = false) {
 }
 function restorePicks() {
   if (!stop) return;
-  for (const id of ['spots', 'picks']) $(id).querySelectorAll('button').forEach((b, i) => { b.classList.toggle('seen', picked.has(i)); b.classList.toggle('now', lastPick === i); b.classList.toggle('hot', stop.kind === 'choice' && correct && stop.options[i]?.ok && picked.has(i)); });
+  for (const id of ['spots', 'picks']) $(id).querySelectorAll('button').forEach((b, i) => { b.classList.toggle('seen', picked.has(i)); b.classList.toggle('now', lastPick === i); b.classList.toggle('hot', !!(stop.kind === 'choice' && correct && stop.options[i]?.ok && picked.has(i))); });
   if (picked.size) $('spots').querySelector('.lb-arrow')?.remove();
+  root.classList.toggle('picked', !!(stop.seq && picked.size)); // seq：照順序點的停點，點過第一個就只留「繼續」
   if (answer) $('askt').textContent = answer;
   $('skip').classList.toggle('hot', stop.kind === 'choice' ? correct : picked.size === stop.spots.length);
 }
-/** 鏡頭拉近以後，別的亮圈可能在畫面外，所以下面也有同樣的按鈕 */
+/** 一個一個點的停點：講完就回到可以點選的畫面（照順序點的 seq 自己有安排） */
+const canBack = (s) => (s.kind === 'each' || s.kind === 'look') && !s.seq;
+function goBack() { backAt = 0; view.on = false; lastPick = -1; answer = ''; $('askt').textContent = stop.text; restorePicks(); }
 function tap(p, i) {
   if (!ready || !stop) return; const s = stop;
-  if (s.kind === 'each' && picked.has(i)) return;
-  const k = key(s.id); if (!clicks.has(k)) clicks.set(k, new Map()); clicks.get(k).set(i, clock);
+  const again = picked.has(i); if (s.seq && again) return;
+  // 再點一次同一個：再看一次、再聽一次；已經做過的動作不重來（要重來的停點寫 replay）
+  const k = key(s.id); if (!clicks.has(k)) clicks.set(k, new Map()); if (!again || !canBack(s) || s.replay) clicks.get(k).set(i, clock);
+  tapAt = clock; backAt = 0;
   if (s.kind === 'tap') return go(false);
   picked.add(i); lastPick = i; if (s.kind === 'choice' && p.ok) correct = true;
   if (p.view) { view.at = p.view; view.on = true; }
   answer = LINE[p.line]?.text ?? s.text; restorePicks(); sound.resume();
   const all = s.kind === 'each' && picked.size === s.spots.length;
-  sound.say(p.line, 0, all ? () => { if (ready && active && stop === s) go(false); } : undefined);
+  const at = tapAt, back = () => { if (ready && active && stop === s && tapAt === at) backAt = Math.max(clock + .7, at + (p.hold ?? 3)); };
+  sound.say(p.line, 0, all ? () => { if (ready && active && stop === s) go(false); } : canBack(s) ? back : undefined);
 }
-function go(skip = true) { if (!stop || !ready) return; if (skip && (stop.kind === 'choice' ? !correct : picked.size < stop.spots.length)) skipped.add(key(stop.id)); t = stop.at + .051; halt(null); view.on = false; sound.stop(); state(true); }
+function go(skip = true) { if (!stop || !ready) return; if (skip && (stop.kind === 'choice' ? !correct : picked.size < stop.spots.length)) skipped.add(key(stop.id)); const s = stop, k = key(s.id); t = s.at + .051 + (s.resume?.((i) => clicks.get(k)?.has(i) ? clock - clicks.get(k).get(i) : 0) ?? 0); halt(null); view.on = false; sound.stop(); state(true); }
 function jump(i, at = 0) { if (!ready || !active || i < 0) return; clicks = new Map(); skipped = new Set(); skipBefore(i); ended = false; root.classList.remove('ended'); sound.stop(); enter(i, at); if (stage.clientWidth && stage.clientHeight) pose(0, true); if (!started) root.classList.add('going'); start(); }
 $('start').onclick = start; $('skip').onclick = () => go(); $('again').onclick = $('top').onclick = () => jump(head()); $('prev').onclick = () => jump(Math.max(head(), t < 3 ? si - 1 : si)); $('next').onclick = () => { if (ready && after(si)) jump(si + 1); };
 $('play').onclick = () => { if (!ready) return; if (ended) return jump(head()); if (!started) return start(); if (stop) return go(); state(!running); if (running && line) sound.say(line.id, t - FILM[si].S[line.id][0]); };
@@ -143,13 +151,13 @@ function filmButtons() { FILMS.forEach((q, n) => { const first = FILM.findIndex(
 
 let prev = 0, slow = 0, seen = new Set(); const box = new T.Vector3();
 function step(dt) {
-  clock += dt; const f = FILM[si];
+  clock += dt; const f = FILM[si]; if (stop && backAt && clock >= backAt) goBack();
   if (running) {
     const t0 = t; t += dt * speed; const s = f.stops.find((q) => !passed.has(q.id) && t >= q.at); for (const q of f.sfx ?? []) if (q.at > t0 && q.at <= t) sound.hit(q.n, q.v);
     if (s) { t = s.at; running = false; $('play').textContent = '播放'; halt(s); } else if (t >= f.len) { if (after(si)) { const over = t - f.len; enter(si + 1); t = over; } else if (!ended) { ended = true; seen.add(FILM[si].film); marks(); t = f.len; root.classList.add('ended'); running = false; $('play').textContent = '播放'; sound.stop(); } }
   }
   pose(dt); if (running) speak(); verse(); fills.forEach(([i, u]) => { u.style.width = i < si ? '100%' : i > si ? '0' : Math.min(100, t / FILM[si].len * 100) + '%'; }); tags();
-  if (stop) { const b = [...$('spots').querySelectorAll('.lb-spot')], w = stage.clientWidth, h = stage.clientHeight; (stop.spots ?? []).forEach((p, i) => { box.copy(typeof p.at === 'function' ? p.at(W) : new T.Vector3(...p.at)).project(cam); const x = Math.max(44, Math.min(w - 44, (box.x * .5 + .5) * w)), y = Math.max(50, Math.min(h - 120, (-box.y * .5 + .5) * h)), off = box.z > 1 || Math.abs(box.x) > 1.25; b[i].style.left = x + 'px'; b[i].style.top = y + 'px'; b[i].style.visibility = off ? 'hidden' : ''; if (i === 0) { const a = $('spots').querySelector('.lb-arrow'); if (a) { a.style.left = x + 'px'; a.style.top = y + 'px'; } } }); }
+  if (stop) { const b = [...$('spots').querySelectorAll('.lb-spot')], w = stage.clientWidth, h = stage.clientHeight; const near = view.on && lastPick >= 0 || view.k > .4, A = root.querySelector('.lb-ask'), top = A.offsetTop, half = A.offsetWidth / 2; (stop.spots ?? []).forEach((p, i) => { box.copy(typeof p.at === 'function' ? p.at(W) : new T.Vector3(...p.at)).project(cam); const x = Math.max(44, Math.min(w - 44, (box.x * .5 + .5) * w)), y = Math.max(50, Math.min(h - 120, (-box.y * .5 + .5) * h)), under = !stop.seq && Math.abs(x - w / 2) < half + 36, off = box.z > 1 || Math.abs(box.x) > 1.25 || !stop.seq && near && i !== lastPick || under && y + 34 > top; b[i].classList.toggle('up', under && y + 68 > top); const n = b[i].querySelector('span'), nw = n ? n.offsetWidth / 2 + 6 : 0, dx = w < h || h < 420 ? p.dx ?? 0 : 0; if (n) n.style.setProperty('--dx', Math.max(nw - x, Math.min(w - nw - x, dx)) + 'px'); b[i].style.left = x + 'px'; b[i].style.top = y + 'px'; b[i].style.visibility = off || stop.seq && i !== picked.size ? 'hidden' : ''; if (i === 0) { const a = $('spots').querySelector('.lb-arrow'); if (a) { a.style.left = x + 'px'; a.style.top = y + 'px'; } } }); }
 }
 function frame(now) {
   requestAnimationFrame(frame); if (!ready || !active || window.__hold) return; const raw = (now - prev) / 1000, dt = Math.max(0, Math.min(.1, raw)); prev = now; if (document.hidden || !inView || !stage.clientWidth || !stage.clientHeight) return; step(dt); draw();
@@ -160,7 +168,7 @@ function bars() { if (barOf === FILM[si].film) return; barOf = FILM[si].film; $(
 /** 現在是哪個故事；看完的時候，還沒看過的放前面 */
 function marks() { const n = FILM[si].film; for (const b of $('films').children) b.setAttribute('aria-current', +b.dataset.film === n); for (const b of $('more').children) { b.hidden = +b.dataset.film === n; b.classList.toggle('hot', !seen.has(+b.dataset.film)); } $('next-act').classList.toggle('hot', seen.size === FILMS.length); }
 /** 浮在地上的字，例如「北」。段落裡寫 labels: [{ text, at: [x, y, z], t: [開始, 結束] }] */
-function tags() { const L = FILM[si].labels ?? [], w = stage.clientWidth, h = stage.clientHeight; L.forEach((l, i) => { const e = $('tags').children[i] ?? $('tags').appendChild(document.createElement('span')); e.textContent = l.text; box.set(...l.at).project(cam); e.style.left = (box.x * .5 + .5) * w + 'px'; e.style.top = (-box.y * .5 + .5) * h + 'px'; e.style.opacity = box.z > 1 ? 0 : sp(l.t[0], l.t[0] + .8, t) * (1 - sp(l.t[1] - .6, l.t[1], t)); }); [...$('tags').children].slice(L.length).forEach((e) => { e.style.opacity = 0; }); }
+function tags() { const L = FILM[si].labels ?? [], w = stage.clientWidth, h = stage.clientHeight; L.forEach((l, i) => { const e = $('tags').children[i] ?? $('tags').appendChild(document.createElement('span')); e.textContent = l.text; e.className = l.small ? 'small' : ''; box.set(...l.at).project(cam); e.style.left = (box.x * .5 + .5) * w + 'px'; e.style.top = (-box.y * .5 + .5) * h + 'px'; e.style.opacity = box.z > 1 ? 0 : sp(l.t[0], l.t[0] + .8, t) * (1 - sp(l.t[1] - .6, l.t[1], t)); }); [...$('tags').children].slice(L.length).forEach((e) => { e.style.opacity = 0; }); }
 /* 檢查用：seek('c', 秒 或 'press+2') */
 function inspector() { return { act: act.id, FILM, W: () => ready ? W : undefined, sound, cam, seek(id, q = 0) { if (!ready) return; window.__hold = true; clicks = new Map(); skipped = new Set(); const i = FILM.findIndex((f) => f.id === id), f = FILM[i]; let x = q; if (typeof q === 'string' && /^[a-z]/i.test(q)) { const [, k, d] = q.match(/^(\w+?)([+-][\d.]+)?$/); if (!f.S[k]) return '沒有 ' + k; x = f.S[k][0] + +(d || 0); } x = +x; skipBefore(i); started = true; ended = false; root.classList.add('going'); root.classList.remove('ended'); sound.stop(); running = false; enter(i, x); clock = f.from + x + 20; const s = f.stops.find((s) => Math.abs(s.at - x) < .001); if (s) halt(s, true); else { speak(); } if (stage.clientWidth && stage.clientHeight) { for (let n = 0; n < 2; n++) step(0); pose(0, true); verse(); draw(); } return x.toFixed(2); }, play() { window.__hold = false; prev = performance.now(); start(); }, get at() { return [FILM[si].id, +t.toFixed(2)]; }, get q() { return quality; }, get stop() { return stop?.id; }, total: TOTAL }; }
 requestAnimationFrame(frame);

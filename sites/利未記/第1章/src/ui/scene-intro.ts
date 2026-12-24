@@ -10,15 +10,8 @@ import { OFFERING_STYLE } from './meta';
 import { sceneHref, sceneNav } from './shell';
 import { omark } from './simulator';
 
-export function buildIntro(): HTMLElement {
-  const court = mountCourt();
-  on('focus-3d', (node: string) => {
-    if (location.hash !== sceneHref('intro')) location.hash = sceneHref('intro');
-    setTimeout(() => court.focus(node), 300);
-  });
-
-  const beats = h('ol', { class: 'beats' }, ...INTRO.beats.map((b) => h('li', null, factLine(b))));
-
+/** 五種祭的卡片和 1–9 章路線圖。故事版的開場也用 */
+export function introGuide(): HTMLElement[] {
   const road = h('ol', { class: 'roadmap' }, ...ROADMAP.map((seg, i) => {
     const fact = ROADMAP_FACTS[i];
     return h('li', { class: 'road-seg' },
@@ -39,6 +32,20 @@ export function buildIntro(): HTMLElement {
       h('span', { class: 'five-tag' }, o.tagline));
   }));
 
+  return [
+    h('section', { class: 'block-s' }, h('h2', { class: 'layer-title' }, '五種祭'), five),
+    h('section', { class: 'block-s' }, h('h2', { class: 'layer-title' }, '1–9 章分成五段'), road)];
+}
+
+export function buildIntro(): HTMLElement {
+  const court = mountCourt();
+  on('focus-3d', (node: string) => {
+    if (location.hash !== sceneHref('intro')) location.hash = sceneHref('intro');
+    setTimeout(() => court.focus(node), 300);
+  });
+
+  const beats = h('ol', { class: 'beats' }, ...INTRO.beats.map((b) => h('li', null, factLine(b))));
+
   const howto = h('div', { class: 'card howto' },
     h('h3', null, svg(ICONS.book), '這個網站怎麼讀'),
     h('ul', null, ...INTRO.howto.map((t) => h('li', null, t))),
@@ -58,12 +65,7 @@ export function buildIntro(): HTMLElement {
         h('div', { class: 'kicker' }, '利未記 1–9 章・開場'),
         h('h2', { class: 'intro-h' }, INTRO.title)),
       beats,
-      h('section', { class: 'block-s' },
-        h('h2', { class: 'layer-title' }, '1–9 章分成五段'),
-        road),
-      h('section', { class: 'block-s' },
-        h('h2', { class: 'layer-title' }, '五種祭，先認個臉', h('small', null, '每一種都有自己的一幕')),
-        five),
+      ...introGuide(),
       h('section', { class: 'block-s' }, howto),
       sceneNav('intro')));
 }
