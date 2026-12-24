@@ -40,6 +40,7 @@
 | 人群低聲交談 | `candidates/crowd-murmur-1-405000.mp3`、`processed/…` | 聚集、營地 |
 | 人群齊聲回應 | `candidates/crowd-surge-1-764323.mp3`、`processed/…` | 立約、宣告 |
 | 石頭落地 | `candidates/stone-thud-1-319222.mp3`、`processed/…` | 立石、祭壇 |
+| 羊角 | `shofar/shofar-479310.mp3`、`shofar/shofar-223368.mp3` | 呼召、隊伍行進；片段與作者見 [來源說明](audio/shofar/SOURCE.md) |
 
 `redsea/` 的作者與頁面在 `redsea/info.json`。
 
@@ -92,6 +93,8 @@
 | 鈴、布、火、敲金子、剪、赤腳腳步、織布機七段音效 | `sites/摩西五經/祭司聖衣/public/audio/` | CC0，逐檔見該站 README〈素材來源〉 |
 | 木偶人（爸爸、媽媽、孩子、祭司，穿布衣、關節會動；換顏色就是鄰居一家）、公牛、公綿羊、母綿羊、公山羊、鴿子、會幕院子和燔祭器具；細麵、油瓶、烤爐、鐵鏊、煎盤、餅、麥穗；餅籃、羊肉、脂油、餐墊、大盤、杯子、油燈、火堆、帳棚；摩西、亞倫（大祭司的衣服）、亞倫的兒子；會幕裡面（金板牆、幔子、香壇、燈臺、桌子）；各幕的器具在 `sin`、`guilt`、`manual`、`ordination` 四個檔 | `sites/利未記/第1章/public/film/models/`（Blender 腳本在同站 `scripts/story/blender/`） | 本專案自製；公牛改自 Quaternius，CC0 |
 | 木偶故事的播放器：停下來等讀者點、三種速度、旁白和配樂、木偶動作（關節不會轉過頭，`arm.js`、`rig.js`）、壓縮模型的打包；讀者點完一樣會自己回到選擇畫面。另有會幕上的雲和榮光（`glory.js`）、小火苗（`flame.js`）、會幕裡面（`tent.js`） | `sites/利未記/第1章/src/film/`、`scripts/story/pack.mjs` | 本專案程式 |
+| 紙雕立體故事的底子：紙雕函式庫（`papercraft/`，MIT，Shikhar）、分段播放器（停下來等讀者、換段）、收起來的選單和速度、紙人和隊伍、會塌的城牆 | `sites/約書亞記/第6章/src/`（`player.js`、`ui.js`、`people.js`、`cast.js`、`doll.js`、`walls.js`、`bellows.js`） | papercraft：MIT，Shikhar；其餘本專案程式 |
+| 變快變慢但音高不變的旁白（`stretch.js`、`sound.js`），以及羊角、呼喊、城牆倒塌、大隊腳步等音效（`public/audio/`） | `sites/約書亞記/第6章/src/`、`public/audio/` | 程式：本專案；音效：CC0 錄音改作，逐檔來源見該站 README |
 | 旁白錄音（文字變成語音和每句時間）、字幕切句、播放與停下來等讀者 | `sites/摩西五經/祭司聖衣/tools/voice.mjs`、`src/story/say.js`、`src/story/guide.js` | 本專案程式；語音 Kokoro，Apache-2.0 |
 | 羊叫、關門、營火、收割、麥田風、夜晚蟲鳴、哭聲、牲畜隊伍等 12 段音效與一首配樂 | `sites/摩西五經/耶和華的節期/public/audio/` | CC0，逐檔見該站 `data/audio-sources.yaml` |
 

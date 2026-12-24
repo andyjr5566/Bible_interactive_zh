@@ -61,6 +61,11 @@ const garment = (id, from, to, seconds) => ({
   seconds, warm: 50, before: `__story.goF('${id}',${from})`,
   at: u => `__story.goF('${id}',${(from + (to - from) * u).toFixed(5)})`,
 });
+// 耶利哥的城牆：跳到某一段某一秒，之後照平常的速度自己往前走
+const jericho = (act, from, seconds, clip) => ({
+  seconds, warm: 6, ...(clip ? { clip } : {}),
+  at: () => `if(window.__shot!=='${act}/${from}'){window.__shot='${act}/${from}';__film.seek(${from},'${act}');__papercraft.resume()}`,
+});
 // 只留一塊畫面，其他的字和按鈕都藏起來
 const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
 
@@ -182,6 +187,17 @@ const SCENES = {
     stillFilter: 'colorchannelmixer=rr=0.62:gg=0.56:bb=0.5', // 標題會壓在人物和樹上，調暗才看得清楚
     still: 'scrollTo(0,0)',
     shots: [{ ...page(0.0, 0.004, 2.8), clip: [180, 60, 900, 563] }, page(0.074, 0.08, 3), page(0.345, 0.352, 3), page(0.495, 0.502, 3)],
+  },
+  jericho: {
+    key: '約書亞記/第6章',
+    ready: "document.body.classList.contains('ready')",
+    settle: 1500,
+    css: '.ui,.poster{display:none!important}',
+    stillCss: '.ui{visibility:hidden!important}.ui *{visibility:hidden!important}',
+    still: '0',
+    crf: 30,
+    // 夜裡從窗口縋下去、白天繞城、城牆倒下
+    shots: [jericho('spies', 80.4, 3.2), jericho('sixdays', 42.6, 3.2), jericho('day7', 63.4, 4)],
   },
   judges: {
     key: '士師記/士師地圖',

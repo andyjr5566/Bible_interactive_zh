@@ -1,0 +1,25 @@
+{
+  "name": "joshua-6-walls-of-jericho",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "約書亞記 2、6 章：喇合與耶利哥城牆的立體紙雕故事（非商業教育用途）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3019",
+    "build": "npm run verify && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4187",
+    "test": "vitest run",
+    "verify": "npm run test",
+    "audio": "node scripts/build-audio.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "overrides": {
+    "rollup": "4.62.4"
+  }
+}

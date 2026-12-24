@@ -129,6 +129,20 @@
       ]
     }
   },
+  "約書亞記/第6章": {
+    "type": "場景導覽",
+    "deepLink": "#ch={chapter}",
+    "deepLabel": "直接看「{book} {chapter} 章」的故事",
+    "cover": {
+      "crop": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "hash": "#still=day7/44"
+    }
+  },
   "約書亞記/第24章": {
     "type": "場景導覽",
     "cover": {

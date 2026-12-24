@@ -1,0 +1,89 @@
+{
+  "rise": {
+    "duration": 3.696
+  },
+  "guard": {
+    "duration": 3.456
+  },
+  "priests": {
+    "duration": 4.896
+  },
+  "ark": {
+    "duration": 3.24
+  },
+  "rear": {
+    "duration": 2.4
+  },
+  "seven": {
+    "duration": 6.048
+  },
+  "silent": {
+    "duration": 5.256
+  },
+  "window": {
+    "duration": 7.152
+  },
+  "seventh": {
+    "duration": 7.128
+  },
+  "shout": {
+    "duration": 4.8
+  },
+  "fallen": {
+    "duration": 5.28
+  },
+  "rahab": {
+    "duration": 4.368
+  },
+  "send": {
+    "duration": 8.328
+  },
+  "lodge": {
+    "duration": 7.2
+  },
+  "king": {
+    "duration": 6.984
+  },
+  "lie": {
+    "duration": 6.456
+  },
+  "hidden": {
+    "duration": 5.16
+  },
+  "shut": {
+    "duration": 3.408
+  },
+  "roof": {
+    "duration": 8.472
+  },
+  "heaven": {
+    "duration": 3.552
+  },
+  "oath": {
+    "duration": 7.632
+  },
+  "rope": {
+    "duration": 5.04
+  },
+  "hills": {
+    "duration": 4.848
+  },
+  "cord": {
+    "duration": 9.12
+  },
+  "closed": {
+    "duration": 7.032
+  },
+  "order": {
+    "duration": 5.592
+  },
+  "camp": {
+    "duration": 3.72
+  },
+  "second": {
+    "duration": 2.376
+  },
+  "every": {
+    "duration": 2.496
+  }
+}
