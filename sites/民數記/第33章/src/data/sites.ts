@@ -139,32 +139,32 @@ export function levelOf(c: Candidate): Level {
 export const PICK: Record<string, { i: number; why: string }> = {
   etham: {
     i: 3,
-    why: '採 GT《舊約聖經背景註釋》的說法：以倘就是邊境堡壘西勒（Sile，古埃及名 Tjaru），而且要先到邊境堡壘、再「轉回」（出14:2）路線才說得通。GT 寫的是當時認為的位置阿布塞法遺址（Tell Abu Sefa）；埃及考古隊 1985–2015 年發掘後，2007 年確認西勒其實在附近的希布阿遺址（Tell Hebua），所以圖上畫在希布阿（OpenBible 列為「Tjaru 的別名」）。兩地相距不到 10 公里，其他候選都列在下面。',
+    why: '採 GT《舊約聖經背景註釋》的說法：以倘就是邊境堡壘西勒（Sile，古埃及名 Tjaru），而且要先到邊境堡壘、再「轉回」（出14:2）路線才說得通。GT 寫的是當時認為的位置阿布塞法遺址（Tell Abu Sefa）；後來的發掘把西勒定在附近的希布阿遺址（Tell Hebua；見 Moshier 與 Hoffmeier，2015），所以圖上畫在希布阿（OpenBible 列為「Tjaru 的別名」）。兩地相距不到 10 公里，其他候選都列在下面。',
   },
   eziongeber: {
     i: 1,
-    why: '採克萊費遺址（Tell el-Kheleifeh）：維基百科整理的學界說法以它為準，知識庫 GT《舊約聖經背景註釋》也把它列在兩個候選的第一位，FHL〈民圖五〉並說以旬迦別的位置經考古學證實。OpenBible 分數較高的法老島（Jezirat Faraun）仍列在下面，爭議見最後的補充說明。',
+    why: '採克萊費遺址（Tell el-Kheleifeh）：考古學者 Finkelstein（2014）認為它很可能就是以旬迦別，並指出亞喀巴灣頭已知的以色列王國時代（鐵器時代）遺址只有這一處；知識庫 GT《舊約聖經背景註釋》也把它列在兩個候選的第一位，FHL〈民圖五〉並說以旬迦別的位置經考古學證實。OpenBible 分數較高的法老島（Jezirat Faraun）仍列在下面，爭議見最後的補充說明。',
   },
 };
 
 /**
  * 補充說明：有爭議的站，各家說法放在資訊卡最後。地圖上標的是較有公信力的說法（見 PICK 與預設規則），
  * 這裡交代還有哪些說法、為什麼有爭議。每一句都有出處：OpenBible 候選、知識庫條目、FHL〈民圖五〉、
- * 維基百科〈Stations of the Exodus〉的學界整理；逐站的考證見 位置考證.md。
+ * 《國際標準聖經百科全書》（ISBE）與具名的考古論文，書目見 位置考證.md。不引用維基百科。
  */
 export const DISPUTES: Record<number, string> = {
-  3: '以倘在哪裡沒有定論。維基百科整理的學界說法只說「可能靠近伊斯梅利亞」（Ismailia，也在候選中）；OpenBible 分數最高的說法是比東（Pithom）。本站依 GT 把以倘當作西勒，畫在考古確認的西勒所在地。',
+  3: '以倘在哪裡沒有定論。Moshier 與 Hoffmeier（2015）認為大概在圖米拉特乾河（Wadi Tumilat）東端，可能靠近提姆薩湖（Lake Timsah），也就是候選裡的 Ismailia 一帶；OpenBible 分數最高的說法是比東（Pithom）。本站依 GT 把以倘當作西勒，畫在考古確認的西勒所在地。',
   4: '密奪與過海地點各家說法不一（見「清單沒說的事」）。本站採 OpenBible 分數最高的 Tell el Herr，在北邊靠地中海一帶；下一站瑪拉的主流說法在蘇伊士灣東岸往南，所以兩站在圖上相距約 185 公里（中間是過海，民33:8 又走了三天的路程）。',
   8: 'OpenBible 前兩名分數接近：內陸的 Debbet er Ramleh（311）與蘇伊士灣東岸海岸平原的 El Marka（271），兩個都在下面的候選表。',
-  9: '維基百科整理的學界說法作 Wadi Maghara；它和本站採用的 Serabit el Khadim 都在西乃西南部的古埃及綠松石礦區。Wadi Maghara 不在 OpenBible 的候選裡，所以沒有放上地圖。',
+  9: 'OpenBible 彙整的 18 種資料（聖經辭典、地圖集、註釋等）提出的地點只有 Serabit el Khadim，但多半只說「可能」。那裡有古代的綠松石礦（知識庫 GT《丁道爾聖經註釋》）。較早的說法不同：McClintock 與 Strong 合編的聖經百科認為大概在費蘭乾河（Wadi Feiran）的出口；《國際標準聖經百科全書》則說這一段各站的位置都不能確定。',
   12: '西乃山的位置，知識庫 GT 說學者提出的地點超過十二個。本站採傳統的摩西山（Jebel Musa），OpenBible 的其他候選都列在下面。',
   16: '候選之一「Rimmon 2」在別是巴附近，OpenBible 把它當成臨門帕烈的另一個名字，但它離前後站都很遠；依分數規則仍計入中間值，所以這一站的點偏北。',
-  17: '候選之一是 OpenBible 認為同一地的「拉班」（申1:1），位置偏北；維基百科整理的說法另有 Wadi el-Beidha（已在候選中）或 Jebel Libni。',
-  26: 'OpenBible 分數最高的說法把哈摩拿當作猶大南地的希實門（書15:27），另有押們（民34:4）、Qoseimeh 等候選；維基百科整理的說法是「可能是 Qeseimeh」。各說相差數十公里，圖上的中間值只是示意。',
-  30: '維基百科整理的學界說法有兩個：亞拉巴谷的塔巴（Timna 以北），或埃及與以色列邊境、以拉他以南的塔巴；兩處都在下面的候選表（Et Taba、Taba），附近的 Ein Yotvata 也在。',
-  32: '克萊費遺址從 1933 年起被考證為以旬迦別，但它的年代在 1985 年（Pratico）與 2014 年（Finkelstein）被重新評估，不再能對上所羅門時代的海港；另一個主要候選是亞喀巴灣裡的法老島（Jezirat Faraun），OpenBible 的分數較高。兩地相距約 15 公里。',
-  34: '傳統（約瑟夫）把何珥山定在佩特拉附近的哈倫山（Jebel Harun），但知識庫 GT 指出那裡在以東境內、不在「以東邊界」上；GT《啟導本》只說「在加低斯巴尼亞東北，近以東邊界」。不少學者偏好的馬德拉山（Jebel Madurah，即本站採用的 Har Zin）符合這個描述，但各家描述它的位置並不一致，知識庫的註釋也有「加低斯西面」與「加低斯東北」兩說。',
-  38: '維基百科整理的學界說法另有撒烈溪以北、王道上的「’Ayna」，或撒烈溪以南的某地；本站採 OpenBible 分數最高的 Medeineh。',
+  17: '候選之一是 OpenBible 認為同一地的「拉班」（申1:1），位置偏北，《國際標準聖經百科全書》也說拉班大概就是立拿；另一個候選是 Wadi el Beidha，位置偏南。提到這兩說的著作都不多。',
+  26: 'OpenBible 分數最高的說法把哈摩拿當作猶大南地的希實門（書15:27），知識庫 GT 丁良才《民數記註釋》也提到有人這樣看；另有押們（民34:4）、Qoseimeh 等候選。各說相差數十公里，圖上的中間值只是示意。',
+  30: '主要有兩說，都在下面的候選表。一說是以拉他以南、亞喀巴灣邊的塔巴（Taba），OpenBible 彙整的 20 種資料裡有 12 種提到，本站採用這一說。另一說在北邊的亞拉巴谷：《國際標準聖經百科全書》主張 Et Taba，也有人主張附近的 Ein Yotvata，但發掘那裡的考古學者 Meshel（1993）說，還沒有證據。',
+  32: '1938–1940 年發掘克萊費遺址的 Glueck，把最早的一層定在所羅門時代。Finkelstein（2014）重新檢討，認為這裡在主前約 1000–800 年沒有人住，堡壘要到主前八世紀前半才蓋，所以對不上所羅門的海港（王上9:26）。另一個主要候選是亞喀巴灣裡的法老島（Jezirat Faraun），OpenBible 的分數較高，知識庫 GT《舊約聖經背景註釋》說它是這一帶唯一有大規模海港遺跡的地方；但 Finkelstein 指出，島上沒有找到鐵器時代的遺物。兩地相距約 15 公里。',
+  34: '傳統（約瑟夫）把何珥山定在佩特拉附近的哈倫山（Jebel Harun），但知識庫 GT 指出那裡在以東境內、不在「以東邊界」上；GT《啟導本》只說「在加低斯巴尼亞東北，近以東邊界」。《國際標準聖經百科全書》也不採哈倫山，認為加低斯東北的馬德拉山（Jebel Madurah，即本站採用的 Har Zin）最合適，但各家描述它的位置並不一致，知識庫的註釋也有「加低斯西面」與「加低斯東北」兩說。',
+  38: '《Lexham 聖經辭典》（2016）說，阿伯到撒烈溪之間有好幾處遺址都有可能，位置還不能確定。本站採 OpenBible 分數最高的 Medeineh，彙整的 15 種資料裡有 9 種提到；其次是 Muhayy，有 5 種。',
 };
 
 /**
@@ -313,5 +313,14 @@ export const SITE_VOICES: Record<number, Voice[]> = {
 
 export const SITE_SOURCES = {
   openbible: { name: 'OpenBible.info《Bible Geocoding Data》', url: 'https://www.openbible.info/geo/', repo: 'https://github.com/openbibleinfo/Bible-Geocoding-Data', license: 'CC BY 4.0' },
+  /** 補充說明（DISPUTES）與 PICK 理由引用的著作 */
+  reading: [
+    { name: 'Moshier 與 Hoffmeier，〈Which Way Out of Egypt?〉（2015）', url: 'https://doi.org/10.1007/978-3-319-04768-3_8' },
+    { name: 'Finkelstein，〈The Archaeology of Tell el-Kheleifeh〉，Semitica 56（2014）', url: 'http://semitica.fr/2014/06/' },
+    { name: 'Meshel，〈Yotvata〉，Stern 主編《聖地考古發掘新百科全書》（1993）', url: 'https://deadseaquake.info/EarthquakeCatalogOfTheDeadSea/Sites/Archaeo/Yotvata.html' },
+    { name: '《國際標準聖經百科全書》，Orr 主編', url: 'https://www.internationalstandardbible.com/W/wanderings-of-israel.html' },
+    { name: '《Lexham 聖經辭典》（2016）', url: 'https://biblia.com/books/lbd/article/IYEABARIM$5FPLACE' },
+    { name: 'McClintock 與 Strong 合編的聖經百科', url: 'https://www.biblicalcyclopedia.com/D/dophkah.html' },
+  ],
   naturalEarth: { name: 'Natural Earth', url: 'https://www.naturalearthdata.com/about/terms-of-use/', license: '公有領域' },
 } as const;

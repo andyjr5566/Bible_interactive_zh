@@ -81,7 +81,7 @@ npm run preview    # http://127.0.0.1:4195/
 
 經文只給站名，**沒有座標**。這一點是本站最需要老實交代的事。
 
-- 每一站的候選現代地點與分數取自 [OpenBible.info《Bible Geocoding Data》](https://www.openbible.info/geo/)，授權 CC BY 4.0（<https://github.com/openbibleinfo/Bible-Geocoding-Data>）。本站只取了其中與這四十二站有關的地名，保留候選的名稱、座標、種類與分數，並把座標四捨五入到小數點後四位。分數是 OpenBible 的綜合分數（網友投票加路線時間一致性），只表示各候選之間的相對可信度。
+- 每一站的候選現代地點與分數取自 [OpenBible.info《Bible Geocoding Data》](https://www.openbible.info/geo/)，授權 CC BY 4.0（<https://github.com/openbibleinfo/Bible-Geocoding-Data>）。本站只取了其中與這四十二站有關的地名，保留候選的名稱、座標、種類與分數，並把座標四捨五入到小數點後四位。分數是 OpenBible 依多種聖經辭典、地圖集和註釋的看法，加上各年代的走向算出來的，只表示各候選之間的相對可信度。
 - 預設位置是分數最高的候選；例外寫明理由，畫面與資訊卡都會顯示，被排開的候選也都列出：以倘在 `PICK` 改採考古確認的西勒所在地（希布阿）、以旬迦別改採克萊費遺址；勒撒在 `ZONE_SKIP` 排開跟清單先後接不起來的 Sharma（阿拉伯半島西北）。有爭議的站在資訊卡最後附「補充說明」（`DISPUTES`）。逐站的考證見 `位置考證.md`。
 - 知識庫的地點條目、信望愛聖經地圖〈民圖五〉（<https://bible.fhl.net/LMAP/index.php?gid=024>）另有一條線的說法（例如 GT 說以倘最有可能是西勒），並列在資訊卡上；只引它們的說明文字，沒有使用它們的圖片。
 - 沒有座標的站（第 7 站紅海邊，來源只給了整片水域）依前後站畫在路線上，標「不詳」。

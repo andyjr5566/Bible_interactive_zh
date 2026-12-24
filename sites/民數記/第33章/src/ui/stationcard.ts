@@ -96,7 +96,7 @@ function stationCard(n: number): HTMLElement {
       : null,
     site.why ? h('div', { class: 'note' }, site.why) : null,
     site.cands.length ? cands : null,
-    h('p', { class: 'fine' }, '分數是 OpenBible 的綜合分數（網友投票加路線時間一致性），約 −200 到 1000，只表示各候選之間的相對可信度。座標是現代地點，不是經文寫的。 ', ...links),
+    h('p', { class: 'fine' }, '分數是 OpenBible 依多種聖經辭典、地圖集和註釋的看法算出來的，約 −200 到 1000，只表示各候選之間的相對可信度。座標是現代地點，不是經文寫的。 ', ...links),
     (SITE_VOICES[n]?.length ?? 0) > 0 ? h('div', null, interpHeading(), ...SITE_VOICES[n].map(voiceBlock)) : null,
 
     st.ctGloss || st.ctSpirit

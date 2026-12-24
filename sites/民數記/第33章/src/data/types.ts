@@ -44,6 +44,6 @@ export interface Candidate {
   lat: number;
   /** point＝一個遺址；center／representative point＝只知道大概的一帶 */
   kind: string;
-  /** OpenBible 的綜合分數（網友投票加路線時間一致性），約 −200 到 1000 */
+  /** OpenBible 的綜合分數（各種辭典、地圖集、註釋的看法，依出版年代加權），約 −200 到 1000 */
   score: number;
 }

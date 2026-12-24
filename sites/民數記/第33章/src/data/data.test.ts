@@ -334,6 +334,9 @@ describe('位置', () => {
       expect(n >= 1 && n <= 42, `第${k}站`).toBe(true);
       expect(text.length, `第${k}站`).toBeGreaterThan(20);
     }
+    // 維基百科是大眾編輯的，不能當出處
+    const notes = [...Object.values(DISPUTES), ...Object.values(PICK).map((p) => p.why), ...Object.values(ZONE_SKIP).map((z) => z.why)];
+    for (const text of notes) expect(text).not.toMatch(/維基|wikipedia/i);
     // 補充說明裡提到「在候選表／也在候選中」的地名（OpenBible 的寫法）
     const claimed: Record<number, string[]> = {
       3: ['Ismailia', 'another name for Pithom'],
