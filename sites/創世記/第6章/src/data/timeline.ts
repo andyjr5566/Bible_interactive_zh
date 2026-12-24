@@ -2,8 +2,8 @@ import type { Fact } from './types';
 
 /**
  * 洪水的日子。`day` 是從洪水開始（600 歲 2 月 17 日）算起的第幾天，
- * 用 GT 拾穗資料「一個月三十天」的假設換算，只用來排版位置。
- * 經文明寫日期的標 explicit；照天數推算出來的標 interpretation（GT 拾穗）。
+ * 用《啟導本》「一個月三十天」的算法換算，只用來排版位置。
+ * 經文明寫日期的標 explicit；照天數推算出來的標 interpretation（《啟導本》）。
  */
 export interface Day {
   date: string;
@@ -29,4 +29,4 @@ export const DAYS: Day[] = [
   { date: '2 月 27 日', day: m(2, 27, 601), water: 0, what: { text: '地都乾了，出方舟', status: 'explicit', refs: ['創8:14'], q: '到了二月二十七日，地就都乾了' } },
 ];
 
-export const DAYS_NOTE = '沒有標「經文明說」的日期，是 GT 拾穗資料假設一個月三十天推算出來的；水位線只是示意。';
+export const DAYS_NOTE = '沒有標「經文明說」的日期，是照《啟導本》一個月三十天的算法推算的；水位線只是示意。';

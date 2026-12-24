@@ -132,7 +132,7 @@ export function mountTimeline(body: HTMLElement) {
         s('text', { x: x(d.day), y: ly, class: 'tl-date' }, d.date.replace(/^6\d\d 歲 /, '')),
       );
     }),
-    s('text', { x: X0 - 14, y: Y1 - 4, class: 'tl-tick', 'text-anchor': 'start', transform: `rotate(-90 ${X0 - 14} ${Y1 - 4})` }, '水位（示意）'),
+    s('text', { x: X0 - 14, y: Y1 - 4, class: 'tl-tick', style: 'text-anchor:start', transform: `rotate(-90 ${X0 - 14} ${Y1 - 4})` }, '水位（示意）'),
   );
   const list = h('ol', { class: 'tl-list' }, ...DAYS.map((d) => h('li', { class: d.what.status }, h('b', null, d.date), ' ', factLine(d.what))));
   body.append(h('div', { class: 'card tl-card rv' }, h('div', { class: 'tl-scroll' }, chart),
