@@ -54,7 +54,8 @@ on('scene', async (id: string) => {
   page.slot.append(player);
   openAsk(page.notes);
   player.className = 'lb';
-  player.style.setProperty('--lb-poster', `url(./film/${meta.id}/notes/poster.webp)`);
+  // 變數裡的相對網址會照樣式檔的位置去找，打包後就錯了，要寫完整網址
+  player.style.setProperty('--lb-poster', `url(${new URL(`film/${meta.id}/notes/poster.webp`, document.baseURI).href})`);
   player.querySelector('.lb-open h1')!.textContent = meta.title;
   for (const part of ['bar', 'name', 'verse', 'say', 'tags', 'spots', 'picks']) player.querySelector(`#lb-${part}`)!.replaceChildren();
   player.querySelector<HTMLElement>('#lb-veil')!.style.opacity = '0';

@@ -42,7 +42,7 @@ async function open(a, slot) {
   root.classList.remove('ready', 'going', 'ended', 'asking', 'tapping', 'looking', 'each', 'choosing');
   $('start').disabled = true; $('start').textContent = '載入中…'; $('orbox').hidden = true;
   root.querySelector('.lb-open h1').textContent = a.title;
-  root.style.setProperty('--lb-poster', `url(./film/${a.id}/notes/poster.webp)`);
+  root.style.setProperty('--lb-poster', `url(${new URL(`film/${a.id}/notes/poster.webp`, document.baseURI).href})`);
   for (const id of ['films', 'more', 'or', 'bar', 'spots', 'picks', 'tags', 'verse']) $(id).replaceChildren();
   $('films').hidden = $('more').hidden = FILMS.length < 2;
   const next = nextAct(a.id); $('next-act').hidden = !next; if (next) $('next-act').textContent = '下一幕：' + next.short;
@@ -52,6 +52,7 @@ async function open(a, slot) {
   try {
     await W.need(a.kits, (k) => { if (mine === ticket) $('start').textContent = `載入中 ${Math.round(k * 100)}%`; }, a.ownKits, a.id);
     await compiling;
+    if (mine === ticket && !warmed.has(a.id)) $('start').textContent = '快好了…';
     if (mine !== ticket) return;
     if (!warmed.has(a.id)) {
       W.reset(); for (const n of a.lights) W.world.light(n); for (const p of a.warm) W.prop(p); resize(); W.show(...W.people, ...W.bulls);
