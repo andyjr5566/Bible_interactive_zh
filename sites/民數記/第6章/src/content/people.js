@@ -1,9 +1,10 @@
 // 六組人物。beats 的寫法和 story.js 一樣；結尾固定交代 why（為什麼說他是）和 call（神要他做什麼）。
 // note：和合本沒有直接叫他「拿細耳人」的，要在看得見的地方說清楚，並寫出相同的是哪一點。
+// tag：牆上那一行小字，點出他和拿細耳人的關連。
 // face 是牆上那幅畫裡臉的範圍 [左, 上, 右, 下]，裁切照它算。
 export const people = [
   {
-    id: 'samson', name: '參孫', time: '士師時代', ref: '士師記 13–16 章', wall: 'w-samson', face: [.5, .02, .74, .2], amb: 'mill',
+    id: 'samson', name: '參孫', tag: '經文直接稱呼', time: '士師時代', ref: '士師記 13–16 章', wall: 'w-samson', face: [.5, .02, .74, .2], amb: 'mill',
     beats: [
       { say: '那時以色列還沒有王，神興起士師來救他們。神的使者告訴一個不能生育的婦人，她會生一個兒子。', shot: { pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true }, amb: { field: .4 }, lead: .8, rest: .6 },
       { say: '這孩子還沒出生，就定了要歸給神。', big: { verse: '這孩子一出胎|就歸神作拿細耳人', ref: '士師記 13:5' }, rest: 1 },
@@ -17,7 +18,7 @@ export const people = [
     call: ['「起首拯救以色列人脫離非利士人的手」', '士師記 13:5'],
   },
   {
-    id: 'samuel', name: '撒母耳', time: '士師時代末', ref: '撒母耳記上 1–7 章', wall: 'w-samuel', face: [.38, .08, .66, .26], amb: 'night',
+    id: 'samuel', name: '撒母耳', tag: '頭髮不剃', time: '士師時代末', ref: '撒母耳記上 1–7 章', wall: 'w-samuel', face: [.38, .08, .66, .26], amb: 'night',
     note: '經文沒有直接叫他拿細耳人。不剃頭，是拿細耳人的記號。',
     beats: [
       { say: '哈拿沒有孩子，在神面前痛哭。', shot: { pic: 'hannah', see: [.08, .1, .66, .95], tall: [.14, .1, .56, .95] }, amb: { night: .3 }, lead: .8, rest: .5 },
@@ -32,7 +33,7 @@ export const people = [
     call: ['叫百姓「專心歸向耶和華」', '撒母耳記上 7:3'],
   },
   {
-    id: 'youths', name: '少年人', full: '阿摩司時代的少年人', time: '北國以色列', ref: '阿摩司書 2:11–12', wall: 'w-youths', face: [.48, .02, .72, .2], amb: 'banquet',
+    id: 'youths', name: '少年人', full: '阿摩司時代的少年人', tag: '經文直接稱呼', time: '北國以色列', ref: '阿摩司書 2:11–12', wall: 'w-youths', face: [.48, .02, .72, .2], amb: 'banquet',
     beats: [
       { say: '那是以色列富裕的年代。有錢人「躺臥在象牙床上」，「以大碗喝酒」，不為自己百姓的苦難擔憂。', shot: { pic: 'youth-wide', see: [.36, .1, .96, .95], tall: [.48, .1, .92, .95], push: 1.05 }, amb: { banquet: .4 }, lead: .8, rest: .8 },
       { say: '神在這樣的年代，從少年人中興起拿細耳人。', shot: { pic: 'youth-wide', see: [.16, .06, .58, .95], tall: [.18, .06, .52, .92] }, big: { verse: '又從你們少年人中|興起拿細耳人', ref: '阿摩司書 2:11' }, amb: { banquet: { g: .3, lp: 1400 } }, rest: 1 },
@@ -45,7 +46,7 @@ export const people = [
     call: ['神興起他們，經文沒有另外交代工作。', '阿摩司書 2:11'],
   },
   {
-    id: 'john', name: '施洗約翰', time: '耶穌出來傳道以前', ref: '路加福音 1 章', wall: 'w-john', face: [.44, .02, .68, .18], amb: 'river',
+    id: 'john', name: '施洗約翰', tag: '一生不喝酒', time: '耶穌出來傳道以前', ref: '路加福音 1 章', wall: 'w-john', face: [.44, .02, .68, .18], amb: 'river',
     note: '經文沒有直接叫他拿細耳人。一生不喝酒，和拿細耳人相同。',
     beats: [
       { say: '祭司撒迦利亞年紀老了，沒有孩子。他在殿裡燒香時，天使告訴他，妻子要生一個兒子。', shot: { pic: 'zechariah', see: [.08, .08, .66, .95], tall: [.14, .08, .56, .95] }, amb: { fire: .3 }, lead: .8, rest: .6 },
@@ -60,7 +61,7 @@ export const people = [
     call: ['「使許多以色列人回轉，歸於主」', '路加福音 1:16'],
   },
   {
-    id: 'paul', name: '保羅', time: '耶穌復活以後', ref: '使徒行傳 18:18', wall: 'w-paul', face: [.44, .1, .62, .24], amb: 'harbour',
+    id: 'paul', name: '保羅', tag: '許過願', time: '耶穌復活以後', ref: '使徒行傳 18:18', wall: 'w-paul', face: [.44, .1, .62, .24], amb: 'harbour',
     note: '經文沒有說這是哪一種願。許願、剪頭髮，和拿細耳人相似。',
     beats: [
       { say: '保羅又名掃羅，原本到處捉拿信耶穌的人。快到大馬色時，天上忽然發光，四面照著他。', shot: { pic: 'damascus', see: [.08, .1, .68, .95], tall: [.05, .1, .49, .95] }, amb: { wind: .3 }, lead: .8, rest: .5 },
@@ -74,13 +75,13 @@ export const people = [
     call: ['另外交給他的工作：「對著萬人為他作見證」', '使徒行傳 22:15'],
   },
   {
-    id: 'four', name: '四個人', full: '耶路撒冷的四個人', time: '保羅回耶路撒冷時', ref: '使徒行傳 21:23–30', wall: 'w-four', face: [.44, .02, .68, .2], amb: 'court',
+    id: 'four', name: '四個人', full: '耶路撒冷的四個人', tag: '許願、剃頭', time: '保羅回耶路撒冷時', ref: '使徒行傳 21:23–30', wall: 'w-four', face: [.44, .02, .68, .2], amb: 'court',
     note: '經文沒有直接叫他們拿細耳人。期滿獻祭、剃頭，和拿細耳人相同。',
     beats: [
       { say: '耶路撒冷有四個信耶穌的猶太人，許了願，要等獻祭的時候才剃頭。', shot: { pic: 'four-court', see: [.06, .04, .66, .95], tall: [.12, .04, .58, .92] }, amb: { court: .4, lamb: .12 }, lead: .8, rest: .7 },
       { say: '照民數記第 6 章，拿細耳人期滿，要獻一隻公羊羔、一隻母羊羔、一隻公綿羊，還有一筐無酵餅。', rest: .6 },
       { say: '這筆錢不少。教會的長老請保羅替他們出，「叫他們得以剃頭」。', shot: { pic: 'four-pay', see: [.08, .1, .68, .95], tall: [.05, .1, .49, .95], via: 'fade' }, big: { verse: '替他們拿出規費，叫他們|得以剃頭', ref: '使徒行傳 21:24' }, rest: 1 },
-      { say: '第二天，保羅就陪他們進了殿。', big: null, rest: .7 },
+      { say: '第二天，保羅就陪他們進了殿。', shot: { pic: 'four-walk', see: [.04, .1, .76, .95], tall: [.2, .1, .66, .95], via: 'fade' }, big: null, rest: 1 },
       { say: '七天快滿的時候，有人在殿裡認出保羅，說他教人輕看律法，煽動群眾抓住他。', shot: { pic: 'arrest', see: [.06, .08, .7, .95], tall: [.14, .08, .6, .95], via: 'fade' }, amb: { banquet: .4, steps: .3 }, rest: .7 },
       { say: '這四個人後來有沒有剃頭，經文沒有寫。寫下來的是，有人許了願，也有人幫他們還願。', shot: { pic: 'four-court', see: [.1, .04, .6, .7], tall: [.12, .04, .58, .8], via: 'dark' }, amb: { court: .25 }, rest: 1.6 },
     ],

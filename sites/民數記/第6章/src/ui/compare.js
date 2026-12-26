@@ -1,5 +1,5 @@
 import { topics, who } from '../content/compare.js';
-import { el } from './dom.js';
+import { el, phrases } from './dom.js';
 
 /** 比一比：點一件事，守同樣規矩的人會站到一起 */
 export function createCompare(calm) {
@@ -31,8 +31,8 @@ export function createCompare(calm) {
     panel.setAttribute('aria-labelledby', 'tab-' + id);
     answers.style.gridTemplateColumns = groups.map(group => `calc(var(--w) * ${group.of.length})`).join(' ');
     answers.replaceChildren(...groups.map(({ of, say, refs }) => el('div', { class: 'answer' + (of.includes('n') ? ' his' : '') },
-      el('p', {}, say.split(/(?<=，)/).map(part => el('span', {}, part))), el('dl', { style: `--count:${of.length}` }, [...of].map((id, i) => el('div', {}, el('dt', {}, who[id]), el('dd', {}, refs[i])))))));
-    why.textContent = reason;
+      el('p', {}, say.split(/(?<=，)|\|/).map(part => el('span', {}, part))), el('dl', { style: `--count:${of.length}` }, [...of].map((id, i) => el('div', {}, el('dt', {}, who[id]), el('dd', {}, refs[i])))))));
+    why.replaceChildren(...phrases(reason));
   }
   select(0);
   return { page };

@@ -18,7 +18,7 @@ export function createSets({ choose }) {
   const row = el('ol', { class: 'gifts', hidden: true }, gifts.map(({ pic, at, name }) => el('li', {}, picture(pic, { style: `object-position:${at * 100}% 50%` }), el('span', {}, name))));
   const seen = new Set((memory.read('seen') || '').split(',').filter(Boolean));
   const cards = people.map(person => el('li', {}, el('button', { type: 'button', onclick: () => choose(person.id) },
-    picture(person.wall), el('span', { class: 'name' }, person.name), el('small', {}, person.time), el('small', { class: 'seen' }, '看過了'))));
+    picture(person.wall), el('span', { class: 'name' }, person.name), el('small', { class: 'tag' }, person.tag), el('small', { class: 'time' }, person.time), el('small', { class: 'seen' }, '看過了'))));
   const wall = el('ol', { class: 'wall', hidden: true, 'aria-label': '六組人物' }, cards);
   let current;
 

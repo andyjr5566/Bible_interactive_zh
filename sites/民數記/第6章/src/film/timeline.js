@@ -17,7 +17,8 @@ export function createFilm(parts, durations) {
       for (const shot of beat.shots || []) film.shots.push({ ...shot, at: shot.at ? at + shot.at : now });
       if (beat.set !== undefined) film.sets.push({ at: now, set: beat.set });
       for (const { at: later, ...set } of beat.sets || []) film.sets.push({ at: at + later, set });
-      if (beat.big !== undefined) film.bigs.push(beat.big ? { ...beat.big, ...(beat.big.title && { title: part.title }), at: at + (beat.big.at || 0) } : { at: now });
+      if (beat.big === null) film.bigs.push({ at: now });
+      else for (const big of [beat.big || []].flat()) film.bigs.push({ ...big, ...(big.title && { title: part.title }), at: at + (big.at || 0) });
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
       if (beat.hit) film.hits.push({ at: at + .2, id: beat.hit });

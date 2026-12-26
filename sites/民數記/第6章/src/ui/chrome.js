@@ -47,7 +47,7 @@ export function createBottom({ toggle, scene, person, rate, more, resume, places
         if (button.k !== value) { button.k = value; button.firstChild.style.transform = `scaleX(${value})`; }
         if ((i === at) !== (button.getAttribute('aria-current') === 'true')) i === at ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current');
       });
-      text(now, list === scenes ? story[at].short : people[at].name);
+      text(now, list === scenes ? story[at].short : ''); // 人物的名字已經寫在進度線下面
     },
   };
 }

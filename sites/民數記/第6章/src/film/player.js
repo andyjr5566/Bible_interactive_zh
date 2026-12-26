@@ -4,7 +4,7 @@ import { last } from './timeline.js';
 export function createPlayer({ sound, ready, change }) {
   const player = {
     film: null, t: 0, playing: false, waiting: null, ended: false, rate: 1, slow: false,
-    get part() { return this.film.parts[Math.max(0, last(this.film.parts.map(p => ({ at: p.from })), this.t + .001))]; },
+    get part() { return this.film && this.film.parts[Math.max(0, last(this.film.parts.map(p => ({ at: p.from })), this.t + .001))]; },
     open, play, pause, seek, tick, toggle() { player.playing ? pause() : play(); },
   };
   let passed = new Set(), hit = 0, stalled = 0;

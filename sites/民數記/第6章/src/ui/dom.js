@@ -1,5 +1,5 @@
-/** 照標點分段，每段自己成一塊：換行會落在標點後面，不會把一個詞拆成兩半 */
-export const phrases = line => line.split(/(?<=[，。；：！？][」』]?)(?![」』])/).filter(Boolean).map(part => el('span', { class: 'keep' }, part));
+/** 照標點分段，每段自己成一塊：換行會落在標點後面，不會把一個詞拆成兩半；太長的那段再照頓號和引號分 */
+export const phrases = line => line.split(/(?<=[，。；：！？][」』]?)(?![」』])/).filter(Boolean).flatMap(part => part.length > 13 ? part.split(/(?<=、)|(?<=[^，。；：！？])(?=「)/) : part).map(part => el('span', { class: 'keep' }, part));
 
 export function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);

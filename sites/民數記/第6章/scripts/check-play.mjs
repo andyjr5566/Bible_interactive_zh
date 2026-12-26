@@ -17,7 +17,7 @@ async function press(text, scope = 'button,a,summary') {
   await sleep(120); return true;
 }
 const key = async (code, name = code) => { for (const type of ['keyDown', 'keyUp']) await page.send('Input.dispatchKeyEvent', { type, code, key: name, windowsVirtualKeyCode: { Space: 32, ArrowRight: 39, ArrowLeft: 37, Escape: 27 }[code], ...(code === 'Space' && type === 'keyDown' ? { text: ' ' } : {}) }); await sleep(150); };
-const state = () => run(`({ t: nazirite.player.t, playing: nazirite.player.playing, waiting: nazirite.player.waiting?.id, ended: nazirite.player.ended, slow: nazirite.player.slow, part: nazirite.player.part.id, voice: nazirite.sound.state.voice, ctx: nazirite.sound.state.ctx, loops: nazirite.sound.state.loops, hash: decodeURIComponent(location.hash), mode: document.body.dataset.mode, play: document.querySelector('.play').textContent, scroll: scrollY + document.scrollingElement.scrollTop })`);
+const state = () => run(`({ t: nazirite.player.t, playing: nazirite.player.playing, waiting: nazirite.player.waiting?.id, ended: nazirite.player.ended, slow: nazirite.player.slow, part: nazirite.player.part?.id, voice: nazirite.sound.state.voice, ctx: nazirite.sound.state.ctx, loops: nazirite.sound.state.loops, hash: decodeURIComponent(location.hash), mode: document.body.dataset.mode, play: document.querySelector('.play').textContent, scroll: scrollY + document.scrollingElement.scrollTop })`);
 
 try {
   if (mode === 'open') {
@@ -43,7 +43,7 @@ try {
         await sleep(200); const now = Date.now(), dt = (now - lastAt) / 1000, s = await state(), n = await run('__f.n'); lastAt = now;
         if (s.playing) { rates.push((n - frames) / dt); if (s.slow) stalled += dt; const film = await run(`(() => { const { film, t } = nazirite.player; return film.voices.some(v => t >= v.at && t <= v.at + v.seconds); })()`); quiet = film ? 0 : quiet + dt; if (quiet > 3.5) worst.push(s.t.toFixed(1)); }
         frames = n; if (s.voice && spoken.at(-1) !== s.voice) spoken.push(s.voice);
-        if (s.waiting) { const shown = await run(`[...document.querySelectorAll('.ask button')].map(b => b.textContent).join('／')`); stops.push(s.waiting + '（' + shown + '）'); await sleep(2500); await press('繼續'); }
+        if (s.waiting) { const shown = await run(`[...document.querySelectorAll('.ask button')].map(b => b.textContent).join('／')`); stops.push(s.waiting + '（' + shown + '）'); await sleep(2500); await press('繼續'); quiet = 0; lastAt = Date.now(); }
         if (s.ended) break; if (now - start > 460e3) { problems.push('播不完'); break; }
       }
       const sorted = rates.slice(3).sort((a, b) => a - b), long = await run('__f.long');

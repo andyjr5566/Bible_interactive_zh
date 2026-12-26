@@ -61,7 +61,7 @@ def find(name): return find_detail(name) if name in ('d-cup', 'd-fruit') else _f
 
 plain = '''p-he p-high p-weaver p-farmer p-after village-dark meal-short meal-mid meal-after fu1 fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
 samson-mother samson-honey samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-wild john-river john-prison
-damascus corinth paul-harbour four-court four-pay arrest four'''.split()
+damascus corinth paul-harbour four-court four-pay four-walk arrest four'''.split()
 walls = {'w-samson': 'samson-hand', 'w-samuel': 'samuel', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'paul', 'w-four': 'four-bread'}
 
 def make(name):

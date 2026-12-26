@@ -115,7 +115,7 @@ describe('文字', () => {
     const strip = html => html.replace(/<[^>]*>/g, '');
     const text = [
       ...says, ...bigs.flatMap(Object.values), ...story.flatMap(s => [s.title, s.short, s.stop?.label]),
-      ...people.flatMap(p => [p.name, p.full, p.note, p.time, p.ref, ...p.why, ...p.call]), ...Object.values(who),
+      ...people.flatMap(p => [p.name, p.full, p.note, p.tag, p.time, p.ref, ...p.why, ...p.call]), ...Object.values(who),
       ...topics.flatMap(t => [t.name, t.why, ...t.groups.flatMap(g => [g.say, ...g.refs])]),
       ...places.flatMap(p => [p.name, p.ref, p.quote, p.say]), hebrewNote,
       ...Object.values(more).flatMap(m => [m.text, m.hebrew?.text, ...m.links.map(l => l.label), ...m.notes.flatMap(n => [n.zh, n.by.replace('King Comments', '')])]),
