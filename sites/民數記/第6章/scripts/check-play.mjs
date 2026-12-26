@@ -44,7 +44,7 @@ try {
         if (s.playing) { rates.push((n - frames) / dt); if (s.slow) stalled += dt; const film = await run(`(() => { const { film, t } = nazirite.player; return film.voices.some(v => t >= v.at && t <= v.at + v.seconds); })()`); quiet = film ? 0 : quiet + dt; if (quiet > 3.5) worst.push(s.t.toFixed(1)); }
         frames = n; if (s.voice && spoken.at(-1) !== s.voice) spoken.push(s.voice);
         if (s.waiting) { const shown = await run(`[...document.querySelectorAll('.ask button')].map(b => b.textContent).join('／')`); stops.push(s.waiting + '（' + shown + '）'); await sleep(2500); await press('繼續'); quiet = 0; lastAt = Date.now(); }
-        if (s.ended) break; if (now - start > 460e3) { problems.push('播不完'); break; }
+        if (s.ended) break; if (now - start > (await run('nazirite.player.film.end') + 60) * 1e3) { problems.push('播不完'); break; }
       }
       const sorted = rates.slice(3).sort((a, b) => a - b), long = await run('__f.long');
       ok(`第 ${round} 輪播完`, true, `${((Date.now() - start) / 1000).toFixed(0)} 秒，念了 ${spoken.length} 句，停下來：${stops.join('、')}`);
