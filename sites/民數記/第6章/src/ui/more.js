@@ -11,8 +11,8 @@ export function createSheets({ opened, closed }) {
   return {
     dialog,
     more(id, title) {
-      const { notes, hebrew, text, links } = more[id];
-      open(el('h2', {}, title), el('h3', {}, '註釋家怎麼說'),
+      const { cause, notes, hebrew, text, links } = more[id];
+      open(el('h2', {}, title), el('h3', {}, '前因後果'), ...cause.map(words => el('p', {}, words)), el('h3', {}, '註釋家怎麼說'),
         ...notes.map(({ quote, zh, by }) => el('blockquote', {}, zh ? el('p', {}, zh) : null, el('p', zh ? { lang: 'en', class: 'original' } : {}, zh ? quote : `「${quote}」`), el('cite', {}, by))),
         hebrew && el('h3', {}, '原文'), hebrew && el('p', { class: 'letters', lang: 'he' }, hebrew.word), hebrew && el('p', {}, hebrew.text), hebrew && el('p', { class: 'source' }, '出處：STEP Bible（CC BY 4.0）'),
         text && el('h3', {}, '補充'), text && el('p', {}, text),

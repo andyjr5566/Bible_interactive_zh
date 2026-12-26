@@ -61,11 +61,11 @@ def find(name): return find_detail(name) if name in ('d-cup', 'd-fruit') else _f
 
 plain = '''p-he p-high p-weaver p-farmer p-after village-dark meal-short meal-mid meal-after fu1 fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
 samson-mother samson-honey samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-wild john-river john-prison
-damascus corinth paul-harbour four-court four-pay four-walk arrest four'''.split()
-walls = {'w-samson': 'samson-hand', 'w-samuel': 'samuel', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'paul', 'w-four': 'four-bread'}
+damascus corinth paul-harbour four-court four-pay four-walk samson-gate sandals exile arrest four'''.split()
+walls = {'w-samson': 'v5/samson-long', 'w-samuel': 'samuel', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'v5/paul-long', 'w-four': 'four-bread'}
 
 def make(name):
-    try: im = Image.open(ART / walls[name] / (walls[name] + '.png')).convert('RGB') if name in walls else special[name]() if name in special else find(name)
+    try: im = Image.open(ART / walls[name] / (Path(walls[name]).name + '.png')).convert('RGB') if name in walls else special[name]() if name in special else find(name)
     except (SystemExit, FileNotFoundError) as error: return f'{name:14s} 略過：{error}'
     if name in walls: im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
     path = OUT / (name + '.webp'); im.save(path, 'WEBP', quality=80 if name == 'meal' else 84, method=6)

@@ -54,13 +54,27 @@ export function last(list, t) {
   return low - 1;
 }
 
-/** 長句分成幾段字幕，依字數分配時間 */
+/** 長句分成幾段字幕，依字數分配時間。先照句子分，一句放不下才在逗號分開，而且分得一樣長，不留下兩三個字的尾巴 */
 export function chunks(text, limit) {
-  const parts = text.split(/(?<=[。，；：？！]」?)(?!」)/).reduce((list, piece) => {
+  const parts = text.split(/(?<=[。？！]」?)(?!」)/).reduce((list, sentence) => {
     const previous = list.at(-1);
-    if (previous && (previous + piece).length <= limit) list[list.length - 1] += piece; else list.push(piece);
+    if (previous && !previous.cut && (previous.text + sentence).length <= limit) previous.text += sentence;
+    else { const pieces = even(sentence.split(/(?<=[，；：]」?)(?!」)/), limit); for (const piece of pieces) list.push({ text: piece, cut: pieces.length > 1 }); }
     return list;
-  }, []);
+  }, []).map(part => part.text);
   const total = text.length; let count = 0;
   return parts.map(part => { const from = count / total; count += part.length; return { text: part, from }; });
+}
+/** 把幾小段併成最少的行，每行不超過 limit，最長的一行越短越好 */
+function even(pieces, limit) {
+  const whole = pieces.join('');
+  if (whole.length <= limit) return [whole];
+  let best = [{ lines: [], cost: 0 }];
+  for (let end = 1; end <= pieces.length; end++) for (let from = end - 1; from >= 0; from--) {
+    const line = pieces.slice(from, end).join('');
+    if (line.length > limit && from < end - 1) break;
+    const lines = [...best[from].lines, line], cost = best[from].cost + 1000 + line.length ** 2;
+    if (!best[end] || cost < best[end].cost) best[end] = { lines, cost };
+  }
+  return best.at(-1).lines;
 }

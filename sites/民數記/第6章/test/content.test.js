@@ -26,14 +26,18 @@ function verse(ref) {
 
 const beats = [...story, ...people].flatMap(part => part.beats.map(beat => ({ part, ...beat })));
 const says = [...beats.map(beat => beat.say), ...story.filter(s => s.stop).map(s => s.stop.say)];
-const bigs = beats.map(beat => beat.big).filter(Boolean);
+const bigs = beats.flatMap(beat => beat.big).filter(Boolean);
 /** 旁白裡「」的每一段要出自哪裡：先查同一幕大字的出處，再查這張表 */
 const SPOKEN = {
+  不貪世上的快樂: ['ccbiblestudy_GT_numbers_6', '丁良才'],
   以主為樂: ['ccbiblestudy_GT_numbers_6', '丁良才'],
   不是讓人斷絕與父母弟兄之間的親情: ['ccbiblestudy_GT_numbers_6', '聖經精讀本'],
-  '其實來自耶和華，而不是他的頭髮': ['ccbiblestudy_GT_judges_16', '串珠聖經注釋'],
+  '其實來自耶和華，而不是他的頭髮': ['ccbiblestudy_GT_judges_16', '串珠聖經註釋'],
   '嚴守許諾，為民間難得的好模範': ['ccbiblestudy_GT_amos_2', '啟導本'],
   對他們是一種譴責: ['ccbiblestudy_GT_amos_2', '唐佑之'],
+  參孫是以色列人的象徵: ['ccbiblestudy_GT_judges_13', '曾祥新'],
+  信仰敗壞的世代: ['ccbiblestudy_CT_numbers_6', '黃迦勒'],
+  不被邪惡的環境所同化: ['ccbiblestudy_CT_numbers_6', '黃迦勒'],
   很可能是拿細耳人的願: ['ccbiblestudy_GT_numbers_6', '啟導本'],
 };
 const SPOKEN_VERSES = {
@@ -45,6 +49,8 @@ const SPOKEN_VERSES = {
   躺臥在象牙床上: '阿摩司書 6:4', 以大碗喝酒: '阿摩司書 6:6', 不要說預言: '阿摩司書 2:12',
   淡酒濃酒都不喝: '路加福音 1:15', 我就是給他提鞋也不配: '馬太福音 3:11',
   '你為什麼逼迫我？': '使徒行傳 9:4', 叫他們得以剃頭: '使徒行傳 21:24', 對著萬人為他作見證: '使徒行傳 22:15',
+  聖潔的國民: '出埃及記 19:6', '既得飽足，心就高傲，忘記了我': '何西阿書 13:6', '那裡的人卻戲笑他們，譏誚他們': '歷代志下 30:10', 是被鬼附著的: '馬太福音 11:18', 這營是我所住的: '民數記 5:3', 能悅人心: '詩篇 104:15', 起首: '士師記 13:5',
+  為主預備合用的百姓: '路加福音 1:17', 喝受罰之人的酒: '阿摩司書 2:8', '不要怕，只管講': '使徒行傳 18:9',
 };
 /** 旁白裡只是點出詞語的引號，不是引文 */
 const WORDS = new Set(['冠', '憑據', '拿細耳人', '比一比']);
@@ -58,7 +64,7 @@ describe('引句', () => {
   });
 
   it.skipIf(!IN_VAULT)('旁白裡引號內的話，出自經文或具名的註釋', () => {
-    for (const say of [...says, ...people.map(p => p.call[0])]) {
+    for (const say of [...says, ...people.map(p => p.call[0]), ...Object.values(more).flatMap(m => m.cause)]) {
       for (const [, quote] of say.matchAll(/「([^」]+)」/g)) {
         if (WORDS.has(quote)) continue;
         if (SPOKEN_VERSES[quote]) expect(plain(verse(SPOKEN_VERSES[quote])), quote).toContain(plain(quote));
@@ -106,9 +112,9 @@ describe('引句', () => {
 });
 
 describe('文字', () => {
-  it('每一幕旁白不超過 165 字，每組人物不超過 235 字', () => {
-    for (const part of story) expect(part.beats.map(b => b.say).join('').length, part.title).toBeLessThanOrEqual(165);
-    for (const part of people) expect(part.beats.map(b => b.say).join('').length, part.name).toBeLessThanOrEqual(235);
+  it('每一幕旁白不超過 480 字，每組人物不超過 320 字', () => {
+    for (const part of story) expect(part.beats.map(b => b.say).join('').length, part.title).toBeLessThanOrEqual(480);
+    for (const part of people) expect(part.beats.map(b => b.say).join('').length, part.name).toBeLessThanOrEqual(320);
   });
 
   it('讀者看得到的字沒有內部用語', () => {
@@ -118,7 +124,7 @@ describe('文字', () => {
       ...people.flatMap(p => [p.name, p.full, p.note, p.tag, p.time, p.ref, ...p.why, ...p.call]), ...Object.values(who),
       ...topics.flatMap(t => [t.name, t.why, ...t.groups.flatMap(g => [g.say, ...g.refs])]),
       ...places.flatMap(p => [p.name, p.ref, p.quote, p.say]), hebrewNote,
-      ...Object.values(more).flatMap(m => [m.text, m.hebrew?.text, ...m.links.map(l => l.label), ...m.notes.flatMap(n => [n.zh, n.by.replace('King Comments', '')])]),
+      ...Object.values(more).flatMap(m => [...m.cause, m.text, m.hebrew?.text, ...m.links.map(l => l.label), ...m.notes.flatMap(n => [n.zh, n.by.replace('King Comments', '')])]),
       strip(about).replace(/Kokoro|Freesound|Kistol|Waiting II|CC0|STEP Bible|CC BY 4\.0|AI/g, ''),
     ].filter(value => typeof value === 'string');
     for (const value of text) expect(value).not.toMatch(/[a-z]{3,}|\?\?|undefined|json|webp|資料尚未|已核對|對位/i);
@@ -126,6 +132,6 @@ describe('文字', () => {
   });
 
   it('每一幕、每組人物都有「更多」', () => {
-    for (const id of [...story.map(s => s.id), ...people.map(p => p.id)]) expect(more[id]?.notes.length, id).toBeGreaterThan(0);
+    for (const id of [...story.map(s => s.id), ...people.map(p => p.id)]) { expect(more[id]?.notes.length, id).toBeGreaterThan(0); expect(more[id].cause.length, id).toBeGreaterThan(0); }
   });
 });

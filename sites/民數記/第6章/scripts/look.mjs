@@ -32,6 +32,8 @@ for (const size of sizes.split(',')) {
         const hit = (a, b) => a && b && a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2;
         const parts = { 大字: box('.words'), 字幕: box('.caption'), 按鈕: box('.ask:not([hidden])'), 上列: box('#top nav') }, names = Object.keys(parts);
         names.forEach((a, i) => names.slice(i + 1).forEach(b => { if (hit(parts[a], parts[b])) list.push(a + '和' + b + '重疊'); }));
+        const go = document.querySelector('.resume'), over = go && seen(go) && go.getBoundingClientRect(); // 「繼續故事」不可以蓋住字
+        if (over) for (const n of document.querySelectorAll('.answer p, .answer dt, .answer dd, .why, .place, .ask.person')) if (seen(n)) { const t = document.createRange(); t.selectNodeContents(n); for (const r of t.getClientRects()) if (hit(r, over)) { list.push('被「繼續故事」蓋住 ' + n.textContent.slice(0, 12)); break; } }
         return list;
       })()`);
       for (const item of new Set(found)) problems.push(`${size} ${name}　${item}`);
