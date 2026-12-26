@@ -23,9 +23,13 @@ npm run build
 
 這台 Windows 的 vite、vitest 要從 PowerShell 跑；`scripts/` 裡的腳本兩邊都可以。
 
+## 涵蓋章節
+
+只登記民數記第 6 章（所以沒有 `appendix-chapters.json`）。其他書卷的人物是附帶介紹，登記了會讓首頁在那幾卷也列出這個網站；使用者 2026-12-26 決定只列在民數記。
+
 ## 直達網址
 
-`#s=3` 第幾幕；`#p=samson`（samuel、youths、john、paul、four）某一組人物；`#people`、`#compare`、`#word`；`#ref=士13` 依章節找到對應的人物，給章節頁的連結用；`#cover` 停在封面。
+`#s=3` 第幾幕；`#p=samson`（samuel、youths、john、paul、four）某一組人物；`#people`、`#compare`、`#word`；`#ref=士13` 依章節找到對應的人物；`#cover` 停在封面。
 
 ## 檔案
 

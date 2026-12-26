@@ -120,8 +120,6 @@
   },
   "民數記/第6章": {
     "type": "場景導覽",
-    "deepLink": "#ref={short}{chapter}",
-    "deepLabel": "直接看「{book} {chapter} 章」的部分",
     "cover": {
       "crop": [
         0,
