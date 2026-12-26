@@ -15,6 +15,7 @@ const has = path => existsSync(resolve(site, 'public', path));
 
 // 每張畫裡主要那個人的頭（含頭髮）在哪裡 [左, 上, 右, 下]
 const HEAD = {
+  amaziah: [.125, .12, .2, .26],
   arrest: [.3, .23, .41, .42], corinth: [.12, .165, .22, .36], damascus: [.1, .3, .25, .5], 'four-court': [.3, .07, .41, .28], 'four-pay': [.09, .13, .19, .37], 'four-walk': [.55, .16, .63, .3],
   exile: [.13, .22, .24, .44], sandals: [.2, .13, .27, .28],
   fu1: [.27, .1, .37, .26], fu2: [.27, .1, .38, .26], fu3: [.27, .1, .38, .26], fu4: [.27, .1, .38, .26], hannah: [.19, .17, .31, .36],
@@ -23,7 +24,7 @@ const HEAD = {
   'p-after': [.25, .04, .39, .33], 'p-farmer': [.21, .03, .38, .35], 'p-he': [.2, .03, .39, .36], 'p-high': [.2, 0, .39, .37], 'p-weaver': [.19, .02, .4, .42],
   'paul-harbour': [.25, .13, .33, .33], pots: [.14, .02, .34, .32], prophet: [.12, .12, .19, .26],
   'samson-gate': [.28, .12, .38, .28], 'samson-honey': [.21, .1, .36, .33], 'samson-mill': [.25, .04, .36, .23], 'samson-mother': [.21, .06, .31, .26], 'samson-pillars': [.24, .1, .33, .28], 'samson-sleep': [.2, .48, .35, .66],
-  'samuel-bring': [.17, .4, .29, .57], 'samuel-mizpah': [.12, .05, .26, .28], 'samuel-night': [.25, .07, .37, .29], 'youth-wide': [.23, .07, .33, .27], 'youth-wine': [.23, .07, .33, .27],
+  'samuel-bring': [.17, .4, .29, .57], 'samuel-mizpah': [.12, .05, .26, .28], 'samuel-night': [.23, .07, .37, .29], 'youth-wide': [.23, .07, .33, .27], 'youth-wine': [.23, .07, .33, .27],
 };
 // 寬、高、上面工具列、下面播放列（實際量到的）
 const SCREENS = [[1440, 900, 60, 60], [1280, 720, 60, 60], [844, 390, 46, 48], [754, 322, 46, 48], [390, 844, 96, 101], [402, 760, 96, 101], [390, 664, 96, 101]];
@@ -46,8 +47,8 @@ describe('時間軸', () => {
   it('錄音就是現在的文字', () => {
     for (const [, film] of films) { for (const v of film.voices) expect(voices[v.id]?.text, v.id).toBe(v.text); for (const s of film.stops) expect(voices[s.id]?.text, s.id).toBe(s.say); }
   });
-  it('故事七分鐘上下，旁白之間不超過三秒半沒有聲音', () => {
-    const [[, film]] = films; expect(film.end).toBeGreaterThan(330); expect(film.end).toBeLessThan(480);
+  it('故事八分鐘上下，旁白之間不超過三秒半沒有聲音', () => {
+    const [[, film]] = films; expect(film.end).toBeGreaterThan(330); expect(film.end).toBeLessThan(500);
     film.voices.forEach((v, i) => { const next = film.voices[i + 1]; if (next) expect(next.at - v.at - v.seconds, v.id).toBeLessThan(3.5); });
   });
   it('找時間點、切字幕', () => {
