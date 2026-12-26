@@ -11,3 +11,7 @@ vault.local.json
 /.claude/hooks/
 /.claude/settings*.json
 /.claude/CLAUDE.md
+
+# 本機裝的紙雕工具包；用到的程式已經放進網站裡
+/.agents/
+/skills-lock.json
