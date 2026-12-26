@@ -103,7 +103,7 @@ const SCENES = {
     css: 'body>:not(#stage),main>:not(#stage){visibility:hidden!important}',
     still: '0',
     crf: 30,
-    shots: [nazirite(2, 3), nazirite(8.6, 3), nazirite(305, 3)],
+    shots: [nazirite(2, 3), nazirite(8.6, 3), nazirite(299, 3)],
   },
   stations: {
     key: '民數記/第33章',

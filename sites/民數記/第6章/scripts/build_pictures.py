@@ -23,6 +23,12 @@ def patch(base, piece, box, soft=14):
     mask = Image.new('L', size, 0); mask.paste(255, (soft, soft, size[0] - soft, size[1] - soft)); base.paste(piece, box[:2], mask.filter(ImageFilter.GaussianBlur(soft * .45)))
     return base
 
+def mend(base, name, area, boxes, soft=14):
+    """area 是送去重畫的範圍；重畫後只把 boxes 裡改過的地方貼回去，其他保持原樣"""
+    new = find(name).resize((area[2] - area[0], area[3] - area[1]), Image.LANCZOS)
+    for box in boxes: patch(base, new.crop((box[0] - area[0], box[1] - area[1], box[2] - area[0], box[3] - area[1])), box, soft)
+    return base
+
 def tidy(name, box, shift):
     """畫圖模型自己在角落寫了像簽名的筆跡：拿旁邊的草或地面蓋掉"""
     im = find(name); return patch(im, im.crop((box[0] + shift[0], box[1] + shift[1], box[2] + shift[0], box[3] + shift[1])), box, 6)
@@ -62,10 +68,29 @@ def bell():
 
 village = lambda: patch(find('village2'), find('door'), (477, 508, 1077, 846), 24)
 CUP, FRUIT, FACE = (340, 572, 996, 941), (800, 538, 1516, 941), (100, 130, 660, 445)
+# 手腳畫錯的地方：area 是送去重畫的範圍，後面是貼回去的小塊。meal 用兩倍大的座標
+MENDS = {
+    'meal': [('meal-foot', (1200, 900, 2160, 1440), [(1500, 1150, 1900, 1400)]), ('meal-right', (1672, 942, 3344, 1882), [(2727, 1330, 3145, 1862)])],
+    'meal-after': [('after-foot', (600, 450, 1080, 720), [(750, 575, 950, 700)]), ('after-right', (836, 471, 1672, 941), [(1360, 690, 1570, 935)])],
+    'youth-wine': [('wine-shoulder', (240, 200, 880, 560), [(392, 205, 616, 440)])],
+    'samson-sleep': [('sleep-arm', (100, 380, 900, 830), [(380, 580, 660, 755)])],
+    'samson-mill': [('mill-foot', (40, 480, 520, 750), [(44, 492, 214, 726)])],
+    'amaziah': [('gate-sheep', (200, 300, 680, 570), [(340, 390, 426, 466)])],
+    'arrest': [('arrest-hand', (120, 330, 760, 690), [(276, 354, 496, 562)])],
+    'exodus': [('exodus-hands', (200, 670, 680, 940), [(368, 676, 500, 922)])],
+    'four-court': [('court-arm', (0, 380, 640, 740), [(48, 460, 268, 690)])],
+    'zechariah': [('zech-hand', (180, 250, 660, 520), [(352, 315, 478, 415)])],
+}
+def mended(name, base=None):
+    base = base or find(name)
+    for piece, area, boxes in MENDS[name]: mend(base, piece, area, boxes, 24 if name == 'meal' else 12)
+    return base
+
 special = {
-    'meal': lambda: finer('meal', [('cup-cover', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else [])),
+    **{name: (lambda name=name: mended(name)) for name in MENDS},
+    'meal': lambda: mended('meal', finer('meal', [('cup-cover3', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else []))),
     'plate': plate, 'bell-near': bell, 'vow-day': lambda: find('vow-day2'), 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
-    'village': village,
+    'village': village, 'samson-pillars': lambda: find('samson-pillars2'),
     'fu1': lambda: tidy('fu1', (1586, 906, 1660, 938), (-210, 0)), 'john-wild': lambda: tidy('john-wild', (1496, 878, 1620, 912), (0, 28)),
 }
 def tomb():
@@ -74,9 +99,9 @@ def find_detail(name): return Image.open(ART / name / (name[2:] + '.png')).conve
 _find = find
 def find(name): return find_detail(name) if name == 'd-fruit' else _find(name)
 
-plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark meal-after fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
-samson-mother philistines samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-river john-prison
-high-place damascus corinth paul-harbour four-court four-pay four-walk samson-gate sandals exile amaziah arrest four'''.split()
+plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark fu2 fu3 prophet youth-wide wilderness land israel bells pots sinai
+samson-mother philistines hannah samuel-bring samuel-night samuel-mizpah john-river john-prison high-place damascus corinth paul-harbour four-pay
+four-walk samson-gate sandals exile four samson-secret'''.split()
 walls = {'w-samson': 'v5/samson-long', 'w-samuel': 'v5/samuel-long', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'v5/paul-long', 'w-four': 'four-bread'}
 
 def make(name):

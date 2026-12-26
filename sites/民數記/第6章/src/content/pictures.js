@@ -2,7 +2,7 @@
 const MEAL = [[.074, .13, .1], [.452, .262, .08]];
 export const lamps = {
   meal: MEAL, 'meal-after': MEAL,
-  hannah: [[.07, .485, .13]], 'samson-sleep': [[.08, .185, .11]], 'samuel-night': [[.113, .42, .12]], zechariah: [[.08, .21, .2]],
+  hannah: [[.07, .485, .13]], 'samson-sleep': [[.08, .185, .11]], 'samson-secret': [[.087, .7, .1]], 'samuel-night': [[.113, .42, .12]], zechariah: [[.08, .21, .2]],
   pots: [[.37, .95, .2]], offer: [[.36, .7, .14]],
 };
 export const gifts = [
