@@ -12,7 +12,7 @@ precision mediump float;
 varying vec2 p;
 uniform sampler2D artA, artB, farA, farB;
 uniform vec4 boxA, boxB, lampA0, lampA1, lampB0, lampB1;
-uniform vec2 size, sway, edge;
+uniform vec2 size, sway;
 uniform vec4 flame;
 uniform float t, mode, time, dark;
 const vec3 NIGHT = vec3(.078,.063,.055);
@@ -26,7 +26,7 @@ vec3 art(sampler2D img, sampler2D far, vec4 box, vec4 l0, vec4 l1, vec2 px, vec2
   vec2 q=clamp(u+sway*(d-.5)*(.4+.6*smoothstep(0.,.06,u.x)*smoothstep(0.,.06,1.-u.x)),.001,.999);
   vec3 k=texture2D(img,q).rgb;
   float g=lamp(u,l0)*fl.x+lamp(u,l1)*fl.y;
-  return k*(1.+g*vec3(1.25,1.05,.8))*(1.-.75*smoothstep(0.,.16,-u.y))*(1.-.9*smoothstep(0.,.07,u.x-1.)); // 畫的上緣、右緣之外：延續邊上的顏色，慢慢暗下去
+  return k*(1.+g*vec3(1.25,1.05,.8))*(1.-.75*smoothstep(0.,.16,-u.y))*(1.-.9*smoothstep(0.,.07,u.x-1.))*(1.-smoothstep(-.03,.03,u.y-1.)); // 畫的上緣、右緣之外：延續邊上的顏色，慢慢暗下去；下緣之外是直拿手機放按鈕的地方，直接暗掉
 }
 void main(){
   vec2 px=vec2(p.x,1.-p.y)*size;
@@ -49,11 +49,8 @@ void main(){
       k=mix(a,b,smoothstep(-.12,.12,t*1.3-.15-m));
     }
   }
-  // 畫沒有蓋到的地方（直拿手機的下半部）淡進夜色
-  float low=smoothstep(edge.x,edge.y,px.y);
-  k=mix(k,NIGHT,low);
   vec2 c=(p-.5)*vec2(1.1,1.15);
-  k*=1.-.34*dot(c,c)*2.*(1.-low);
+  k*=1.-.68*dot(c,c);
   k+=(hash(px+fract(time)*61.)-.5)*.022; // 細微的布紋，放大時不會糊成一片
   gl_FragColor=vec4(mix(NIGHT*.6,k,dark),1.);
 }`;
@@ -107,7 +104,7 @@ export function createStage(canvas, onRestore) {
     },
     drop(name) { const entry = textures.get(name); if (!entry) return; gl.deleteTexture(entry.image); gl.deleteTexture(entry.depth); textures.delete(name); },
     /** a 是舊畫、b 是新畫，各有 { name, box, lamps }；t 是換到哪裡（0 到 1） */
-    draw({ a, b, t = 0, via = 'fade', width, height, fade, sway = [0, 0], seconds = 0, dark = 1, calm = false }) {
+    draw({ a, b, t = 0, via = 'fade', width, height, sway = [0, 0], seconds = 0, dark = 1, calm = false }) {
       const next = b || a, one = textures.get(a.name), two = textures.get(next.name);
       if (lost || !one || !two) return;
       const ratio = Math.min(globalThis.devicePixelRatio || 1, 2, Math.sqrt(3200000 / (width * height)));
@@ -118,7 +115,7 @@ export function createStage(canvas, onRestore) {
       for (const [end, { lamps = [] }] of [['A', a], ['B', next]]) for (const i of [0, 1]) gl.uniform4f(at('lamp' + end + i), ...(lamps[i] || [0, 0, .001]), lamps[i] ? 1 : 0);
       const [f, g] = [flicker(calm ? 0 : seconds, 0), flicker(calm ? 0 : seconds, 4)];
       gl.uniform4f(at('flame'), f, g, f, g);
-      gl.uniform2f(at('size'), width, height); gl.uniform2f(at('sway'), sway[0], sway[1]); gl.uniform2f(at('edge'), fade[0], fade[1]);
+      gl.uniform2f(at('size'), width, height); gl.uniform2f(at('sway'), sway[0], sway[1]);
       gl.uniform1f(at('t'), b ? (MODES[via] ? clamp(t, 0, 1) : ease(clamp(t, 0, 1))) : 0);
       gl.uniform1f(at('mode'), MODES[via] ?? 0); gl.uniform1f(at('time'), calm ? 0 : seconds % 10); gl.uniform1f(at('dark'), dark);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -130,7 +127,7 @@ export function createStage(canvas, onRestore) {
 export function createFlat(canvas) {
   const host = document.createElement('div'); host.id = 'stage'; host.className = 'flat'; canvas.replaceWith(host);
   const layers = [0, 1].map(() => { const img = document.createElement('img'); img.alt = ''; host.append(img); return img; });
-  const veil = document.createElement('i'), urls = new Map(); host.append(veil);
+  const urls = new Map();
   const place = (img, { name, box }, opacity) => {
     if (img.src !== urls.get(name)) img.src = urls.get(name);
     Object.assign(img.style, { transform: `translate(${box.x}px,${box.y}px)`, width: box.w + 'px', height: box.h + 'px', opacity });
@@ -141,12 +138,11 @@ export function createFlat(canvas) {
       urls.set(name, url); return img.naturalWidth / img.naturalHeight;
     },
     drop(name) { URL.revokeObjectURL(urls.get(name)); urls.delete(name); },
-    draw({ a, b, t = 0, via, fade, height, dark = 1 }) {
+    draw({ a, b, t = 0, via, dark = 1 }) {
       if (!urls.has(a.name) || b && !urls.has(b.name)) return;
       const black = b && MODES[via] === 1;
       place(layers[0], a, black ? 1 - step(t, 0, .42) : 1);
       if (b) place(layers[1], b, black ? step(t, .46, 1) : ease(clamp(t, 0, 1))); else layers[1].style.opacity = 0;
-      veil.style.background = fade[0] < height ? `linear-gradient(transparent ${fade[0]}px,#14100e ${fade[1]}px)` : 'none';
       host.style.opacity = dark;
     },
   };

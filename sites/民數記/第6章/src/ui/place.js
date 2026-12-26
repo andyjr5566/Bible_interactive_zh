@@ -7,6 +7,7 @@ export function createPlaces({ show }) {
   const card = el('section', { class: 'place', hidden: true, 'aria-label': '同一句話', 'aria-live': 'polite' }, quote, say, hebrew);
   const buttons = places.map((place, i) => el('button', { type: 'button', onclick: () => select(i), 'aria-label': place.name }, el('span', { class: 'full' }, place.name), el('span', { class: 'short' }, place.short || place.name)));
   let index = 0;
+  new ResizeObserver(() => document.documentElement.style.setProperty('--card', card.offsetHeight + 'px')).observe(card); // 直拿手機：金色的字停在卡片上面
   function select(i) {
     index = i; const { quote: verse, ref, say: words, hebrew: letters, gold = '歸耶和華為聖' } = places[i];
     const at = verse.indexOf(gold), rest = verse.slice(at + gold.length) + '」';

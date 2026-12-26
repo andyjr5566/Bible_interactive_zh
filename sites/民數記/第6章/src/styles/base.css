@@ -22,7 +22,7 @@ cite { font-style: normal; font-size: 15px; color: var(--dim); }
 
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
 [data-mode=people] #stage, [data-mode=compare] #stage { visibility: hidden; }
-#stage.flat { overflow: hidden; } #stage.flat img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; } #stage.flat i { position: absolute; inset: 0; }
+#stage.flat { overflow: hidden; } #stage.flat img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
 
 #top {
   position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 var(--side);
@@ -56,7 +56,7 @@ cite { font-style: normal; font-size: 15px; color: var(--dim); }
 .where { display: none; }
 .slow .play::after { content: "…"; }
 
-html.tall #top { flex-wrap: wrap; height: 96px; padding: 4px 12px 0; align-content: flex-start; row-gap: 0; background: linear-gradient(rgb(14 10 8 / .9), rgb(14 10 8 / .62) 60%, transparent); }
+html.tall #top { flex-wrap: wrap; height: 96px; padding: 4px 12px 0; align-content: flex-start; row-gap: 0; background: linear-gradient(rgb(14 10 8 / .92), rgb(14 10 8 / .8) 72%, transparent); }
 html.tall #top nav { order: 3; flex: 1 0 100%; margin: 0; justify-content: space-between; } html.tall #top a { padding: 0 8px; }
 html.tall .tools { margin-inline-end: -4px; } html.tall .tools button { padding: 0 10px; }
 html.tall #bottom { flex-wrap: wrap; gap: 2px 10px; padding: 0 14px calc(8px + env(safe-area-inset-bottom)); }

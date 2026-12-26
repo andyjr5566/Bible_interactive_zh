@@ -4,18 +4,17 @@ export function createLayout(top, bottom) {
   function measure() {
     const width = innerWidth, height = innerHeight, tall = width / height < .82;
     const over = Math.round(top.getBoundingClientRect().bottom), under = bottom.hidden ? 0 : Math.round(height - bottom.getBoundingClientRect().top);
-    const frame = tall ? Math.round(Math.min(height * .62, Math.max(height * .46, height - 330))) : height;
     Object.assign(layout, {
       width, height, tall, wide: width / height > 2, changed: true,
-      frame: { x: 0, y: 0, w: width, h: frame },
-      fade: tall ? [frame * .8, frame] : [height + 1, height + 2],
+      low: tall ? under + 60 : 0,
+      frame: { x: 0, y: 0, w: width, h: height },
       safe(words) {
-        if (tall) return { x: width * .03, y: over + 4, w: width * .94, h: frame * .9 - over };
+        if (tall) return { x: width * .03, y: over, w: width * .94, h: height - over - under - (words ? 215 : 85) };
         return { x: width * .03, y: over + 4, w: width * (words ? .56 : .93), h: height - over - under - 16 };
       },
     });
     const style = document.documentElement.style;
-    style.setProperty('--over', over + 'px'); style.setProperty('--under', under + 'px'); style.setProperty('--frame', frame + 'px');
+    style.setProperty('--over', over + 'px'); style.setProperty('--under', under + 'px');
     document.documentElement.classList.toggle('tall', tall);
   }
   const observer = new ResizeObserver(measure); observer.observe(top); observer.observe(bottom);

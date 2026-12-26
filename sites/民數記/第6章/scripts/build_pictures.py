@@ -57,6 +57,8 @@ def words(size, at, pixels):
 
 def plate():
     im = find('plate'); return carve(im, words(im.size, (832, 408), 128))
+def plate_tall(): # 直拿手機用的
+    im = find('plate-tall'); return carve(im, words(im.size, (467, 446), 74), .7)
 
 def bell():
     """鈴鐺是圓的：字先寫在攤平的面上，再照圓弧包上去"""
@@ -89,7 +91,7 @@ def mended(name, base=None):
 special = {
     **{name: (lambda name=name: mended(name)) for name in MENDS},
     'meal': lambda: mended('meal', finer('meal', [('cup-cover3', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else []))),
-    'plate': plate, 'bell-near': bell, 'vow-day': lambda: find('vow-day2'), 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
+    'plate': plate, 'plate-tall': plate_tall, 'bell-near': bell, 'vow-day': lambda: find('vow-day2'), 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
     'village': village, 'samson-pillars': lambda: find('samson-pillars2'),
     'fu1': lambda: tidy('fu1', (1586, 906, 1660, 938), (-210, 0)), 'john-wild': lambda: tidy('john-wild', (1496, 878, 1620, 912), (0, 28)),
 }
@@ -99,7 +101,7 @@ def find_detail(name): return Image.open(ART / name / (name[2:] + '.png')).conve
 _find = find
 def find(name): return find_detail(name) if name == 'd-fruit' else _find(name)
 
-plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark fu2 fu3 prophet youth-wide wilderness land israel bells pots sinai
+plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark fu2 fu3 prophet youth-wide wilderness land israel bells pots pots-tall sinai
 samson-mother philistines hannah samuel-bring samuel-night samuel-mizpah john-river john-prison high-place damascus corinth paul-harbour four-pay
 four-walk samson-gate sandals exile four samson-secret'''.split()
 walls = {'w-samson': 'v5/samson-long', 'w-samuel': 'v5/samuel-long', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'v5/paul-long', 'w-four': 'four-bread'}
@@ -117,14 +119,14 @@ def depths(names):
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         for name in names:
-            im = Image.open(OUT / (name + '.webp')).convert('RGB').resize((924, 518), Image.LANCZOS)
+            im = Image.open(OUT / (name + '.webp')).convert('RGB'); im = im.resize((924, 518) if im.width > im.height else (518, 924), Image.LANCZOS)
             x = (np.asarray(im).astype(np.float32) / 255 - [.485, .456, .406]) / [.229, .224, .225]; np.save(folder / (name + '.npy'), x.transpose(2, 0, 1)[None].astype(np.float32))
         code = 'import sys,glob,numpy as np,onnxruntime as o\ns=o.InferenceSession(sys.argv[1],providers=["CPUExecutionProvider"])\nfor p in glob.glob(sys.argv[2]+"/*.npy"): np.save(p,s.run(None,{s.get_inputs()[0].name:np.load(p)})[0][0])'
         subprocess.run([python, '-B', '-c', code, model, str(folder)], check=True)
         for name in names:
             d = np.load(folder / (name + '.npy')); low, high = np.percentile(d, [2, 98]); d = (np.clip((d - low) / (high - low), 0, 1) * 255).astype(np.uint8)
             # 近的東西往外撐一點，移動時輪廓才不會被扯開
-            im = Image.fromarray(d).resize((418, 235), Image.LANCZOS).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2.6)); im.save(OUT / (name + '.far.webp'), 'WEBP', quality=72, method=6)
+            im = Image.fromarray(d).resize((418, 235) if d.shape[1] > d.shape[0] else (235, 418), Image.LANCZOS).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2.6)); im.save(OUT / (name + '.far.webp'), 'WEBP', quality=72, method=6)
     print('景深圖', len(names), '張')
 
 if __name__ == '__main__':
