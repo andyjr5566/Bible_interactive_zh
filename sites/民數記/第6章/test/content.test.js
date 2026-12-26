@@ -31,7 +31,7 @@ const bigs = beats.flatMap(beat => beat.big).filter(Boolean);
 const SPOKEN = {
   不貪世上的快樂: ['ccbiblestudy_GT_numbers_6', '丁良才'],
   以主為樂: ['ccbiblestudy_GT_numbers_6', '丁良才'],
-  不是讓人斷絕與父母弟兄之間的親情: ['ccbiblestudy_GT_numbers_6', '聖經精讀本'],
+  '在人看來好像有點不近人情，但這是讓神居首位的見證': ['ccbiblestudy_CT_numbers_6', '黃迦勒'],
   '其實來自耶和華，而不是他的頭髮': ['ccbiblestudy_GT_judges_16', '串珠聖經註釋'],
   '嚴守許諾，為民間難得的好模範': ['ccbiblestudy_GT_amos_2', '啟導本'],
   對他們是一種譴責: ['ccbiblestudy_GT_amos_2', '唐佑之'],

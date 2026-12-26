@@ -21,7 +21,7 @@ export function createFilm(parts, durations) {
       else for (const big of [beat.big || []].flat()) film.bigs.push({ ...big, ...(big.title && { title: part.title }), at: at + (big.at || 0) });
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
-      if (beat.hit) film.hits.push({ at: at + .2, id: beat.hit });
+      if (beat.hit) film.hits.push({ at: at + (beat.hitAt ?? .2), id: beat.hit });
       film.voices.push({ id, at, seconds, text: beat.say, until: at + seconds + Math.min(rest, 1) });
       now = at + seconds + rest;
     });

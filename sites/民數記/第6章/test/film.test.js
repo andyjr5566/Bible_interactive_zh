@@ -48,7 +48,7 @@ describe('時間軸', () => {
     for (const [, film] of films) { for (const v of film.voices) expect(voices[v.id]?.text, v.id).toBe(v.text); for (const s of film.stops) expect(voices[s.id]?.text, s.id).toBe(s.say); }
   });
   it('故事八分鐘上下，旁白之間不超過三秒半沒有聲音', () => {
-    const [[, film]] = films; expect(film.end).toBeGreaterThan(330); expect(film.end).toBeLessThan(500);
+    const [[, film]] = films; expect(film.end).toBeGreaterThan(330); expect(film.end).toBeLessThan(540);
     film.voices.forEach((v, i) => { const next = film.voices[i + 1]; if (next) expect(next.at - v.at - v.seconds, v.id).toBeLessThan(3.5); });
   });
   it('找時間點、切字幕', () => {
