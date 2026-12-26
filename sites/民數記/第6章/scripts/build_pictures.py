@@ -1,0 +1,96 @@
+# 把原畫做成網站用的圖。用法：python -X utf8 scripts/build_pictures.py [名字…]
+# 原畫太大，不在版本庫裡；位置用環境變數 ART 指定，預設在主資料夾的 .scratch/拿細耳人/art。
+# 景深圖用 Depth Anything V2 Small（Apache-2.0）算：DEPTH_MODEL 指到 onnx 檔，DEPTH_PYTHON 指到裝有 onnxruntime 的 python；沒有就沿用已經做好的。
+import json, os, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+SITE = Path(__file__).resolve().parents[1]; OUT = SITE / 'public/pictures'
+ART = Path(os.environ.get('ART') or 'C:/Obsidian/Bible_interactive_zh/.scratch/拿細耳人/art')
+W, H = 1672, 941
+OUT.mkdir(parents=True, exist_ok=True)
+
+def find(name):
+    for path in (f'v5/{name}/{name}.png', f'v3/{name}/{name}.png', f'v3/{name}.png', f'{name}/{name}.png'):
+        if (ART / path).exists(): return Image.open(ART / path).convert('RGB')
+    raise SystemExit('找不到原畫：' + name)
+
+def patch(base, piece, box, soft=14):
+    """把修正過或畫得更細的一塊貼回去，邊緣羽化"""
+    size = (box[2] - box[0], box[3] - box[1]); piece = piece.resize(size, Image.LANCZOS)
+    mask = Image.new('L', size, 0); mask.paste(255, (soft, soft, size[0] - soft, size[1] - soft)); base.paste(piece, box[:2], mask.filter(ImageFilter.GaussianBlur(soft * .45)))
+    return base
+
+def finer(name, details, scale=2):
+    """放大兩倍，再貼上近看用的細節"""
+    big = find(name).resize((W * scale, H * scale), Image.LANCZOS)
+    for piece, box in details:
+        big = patch(big, find(piece), tuple(v * scale for v in box), 30)
+    return big
+
+def plate():
+    """金牌上的字：קדש ליהוה（出埃及記 28:36「歸耶和華為聖」），刻進金面"""
+    im = find('plate'); a = np.asarray(im).astype(np.float32) / 255
+    font = ImageFont.truetype('C:/Windows/Fonts/NotoSerifHebrew-Bold.ttf', 128)
+    text = 'קדש ליהוה'
+    letters = text[::-1]  # 這裡的繪字不處理由右到左，先倒過來
+    mask = Image.new('L', im.size, 0); draw = ImageDraw.Draw(mask); draw.text((832, 408), letters, 255, font, anchor='mm')
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.1))).astype(np.float32) / 255
+    deep = np.asarray(mask.filter(ImageFilter.GaussianBlur(3.2))).astype(np.float32) / 255
+    # 光從左上來：凹下去的左上緣暗，右下緣亮
+    slope = np.roll(deep, (3, 3), (0, 1)) - np.roll(deep, (-3, -3), (0, 1))
+    shade = 1 - .56 * m + np.clip(slope, -1, 1) * -.55 * m
+    edge = np.clip(np.roll(deep, (4, 4), (0, 1)) - m, 0, 1) * .34
+    a = a * shade[..., None] + edge[..., None] * np.array([1, .86, .5])
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+village = lambda: patch(find('village2'), find('door'), (477, 508, 1077, 846), 24)
+CUP, FRUIT, FACE = (340, 572, 996, 941), (800, 538, 1516, 941), (100, 130, 660, 445)
+special = {
+    'meal': lambda: finer('meal', [('d-cup', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else [])),
+    'plate': plate, 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
+    'village': village,
+}
+def tomb():
+    mask = Image.new('L', (W, H), 0); mask.paste(255, (1054, 192, 1286, 374)); return mask.filter(ImageFilter.GaussianBlur(6))
+def find_detail(name): return Image.open(ART / name / (name[2:] + '.png')).convert('RGB')
+_find = find
+def find(name): return find_detail(name) if name in ('d-cup', 'd-fruit') else _find(name)
+
+plain = '''p-he p-high p-weaver p-farmer p-after village-dark meal-short meal-mid meal-after fu1 fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
+samson-mother samson-honey samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-wild john-river john-prison
+damascus corinth paul-harbour four-court four-pay arrest four'''.split()
+walls = {'w-samson': 'samson-hand', 'w-samuel': 'samuel', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'paul', 'w-four': 'four-bread'}
+
+def make(name):
+    try: im = Image.open(ART / walls[name] / (walls[name] + '.png')).convert('RGB') if name in walls else special[name]() if name in special else find(name)
+    except (SystemExit, FileNotFoundError) as error: return f'{name:14s} 略過：{error}'
+    if name in walls: im = im.resize((720, round(im.height * 720 / im.width)), Image.LANCZOS)
+    path = OUT / (name + '.webp'); im.save(path, 'WEBP', quality=80 if name == 'meal' else 84, method=6)
+    return f'{name:14s} {im.width}×{im.height}  {path.stat().st_size // 1000:4d} KB'
+
+def depths(names):
+    model, python = os.environ.get('DEPTH_MODEL'), os.environ.get('DEPTH_PYTHON')
+    if not model or not python: return print('沒有指定景深模型，沿用現有的景深圖')
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        for name in names:
+            im = Image.open(OUT / (name + '.webp')).convert('RGB').resize((924, 518), Image.LANCZOS)
+            x = (np.asarray(im).astype(np.float32) / 255 - [.485, .456, .406]) / [.229, .224, .225]; np.save(folder / (name + '.npy'), x.transpose(2, 0, 1)[None].astype(np.float32))
+        code = 'import sys,glob,numpy as np,onnxruntime as o\ns=o.InferenceSession(sys.argv[1],providers=["CPUExecutionProvider"])\nfor p in glob.glob(sys.argv[2]+"/*.npy"): np.save(p,s.run(None,{s.get_inputs()[0].name:np.load(p)})[0][0])'
+        subprocess.run([python, '-B', '-c', code, model, str(folder)], check=True)
+        for name in names:
+            d = np.load(folder / (name + '.npy')); low, high = np.percentile(d, [2, 98]); d = (np.clip((d - low) / (high - low), 0, 1) * 255).astype(np.uint8)
+            # 近的東西往外撐一點，移動時輪廓才不會被扯開
+            im = Image.fromarray(d).resize((418, 235), Image.LANCZOS).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(2.6)); im.save(OUT / (name + '.far.webp'), 'WEBP', quality=72, method=6)
+    print('景深圖', len(names), '張')
+
+if __name__ == '__main__':
+    names = sys.argv[1:] or plain + list(special) + list(walls)
+    with ThreadPoolExecutor(6) as pool:
+        for line in pool.map(make, names): print(line)
+    depths([n for n in names if n not in walls and n != 'four' and (OUT / (n + '.webp')).exists()])
+    files = sorted(p.stem for p in OUT.glob('*.webp') if not p.stem.endswith('.far'))
+    total = sum(p.stat().st_size for p in OUT.glob('*.webp')) / 1e6; print(len(files), '張', round(total, 1), 'MB')

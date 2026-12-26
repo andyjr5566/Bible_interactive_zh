@@ -1,0 +1,57 @@
+/* 大字：電腦直排在右邊，直拿手機橫排在畫的下面 */
+.words, .cover { position: fixed; z-index: 2; right: max(5vw, 24px); top: calc(var(--over) + 2vh); bottom: calc(var(--under) + 92px); display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 18px; pointer-events: none; }
+.words > :is(h2, p):not(.note, .word) { writing-mode: vertical-rl; font-family: var(--display); max-height: calc(100% - 44px); }
+.words .phrase { display: block; white-space: nowrap; } .words .phrase span { opacity: 0; }
+.words { text-shadow: 0 0 22px rgb(10 6 4 / .95), 0 0 6px rgb(10 6 4 / .8), 0 1px 2px #000; }
+.title { font-size: clamp(38px, 9vh, 92px); line-height: 1.28; letter-spacing: .08em; }
+.title .tail { display: block; font-size: .56em; line-height: 1.9; color: #f0d394; letter-spacing: .12em; padding-block-start: 0; margin-block-start: .35em; }
+.verse { font-size: clamp(25px, 5.200vh, 50px); line-height: 1.62; letter-spacing: .06em; } .verse.long { font-size: clamp(20px, 4.100vh, 40px); }
+.line { font-size: clamp(28px, 6vh, 58px); line-height: 1.6; letter-spacing: .08em; }
+.words > .gold { font-family: Gold, var(--display); }
+.gold { font-size: clamp(38px, 9.200vh, 92px); line-height: 1.2; letter-spacing: .1em; }
+.gold .phrase span { color: transparent; background: linear-gradient(200deg, #fff3c9 4%, #e7b957 34%, #b67b22 58%, #f6dc93 78%, #c08a2f); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 5px rgb(0 0 0 / .85)); text-shadow: none; }
+.words .word { writing-mode: horizontal-tb; font-size: clamp(76px, 19vh, 190px); line-height: 1.25; color: #f3d48f; }
+.words .note { font-size: clamp(18px, 2.800vh, 26px); text-shadow: 0 0 10px #000; }
+.words cite { font-size: clamp(14px, 1.900vh, 17px); }
+.words:has(.word) { align-items: center; right: 9vw; }
+.shade { position: fixed; inset: 0 0 0 48%; z-index: 1; opacity: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(12 8 6 / .5) 55%, rgb(12 8 6 / .66)); }
+.foot { position: fixed; inset: auto 0 0; height: calc(var(--under) + 130px); z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgb(12 8 6 / .62) 45%, rgb(12 8 6 / .9)); }
+.caption { position: fixed; z-index: 3; left: 50%; bottom: calc(var(--under) + 14px); transform: translateX(-50%); width: max-content; max-width: 92vw; font-size: clamp(20px, 2.900vh, 28px); line-height: 1.5; letter-spacing: .04em; text-align: center; text-shadow: 0 0 8px #000, 0 1px 3px #000; text-wrap: balance; pointer-events: none; }
+
+.cover { pointer-events: auto; gap: 16px; }
+.cover h1 { writing-mode: vertical-rl; font-size: clamp(54px, 13vh, 132px); line-height: 1.1; letter-spacing: .12em; text-shadow: 0 0 30px #000, 0 2px 6px #000; }
+.cover p { color: var(--dim); font-size: 18px; text-shadow: 0 0 8px #000; }
+.big { font-size: 18px; min-height: 50px; padding: 0 28px; border-radius: 26px; text-shadow: none; pointer-events: auto; }
+.big.primary { background: var(--bone); color: #221a15; border-color: var(--bone); }
+.cover .big { min-width: 150px; font-size: 20px; min-height: 56px; border-radius: 28px; }
+.ask { position: fixed; z-index: 4; left: 50%; bottom: calc(var(--under) + 70px); transform: translateX(-50%); display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.pointed { position: relative; display: block; } .point { position: absolute; left: 50%; bottom: calc(100% + 6px); width: 26px; margin-left: -13px; fill: none; stroke: var(--gold); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; animation: point 1.300s ease-in-out infinite; }
+@keyframes point { 50% { transform: translateY(-9px); } }
+.ask.person { left: auto; right: max(5vw, 24px); transform: none; bottom: calc(var(--under) + 22px); width: min(430px, 44vw); display: block; padding: 24px 26px; border-radius: 14px; background: rgb(22 16 13 / .88); border: 1px solid var(--line); }
+.ask dt { font-size: 15px; color: var(--gold); } .ask dd { font: 22px/1.55 var(--display); } .ask dd cite { display: block; font: 15px/1.6 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; } .ask .aside { font: 16px/1.7 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; color: var(--dim); margin-top: 6px; }
+.ask dt:not(:first-child) { margin-top: 16px; } .ask .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .row .big { font-size: 16px; min-height: 46px; padding: 0 18px; }
+
+html.tall .words { left: 20px; right: 20px; top: calc(var(--frame) - 34px); bottom: calc(var(--under) + 74px); align-items: center; gap: 8px; text-align: center; justify-content: flex-start; }
+html.tall .words > :is(h2, p):not(.note, .word) { writing-mode: horizontal-tb; max-height: none; }
+html.tall .title { font-size: clamp(30px, 9.500vw, 46px); letter-spacing: .04em; } html.tall .title .tail { margin: 0; line-height: 1.5; }
+html.tall .verse { font-size: clamp(22px, 6.500vw, 32px); line-height: 1.5; letter-spacing: .02em; } html.tall .verse.long { font-size: clamp(19px, 5.300vw, 26px); }
+html.tall .line { font-size: clamp(24px, 7vw, 34px); } html.tall .gold { font-size: clamp(38px, 12.500vw, 62px); letter-spacing: .04em; } html.tall .words .word { font-size: clamp(64px, 19vw, 92px); line-height: 1.1; }
+html.tall .words .note { font-size: 18px; } html.tall .words cite { font-size: 15px; }
+html.tall .shade { inset: calc(var(--frame) * .72) 0 0 0; background: linear-gradient(transparent, var(--night) 34%); }
+html.tall .foot { display: none; }
+html.tall .caption { font-size: 19px; width: 92vw; bottom: calc(var(--under) + 8px); min-height: 0; }
+html.tall .cover { left: 20px; right: 20px; top: calc(var(--frame) - 40px); bottom: calc(var(--under) + 10px); align-items: center; justify-content: flex-start; gap: 6px; }
+html.tall .cover h1 { writing-mode: horizontal-tb; font-size: clamp(48px, 16vw, 76px); letter-spacing: .06em; } html.tall .cover .big { margin-top: 10px; }
+html.tall .ask { width: 94vw; flex-wrap: wrap; bottom: calc(var(--under) + 84px); gap: 10px; } html.tall .ask .big { padding: 0 20px; }
+html.tall .ask.person { left: 12px; right: 12px; width: auto; bottom: calc(var(--under) + 6px); padding: 16px 18px; } html.tall .ask dd { font-size: 20px; } html.tall .ask .row { margin-top: 12px; }
+
+@media (max-height: 500px) {
+  html:not(.tall) .words, html:not(.tall) .cover { bottom: calc(var(--under) + 38px); top: calc(var(--over) + 2px); gap: 6px; }
+  html:not(.tall) .words > :is(h2, p):not(.note, .word) { max-height: calc(100% - 24px); }
+  html:not(.tall) .title { font-size: 32px; } html:not(.tall) .verse { font-size: 23px; line-height: 1.45; } html:not(.tall) .verse.long { font-size: 18px; } html:not(.tall) .line { font-size: 25px; line-height: 1.4; } html:not(.tall) .gold { font-size: 35px; letter-spacing: .04em; } html:not(.tall) .words .word { font-size: 84px; }
+  html:not(.tall) .caption { font-size: 18px; bottom: calc(var(--under) + 4px); } html:not(.tall) .foot { height: calc(var(--under) + 60px); }
+  html:not(.tall) .cover { bottom: calc(var(--under) + 4px); } html:not(.tall) .cover h1 { font-size: 40px; } html:not(.tall) .cover p { font-size: 15px; } html:not(.tall) .cover .big { min-height: 46px; }
+  html:not(.tall) .ask { bottom: calc(var(--under) + 42px); } html:not(.tall) .big { min-height: 46px; font-size: 16px; padding: 0 20px; }
+  html:not(.tall) .ask.person { bottom: calc(var(--under) + 4px); padding: 10px 16px; width: 48vw; max-height: calc(100vh - var(--under) - var(--over) - 6px); overflow: auto; } html:not(.tall) .ask dd { font-size: 18px; } html:not(.tall) .ask .row { margin-top: 8px; } html:not(.tall) .ask dt:not(:first-child) { margin-top: 6px; } html:not(.tall) .ask .aside { font-size: 15px; margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .point { animation: none; } }

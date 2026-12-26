@@ -1,0 +1,72 @@
+@font-face { font-family: Serif; src: url("/fonts/serif.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Gold; src: url("/fonts/gold.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Hebrew; src: url("/fonts/hebrew.woff2") format("woff2"); font-display: swap; }
+:root {
+  --night: #14100e; --bone: #f1e8da; --dim: #c2b3a0; --line: rgb(241 232 218 / .28); --gold: #e3b65a;
+  --display: Serif, "Noto Serif TC", "PMingLiU", serif; --side: max(18px, 3.5vw);
+  --bi-back-ink: var(--bone); --bi-back-bg: rgb(30 23 19 / .9); --bi-back-border: var(--line);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--night); -webkit-text-size-adjust: 100%; }
+body { color: var(--bone); font: 17px/1.7 "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+button, select { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+cite { font-style: normal; font-size: 15px; color: var(--dim); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+[lang=he] { font-family: Hebrew, "Noto Serif Hebrew", "Times New Roman", serif; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+#stage.flat { overflow: hidden; } #stage.flat img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; } #stage.flat i { position: absolute; inset: 0; }
+
+#top {
+  position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; gap: 6px; height: 60px; padding: 0 var(--side);
+  background: linear-gradient(rgb(14 10 8 / .86), rgb(14 10 8 / .5) 62%, transparent);
+}
+#top nav { display: flex; margin-inline-start: 10px; }
+#top a, .tools button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; font-size: 16px; text-decoration: none; white-space: nowrap; }
+#top a { position: relative; color: var(--dim); }
+#top a[aria-current] { color: var(--bone); } #top a[aria-current]::after { content: ""; position: absolute; inset: auto 14px 6px; height: 2px; background: var(--gold); }
+#top a:hover, .tools button:hover { color: #fff; }
+.tools { display: flex; margin-inline-start: auto; margin-inline-end: -14px; }
+.sound svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sound[aria-pressed=true] .off, .sound[aria-pressed=false] .on { display: none; } .sound[aria-pressed=false] { color: var(--dim); }
+
+#bottom { position: fixed; inset: auto 0 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 6px var(--side) calc(10px + env(safe-area-inset-bottom)); }
+.play, .more, .resume, .big, .close {
+  min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 23px; background: rgb(24 18 15 / .72); white-space: nowrap; transition: background .2s, border-color .2s;
+}
+.play { min-width: 84px; background: var(--bone); color: #221a15; border-color: var(--bone); }
+.play:hover, .big.primary:hover { background: #fff; } .more:hover, .resume:hover, .big:hover, .close:hover { border-color: var(--bone); background: rgb(50 39 32 / .9); }
+.resume { border-color: var(--gold); color: #f6d997; margin-inline-start: auto; }
+[data-mode=film] .resume { margin-inline-start: 0; }
+.segments { flex: 1; display: flex; gap: 5px; }
+.segments button { position: relative; flex: 1; min-height: 44px; font-size: 14px; line-height: 1.2; color: var(--dim); padding-top: 9px; text-align: center; white-space: nowrap; overflow: hidden; }
+.segments button::before, .segments i { content: ""; position: absolute; inset: 8px 0 auto; height: 3px; border-radius: 2px; background: var(--line); }
+.segments i { background: var(--gold); transform: scaleX(0); transform-origin: 0 0; }
+.segments button:hover, .segments [aria-current=true] { color: var(--bone); }
+.speed { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--dim); }
+.speed select { min-height: 44px; color: var(--bone); background: transparent; } .speed option { color: #222; background: #fff; }
+.where { display: none; }
+.slow .play::after { content: "…"; }
+
+html.tall #top { flex-wrap: wrap; height: 96px; padding: 4px 12px 0; align-content: flex-start; row-gap: 0; background: linear-gradient(rgb(14 10 8 / .9), rgb(14 10 8 / .62) 60%, transparent); }
+html.tall #top nav { order: 3; flex: 1 0 100%; margin: 0; justify-content: space-between; } html.tall #top a { padding: 0 8px; }
+html.tall .tools { margin-inline-end: -4px; } html.tall .tools button { padding: 0 10px; }
+html.tall #bottom { flex-wrap: wrap; gap: 2px 10px; padding: 0 14px calc(8px + env(safe-area-inset-bottom)); }
+html.tall .segments { flex: 1 0 100%; order: -1; } html.tall .segments:not(.six) span { position: absolute; opacity: 0; }
+html.tall .where { display: block; flex: 1; font-size: 15px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.tall .speed span { display: none; } html.tall .play { min-width: 76px; } html.tall .more, html.tall .resume { padding: 0 14px; }
+html.tall .segments.six button { font-size: 14px; }
+
+@media (max-height: 500px) {
+  html:not(.tall) #top { height: 46px; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); } html:not(.tall) #top a, html:not(.tall) .tools button { font-size: 15px; padding: 0 10px; }
+  html:not(.tall) #bottom { gap: 10px; padding: 0 max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left)); } html:not(.tall) .segments button { font-size: 12px; }
+  html:not(.tall) .segments:not(.six) button:not([aria-current=true]) span { opacity: 0; } html:not(.tall) .segments:not(.six) button { overflow: visible; }
+  html:not(.tall) .speed span { display: none; } .play { min-width: 72px; padding: 0 14px; } .more, .resume { padding: 0 13px; }
+}
+@media (max-width: 1100px) { html:not(.tall) .segments:not(.six) button { font-size: 12.500px; } }
+.bi-back > summary { width: 44px !important; height: 44px !important; } /* 手指按得準 */

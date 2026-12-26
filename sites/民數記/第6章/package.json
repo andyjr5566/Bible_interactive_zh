@@ -1,0 +1,23 @@
+{
+  "name": "numbers-6-nazirites",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "民數記第 6 章：拿細耳人的旁白畫面故事（非商業教育用途）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3023",
+    "build": "npm run verify && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4193",
+    "test": "vitest run",
+    "verify": "npm run test",
+    "pictures": "python -X utf8 scripts/build_pictures.py",
+    "audio": "node scripts/build-audio.mjs"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "overrides": {
+    "rollup": "4.62.4"
+  }
+}
