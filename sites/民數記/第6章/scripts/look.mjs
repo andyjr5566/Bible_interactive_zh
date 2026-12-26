@@ -18,7 +18,7 @@ for (const size of sizes.split(',')) {
     for (let i = 0; i < 80 && !await page.evaluate('!!globalThis.nazirite && document.fonts.status === "loaded" && nazirite.ready'); i++) await sleep(150);
     const files = [];
     async function snap(name) {
-      for (let i = 0; i < 60 && !await page.evaluate('nazirite.ready || nazirite.mode !== "film"'); i++) await sleep(80);
+      for (let i = 0; i < 60 && !await page.evaluate('nazirite.ready || document.body.dataset.mode !== "film"'); i++) await sleep(80);
       await sleep(180);
       const { data } = await page.send('Page.captureScreenshot', { format: 'jpeg', quality: 84 });
       const file = join(out, `${size}-${name}.jpg`); writeFileSync(file, Buffer.from(data, 'base64')); files.push(file);
