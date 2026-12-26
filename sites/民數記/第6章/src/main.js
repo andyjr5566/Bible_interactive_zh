@@ -54,8 +54,8 @@ const sheets = createSheets({
   opened: () => { resumeAfter = player.playing; if (player.playing) player.pause(); },
   closed: () => { if (resumeAfter) player.play(); resumeAfter = false; },
 });
-const cover = el('section', { class: 'cover', hidden: true }), ask = el('div', { class: 'ask', hidden: true });
-main.append(el('div', { class: 'foot' }), ...sets.nodes, ...words.nodes, cover, ask, placePage.card, compare.page);
+const cover = el('section', { class: 'cover', hidden: true }), ask = el('div', { class: 'ask', hidden: true }), veil = el('div', { class: 'veil' });
+main.append(el('div', { class: 'foot' }), veil, ...sets.nodes, ...words.nodes, cover, ask, placePage.card, compare.page);
 document.body.append(sheets.dialog);
 
 /* ---------- 停下來的時候要按什麼 ---------- */
@@ -69,7 +69,7 @@ function refresh() {
   bottom.playing(playing, slow);
   document.body.dataset.mode = mode; document.body.classList.toggle('slow', slow);
 
-  cover.hidden = !film || begun;
+  cover.hidden = !film || begun; veil.classList.toggle('on', !cover.hidden);
   if (!cover.hidden) {
     const part = player.part, first = name === 'story' && part.id === 1;
     cover.replaceChildren(el('h1', {}, one ? one.name : '拿細耳人'), el('p', {}, one ? one.ref : first ? '民數記第 6 章' : `第 ${part.id} 幕　${bare(part.title.split('：')[0])}`),
@@ -149,11 +149,13 @@ addEventListener('hashchange', () => { const play = wants; wants = false; open(f
 
 /* ---------- 每一格 ---------- */
 let before = performance.now(), scene = 0;
+// 還沒按「開始」就停在某一幕的開頭：先看到這一幕自己的第一張畫，不要停在上一幕換過來的半路上
+const seen = () => player.t + (cover.hidden || films[name].person || player.part.id === 1 ? 0 : 2.6);
 function draw() {
   const { film, t, waiting } = player;
-  director.film(film, t);
+  director.film(film, seen());
   words.film(film, t, waiting && { id: waiting.id, text: waiting.say });
-  sets.film(film, t, waiting?.go === 'people');
+  sets.film(film, seen(), waiting?.go === 'people');
   const part = player.part; bottom.progress(part.id, (t - part.from) / (part.to - part.from));
   if (name === 'story' && films.story.begun && part.id !== scene) { scene = part.id; history.replaceState(null, '', '#s=' + scene); }
 }
@@ -163,7 +165,7 @@ function frame(now) {
   if (mode === 'word') return director.hand(now / 1000);
   if (mode !== 'film') return;
   if (player.playing) { player.tick(dt); draw(); }
-  else if (dirty || layout.changed) { if (director.ready(player.film, player.t)) dirty = layout.changed = false; draw(); }
+  else if (dirty || layout.changed) { if (director.ready(player.film, seen())) dirty = layout.changed = false; draw(); }
 }
 
 addEventListener('keydown', event => {

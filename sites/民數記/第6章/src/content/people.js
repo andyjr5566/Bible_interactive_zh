@@ -4,9 +4,9 @@
 // face 是牆上那幅畫裡臉的範圍 [左, 上, 右, 下]，裁切照它算。
 export const people = [
   {
-    id: 'samson', name: '參孫', tag: '經文直接稱呼', time: '士師時代', ref: '士師記 13–16 章', wall: 'w-samson', face: [.33, .03, .56, .2], amb: 'mill',
+    id: 'samson', name: '參孫', tag: '經文直接稱呼', time: '士師時代', when: '阿摩司以前約三百年', ref: '士師記 13–16 章', wall: 'w-samson', face: [.33, .03, .56, .2], amb: 'mill',
     beats: [
-      { say: '以色列人離開神，被非利士人管了四十年。有個婦人不能生育，神的使者告訴她，她會懷孕生子。', shots: [{ at: 0, pic: 'philistines', see: [.06, .08, .68, .95], tall: [.18, .1, .58, .95], wide: [.04, .12, .7, .78] }, { at: 4.8, pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true, via: 'fade' }], amb: { field: .4 }, lead: .8, rest: .6 },
+      { say: '以色列人離開神，被非利士人管了四十年。有個婦人原本不能生育，神的使者告訴她會懷孕生子。', shots: [{ at: 0, pic: 'philistines', see: [.06, .08, .68, .95], tall: [.18, .1, .58, .95], wide: [.04, .12, .7, .78] }, { at: 4.8, pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true, via: 'fade' }], amb: { field: .4 }, lead: .8, rest: .6 },
       { say: '這孩子還沒出生，就定了要歸給神，開始救以色列人。', big: { verse: '這孩子一出胎|就歸神作拿細耳人', ref: '士師記 13:5' }, rest: 1 },
       { say: '參孫力氣很大，扛走過非利士人的城門。可是他不看重自己的身分，一再親近敬拜別神的非利士女子。', shots: [{ at: 0, pic: 'samson-gate', see: [.02, .03, .64, .95], tall: [.08, .03, .5, .95], via: 'fade' }, { at: 4.4, pic: 'samson-secret', see: [.04, .04, .6, .62], tall: [.1, .04, .58, .62], wide: [.04, .03, .62, .56], via: 'dark' }], big: null, amb: { field: .3, steps: .2 }, rest: .7 },
       { say: '他愛上大利拉。她天天催逼，他說出了力氣的秘密。她趁他睡著，叫人剃掉他的長髮。', shots: [{ at: 0, pic: 'samson-secret', see: [.02, .03, .72, .95], tall: [.08, .04, .58, .95], wide: [.04, .03, .7, .7] }, { at: 6.8, pic: 'samson-sleep', see: [.06, .14, .7, .95], tall: [.12, .14, .6, .95], wide: [.1, .18, .64, .68], via: 'fade' }], hit: 'cut', hitAt: 9, amb: { night: .3 }, rest: .6 },
@@ -20,7 +20,7 @@ export const people = [
     call: ['「起首拯救以色列人脫離非利士人的手」', '士師記 13:5'],
   },
   {
-    id: 'samuel', name: '撒母耳', tag: '頭髮不剃', time: '士師時代末', ref: '撒母耳記上 1–7 章', wall: 'w-samuel', face: [.36, .09, .62, .27], amb: 'night',
+    id: 'samuel', name: '撒母耳', tag: '頭髮不剃', time: '士師時代末', when: '參孫以後不久', ref: '撒母耳記上 1–7 章', wall: 'w-samuel', face: [.36, .09, .62, .27], amb: 'night',
     note: '經文沒有直接叫他拿細耳人。不剃頭，是拿細耳人的記號。',
     beats: [
       { say: '那時，連祭司的兒子也不認識神。哈拿沒有孩子，在神面前痛哭。', shot: { pic: 'hannah', see: [.08, .1, .66, .95], tall: [.14, .1, .56, .95] }, amb: { night: .3 }, lead: .8, rest: .5 },
@@ -52,10 +52,10 @@ export const people = [
     call: ['神興起他們，經文沒有另外交代工作。', '阿摩司書 2:11'],
   },
   {
-    id: 'john', name: '施洗約翰', tag: '一生不喝酒', time: '耶穌出來傳道以前', ref: '路加福音 1 章', wall: 'w-john', face: [.44, .02, .68, .18], amb: 'river',
+    id: 'john', name: '施洗約翰', tag: '一生不喝酒', time: '耶穌出來傳道以前', when: '再過約一千年', ref: '路加福音 1 章', wall: 'w-john', face: [.44, .02, .68, .18], amb: 'river',
     note: '經文沒有直接叫他拿細耳人。一生不喝酒，和拿細耳人相同。',
     beats: [
-      { say: '有個祭司年紀老了，沒有孩子。他在殿裡燒香時，天使告訴他，妻子要生一個兒子。', shot: { pic: 'zechariah', see: [.08, .08, .66, .95], tall: [.14, .08, .56, .95] }, amb: { fire: .3 }, lead: .8, rest: .6 },
+      { say: '約翰的父親是祭司，年紀老了，沒有孩子。他在殿裡燒香時，天使告訴他，妻子要生一個兒子。', shot: { pic: 'zechariah', see: [.08, .08, .66, .95], tall: [.14, .08, .56, .95] }, amb: { fire: .3 }, lead: .8, rest: .6 },
       { say: '這孩子「淡酒濃酒都不喝」，還要「使許多以色列人回轉，歸於主」。', big: [{ at: 0, verse: '淡酒濃酒都不喝', ref: '路加福音 1:15' }, { at: 2.7, verse: '使許多以色列人回轉，歸於主', ref: '路加福音 1:16' }], rest: 1.4 },
       { say: '約翰住在曠野，穿駱駝毛的衣服，吃蝗蟲和野蜜。', shot: { pic: 'john-wild', see: [.08, .08, .64, .95], tall: [.14, .08, .54, .95], via: 'fade' }, big: null, amb: { wind: .4 }, rest: .7 },
       { say: '他過得和別人不一樣，有人就說他「是被鬼附著的」。', rest: .7 },

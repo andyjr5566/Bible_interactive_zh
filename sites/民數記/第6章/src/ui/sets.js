@@ -41,6 +41,7 @@ export function createSets({ choose }) {
       const lit = [].concat(set.people);
       cards.forEach((card, i) => { card.classList.toggle('lit', open || lit.includes('all') || lit.includes(people[i].id)); card.classList.toggle('out', !!set.of && !set.of.includes(people[i].id)); card.firstChild.disabled = !open; });
       wall.classList.toggle('few', !!set.of);
+      people.forEach((person, i) => { cards[i].querySelector('.time').textContent = set.of && person.when || person.time; }); // 故事裡三個人排在一起時，講誰先誰後
       wall.classList.toggle('open', open); fit();
     }
   }
