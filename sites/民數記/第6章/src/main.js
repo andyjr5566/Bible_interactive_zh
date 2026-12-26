@@ -22,7 +22,7 @@ const sound = createSound();
 const films = { story: { film: createFilm(story, voices), t: 0, begun: false } };
 for (const person of people) films[person.id] = { film: createFilm([person], voices), t: 0, person };
 
-let mode = 'film', name = 'story', dirty = true, unlocked = false, resumeAfter = false;
+let mode = 'film', name = 'story', dirty = true, unlocked = false, resumeAfter = false, arrived = false;
 const stage = createStage(canvas, () => { pictures.clear(); dirty = true; }) || createFlat(canvas);
 const pictures = createPictures(stage);
 
@@ -162,6 +162,7 @@ function draw() {
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = (now - before) / 1000; before = now;
+  if (!arrived && (mode !== 'film' || !dirty || player.playing)) { arrived = true; document.documentElement.classList.add('ready'); } // 第一張畫出現了，首頁的過場畫面才可以退掉
   if (mode === 'word') return director.hand(now / 1000);
   if (mode !== 'film') return;
   if (player.playing) { player.tick(dt); draw(); }
@@ -183,6 +184,5 @@ document.addEventListener('visibilitychange', () => {
 
 open(find(location.hash), false);
 requestAnimationFrame(frame);
-document.documentElement.classList.add('ready');
 // 檢查畫面用：直接看第幾秒
 globalThis.nazirite = { player, films, sound, sheets, open: hash => open(find(hash), false), at(t) { films[name].begun = true; player.pause(); player.seek(t); }, get ready() { return !dirty; } };
