@@ -1,6 +1,6 @@
 # 拿細耳人
 
-有旁白的畫面故事，八幕，約九分鐘；另有六組人物（各約一分鐘）、比一比、同一句話三個可以自己逛的地方。
+有旁白的畫面故事，八幕，約十分鐘；另有六組人物（各約一分鐘）、比一比、同一句話三個可以自己逛的地方。
 
 看完要說得出四件事，改內容時不可以丟掉：
 
@@ -105,7 +105,6 @@ npm test
 | `public/audio/fire.mp3` | Freesound 729395，HECKFRICKER，CC0 | |
 | `public/audio/field.mp3` | Freesound 38976，Uganda，CC0 | |
 | `public/audio/lamb.mp3` | Freesound 182509，swiftoid，CC0 | |
-| `public/audio/bees.mp3` | Freesound 528265，Audeption，CC0 | |
 | `public/audio/bells.mp3` | Freesound 163454，venaportae，CC0 | |
 | `public/audio/cut.mp3` | Freesound 234679，deleted_user_4233930，CC0 | |
 | `public/audio/mill.mp3` | 本站合成（`scripts/mill.py`），Apache-2.0 | |

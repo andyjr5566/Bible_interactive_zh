@@ -104,7 +104,6 @@ export const sounds = {
   fire: { by: 'HECKFRICKER', id: 729395, file: join(feasts, 'fire.mp3'), at: 2, long: 14, loud: -29 },
   field: { by: 'Uganda', id: 38976, file: join(feasts, 'field-wind.mp3'), at: 0, long: 8, loud: -30 },
   lamb: { by: 'swiftoid', id: 182509, file: join(feasts, 'lamb.mp3'), at: 0, long: 3.5, loud: -26, how: 'apad=pad_dur=7' },
-  bees: { by: 'Audeption', id: 528265, url: free(528265, 8323418), at: 12, long: 12, loud: -31 },
   bells: { by: 'venaportae', id: 163454, url: free(163454, 2881353), at: 20, long: 12, loud: -29 },
   pour: { by: 'AugustSandberg', id: 677397, file: 'sites/利未記/第1章/public/film/audio/pour.mp3', at: 0, long: 2.8, loud: -22, once: true },
   bowl: { by: 'kessir', id: 264760, at: 12.4, long: 2.4, loud: -22, how: 'highpass=f=150', once: true },

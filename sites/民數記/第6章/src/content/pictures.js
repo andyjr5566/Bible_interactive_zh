@@ -1,7 +1,7 @@
 // 畫的資料。lamps：會閃的燈火 [左, 上, 光的半徑]；at：排成長條時露出畫的哪一段（0 左、1 右）
 const MEAL = [[.074, .13, .1], [.452, .262, .08]];
 export const lamps = {
-  meal: MEAL, 'meal-short': MEAL, 'meal-mid': MEAL, 'meal-after': MEAL,
+  meal: MEAL, 'meal-after': MEAL,
   hannah: [[.07, .485, .13]], 'samson-sleep': [[.08, .185, .11]], 'samuel-night': [[.113, .42, .12]], zechariah: [[.08, .21, .2]],
   pots: [[.37, .95, .2]], offer: [[.36, .7, .14]],
 };

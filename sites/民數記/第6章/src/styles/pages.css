@@ -20,7 +20,7 @@
 html.tall .gifts { flex-direction: column; gap: 6px; } html.tall .gifts img { object-position: 50% 30% !important; } html.tall .gifts span { padding: 24px 12px 8px; font-size: 20px; }
 html.tall .wall { display: grid; grid-template: repeat(3, 1fr) / repeat(2, 1fr); gap: 8px; inset-inline: 12px; } html.tall .wall.few { grid-template-columns: 1fr; } html.tall .wall li.out { display: none; } html.tall .wall button { padding: 30px 10px 8px; } html.tall .wall .name { font-size: 21px; } html.tall .wall small { font-size: 14px; line-height: 1.35; }
 html.tall [data-mode=people] .wall { bottom: calc(var(--under) + 8px); }
-[data-mode=film] .wall.open { bottom: calc(var(--under) + var(--say, 0px) + 92px); }
+[data-mode=film] .wall.open { bottom: calc(var(--under) + var(--say, 0px) + 92px); } html.tall [data-mode=film] .wall.open small:not(.seen) { display: none; }
 @media (max-height: 500px) { html:not(.tall) :is(.gifts, .wall) { bottom: calc(var(--under) + 36px); inset-inline: 12px; } [data-mode=film] .wall.open.open { bottom: calc(var(--under) + var(--say, 0px) + 62px); } html:not(.tall) [data-mode=people] .wall { bottom: calc(var(--under) + 8px); } html:not(.tall) .wall button { padding: 20px 8px 6px; } html:not(.tall) .wall .name { font-size: 18px; } html:not(.tall) .wall small { font-size: 12.500px; line-height: 1.3; } html:not(.tall) .gifts span { font-size: 17px; padding: 20px 8px 6px; } html:not(.tall) [data-mode=film] .wall.open small:not(.seen) { display: none; } }
 
 /* 比一比：守同樣規矩的人站在一起。--w 是一個人的寬度，看左右和上下哪一邊先滿 */
