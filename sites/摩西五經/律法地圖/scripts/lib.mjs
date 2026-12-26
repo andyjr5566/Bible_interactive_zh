@@ -157,7 +157,46 @@ export const plainText = (md) =>
     .replace(/\*\*([^*]+)\*\*/g, '$1');
 
 export const GIST_MAX = 40;
-/** 條目「## 定義」的第一句，截到 40 字。只用來簡單提一下，完整內容一律連出去。 */
+const OPEN = '「『（《';
+const CLOSE = '」』）》';
+/** 第一句；引號、括號裡的句號不算一句的結尾 */
+function firstSentence(text) {
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (OPEN.includes(text[i])) depth++;
+    else if (CLOSE.includes(text[i])) depth = Math.max(0, depth - 1);
+    else if (/[。！？]/.test(text[i]) && (!depth || CLOSE.includes(text[i + 1] ?? '') && depth === 1 && !/[^」』）》]/.test(text.slice(i + 1, i + 3)))) return text.slice(0, depth ? i + 2 : i + 1);
+  }
+  return text;
+}
+/** 太長就在標點處收尾，把沒關的引號關好；不把詞或經文節號切成一半 */
+export function shorten(text, max = GIST_MAX) {
+  if (text.length <= max) return text;
+  const open = [];
+  let best = '';
+  for (let i = 0; i < max; i++) {
+    if (OPEN.includes(text[i])) open.push(CLOSE[OPEN.indexOf(text[i])]);
+    else if (CLOSE.includes(text[i])) open.pop();
+    const end = `${text.slice(0, /[，；、：。！？—]/.test(text[i]) ? i : i + 1)}…${[...open].reverse().join('')}`;
+    if (/[，；。！？」』）]/.test(text[i]) && !/[「『（《：]…/.test(end) && end.length <= max) best = end;
+  }
+  return best;
+}
+/** 簡介裡不可以有：原文字母、拼音、來源代號、拿掉原文以後留下的空位、只有半句 */
+export const GIST_BAD = [
+  [/[A-Za-z\u0590-\u05ff*`]/, '有外文字母、來源代號或符號'],
+  [/\s[，。、；：…]|[\u4e00-\u9fff」』] [\u4e00-\u9fff「『]|——[、，。]|[：，；]。|^[，。、；：是]|[與和][，。]/, '拿掉原文以後少了字'],
+  [/[：；，、]$/, '只有半句'],
+  [/條目|知識庫/, '在講條目自己'],
+];
+export function lintGist(text) {
+  const errs = GIST_BAD.filter(([re]) => re.test(text)).map(([, why]) => why);
+  if (text.length < 5) errs.push('太短');
+  if (text.length > GIST_MAX) errs.push(`超過 ${GIST_MAX} 字`);
+  for (let i = 0; i < OPEN.length; i++) if (text.split(OPEN[i]).length !== text.split(CLOSE[i]).length) errs.push('引號或括號沒有成對');
+  return errs;
+}
+/** 條目「## 定義」的第一句，最多 40 字。只用來簡單提一下，完整內容一律連出去。 */
 export function entryGist(title) {
   const e = entries().byTitle.get(title);
   if (!e) return '';
@@ -169,8 +208,7 @@ export function entryGist(title) {
     .replace(/[֐-׿]+/g, '')
     .replace(/\s+/g, ' ')
     .trim();
-  const first = /^[^。！？]*[。！？]?/.exec(para)?.[0] ?? '';
-  return first.length > GIST_MAX ? `${first.slice(0, GIST_MAX - 1)}…` : first;
+  return shorten(firstSentence(para));
 }
 
 export const entryText = (title) => {

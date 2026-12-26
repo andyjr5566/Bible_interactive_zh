@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import {
   BOOKS, BOOK_BY_NAME, SITE, IN_VAULT, read, chapterVerses, parseRange, versesOf, toRanges,
-  extractRefs, refTouchesLaw, verseLinksPath, resolveEntry, entries, entryGist, entryText,
+  extractRefs, refTouchesLaw, verseLinksPath, resolveEntry, entries, entryGist, lintGist, entryText,
   chapterMdPath, chapterOrganization, bookCodes, ROOT,
 } from './lib.mjs';
 
@@ -284,11 +284,15 @@ export function buildAll() {
     if (!/to shoot/.test(row('H3384a')) || !/direct, teach/.test(row('H3384b'))) err('torah', 'STEP 詞典的 H3384 查不到射箭與指出、教導兩個義域');
   } else warnings.push('找不到 .stepbible_data 詞典，未核對「律法」原文字義');
 
-  // ---- 條目：只留類型與一句簡介 ----
+  // ---- 條目：只留類型與一句簡介（data/gists.yaml 有另寫的就用那一句）----
   const entryMap = {};
+  const ownGists = loadYaml(resolve(dataDir, 'gists.yaml')) ?? {};
   for (const title of [...usedEntries].sort()) {
-    entryMap[title] = { type: entries().byTitle.get(title).type, gist: entryGist(title) };
+    const gist = ownGists[title] ?? entryGist(title);
+    for (const why of lintGist(gist)) err(`條目簡介「${title}」`, `${why}，請在 data/gists.yaml 另寫一句：${gist}`);
+    entryMap[title] = { type: entries().byTitle.get(title).type, gist };
   }
+  for (const title of Object.keys(ownGists)) if (!usedEntries.has(title)) err('gists', `網站沒有用到這個條目：${title}`);
 
   // ---- 覆蓋率 ----
   const coverage = chapterInfo.map(({ book, chapter, total, excluded }) => {

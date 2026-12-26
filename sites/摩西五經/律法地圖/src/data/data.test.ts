@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BANNED, buildAll, lintCopy, lintPlain, renderOutputs } from '../../scripts/build-data.mjs';
-import { extractRefs, IN_VAULT, ROOT, GIST_MAX, SITE } from '../../scripts/lib.mjs';
+import { extractRefs, IN_VAULT, ROOT, GIST_MAX, lintGist, shorten, SITE } from '../../scripts/lib.mjs';
 import data from './explorer.json';
 import type { Explorer } from './types';
 import { chapterUrl, entryUrl, feastUrl, WIKI_BASE } from './links';
@@ -59,6 +59,18 @@ describe('不重工：知識庫內容只留名稱＋一句話＋連結', () => {
   });
   it('條目簡介不含原文字母與 Strong 編號', () => {
     for (const [title, info] of Object.entries(DB.entries)) expect(info.gist, title).not.toMatch(/[֐-׿]|\bH\d{3,}/);
+  });
+  it('條目簡介讀得懂：沒有來源代號、沒有少字、不是半句', () => {
+    for (const [title, info] of Object.entries(DB.entries)) expect(lintGist(info.gist), `${title}：${info.gist}`).toEqual([]);
+  });
+  it('擋得住看不懂的簡介', () => {
+    for (const bad of ['CT 說這是指會眾。', '「祝福」的原文是 ，意思是跪下。', '出13:9 有兩個字：', '這一條 條目講的是祭。', '「不可偷盜是第八誡。']) expect(lintGist(bad), bad).not.toEqual([]);
+    expect(lintGist('不可用法術，也不可觀兆。')).toEqual([]);
+  });
+  it('太長的簡介在標點處收尾，引號關好', () => {
+    const s = shorten('「不可作假見證陷害人」（出二十16）是十誡的第九條誡命，禁止在法庭上說謊，也禁止在日常生活中說謊害人。');
+    expect(s).toBe('「不可作假見證陷害人」（出二十16）是十誡的第九條誡命，禁止在法庭上說謊…');
+    expect(lintGist(s)).toEqual([]);
   });
   it('連結是公開的網頁網址，不是 obsidian://', () => {
     const u = entryUrl('互文', '申15：12-18');
