@@ -23,6 +23,10 @@ def patch(base, piece, box, soft=14):
     mask = Image.new('L', size, 0); mask.paste(255, (soft, soft, size[0] - soft, size[1] - soft)); base.paste(piece, box[:2], mask.filter(ImageFilter.GaussianBlur(soft * .45)))
     return base
 
+def tidy(name, box, shift):
+    """畫圖模型自己在角落寫了像簽名的筆跡：拿旁邊的草或地面蓋掉"""
+    im = find(name); return patch(im, im.crop((box[0] + shift[0], box[1] + shift[1], box[2] + shift[0], box[3] + shift[1])), box, 6)
+
 def finer(name, details, scale=2):
     """放大兩倍，再貼上近看用的細節"""
     big = find(name).resize((W * scale, H * scale), Image.LANCZOS)
@@ -62,6 +66,7 @@ special = {
     'meal': lambda: finer('meal', [('cup-cover', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else [])),
     'plate': plate, 'bell-near': bell, 'vow-day': lambda: find('vow-day2'), 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
     'village': village,
+    'fu1': lambda: tidy('fu1', (1586, 906, 1660, 938), (-210, 0)), 'john-wild': lambda: tidy('john-wild', (1496, 878, 1620, 912), (0, 28)),
 }
 def tomb():
     mask = Image.new('L', (W, H), 0); mask.paste(255, (1054, 192, 1286, 374)); return mask.filter(ImageFilter.GaussianBlur(6))
@@ -69,8 +74,8 @@ def find_detail(name): return Image.open(ART / name / (name[2:] + '.png')).conve
 _find = find
 def find(name): return find_detail(name) if name == 'd-fruit' else _find(name)
 
-plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark meal-after fu1 fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
-samson-mother philistines samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-wild john-river john-prison
+plain = '''vow-grow outside-camp p-he p-high p-weaver p-farmer p-after village-dark meal-after fu2 fu3 prophet youth-wide youth-wine exodus wilderness land israel bells pots sinai
+samson-mother philistines samson-sleep samson-mill samson-pillars hannah samuel-bring samuel-night samuel-mizpah zechariah john-river john-prison
 high-place damascus corinth paul-harbour four-court four-pay four-walk samson-gate sandals exile amaziah arrest four'''.split()
 walls = {'w-samson': 'v5/samson-long', 'w-samuel': 'v5/samuel-long', 'w-youths': 'youths', 'w-john': 'john', 'w-paul': 'v5/paul-long', 'w-four': 'four-bread'}
 
