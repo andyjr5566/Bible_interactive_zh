@@ -72,7 +72,7 @@ function refresh() {
   cover.hidden = !film || begun; veil.classList.toggle('on', !cover.hidden);
   if (!cover.hidden) {
     const part = player.part, first = name === 'story' && part.id === 1;
-    cover.replaceChildren(el('h1', {}, one ? one.name : '拿細耳人'), el('p', {}, one ? one.ref : first ? '民數記第 6 章' : `第 ${part.id} 幕　${bare(part.title.split('：')[0])}`),
+    cover.replaceChildren(el('h1', {}, one ? one.name : '拿細耳人'), el('p', {}, ...one ? [one.ref] : first ? ['民數記第 6 章'] : [el('span', {}, `第 ${part.id} 幕`), el('span', {}, bare(part.title.split('：')[0]))]),
       button('開始', () => { sound.unlock(); start(); }, 'primary'));
   }
   ask.hidden = !film || !(waiting || ended); ask.className = 'ask';

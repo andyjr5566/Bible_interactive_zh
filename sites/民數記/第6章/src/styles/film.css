@@ -23,7 +23,7 @@
 
 .cover { pointer-events: auto; gap: 16px; }
 .cover h1 { writing-mode: vertical-rl; white-space: nowrap; font-size: clamp(48px, min(13vh, (100vh - var(--over) - var(--under) - 2vh - 226px) / 4.6), 132px); line-height: 1.1; letter-spacing: .12em; text-shadow: 0 0 30px #000, 0 2px 6px #000; }
-.cover p { color: var(--dim); font-size: 18px; text-shadow: 0 0 8px #000; }
+.cover p { color: var(--dim); font-size: 18px; text-shadow: 0 0 8px #000; } .cover p span + span { margin-left: 1em; }
 .big { font-size: 18px; min-height: 50px; padding: 0 28px; border-radius: 26px; text-shadow: none; pointer-events: auto; }
 .big.primary { background: var(--bone); color: #221a15; border-color: var(--bone); }
 .cover .big { min-width: 150px; font-size: 20px; min-height: 56px; border-radius: 28px; }
@@ -54,7 +54,7 @@ html.tall .ask.person { left: 12px; right: 12px; width: auto; bottom: calc(var(-
   html:not(.tall) .words:not(:has(.word)) { flex-direction: row-reverse; justify-content: flex-start; gap: 14px; } html:not(.tall) .words:not(:has(.word)) cite { align-self: flex-end; }
   html:not(.tall) .title { font-size: 32px; } html:not(.tall) .verse { font-size: 23px; line-height: 1.45; } html:not(.tall) .verse.long { font-size: 18px; } html:not(.tall) .line { font-size: 25px; line-height: 1.4; } html:not(.tall) .gold { font-size: 35px; letter-spacing: .04em; } html:not(.tall) .words .word { font-size: 84px; }
   html:not(.tall) .caption { font-size: 18px; bottom: calc(var(--under) + 4px); } html:not(.tall) .foot { height: calc(var(--under) + 60px); }
-  html:not(.tall) .cover { bottom: calc(var(--under) + 4px); } html:not(.tall) .cover { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-content: center; justify-items: end; } html:not(.tall) .cover[hidden] { display: none; } html:not(.tall) .cover h1 { font-size: min(40px, 11.500vh); grid-area: 1 / 2 / 3 / 3; } html:not(.tall) .cover p { align-self: end; } html:not(.tall) .cover p { font-size: 15px; } html:not(.tall) .cover .big { min-height: 46px; }
+  html:not(.tall) .cover { bottom: calc(var(--under) + 4px); } html:not(.tall) .cover { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; grid-template-rows: 1fr auto; align-content: center; justify-items: end; } html:not(.tall) .cover[hidden] { display: none; } html:not(.tall) .cover h1 { font-size: min(40px, 11.500vh); grid-area: 1 / 2 / 3 / 3; } html:not(.tall) .cover p { align-self: end; } html:not(.tall) .cover p { font-size: 15px; text-align: right; line-height: 1.45; } html:not(.tall) .cover p span { display: block; margin: 0; } html:not(.tall) .cover .big { min-height: 46px; }
   html:not(.tall) .ask { bottom: calc(var(--under) + var(--say, 0px) + 10px); } html:not(.tall) .big { min-height: 46px; font-size: 16px; padding: 0 20px; }
   html:not(.tall) .ask.person { bottom: calc(var(--under) + 4px); padding: 8px 16px; width: min(64vw, 560px); max-height: calc(100vh - var(--under) - var(--over) - 6px); overflow: auto; } html:not(.tall) .ask dl { display: grid; grid-template-columns: 5fr 4fr; gap: 20px; line-height: 1.5; } html:not(.tall) .ask dl div + div { margin-top: 0; } html:not(.tall) .ask dd { font-size: 18px; line-height: 1.4; } html:not(.tall) .ask .row { margin-top: 6px; } html:not(.tall) .ask .aside { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 }
