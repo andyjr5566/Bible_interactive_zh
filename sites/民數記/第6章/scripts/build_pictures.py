@@ -30,21 +30,31 @@ def finer(name, details, scale=2):
         big = patch(big, find(piece), tuple(v * scale for v in box), 30)
     return big
 
-def plate():
-    """金牌上的字：קדש ליהוה（出埃及記 28:36「歸耶和華為聖」），刻進金面"""
-    im = find('plate'); a = np.asarray(im).astype(np.float32) / 255
-    font = ImageFont.truetype('C:/Windows/Fonts/NotoSerifHebrew-Bold.ttf', 128)
-    text = 'קדש ליהוה'
-    letters = text[::-1]  # 這裡的繪字不處理由右到左，先倒過來
-    mask = Image.new('L', im.size, 0); draw = ImageDraw.Draw(mask); draw.text((832, 408), letters, 255, font, anchor='mm')
-    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.1))).astype(np.float32) / 255
-    deep = np.asarray(mask.filter(ImageFilter.GaussianBlur(3.2))).astype(np.float32) / 255
-    # 光從左上來：凹下去的左上緣暗，右下緣亮
-    slope = np.roll(deep, (3, 3), (0, 1)) - np.roll(deep, (-3, -3), (0, 1))
+def carve(im, mask, k=1):
+    """把遮罩裡的字刻進金屬面。光從左上來：凹下去的左上緣暗，右下緣亮；k 是刻痕的粗細"""
+    a = np.asarray(im).astype(np.float32) / 255; s, e = round(3 * k), round(4 * k)
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(1.1 * k))).astype(np.float32) / 255
+    deep = np.asarray(mask.filter(ImageFilter.GaussianBlur(3.2 * k))).astype(np.float32) / 255
+    slope = np.roll(deep, (s, s), (0, 1)) - np.roll(deep, (-s, -s), (0, 1))
     shade = 1 - .56 * m + np.clip(slope, -1, 1) * -.55 * m
-    edge = np.clip(np.roll(deep, (4, 4), (0, 1)) - m, 0, 1) * .34
+    edge = np.clip(np.roll(deep, (e, e), (0, 1)) - m, 0, 1) * .34
     a = a * shade[..., None] + edge[..., None] * np.array([1, .86, .5])
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+LETTERS = 'קדש ליהוה'[::-1]  # 出埃及記 28:36、撒迦利亞書 14:20「歸耶和華為聖」。這裡的繪字不處理由右到左，先倒過來
+def words(size, at, pixels):
+    mask = Image.new('L', size, 0); ImageDraw.Draw(mask).text(at, LETTERS, 255, ImageFont.truetype('C:/Windows/Fonts/NotoSerifHebrew-Bold.ttf', pixels), anchor='mm'); return mask
+
+def plate():
+    im = find('plate'); return carve(im, words(im.size, (832, 408), 128))
+
+def bell():
+    """鈴鐺是圓的：字先寫在攤平的面上，再照圓弧包上去"""
+    im = find('bell-near'); cx, cy, r, bow = 625, 486, 186, 34; flat = np.asarray(words((800, 200), (400, 100), 76)).astype(np.float32)
+    y, x = np.mgrid[0:im.height, 0:im.width]; sin = np.clip((x - cx) / r, -.999, .999); angle = np.arcsin(sin)
+    u = np.clip(400 + angle * r, 0, 799).astype(int); v = y - cy - bow * (1 - np.cos(angle)) + 100
+    mask = np.where((np.abs(x - cx) < r) & (v >= 0) & (v < 199), flat[np.clip(v, 0, 199).astype(int), u], 0)
+    return carve(im, Image.fromarray(mask.astype(np.uint8)), .6)
 
 village = lambda: patch(find('village2'), find('door'), (477, 508, 1077, 846), 24)
 CUP, FRUIT, FACE = (340, 572, 996, 941), (800, 538, 1516, 941), (100, 130, 660, 445)
@@ -57,7 +67,7 @@ def covered(name):
 special = {
     'meal': lambda: finer('meal', [('cup-cover', CUP), ('d-fruit', FRUIT)] + ([('d-he', FACE)] if (ART / 'v5/d-he/d-he.png').exists() else [])),
     'meal-short': lambda: covered('meal-short'), 'meal-mid': lambda: covered('meal-mid'),
-    'plate': plate, 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
+    'plate': plate, 'bell-near': bell, 'offer': lambda: find('offer2'), 'fu4': lambda: Image.composite(find('fu4b'), find('fu4'), tomb()),
     'village': village,
 }
 def tomb():

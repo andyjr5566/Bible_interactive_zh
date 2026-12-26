@@ -1,6 +1,6 @@
 # 拿細耳人
 
-有旁白的畫面故事，八幕，將近九分鐘；另有六組人物（各約一分鐘）、比一比、同一句話三個可以自己逛的地方。
+有旁白的畫面故事，八幕，約九分鐘；另有六組人物（各約一分鐘）、比一比、同一句話三個可以自己逛的地方。
 
 看完要說得出四件事，改內容時不可以丟掉：
 
@@ -89,7 +89,7 @@ npm test
 
 | 檔案 | 來源、作者與授權 | 改作 |
 | --- | --- | --- |
-| `public/pictures/*.webp` | OpenAI 圖像模型（經 Codex），2026-12-25、26 為本站生成 | 裁切、調色、壓縮。金牌上的字由網站疊上去。人物長相和場景是想像 |
+| `public/pictures/*.webp` | OpenAI 圖像模型（經 Codex），2026-12-25、26 為本站生成 | 裁切、調色、壓縮。金牌和鈴鐺上的字由 `scripts/build_pictures.py` 刻上去。人物長相和場景是想像 |
 | `public/pictures/*.far.webp` | 由上面的畫用 Depth Anything V2 Small（Apache-2.0）算出 | 縮小、模糊 |
 | `public/voice/*.mp3` | Kokoro v1.1-zh，聲音 `zm_031`（Apache-2.0），電腦語音 | 裁掉頭尾空白、調整音量 |
 | `public/audio/music.mp3` | 〈Waiting II〉，Kistol，OpenGameArt，CC0 | 裁切、淡入淡出 |

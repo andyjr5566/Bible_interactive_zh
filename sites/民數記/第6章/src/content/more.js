@@ -61,6 +61,8 @@ export const more = {
     notes: [
       { quote: '奉獻給神的人,不能愛父母、弟兄超過愛神,但不是讓人斷絕與父母弟兄之間的親情', by: '《聖經精讀本》', src: 'ccbiblestudy_GT_numbers_6' },
       { quote: '死亡是因罪而來的咒詛的代價(羅6:23)。屍體本身是不潔淨的,所以拿細耳人不能接近它', by: '《聖經精讀本》', src: 'ccbiblestudy_GT_numbers_6' },
+      { quote: '不是他故意去沾染死亡，整個問題的焦點不在那個人作了甚麼，而是在那個人的「頭」受了沾染', by: '黃迦勒《基督徒文摘解經系列》', src: 'ccbiblestudy_CT_numbers_6' },
+      { quote: '對那些無意中犯的罪,神也提供瞭解決的方法', by: '《聖經精讀本》', src: 'ccbiblestudy_GT_numbers_6' },
       { quote: '在人看來好像有點不近人情，但這是讓神居首位的見證', by: '黃迦勒《基督徒文摘解經系列》', src: 'ccbiblestudy_CT_numbers_6' },
       { quote: '離俗的人不可因他的親屬使自己陷於不潔', by: '丁良才《民數記註釋》', src: 'ccbiblestudy_GT_numbers_6' },
     ],
