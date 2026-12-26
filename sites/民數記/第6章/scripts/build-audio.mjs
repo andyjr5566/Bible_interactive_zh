@@ -28,8 +28,10 @@ const seconds = file => +Number(run('ffprobe', ['-v', 'error', '-show_entries', 
 const content = name => import(pathToFileURL(join(site, 'src/content', name + '.js')));
 
 /* ---------- 旁白 ---------- */
-// 會唸錯的字換成同音的寫法，只給語音用；字幕不變
-const SOUND = { 著: '着', 贖罪: '赎罪' };
+// 會唸錯的字換成同音的寫法，只給語音用；字幕不變。每一句的讀音用 video_maker 的注音轉換（misaki）逐字看過：
+// 「為聖、以主為樂、為神所用、為民間」的為唸ㄨㄟˊ，膏油的膏唸ㄍㄠ，那地的地唸ㄉㄧˋ，難得的得唸ㄉㄜˊ，堅革哩的哩唸ㄌㄧˇ
+const SOUND = { 著: '着', 為聖: '維聖', 以主為樂: '以主維樂', 為神所用: '維神所用', 為民間: '維民間', 膏油: '高油', 把那地: '把那第', 難得: '男德', 哩: '里' };
+const SPEED = 1.05; // 句尾落單的下引號會被唸成一聲怪音，送去錄音前拿掉
 
 async function lines() {
   const { story } = await content('story'), { people } = await content('people'), list = {};
@@ -49,7 +51,7 @@ async function voice(all) {
     const work = mkdtempSync(join(tmpdir(), 'nazirite-voice-'));
     try {
       const script = join(work, 'script.json');
-      writeFileSync(script, JSON.stringify({ lang: 'zh', voice: 'zm_031', speed: .95, gap: 0, pron: SOUND, scenes: todo.map(id => ({ id, text: wanted[id], gap: 0 })) }));
+      writeFileSync(script, JSON.stringify({ lang: 'zh', voice: 'zm_031', speed: SPEED, gap: 0, pron: SOUND, scenes: todo.map(id => ({ id, text: wanted[id].replace(/([。！？])」/g, '$1'), gap: 0 })) }));
       run(py, ['-B', join(maker, 'scripts/tts.py'), script, '--out', work], { cwd: maker, env: { ...process.env, PYTHONUTF8: '1' } });
       const trim = 'silenceremove=start_periods=1:start_duration=0.02:start_threshold=-48dB:start_silence=0.06';
       for (const id of todo) {

@@ -1,11 +1,15 @@
 import { between, clamp, ease, mix, solve, step } from './camera.js';
 import { last } from './timeline.js';
 
+const SAME = new Set(['time', 'sweep', 'lights']);
+
 /** 決定現在畫哪一張、鏡頭在哪裡。故事照時間軸走；「同一句話」則由讀者點一張換一張。 */
 export function createDirector(stage, pictures, layout, calm) {
   const box = (shot, k) => {
-    const see = layout.tall && shot.tall || shot.see;
-    return solve(see, pictures.load(shot.pic).aspect, layout.frame, layout.safe(shot.words), { zoom: mix(1, shot.push ?? 1.035, clamp(k, 0, 1)), words: shot.words, free: shot.free });
+    const see = layout.tall && shot.tall || layout.wide && shot.wide || shot.see;
+    const place = solve(see, pictures.load(shot.pic).aspect, layout.frame, layout.safe(shot.words), { zoom: mix(1, shot.push ?? 1.035, clamp(k, 0, 1)), words: shot.words && !layout.tall, free: shot.free || layout.tall });
+    const aside = layout.tall ? 0 : layout.wide && shot.asideWide || shot.aside; if (aside) place.x -= aside * layout.width; // 往左讓，右邊暗下去放字
+    return place;
   };
   const view = (shot, k) => { const { name, lamps } = pictures.load(shot.pic); return { name, lamps, box: box(shot, k) }; };
 
@@ -15,7 +19,11 @@ export function createDirector(stage, pictures, layout, calm) {
     const frame = { width: layout.width, height: layout.height, fade: layout.fade, seconds, dark, calm: calm.matches, sway: calm.matches ? [0, 0] : [.007 * Math.sin(seconds * .23), .003 * Math.sin(seconds * .17 + 1)] };
     if (k >= 1) stage.draw({ ...frame, a: view(shot, length(shot)) });
     else if (shot.via === 'glide') { const { name, lamps } = pictures.load(shot.pic); stage.draw({ ...frame, a: { name, lamps, box: between(box(before, length(before)), box(shot, length(shot)), ease(k)) } }); }
-    else stage.draw({ ...frame, a: view(before, length(before)), b: view(shot, length(shot)), t: k, via: shot.via });
+    else {
+      const a = view(before, length(before)), b = view(shot, length(shot));
+      if (SAME.has(shot.via)) a.box = b.box = between(a.box, b.box, ease(k)); // 同一個構圖換時間：兩張要對齊，鏡頭一起走
+      stage.draw({ ...frame, a, b, t: k, via: shot.via });
+    }
   }
 
   let hand = null, held = null;

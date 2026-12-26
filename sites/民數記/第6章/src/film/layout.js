@@ -3,10 +3,10 @@ export function createLayout(top, bottom) {
   const layout = { changed: true };
   function measure() {
     const width = innerWidth, height = innerHeight, tall = width / height < .82;
-    const over = Math.round(top.getBoundingClientRect().bottom), under = Math.round(height - bottom.getBoundingClientRect().top);
-    const frame = tall ? Math.round(height * .57) : height;
+    const over = Math.round(top.getBoundingClientRect().bottom), under = bottom.hidden ? 0 : Math.round(height - bottom.getBoundingClientRect().top);
+    const frame = tall ? Math.round(Math.min(height * .62, Math.max(height * .46, height - 330))) : height;
     Object.assign(layout, {
-      width, height, tall, changed: true,
+      width, height, tall, wide: width / height > 2, changed: true,
       frame: { x: 0, y: 0, w: width, h: frame },
       fade: tall ? [frame * .8, frame] : [height + 1, height + 2],
       safe(words) {

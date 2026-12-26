@@ -1,5 +1,5 @@
 // 把內容排成一條時間軸。之後的畫面、大字、字幕、聲音都只看「現在是第幾秒」，所以可以隨時跳到任何地方。
-const LEAD = .3, REST = .55;
+const LEAD = .3, REST = .55, PACE = .82; // PACE：句子之間停頓的長短，全站一起調
 const VIA = { fade: 1.6, dark: 1.7, time: 1.5, sweep: 2.8, lights: 3.6, glide: 2.8, cut: 0 };
 
 export const voiceId = (part, index) => (typeof part === 'number' ? 's' + part : part) + '-' + index;
@@ -12,7 +12,7 @@ export function createFilm(parts, durations) {
     if (part.music !== undefined) film.musics.push({ at: now, level: part.music });
     part.beats.forEach((beat, i) => {
       const id = voiceId(part.id, i + 1), seconds = durations[id]?.seconds ?? beat.say.length * .24;
-      const at = now + (beat.lead ?? LEAD);
+      const at = now + (beat.lead ?? LEAD), rest = (beat.rest ?? REST) * PACE;
       if (beat.shot) film.shots.push({ ...beat.shot, at: now });
       for (const shot of beat.shots || []) film.shots.push({ ...shot, at: shot.at ? at + shot.at : now });
       if (beat.set !== undefined) film.sets.push({ at: now, set: beat.set });
@@ -21,8 +21,8 @@ export function createFilm(parts, durations) {
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
       if (beat.hit) film.hits.push({ at: at + .2, id: beat.hit });
-      film.voices.push({ id, at, seconds, text: beat.say, until: at + seconds + Math.min(beat.rest ?? REST, 1) });
-      now = at + seconds + (beat.rest ?? REST);
+      film.voices.push({ id, at, seconds, text: beat.say, until: at + seconds + Math.min(rest, 1) });
+      now = at + seconds + rest;
     });
     if (part.stop) {
       const id = voiceId(part.id, 'stop');

@@ -95,6 +95,9 @@
 | 木偶故事的播放器：停下來等讀者點、三種速度、旁白和配樂、木偶動作（關節不會轉過頭，`arm.js`、`rig.js`）、壓縮模型的打包；讀者點完一樣會自己回到選擇畫面。另有會幕上的雲和榮光（`glory.js`）、小火苗（`flame.js`）、會幕裡面（`tent.js`） | `sites/利未記/第1章/src/film/`、`scripts/story/pack.mjs` | 本專案程式 |
 | 紙雕立體故事的底子：紙雕函式庫（`papercraft/`，MIT，Shikhar）、分段播放器（停下來等讀者、換段）、收起來的選單和速度、紙人和隊伍、會塌的城牆 | `sites/約書亞記/第6章/src/`（`player.js`、`ui.js`、`people.js`、`cast.js`、`doll.js`、`walls.js`、`bellows.js`） | papercraft：MIT，Shikhar；其餘本專案程式 |
 | 變快變慢但音高不變的旁白（`stretch.js`、`sound.js`），以及羊角、呼喊、城牆倒塌、大隊腳步等音效（`public/audio/`） | `sites/約書亞記/第6章/src/`、`public/audio/` | 程式：本專案；音效：CC0 錄音改作，逐檔來源見該站 README |
+| 畫面故事的播放器：一張張的畫配旁白、直排大字、會動的鏡頭（避開按鈕和字、頭不會被切）、燈火閃動、近遠錯開；停下來等讀者、人物牆；整段錄成有聲影片 | `sites/民數記/第6章/src/film/`、`src/ui/`、`scripts/record.mjs` | 本專案程式 |
+| 油畫風格的聖經場景五十多張：家庭晚餐、送葬、宴席、會幕獻祭、夜裡的村子、出埃及、參孫、撒母耳、施洗約翰、保羅、聖殿院子；人像（大祭司、織布的女人、種田的人）。同名的 `.far.webp` 是深度圖 | `sites/民數記/第6章/public/pictures/` | OpenAI 圖像模型為本專案生成；人物長相是想像 |
+| 餐桌人聲、宴席、港口、腳步、河水、倒酒、石磨、羊、蜜蜂、馬鈴、剪髮等十七段環境聲 | `sites/民數記/第6章/public/audio/` | CC0，逐檔見該站 README；石磨聲是本站合成 |
 | 旁白錄音（文字變成語音和每句時間）、字幕切句、播放與停下來等讀者 | `sites/摩西五經/祭司聖衣/tools/voice.mjs`、`src/story/say.js`、`src/story/guide.js` | 本專案程式；語音 Kokoro，Apache-2.0 |
 | 羊叫、關門、營火、收割、麥田風、夜晚蟲鳴、哭聲、牲畜隊伍等 12 段音效與一首配樂 | `sites/摩西五經/耶和華的節期/public/audio/` | CC0，逐檔見該站 `data/audio-sources.yaml` |
 

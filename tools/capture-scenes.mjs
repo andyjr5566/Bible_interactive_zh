@@ -66,6 +66,11 @@ const jericho = (act, from, seconds, clip) => ({
   seconds, warm: 6, ...(clip ? { clip } : {}),
   at: () => `if(window.__shot!=='${act}/${from}'){window.__shot='${act}/${from}';__film.seek(${from},'${act}');__papercraft.resume()}`,
 });
+// 拿細耳人：跳到故事的某一秒，之後照平常的速度往前走
+const nazirite = (from, seconds, clip) => ({
+  seconds, warm: 4, ...(clip ? { clip } : {}), before: `nazirite.at(${from})`,
+  at: () => `if(window.__shot!==${from}){window.__shot=${from};nazirite.at(${from});nazirite.player.play()}`,
+});
 // 只留一塊畫面，其他的字和按鈕都藏起來
 const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
 
@@ -90,6 +95,15 @@ const SCENES = {
     css: NUM_HIDE,
     still: scrollInto('.story', 0),
     shots: [story(0.03, 0.09, 2.8), story(0.225, 0.3, 3.6), story(0.445, 0.478, 2.6)],
+  },
+  nazirite: {
+    key: '民數記/第6章',
+    ready: "document.documentElement.classList.contains('ready') && nazirite.ready",
+    settle: 1200,
+    css: 'body>:not(#stage),main>:not(#stage){visibility:hidden!important}',
+    still: '0',
+    crf: 30,
+    shots: [nazirite(2, 3), nazirite(8.6, 3), nazirite(300, 3)],
   },
   stations: {
     key: '民數記/第33章',

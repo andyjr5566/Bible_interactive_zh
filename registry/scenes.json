@@ -1,6 +1,7 @@
 {
   "創世記/第6章": { "id": "ark", "title": "方舟", "ref": "創世記 6–9 章", "tone": "#1b1d22", "ink": "#fff6e2", "ready": ".stage.ready", "hold": 9000, "files": ["models/ark.glb"] },
   "民數記/第2章": { "id": "camp", "title": "環繞會幕", "ref": "民數記 2、10 章", "tone": "#070b18", "ink": "#fff6e2", "hold": 6000, "files": ["models/courtyard.glb"] },
+  "民數記/第6章": { "id": "nazirite", "title": "拿細耳人", "ref": "民數記 6 章", "tone": "#2a1c13", "ink": "#fff6e2", "ready": "html.ready", "hold": 7000, "files": ["pictures/meal.webp"] },
   "民數記/第33章": { "id": "stations", "title": "曠野四十二站", "ref": "民數記 33 章", "tone": "#cdb78f", "ink": "#fff6e2", "hold": 6000 },
   "全聖經/亞當到耶穌": { "id": "genealogy", "title": "從亞當到耶穌", "ref": "創世記到路加福音的家譜", "tone": "#826d54", "ink": "#fff6e2", "hold": 6000 },
   "摩西五經/律法地圖": { "id": "law", "title": "摩西五經的律法", "ref": "創世記到申命記", "tone": "#836f57", "ink": "#fff6e2", "hold": 6000 },

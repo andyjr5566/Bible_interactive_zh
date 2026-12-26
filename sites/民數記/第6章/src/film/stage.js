@@ -26,7 +26,7 @@ vec3 art(sampler2D img, sampler2D far, vec4 box, vec4 l0, vec4 l1, vec2 px, vec2
   vec2 q=clamp(u+sway*(d-.5)*(.4+.6*smoothstep(0.,.06,u.x)*smoothstep(0.,.06,1.-u.x)),.001,.999);
   vec3 k=texture2D(img,q).rgb;
   float g=lamp(u,l0)*fl.x+lamp(u,l1)*fl.y;
-  return k*(1.+g*vec3(1.25,1.05,.8));
+  return k*(1.+g*vec3(1.25,1.05,.8))*(1.-.75*smoothstep(0.,.16,-u.y))*(1.-.9*smoothstep(0.,.07,u.x-1.)); // 畫的上緣、右緣之外：延續邊上的顏色，慢慢暗下去
 }
 void main(){
   vec2 px=vec2(p.x,1.-p.y)*size;
@@ -45,8 +45,8 @@ void main(){
       k=mix(a,b,w)*(1.-.45*(1.-smoothstep(0.,.3,abs(e)))*smoothstep(0.,.1,t)*smoothstep(1.,.9,t));
     } else { // 燈一盞一盞亮
       vec2 u=(px-boxB.xy)/boxB.zw;
-      float m=noise(floor(u*vec2(26.,15.))+3.7);
-      k=mix(a,b,smoothstep(-.08,.08,t*1.25-.1-m));
+      float m=noise(u*vec2(15.,9.)+3.7);
+      k=mix(a,b,smoothstep(-.12,.12,t*1.3-.15-m));
     }
   }
   // 畫沒有蓋到的地方（直拿手機的下半部）淡進夜色

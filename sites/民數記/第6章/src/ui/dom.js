@@ -1,3 +1,6 @@
+/** 照標點分段，每段自己成一塊：換行會落在標點後面，不會把一個詞拆成兩半 */
+export const phrases = line => line.split(/(?<=[，。；：！？][」』]?)(?![」』])/).filter(Boolean).map(part => el('span', { class: 'keep' }, part));
+
 export function el(tag, attributes = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attributes)) {

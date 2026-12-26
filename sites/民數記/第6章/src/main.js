@@ -11,7 +11,7 @@ import { createFilm, last } from './film/timeline.js';
 import { createSound } from './sound.js';
 import { createBottom, createTop } from './ui/chrome.js';
 import { createCompare } from './ui/compare.js';
-import { el, memory } from './ui/dom.js';
+import { el, memory, phrases } from './ui/dom.js';
 import { createSheets } from './ui/more.js';
 import { createPlaces } from './ui/place.js';
 import { createSets } from './ui/sets.js';
@@ -85,9 +85,9 @@ function refresh() {
   } else if (ended) {
     const next = people[people.indexOf(one) + 1], they = one.id === 'youths' || one.id === 'four' ? '他們' : '他';
     ask.classList.add('person');
-    ask.replaceChildren(el('dl', {},
-      el('dt', {}, one.note ? `${they}和拿細耳人有什麼關係` : `為什麼說${they}是拿細耳人`), el('dd', {}, one.why[0], el('cite', {}, one.why[1])), one.note && el('dd', { class: 'aside' }, one.note),
-      el('dt', {}, `神要${they}做什麼`), el('dd', {}, one.call[0], el('cite', {}, one.call[1]))),
+    ask.replaceChildren(el('dl', {}, el('div', {},
+      el('dt', {}, one.note ? `${they}和拿細耳人有什麼關係` : `為什麼說${they}是拿細耳人`), el('dd', {}, ...phrases(one.why[0]), el('cite', {}, one.why[1])), one.note && el('dd', { class: 'aside' }, ...phrases(one.note))),
+      el('div', {}, el('dt', {}, `神要${they}做什麼`), el('dd', {}, ...phrases(one.call[0]), el('cite', {}, one.call[1])))),
       el('div', { class: 'row' }, button('回到六組人物', () => go('people'), next ? '' : 'primary'), next && button('下一位：' + next.name, () => go('p=' + next.id), 'primary')));
     sets.visited(one.id);
   }
@@ -183,4 +183,4 @@ open(find(location.hash), false);
 requestAnimationFrame(frame);
 document.documentElement.classList.add('ready');
 // 檢查畫面用：直接看第幾秒
-globalThis.nazirite = { player, films, sound, open: hash => open(find(hash), false), at(t) { films[name].begun = true; player.pause(); player.seek(t); }, get ready() { return !dirty; } };
+globalThis.nazirite = { player, films, sound, sheets, open: hash => open(find(hash), false), at(t) { films[name].begun = true; player.pause(); player.seek(t); }, get ready() { return !dirty; } };

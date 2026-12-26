@@ -4,7 +4,7 @@ import { el } from './dom.js';
 /** 比一比：點一件事，守同樣規矩的人會站到一起 */
 export function createCompare(calm) {
   const tabs = topics.map((topic, i) => el('button', { type: 'button', role: 'tab', id: 'tab-' + topic.id, 'aria-controls': 'answers', onclick: () => select(i) }, topic.name));
-  const figures = [...'abcn'].map((id, i) => el('div', { class: 'figure' + (id === 'n' ? ' his' : ''), style: `background-position:${i * 100 / 3}% 0` }));
+  const figures = [...'abcn'].map((id, i) => el('div', { class: 'figure' + (id === 'n' ? ' his' : ''), style: `--i:${i}` }));
   const answers = el('div', { class: 'answers', 'aria-live': 'polite' }), why = el('p', { class: 'why' });
   const panel = el('div', { class: 'panel', role: 'tabpanel', id: 'answers', tabindex: 0 }, el('div', { class: 'figures', 'aria-hidden': 'true' }, figures), answers, why);
   const list = el('div', { role: 'tablist', class: 'topics', 'aria-label': '比哪一件事', onkeydown: event => {
@@ -29,9 +29,9 @@ export function createCompare(calm) {
     selected = index;
     tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', i === index); tab.tabIndex = i === index ? 0 : -1; });
     panel.setAttribute('aria-labelledby', 'tab-' + id);
-    answers.style.gridTemplateColumns = groups.map(group => group.of.length + 'fr').join(' ');
+    answers.style.gridTemplateColumns = groups.map(group => `calc(var(--w) * ${group.of.length})`).join(' ');
     answers.replaceChildren(...groups.map(({ of, say, refs }) => el('div', { class: 'answer' + (of.includes('n') ? ' his' : '') },
-      el('p', {}, say), el('dl', { style: `--count:${of.length}` }, [...of].map((id, i) => el('div', {}, el('dt', {}, who[id]), el('dd', {}, refs[i])))))));
+      el('p', {}, say.split(/(?<=，)/).map(part => el('span', {}, part))), el('dl', { style: `--count:${of.length}` }, [...of].map((id, i) => el('div', {}, el('dt', {}, who[id]), el('dd', {}, refs[i])))))));
     why.textContent = reason;
   }
   select(0);

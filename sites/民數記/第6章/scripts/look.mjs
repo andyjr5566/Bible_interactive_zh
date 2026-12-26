@@ -1,5 +1,5 @@
 // 拍畫面、量版面。用法：node scripts/look.mjs 輸出資料夾 尺寸 目標… [--url 網址]
-//   目標：story 每一句拍一張；samson 某個人每一句拍一張；story:12.5 第幾秒；#compare 某一頁；stops 每個停下來的地方和結尾
+//   目標：story 每一句拍一張；#word:0,1 打開後點第幾個；#更多:1,samson 那一段的「更多」和「關於」；samson 某個人每一句拍一張；story:12.5 第幾秒；#compare 某一頁；stops 每個停下來的地方和結尾
 //   每張順便量：橫向溢出、太小的按鈕、字超出畫面、大字和人臉有沒有重疊由人看圖判斷
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -27,6 +27,7 @@ for (const size of sizes.split(',')) {
         if (document.documentElement.scrollWidth > w) list.push('橫向溢出 ' + document.documentElement.scrollWidth);
         for (const n of document.querySelectorAll('button,a,select,summary')) if (seen(n) && !n.closest('dialog:not([open])')) { const r = n.getBoundingClientRect(); if (r.height < 43.5) list.push('按鈕太矮 ' + Math.round(r.height) + ' ' + n.textContent.slice(0, 12)); }
         for (const n of document.querySelectorAll('.words > *, .caption, .cover > *, .ask > *, .ask .big, .place, .segments button, #top a, .tools button, .play, .more, .resume')) if (seen(n) && n.textContent) { const r = n.getBoundingClientRect(); if (r.left < -1 || r.right > w + 1 || r.top < -1 || r.bottom > h + 1) list.push('超出畫面 ' + n.className + ' ' + n.textContent.slice(0, 12) + ' ' + [r.left, r.top, r.right, r.bottom].map(Math.round)); }
+        const odd = document.body.innerText.match(/undefined|NaN|false|null|object Object/); if (odd) list.push('畫面上有程式的字 ' + odd[0]);
         const box = q => { const n = document.querySelector(q); if (!n || !seen(n) || !n.textContent.trim()) return null; const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect(); };
         const hit = (a, b) => a && b && a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2;
         const parts = { 大字: box('.words'), 字幕: box('.caption'), 按鈕: box('.ask:not([hidden])'), 上列: box('#top nav') }, names = Object.keys(parts);
@@ -37,7 +38,13 @@ for (const size of sizes.split(',')) {
     }
     for (const target of targets) {
       const [name, time] = target.split(':');
-      if (target.startsWith('#')) { await page.evaluate(`nazirite.open(${JSON.stringify(target)})`); await sleep(900); await snap(target.slice(1).replace('=', '')); continue; }
+      if (target.startsWith('#')) { // #word:0,3 是打開以後點第幾個；#更多:3 是第三幕的「更多」
+        if (name === '#更多') { for (const id of time.split(',')) { await page.evaluate(`nazirite.sheets.dialog.open && nazirite.sheets.dialog.close(), nazirite.sheets.more(${JSON.stringify(+id || id)}, '')`); await sleep(500); await snap('更多' + id); } await page.evaluate('nazirite.sheets.about()'); await sleep(500); await snap('關於'); await page.evaluate('nazirite.sheets.dialog.close()'); continue; }
+        await page.evaluate(`nazirite.open(${JSON.stringify(name)})`); await sleep(900);
+        if (!time) await snap(name.slice(1).replace('=', ''));
+        else for (const i of time.split(',')) { await page.evaluate(`[...document.querySelectorAll('.segments:not([hidden]) button, .topics button')].filter(n => n.getClientRects().length)[${i}].click()`); await sleep(2100); await snap(name.slice(1) + i); }
+        continue;
+      }
       const film = name === 'stops' ? 'story' : name;
       await page.evaluate(`nazirite.open(${JSON.stringify(film === 'story' ? '#story' : '#p=' + film)})`);
       const times = time ? time.split(',').map(t => [t, +t]) : await page.evaluate(name === 'stops'

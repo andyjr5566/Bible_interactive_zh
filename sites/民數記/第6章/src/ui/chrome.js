@@ -47,7 +47,7 @@ export function createBottom({ toggle, scene, person, rate, more, resume, places
         if (button.k !== value) { button.k = value; button.firstChild.style.transform = `scaleX(${value})`; }
         if ((i === at) !== (button.getAttribute('aria-current') === 'true')) i === at ? button.setAttribute('aria-current', 'true') : button.removeAttribute('aria-current');
       });
-      text(now, list === scenes ? `第 ${id} 幕　${story[at].short}` : people[at].full || people[at].name);
+      text(now, list === scenes ? story[at].short : people[at].name);
     },
   };
 }

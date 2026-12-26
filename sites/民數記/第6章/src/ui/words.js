@@ -1,6 +1,6 @@
 import { step } from '../film/camera.js';
 import { chunks, last } from '../film/timeline.js';
-import { el, text } from './dom.js';
+import { el, phrases, text } from './dom.js';
 
 const plain = value => value.replace(/[\p{P}\p{S}\s]/gu, '');
 const main = big => big.title || big.verse || big.gold || big.line || big.word;
@@ -24,7 +24,7 @@ function letters(value, max) {
 /** 畫面上的大字和字幕 */
 export function createWords(layout) {
   const words = el('div', { class: 'words' }), caption = el('p', { class: 'caption', 'aria-hidden': 'true' }), live = el('p', { class: 'hidden', 'aria-live': 'polite' }), shade = el('div', { class: 'shade' });
-  let shown = null, spans = [], done = false, spoken = '', fitted = '';
+  let shown = null, spans = [], done = false, spoken = '', fitted = '', written = '';
   const cuts = new Map();
 
   function build(big) {
@@ -35,8 +35,10 @@ export function createWords(layout) {
     const block = el(big.title ? 'h2' : 'p', { class: kind + ([...bare(main(big))].length > 18 ? ' long' : ''), lang: big.word ? 'he' : null });
     words.append(block);
     const size = parseFloat(getComputedStyle(block).fontSize), space = parseFloat(getComputedStyle(block).letterSpacing) || 0;
-    const max = Math.floor(((layout.tall ? words.clientWidth : words.clientHeight - 48) + space) / (size + space));
+    const room = layout.tall ? words.clientWidth : words.clientHeight - (layout.height < 500 ? 0 : 48), max = Math.floor((room + space) / (size + space));
     if (big.word) block.append(big.word); else block.append(...letters(head, max), ...(tail ? [el('span', { class: 'tail' }, letters(tail, Math.floor(max / .6)))] : []));
+    const longest = Math.max(0, ...[...block.querySelectorAll(':scope > .phrase')].map(line => line.childElementCount)) * (size + space);
+    if (longest > room) block.style.fontSize = size * room / longest + 'px'; // 橫拿手機很矮，字要縮到放得下
     if (big.note) words.append(el('p', { class: 'note' }, big.note));
     if (big.ref) words.append(el('cite', {}, big.ref));
     spans = [...block.querySelectorAll('[data-at]')];
@@ -74,14 +76,20 @@ export function createWords(layout) {
       if (on && plain(v.text) === plain(on)) line = '';
       if (spoken !== v.id) { spoken = v.id; text(live, v.text); }
     }
-    text(caption, line);
+    write(line);
+  }
+  /** 字幕照標點分段，換行時不會把一個詞拆成兩半 */
+  function write(line) {
+    if (line === written) return; written = line;
+    caption.replaceChildren(...phrases(line));
+    document.documentElement.style.setProperty('--say', (line ? caption.offsetHeight : 0) + 'px');
   }
 
   return {
     nodes: [shade, words, caption, live],
     film(film, t, extra) { big(film, t); say(film, t, extra); },
     /** 不走時間軸時直接指定：「同一句話」那一頁和結尾用 */
-    still(now) { if (now.gold !== shown?.gold || !words.childElementCount) build(now); else shown = now; words.style.opacity = 1; shade.style.opacity = 1; spans.forEach(span => { span.style.opacity = 1; }); text(caption, ''); },
-    clear() { shown = null; words.replaceChildren(); text(caption, ''); shade.style.opacity = 0; },
+    still(now) { if (now.gold !== shown?.gold || !words.childElementCount) build(now); else shown = now; words.style.opacity = 1; shade.style.opacity = 1; spans.forEach(span => { span.style.opacity = 1; }); write(''); },
+    clear() { shown = null; words.replaceChildren(); write(''); shade.style.opacity = 0; },
   };
 }

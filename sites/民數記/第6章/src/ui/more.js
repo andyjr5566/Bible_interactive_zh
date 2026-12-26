@@ -7,7 +7,7 @@ export function createSheets({ opened, closed }) {
   const body = el('div', { class: 'sheet-body' });
   const dialog = el('dialog', { class: 'sheet', onclose: () => closed(), onclick: event => { if (event.target === dialog) dialog.close(); } },
     el('button', { type: 'button', class: 'close', onclick: () => dialog.close() }, '關閉'), body);
-  function open(...nodes) { body.replaceChildren(...nodes); dialog.setAttribute('aria-label', body.querySelector('h2').textContent); opened(); dialog.showModal(); body.scrollTop = 0; dialog.scrollTop = 0; }
+  function open(...nodes) { body.replaceChildren(...nodes.filter(Boolean)); dialog.setAttribute('aria-label', body.querySelector('h2').textContent); opened(); dialog.showModal(); body.scrollTop = 0; dialog.scrollTop = 0; }
   return {
     dialog,
     more(id, title) {

@@ -118,6 +118,20 @@
       ]
     }
   },
+  "民數記/第6章": {
+    "type": "場景導覽",
+    "deepLink": "#ref={short}{chapter}",
+    "deepLabel": "直接看「{book} {chapter} 章」的部分",
+    "cover": {
+      "crop": [
+        0,
+        0,
+        1440,
+        900
+      ],
+      "hash": "#cover"
+    }
+  },
   "民數記/第33章": {
     "type": "互動地圖",
     "cover": {

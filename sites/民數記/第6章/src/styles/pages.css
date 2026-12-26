@@ -8,7 +8,7 @@
 /* 六組人物的長牆 */
 .wall { gap: clamp(6px, .9vw, 14px); }
 .wall li { flex: 1; opacity: .16; filter: saturate(.25); transition: opacity 1s, filter 1s, flex .5s; }
-.wall li.lit { opacity: 1; filter: none; } .wall button > :is(span, small) { transition: opacity .6s; } .wall li:not(.lit) button > :is(span, small) { opacity: 0; }
+.wall:not(:has(.lit)) li { opacity: .4; filter: saturate(.55); } .wall li.lit { opacity: 1; filter: none; } .wall button > :is(span, small) { transition: opacity .6s; } .wall li:not(.lit) button > :is(span, small) { opacity: 0; }
 .wall button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 60px 14px 14px; border-radius: 4px; overflow: hidden; text-align: left; opacity: 1; color: inherit; cursor: default; }
 .wall button::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 8 6 / .9) 78%); z-index: 0; } .wall button > span, .wall button > small { position: relative; z-index: 1; }
 .wall .name { font: clamp(22px, 2.100vw, 32px)/1.3 var(--display); } .wall small { font-size: 15px; line-height: 1.5; color: #ddd0bd; } .wall .seen { display: none; color: var(--gold); } .wall.open .done .seen { display: block; }
@@ -20,31 +20,35 @@
 html.tall .gifts { flex-direction: column; gap: 6px; } html.tall .gifts img { object-position: 50% 30% !important; } html.tall .gifts span { padding: 24px 12px 8px; font-size: 20px; }
 html.tall .wall { display: grid; grid-template: repeat(3, 1fr) / repeat(2, 1fr); gap: 8px; inset-inline: 12px; } html.tall .wall button { padding: 30px 10px 8px; } html.tall .wall .name { font-size: 21px; } html.tall .wall small { font-size: 14px; line-height: 1.35; }
 html.tall [data-mode=people] .wall { bottom: calc(var(--under) + 8px); }
-[data-mode=film] .wall.open { bottom: calc(var(--under) + 136px); }
-@media (max-height: 500px) { html:not(.tall) :is(.gifts, .wall) { bottom: calc(var(--under) + 36px); inset-inline: 12px; } html:not(.tall) .wall button { padding: 20px 8px 6px; } html:not(.tall) .wall .name { font-size: 18px; } html:not(.tall) .wall small { font-size: 12.500px; line-height: 1.3; } html:not(.tall) .gifts span { font-size: 17px; padding: 20px 8px 6px; } }
+[data-mode=film] .wall.open { bottom: calc(var(--under) + var(--say, 0px) + 92px); }
+@media (max-height: 500px) { html:not(.tall) :is(.gifts, .wall) { bottom: calc(var(--under) + 36px); inset-inline: 12px; } [data-mode=film] .wall.open.open { bottom: calc(var(--under) + var(--say, 0px) + 62px); } html:not(.tall) [data-mode=people] .wall { bottom: calc(var(--under) + 8px); } html:not(.tall) .wall button { padding: 20px 8px 6px; } html:not(.tall) .wall .name { font-size: 18px; } html:not(.tall) .wall small { font-size: 12.500px; line-height: 1.3; } html:not(.tall) .gifts span { font-size: 17px; padding: 20px 8px 6px; } html:not(.tall) [data-mode=film] .wall.open small:not(.seen) { display: none; } }
 
-/* 比一比 */
-.page { position: fixed; z-index: 2; inset: 0; padding: calc(var(--over) + 6px) var(--side) calc(var(--under) + 16px); overflow: auto; background: #dcdbd4; color: #1d1a18; }
-.page .inner { max-width: 1180px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; }
-[data-mode=compare] #top { background: linear-gradient(rgb(20 16 14 / .96), rgb(20 16 14 / .92)); }
-.page h2 { font-size: clamp(24px, 3.400vh, 36px); line-height: 1.4; }
-.topics { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 10px 0 12px; }
-.topics button { min-height: 44px; padding: 0 18px; border: 1px solid #aaa79d; border-radius: 22px; } .topics [aria-selected=true] { background: #1d1a18; color: #f1e8da; border-color: #1d1a18; }
-.panel { flex: 1; display: flex; flex-direction: column; --gap: clamp(20px, 5vw, 76px); outline-offset: 6px; }
-.figures { flex: 1; min-height: 200px; display: flex; justify-content: center; } .figure { flex: 0 0 calc((100% - var(--gaps) * var(--gap)) / 4); max-width: 230px; background: url("/pictures/four.webp") 0 0 / 400% 100% no-repeat; } .figure.apart { margin-inline-start: var(--gap); }
-.answers { display: grid; gap: var(--gap); margin-top: 12px; }
-.answer { border-top: 3px solid #1d1a18; padding-top: 8px; text-align: center; } .answer.his { border-color: #7a1833; } .answer p { font: clamp(19px, 2vw, 26px)/1.4 var(--display); text-wrap: balance; } .answer.his p { color: #7a1833; }
-.answer dl { display: grid; grid-template-columns: repeat(var(--count), 1fr); margin-top: 4px; } .answer dt { font-size: 16px; } .answer dd { font-size: 15px; color: #5d5751; margin: 0; }
-.why { margin-top: 10px; padding: 10px 16px; background: #cbc9c0; text-align: center; font-size: 17px; }
-html.tall .page { padding-inline: 14px; } html.tall .topics button { padding: 0 13px; font-size: 16px; } html.tall .panel { --gap: 14px; } html.tall .figures { max-height: 46vh; } html.tall .answer dt { font-size: 15px; line-height: 1.35; } html.tall .answer dd { font-size: 13.500px; line-height: 1.4; }
-@media (max-height: 500px) { html:not(.tall) .figures { min-height: 230px; } }
+/* 比一比：守同樣規矩的人站在一起。--w 是一個人的寬度，看左右和上下哪一邊先滿 */
+.page { position: fixed; z-index: 2; inset: 0; padding: calc(var(--over) + 1.500vh) var(--side) calc(var(--under) + 16px); overflow: auto; overscroll-behavior: contain; background: radial-gradient(90% 70% at 50% 34%, #33271f, #1a1411 70%); }
+.page .inner { max-width: 1180px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; }
+.page h2 { font-size: clamp(25px, 4vh, 40px); line-height: 1.4; text-align: center; text-wrap: balance; }
+.topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin: 8px 0 18px; }
+.topics button { min-height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 22px; } .topics button:hover { border-color: var(--bone); } .topics [aria-selected=true] { background: var(--bone); color: #221a15; border-color: var(--bone); }
+.panel { flex: 1 0 auto; min-height: 480px; container-type: size; display: flex; flex-direction: column; outline-offset: 6px; --gap: clamp(20px, 5vw, 70px); --z: 1; --rest: 178px; --shape: .444;
+  --w: min(calc((100cqw - var(--gaps) * var(--gap)) / 4), calc((100cqh - var(--rest)) * var(--shape))); }
+.figures { display: flex; justify-content: center; } .figure { width: var(--w); height: calc(var(--w) / var(--shape)); background: url("/pictures/four.webp") calc(((var(--i) + .5) * var(--z) - .5) / (4 * var(--z) - 1) * 100%) 100% / calc(400% * var(--z)) auto no-repeat; } .figure.apart { margin-inline-start: var(--gap); }
+.answers { display: grid; justify-content: center; gap: var(--gap); }
+.answer { border-top: 4px solid #8d7f70; padding-top: 10px; text-align: center; } .answer.his { border-color: var(--gold); } .answer p { font: clamp(19px, 2.900vh, 28px)/1.4 var(--display); text-wrap: balance; } .answer.his p { color: #f6d997; } .answer p span { display: inline-block; }
+.answer dl { display: grid; grid-template-columns: repeat(var(--count), 1fr); margin-top: 4px; } .answer dt { font-size: 16px; line-height: 1.5; } .answer dd { font-size: 15px; line-height: 1.5; color: var(--dim); margin: 0; }
+.why { margin-top: auto; padding: 10px 6px 0; text-align: center; font-size: 18px; text-wrap: balance; }
+html.tall .page { padding-inline: 14px; } html.tall .page h2 { font-size: 23px; } html.tall .topics { gap: 6px; } html.tall .topics button { padding: 0 11px; font-size: 15px; } html.tall .panel { --gap: 12px; --z: 1.250; --shape: .355; --rest: 250px; } html.tall .answer p { font-size: 20px; } html.tall .answer dt { font-size: 15px; line-height: 1.35; } html.tall .answer dd { font-size: 14px; line-height: 1.4; } html.tall .why { margin-top: 22px; font-size: 18px; }
+@media (max-height: 500px) { /* 橫拿手機：標題和分頁排成一行，人物只看上半身，一個畫面放得下 */
+  html:not(.tall) .page { padding: calc(var(--over) + 4px) 14px 6px; } html:not(.tall) .page .inner { flex-flow: row wrap; align-content: flex-start; justify-content: space-between; } html:not(.tall) .page h2 { font-size: 19px; line-height: 44px; } html:not(.tall) .topics { margin: 0; flex-wrap: nowrap; } html:not(.tall) .topics button { padding: 0 12px; font-size: 15px; }
+  html:not(.tall) .panel { flex: 0 0 100%; height: calc(100% - 50px); min-height: 200px; margin-top: 6px; --rest: 94px; --w: min(calc((100cqw - var(--gaps) * var(--gap)) / 4), 156px); --z: 1.120; --gap: 34px; }
+  html:not(.tall) .figure { height: calc(100cqh - var(--rest)); background-position-y: 3%; } html:not(.tall) .answer { border-width: 3px; padding-top: 3px; } html:not(.tall) .answer p { font-size: 18px; line-height: 1.3; } html:not(.tall) .answer dl { margin: 0; } html:not(.tall) .answer dl div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 6px; } html:not(.tall) .answer :is(dt, dd) { font-size: 14px; line-height: 1.4; } html:not(.tall) .why { font-size: 15px; line-height: 1.4; padding: 0; }
+}
 
 /* 同一句話 */
-.place { position: fixed; z-index: 3; left: var(--side); bottom: calc(var(--under) + 16px); width: min(620px, 56vw); padding: 18px 22px; border-radius: 12px; background: rgb(20 15 12 / .84); border: 1px solid var(--line); }
-.place .quote { font: clamp(20px, 2.700vh, 26px)/1.55 var(--display); } .place b { font-weight: 400; color: #f3cf7f; } .place .quote cite { margin-inline-start: 10px; } .place p + p { margin-top: 6px; } .root { color: var(--dim); font-size: 16px; } .root [lang=he] { font-size: 25px; color: var(--bone); vertical-align: -2px; }
+.place { position: fixed; z-index: 3; left: var(--side); bottom: calc(var(--under) + 16px); width: min(690px, 56vw); padding: 18px 22px; border-radius: 12px; background: rgb(20 15 12 / .84); border: 1px solid var(--line); }
+.place .quote { font: clamp(20px, 2.700vh, 26px)/1.55 var(--display); } .place b { font-weight: 400; color: #f3cf7f; } .place .quote cite { margin-inline-start: 10px; white-space: nowrap; display: inline-block; } .place p { text-wrap: pretty; } .segments .short, html.tall .segments .full { display: none; } html.tall .segments .short { display: inline; } .place p + p { margin-top: 6px; } .root { color: var(--dim); font-size: 16px; } .root [lang=he] { font-size: 25px; color: var(--bone); vertical-align: -2px; }
 .link { min-height: 44px; margin-inline-start: 12px; text-decoration: underline; text-underline-offset: 5px; color: var(--bone); } .explain { display: block; color: var(--bone); }
 html.tall .place { left: 12px; right: 12px; width: auto; padding: 12px 16px; bottom: calc(var(--under) + 6px); } html.tall .place .quote { font-size: 20px; } html.tall [data-mode=word] .words { top: calc(var(--frame) - 74px); }
-@media (max-height: 500px) { html:not(.tall) .place { padding: 8px 14px; bottom: calc(var(--under) + 4px); } html:not(.tall) .place .quote { font-size: 18px; } html:not(.tall) .place p { font-size: 15px; } html:not(.tall) .place p + p { margin-top: 0; } }
+@media (max-height: 500px) { html:not(.tall) .place { left: auto; right: calc(max(5vw, 24px) + 64px); width: 45vw; padding: 8px 14px; bottom: calc(var(--under) + 4px); } html:not(.tall) .place .quote { font-size: 18px; } html:not(.tall) .place p { font-size: 15px; } html:not(.tall) .place p + p { margin-top: 0; } }
 
 /* 更多、關於 */
 .sheet { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(520px, 100vw); height: 100%; max-width: none; max-height: none; padding: 0; border: 0; border-inline-start: 1px solid var(--line); background: #1b1512; color: var(--bone); overscroll-behavior: contain; }
