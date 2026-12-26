@@ -6,19 +6,19 @@
 .gifts span { position: absolute; inset: auto 0 0; padding: 40px 14px 12px; font: 24px/1.3 var(--display); background: linear-gradient(transparent, rgb(12 8 6 / .86)); }
 
 /* 六組人物的長牆 */
-.wall { gap: clamp(6px, .9vw, 14px); }
-.wall li { flex: 1; opacity: .16; filter: saturate(.25); transition: opacity 1s, filter 1s, flex .5s; }
+.wall { gap: var(--gap); }
+.wall { --gap: clamp(6px, .9vw, 14px); } .wall li { flex: 1; min-width: 0; opacity: .16; filter: saturate(.25); transition: opacity 1s, filter 1s, flex .5s, margin .5s; }
 .wall:not(:has(.lit)) li { opacity: .4; filter: saturate(.55); } .wall li.lit { opacity: 1; filter: none; } .wall button > :is(span, small) { transition: opacity .6s; } .wall li:not(.lit) button > :is(span, small) { opacity: 0; }
 .wall button { position: relative; display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 100%; padding: 60px 14px 14px; border-radius: 4px; overflow: hidden; text-align: left; opacity: 1; color: inherit; cursor: default; }
 .wall button::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 8 6 / .9) 78%); z-index: 0; } .wall button > span, .wall button > small { position: relative; z-index: 1; }
 .wall .name { font: clamp(22px, 2.100vw, 32px)/1.3 var(--display); } .wall small { font-size: 15px; line-height: 1.5; color: #ddd0bd; } .wall .seen { display: none; color: var(--gold); } .wall.open .done .seen { display: block; }
 .wall.open button { cursor: pointer; } .wall.open:has(button:is(:hover, :focus-visible)) li:not(:has(button:is(:hover, :focus-visible))) { opacity: .5; } .wall.open li:has(button:is(:hover, :focus-visible)) { flex: 1.250; }
-.wall .tag { color: #f0d394; } .wall button:focus-visible { outline-offset: -4px; }
+.wall li.out { flex: .0001; margin-left: calc(-1 * var(--gap)); opacity: 0; overflow: hidden; } .wall .tag { color: #f0d394; } .wall button:focus-visible { outline-offset: -4px; }
 [data-mode=people] .wall { bottom: calc(var(--under) + 14px); }
 .ask:has(+ *) { z-index: 4; }
 
 html.tall .gifts { flex-direction: column; gap: 6px; } html.tall .gifts img { object-position: 50% 30% !important; } html.tall .gifts span { padding: 24px 12px 8px; font-size: 20px; }
-html.tall .wall { display: grid; grid-template: repeat(3, 1fr) / repeat(2, 1fr); gap: 8px; inset-inline: 12px; } html.tall .wall button { padding: 30px 10px 8px; } html.tall .wall .name { font-size: 21px; } html.tall .wall small { font-size: 14px; line-height: 1.35; }
+html.tall .wall { display: grid; grid-template: repeat(3, 1fr) / repeat(2, 1fr); gap: 8px; inset-inline: 12px; } html.tall .wall.few { grid-template-columns: 1fr; } html.tall .wall li.out { display: none; } html.tall .wall button { padding: 30px 10px 8px; } html.tall .wall .name { font-size: 21px; } html.tall .wall small { font-size: 14px; line-height: 1.35; }
 html.tall [data-mode=people] .wall { bottom: calc(var(--under) + 8px); }
 [data-mode=film] .wall.open { bottom: calc(var(--under) + var(--say, 0px) + 92px); }
 @media (max-height: 500px) { html:not(.tall) :is(.gifts, .wall) { bottom: calc(var(--under) + 36px); inset-inline: 12px; } [data-mode=film] .wall.open.open { bottom: calc(var(--under) + var(--say, 0px) + 62px); } html:not(.tall) [data-mode=people] .wall { bottom: calc(var(--under) + 8px); } html:not(.tall) .wall button { padding: 20px 8px 6px; } html:not(.tall) .wall .name { font-size: 18px; } html:not(.tall) .wall small { font-size: 12.500px; line-height: 1.3; } html:not(.tall) .gifts span { font-size: 17px; padding: 20px 8px 6px; } html:not(.tall) [data-mode=film] .wall.open small:not(.seen) { display: none; } }

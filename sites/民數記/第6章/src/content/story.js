@@ -4,12 +4,13 @@
 //   shots 一句話裡換好幾次畫面時用，at 是從這句開始算的秒數
 //   big   畫面上唯一的大字（一句話裡要換，就寫成一串，各自加 at）：{ title } 這一幕的標題、{ verse, ref } 經文、{ gold } 金色的那句話、{ word, note } 原文；null 是收掉
 //         字裡的 | 是「放不下一行時，可以從這裡斷」
-//   set   不用畫面，改用並排的畫：{ gifts: 幾幅亮起來 } 或 { people: 亮哪一位 }
+//   set   不用畫面，改用並排的畫：{ gifts: 幾幅亮起來 } 或 { people: 亮哪一位, of: 只排出這幾位 }
 //   amb   環境聲的組合；hit 是放一次的聲音（hitAt 是第幾秒，不寫就是一開始）；music 是配樂的音量（0 到 1）
 //   rest  這句話說完停幾秒才接下一句（預設 .55）
 export const HOLY = '歸耶和華為聖';
 
 const HE = [.13, .2, .3, .56], CUP = [.21, .6, .43, .95];
+const BORN = ['samson', 'samuel', 'john']; // 一出生就歸給神的三個人
 
 export const story = [
   {
@@ -54,7 +55,7 @@ export const story = [
       { say: '許願那一天，他的頭髮還很短。從那天起，頭髮一天一天長，旁人都看得見。', shots: [{ at: 0, pic: 'meal-short', see: [.05, .16, .42, .95], tall: [.06, .18, .4, .92], via: 'time', push: 1 }, { at: 5, pic: 'meal-mid', see: [.05, .16, .42, .95], tall: [.06, .18, .4, .92], via: 'time', push: 1 }, { at: 6.7, pic: 'meal', see: [.05, .16, .42, .95], tall: [.06, .18, .4, .92], via: 'time', push: 1 }], big: [{ line: '許願那一天' }, { at: 3.6 }], rest: 1.8 },
       { say: '長髮是記號，證明他歸給了神。聖經說，這個憑據「是在他頭上」。', shot: { pic: 'meal', see: [.08, .18, .3, .6], tall: [.08, .18, .3, .6], push: 1.05 }, big: { verse: '那離俗歸神的憑據|是在他頭上', ref: '民數記 6:7' }, rest: 1.1 },
       { say: '大祭司額上有一面金牌，刻著「歸耶和華為聖」。', shot: { pic: 'plate', see: [.16, .22, .84, .7], tall: [.28, .2, .73, .75], aside: .11, via: 'fade' }, big: { gold: HOLY, ref: '出埃及記 28:36' }, amb: { wind: .14 }, rest: .7 },
-      { say: '這面金牌又叫聖冠。在聖經原文裡，這個「冠」，和長髮的「憑據」，是同一個字。', shots: [{ at: 5.2, pic: 'p-he', see: [.18, .02, .56, .84], tall: [.14, 0, .56, .86], free: true, via: 'fade' }], big: [{ at: 0, verse: '釘上金牌|就是聖冠', ref: '利未記 8:9' }, { at: 5.4, word: 'נֵזֶר', note: '希伯來文。「冠」和「憑據」都是這個字', ref: '利未記 8:9、民數記 6:7' }], rest: .8 },
+      { say: '這面金牌又叫聖冠。在聖經原文裡，這個「冠」，和長髮的「憑據」，是同一個字，說的都是歸給神的記號。', shots: [{ at: 5.2, pic: 'p-he', see: [.18, .02, .56, .84], tall: [.14, 0, .56, .86], free: true, via: 'fade' }], big: [{ at: 0, verse: '釘上金牌|就是聖冠', ref: '利未記 8:9' }, { at: 5.4, word: 'נֵזֶר', note: '希伯來文。「冠」和「憑據」都是這個字', ref: '利未記 8:9、民數記 6:7' }], rest: .5 },
       { say: '可以說，長髮就是他的冠冕。人一看見，就知道他屬於神。', rest: 1.8 },
     ],
   },
@@ -62,8 +63,8 @@ export const story = [
     id: 5, title: '他不靠近死人：守住給神的日子', short: '不靠近死人', music: 0,
     beats: [
       { say: '第三件，不靠近死人。', shot: { pic: 'fu1', see: [.05, .08, .95, .95], tall: [.2, .1, .62, .95], via: 'dark', push: 1.04 }, big: { title: true }, amb: { steps: .5, wind: .25 }, lead: .8, rest: .9 },
-      { say: '照律法，碰過死人，或是進了死人的帳棚，就要不潔淨七天，不能到神面前。', shot: { pic: 'fu1', see: [.46, .34, .98, .84], tall: [.42, .3, .86, .8], wide: [.05, .08, .95, .95] }, big: null, amb: { steps: { g: .34, lp: 1400, pan: .25 }, wind: .3 }, rest: .6 },
-      { say: '就算身邊忽然有人死了，先前守的日子也不算，要從頭來過。', shot: { pic: 'fu1', see: [.2, .08, .8, .95], tall: [.2, .1, .62, .95] }, rest: .8 },
+      { say: '為什麼？聖經說，死亡是從罪來的。碰過死人，或是進了死人的帳棚，就要不潔淨七天，不能到神面前。', shots: [{ at: 0, pic: 'fu1', see: [.46, .34, .98, .84], tall: [.42, .3, .86, .8], wide: [.05, .08, .95, .95] }, { at: 5.6, pic: 'fu1', see: [.05, .08, .95, .95], tall: [.42, .3, .86, .8] }], big: null, amb: { steps: { g: .34, lp: 1400, pan: .25 }, wind: .3 }, rest: .6 },
+      { say: '就算身邊忽然有人死了，他來不及避開，也是這樣。七天以後，他要重新許願，先前守的日子不算。', shot: { pic: 'fu1', see: [.2, .08, .8, .95], tall: [.2, .1, .62, .95] }, rest: .5 },
       { say: '連父母過世，他也不能靠近遺體。這段日子他屬於神，要一直保持潔淨，和大祭司一樣。', shot: { pic: 'fu2', see: [.05, .08, .95, .95], tall: [.2, .1, .62, .95], via: 'sweep' }, shots: [{ at: 4.2, pic: 'fu2', see: [.24, .1, .44, .62], tall: [.22, .1, .46, .66] }], big: [{ verse: '他的父母|或是弟兄姊妹|死了的時候，他不可因他們|使自己不潔淨', ref: '民數記 6:7' }, { at: 4.1, gold: HOLY, ref: '民數記 6:8' }], amb: { steps: { g: .2, lp: 900, pan: .3 }, wind: .36 }, rest: 1.4 },
       { say: '註釋家黃迦勒說，這「在人看來好像有點不近人情，但這是讓神居首位的見證」。', shot: { pic: 'fu3', see: [.05, .08, .95, .95], tall: [.2, .1, .62, .95], via: 'sweep' }, big: null, amb: { steps: { g: .08, lp: 500, pan: .35 }, wind: .4 }, rest: .9 },
       { say: '三件事合起來，就是拿細耳人的精神：甘願放下，專心歸給神。', shot: { pic: 'fu4', see: [.05, .08, .95, .95], tall: [.2, .1, .62, .95], via: 'sweep' }, big: { line: '甘願放下，專心歸給神', at: 3 }, amb: { wind: .45 }, music: .4, rest: 2 },
@@ -97,12 +98,12 @@ export const story = [
     id: 7, title: '神呼召他們|做什麼？', short: '神的呼召', music: .4,
     beats: [
       { say: '神對每一個拿細耳人，要求都一樣：歸他為聖。', shot: { pic: 'p-he', see: [.12, 0, .56, .9], tall: [.12, 0, .56, .9], free: true, via: 'dark', push: 1.06 }, big: { title: true }, amb: { wind: .14 }, lead: .8, rest: .9 },
-      { say: '多數人是自己許願，守一段日子。也有少數人，是神或母親先定的，一出生就要一生歸給神。長大以後，有人看重，有人不看重。', set: { people: 'none' }, sets: [{ at: 6.1, people: 'samson' }, { at: 6.8, people: ['samson', 'samuel'] }, { at: 7.5, people: ['samson', 'samuel', 'john'] }], big: null, rest: .9 },
-      { say: '比阿摩司早幾百年，參孫還沒出生，神就選定了他。那時以色列人離開神，被非利士人管了四十年，神要他開始救他們。他力氣很大，扛走過非利士人的城門，卻不看重自己的身分，後來長髮被剃掉了。', set: null, shots: [{ at: 0, pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true, via: 'fade' }, { at: 12.3, pic: 'samson-gate', see: [.02, .03, .64, .95], tall: [.08, .03, .5, .95], via: 'fade' }], big: [{ verse: '起首拯救以色列人|脫離非利士人的手', ref: '士師記 13:5', at: 10.4 }, { at: 16.7 }], amb: { night: .4, steps: .2 }, rest: 1.6 },
+      { say: '多數人是自己許願，守一段日子。也有少數人，是神或母親先定的，一出生就要一生歸給神，像參孫、撒母耳、施洗約翰。', sets: [{ at: 3.9, people: 'none', of: BORN }, { at: 9.6, people: 'samson', of: BORN }, { at: 10.5, people: ['samson', 'samuel'], of: BORN }, { at: 11.4, people: BORN, of: BORN }], big: null, rest: .5 },
+      { say: '三個人裡，聖經直接叫拿細耳人的，只有參孫。撒母耳不剃頭，約翰不喝酒，這一點和拿細耳人相同。長大以後，有人看重，有人不看重。', set: { people: 'samson', of: BORN }, sets: [{ at: 5.2, people: 'samuel', of: BORN }, { at: 6.8, people: 'john', of: BORN }, { at: 10.8, people: BORN, of: BORN }], rest: .7 },
+      { say: '比阿摩司早幾百年，參孫還沒出生，神就選定了他。那時以色列人離開神，被非利士人管了四十年，神要他開始救他們。他力氣很大，扛走過非利士人的城門，卻不看重自己的身分，後來長髮被剃掉了。', set: null, shots: [{ at: 0, pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true, via: 'fade' }, { at: 12.3, pic: 'samson-gate', see: [.02, .03, .64, .95], tall: [.08, .03, .5, .95], via: 'fade' }, { at: 18.6, pic: 'samson-sleep', see: [.06, .14, .7, .95], tall: [.12, .14, .6, .95], wide: [.1, .18, .64, .68], via: 'fade' }], hit: 'cut', hitAt: 19.8, big: [{ verse: '起首拯救以色列人|脫離非利士人的手', ref: '士師記 13:5', at: 10.4 }, { at: 16.7 }], amb: { night: .4, steps: .2 }, rest: 1.6 },
       { say: '撒母耳出生以前，母親就許願把他獻給神。那時連祭司的兒子也不認識神，他卻從小回答神：「請說，僕人敬聽！」長大以後，他叫百姓「專心歸向耶和華」。百姓聽了，非利士人也退了。', shots: [{ at: 0, pic: 'hannah', see: [.08, .1, .66, .95], tall: [.14, .1, .56, .95], via: 'fade' }, { at: 5, pic: 'samuel-night', see: [.14, .06, .6, .95], tall: [.18, .06, .56, .92], via: 'fade' }, { at: 12.9, pic: 'samuel-mizpah', see: [.06, .07, .7, .95], tall: [.09, .1, .53, .95], via: 'fade' }], big: [{ at: 0 }, { at: 10.4, verse: '請說，僕人敬聽', ref: '撒母耳記上 3:10' }, { at: 12.8 }, { at: 14.7, verse: '專心歸向耶和華', ref: '撒母耳記上 7:3' }], amb: { court: .3, wind: .2 }, rest: 1 },
       { say: '約一千年後，天使告訴一個老祭司，他會有個兒子，就是施洗約翰。這孩子要走在耶穌前面，預備人心。他住在曠野，不喝酒，有人就說他被鬼附著。然而，他「使許多以色列人回轉，歸於主」。', shots: [{ at: 0, pic: 'zechariah', see: [.08, .08, .66, .95], tall: [.14, .08, .56, .95], via: 'fade' }, { at: 11.6, pic: 'john-wild', see: [.08, .08, .64, .95], tall: [.14, .08, .54, .95], via: 'fade' }, { at: 16.7, pic: 'john-river', see: [.1, .04, .62, .95], tall: [.18, .04, .54, .92], via: 'fade' }], big: [{ at: 0 }, { at: 17.7, verse: '使許多以色列人回轉，歸於主', ref: '路加福音 1:16' }], amb: { river: .5 }, rest: 1 },
-      { say: '三個人裡，聖經直接叫拿細耳人的，只有參孫。撒母耳不剃頭，約翰不喝酒，這一點和拿細耳人相同。', set: { people: 'samson' }, sets: [{ at: 5.2, people: 'samuel' }, { at: 6.8, people: 'john' }, { at: 8.2, people: ['samson', 'samuel', 'john'] }], big: null, amb: { wind: .14 }, rest: .7 },
-      { say: '那時候，許多人離開了神。三個人的工作不同，都是神用來幫助百姓的。', rest: 1.2 },
+      { say: '那時候，許多人離開了神。三個人的工作不同，都是神用來幫助百姓的。', set: { people: BORN, of: BORN }, big: null, amb: { wind: .14 }, rest: .7 },
     ],
     stop: { say: '六組人物裡，聖經直接叫拿細耳人的，是參孫和阿摩司時代的少年人。另外四組，只有一部分相同。點一幅畫，聽他們的故事。', go: 'people', set: { people: 'all' } },
   },
@@ -115,8 +116,8 @@ export const story = [
       { say: '聖經接著寫的，是給全體以色列人的祝福：', shot: { pic: 'village-dark', see: [.02, .1, .98, .95], tall: [.3, .3, .74, .9], via: 'dark', push: 1.04 }, big: null, amb: { night: .35 }, rest: .5 },
       { say: '「願耶和華賜福給你，保護你。」', shot: { pic: 'village', see: [.02, .1, .98, .95], tall: [.3, .3, .74, .9], via: 'lights', push: 1.04 }, big: { verse: '願耶和華賜福給你，保護你', ref: '民數記 6:24' }, rest: 1.8 },
       { say: '神要的，本來就不只是許願的人。先知耶利米說，當初全體以色列人，也是「歸耶和華為聖」，後來卻離開了神。', shots: [{ at: 0, pic: 'israel', see: [.04, .2, .7, .95], tall: [.08, .3, .52, .95], via: 'fade' }, { at: 9.2, pic: 'exile', see: [.02, .1, .62, .95], tall: [.1, .18, .48, .95], via: 'dark', push: 1.04 }], big: [{ at: 0 }, { at: 7.2, gold: HOLY, ref: '耶利米書 2:3' }, { at: 9.3 }], amb: { night: .2, wind: .2 }, rest: 1 },
-      { say: '但是神沒有放棄他們。先知撒迦利亞說，有一天神要作全地的王。到那時，連平常用的東西也屬於神。馬的鈴鐺上，有大祭司金牌上的那句話。家裡煮飯的鍋，可以拿來獻祭。', shots: [{ at: 0, pic: 'land', see: [.04, .1, .7, .95], tall: [.06, .1, .5, .95], via: 'fade', push: 1.05 }, { at: 11.9, pic: 'bells', see: [.12, .1, .66, .9], tall: [.18, .1, .6, .9], via: 'fade' }, { at: 16.8, pic: 'pots', see: [.08, .06, .66, .95], tall: [.1, .03, .58, .9], wide: [.1, .3, .66, .92], via: 'fade' }], big: { gold: HOLY, ref: '撒迦利亞書 14:20–21', at: 14 }, amb: { bells: .4, fire: .3 }, rest: 1.2 },
-      { say: '所以，日子滿了，長髮剃了，他還是可以歸給神。', shot: { pic: 'p-after', see: [.12, 0, .56, .9], tall: [.12, 0, .56, .9], free: true, via: 'fade', push: 1.05 }, big: { gold: HOLY }, amb: { wind: .14 }, rest: .7 },
+      { say: '但是神沒有放棄他們。先知撒迦利亞說，將來有一天，連平常趕路、吃飯用的東西，都要歸給神。馬的鈴鐺上，有大祭司金牌上的那句話。家裡煮飯的鍋，也歸神為聖。', shots: [{ at: 0, pic: 'land', see: [.04, .1, .7, .95], tall: [.06, .1, .5, .95], via: 'fade', push: 1.05 }, { at: 10.8, pic: 'bells', see: [.12, .1, .66, .9], tall: [.18, .1, .6, .9], via: 'fade' }, { at: 15.4, pic: 'pots', see: [.08, .06, .66, .95], tall: [.1, .03, .58, .9], wide: [.1, .3, .66, .92], via: 'fade' }], big: { gold: HOLY, ref: '撒迦利亞書 14:20–21', at: 12.6 }, amb: { bells: .4, fire: .3 }, rest: 1.2 },
+      { say: '平常的東西也能歸給神，人也一樣。日子滿了，長髮剃了，他還是可以歸給神。', shot: { pic: 'p-after', see: [.12, 0, .56, .9], tall: [.12, 0, .56, .9], free: true, via: 'fade', push: 1.05 }, big: { gold: HOLY }, amb: { wind: .14 }, rest: .7 },
       { say: '普通的人，平常的日子，一樣可以專屬於神。', rest: 2.6 },
     ],
   },

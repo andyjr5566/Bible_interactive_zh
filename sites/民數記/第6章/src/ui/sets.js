@@ -29,7 +29,7 @@ export function createSets({ choose }) {
       img.style.objectPosition = clientWidth / clientHeight > 2 / 3 ? `50% ${k}%` : `${k}% 50%`;
     });
   }
-  new ResizeObserver(fit).observe(wall);
+  const watch = new ResizeObserver(fit); for (const card of cards) watch.observe(card);
   const mark = () => people.forEach((person, i) => cards[i].classList.toggle('done', seen.has(person.id)));
   mark();
 
@@ -39,7 +39,8 @@ export function createSets({ choose }) {
     if (set?.gifts) [...row.children].forEach((item, i) => { item.classList.toggle('lit', i < set.gifts); item.classList.toggle('newest', i === set.gifts - 1); });
     if (set?.people) {
       const lit = [].concat(set.people);
-      cards.forEach((card, i) => { card.classList.toggle('lit', open || lit.includes('all') || lit.includes(people[i].id)); card.firstChild.disabled = !open; });
+      cards.forEach((card, i) => { card.classList.toggle('lit', open || lit.includes('all') || lit.includes(people[i].id)); card.classList.toggle('out', !!set.of && !set.of.includes(people[i].id)); card.firstChild.disabled = !open; });
+      wall.classList.toggle('few', !!set.of);
       wall.classList.toggle('open', open); fit();
     }
   }

@@ -9,7 +9,7 @@ export const people = [
       { say: '以色列人離開神，被非利士人管了四十年。神的使者告訴一個不能生育的婦人，她會生一個兒子。', shot: { pic: 'samson-mother', see: [.08, .07, .66, .95], tall: [.14, .08, .54, .95], free: true }, amb: { field: .4 }, lead: .8, rest: .6 },
       { say: '這孩子還沒出生，就定了要歸給神，開始救以色列人。', big: { verse: '這孩子一出胎|就歸神作拿細耳人', ref: '士師記 13:5' }, rest: 1 },
       { say: '參孫力氣很大，撕裂過獅子，卻不看重自己的身分。一群蜂在死獅子裡做了窩，他取蜜來吃；這算不算碰了屍體，註釋家看法不同。', shot: { pic: 'samson-honey', see: [.08, .08, .66, .95], tall: [.14, .08, .56, .95], via: 'fade' }, big: null, amb: { field: .3, bees: .3 }, rest: .7 },
-      { say: '他愛上大利拉。她天天催逼，他說出了力氣的秘密。她就趁他睡著，叫人剃掉他的長髮。', shots: [{ at: 0, pic: 'samson-sleep', see: [.1, .1, .42, .42], tall: [.22, .1, .4, .42], via: 'dark' }, { at: 6.8, pic: 'samson-sleep', see: [.06, .14, .7, .95], tall: [.12, .14, .6, .95] }], hit: 'cut', hitAt: 9, amb: { night: .3 }, rest: .6 },
+      { say: '他愛上大利拉。她天天催逼，他說出了力氣的秘密。她就趁他睡著，叫人剃掉他的長髮。', shots: [{ at: 0, pic: 'samson-sleep', see: [.1, .1, .42, .42], tall: [.22, .1, .4, .42], via: 'dark' }, { at: 6.8, pic: 'samson-sleep', see: [.06, .14, .7, .95], tall: [.12, .14, .6, .95], wide: [.1, .18, .64, .68] }], hit: 'cut', hitAt: 9, amb: { night: .3 }, rest: .6 },
       { say: '長髮是他歸給神的記號。神離開了他，他還不知道。', big: { verse: '他卻不知道|耶和華已經離開他了', ref: '士師記 16:20' }, rest: 1.2 },
       { say: '非利士人抓住他，剜了他的眼睛，叫他在監裡推磨。', shot: { pic: 'samson-mill', see: [.1, .04, .62, .95], tall: [.16, .04, .56, .9], via: 'dark' }, big: null, amb: { mill: .5 }, rest: .7 },
       { say: '頭髮只是記號。《串珠聖經註釋》說，他的力氣「其實來自耶和華，而不是他的頭髮」。', rest: .7 },
