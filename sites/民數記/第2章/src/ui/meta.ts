@@ -29,7 +29,7 @@ export const SIDE_NAME: Record<Side, string> = { east: '東邊', south: '南邊'
 /** 傳統的纛圖案（GT 串珠、精讀本），經文沒記載 */
 export const BANNER_TRADITION: Record<CampId, { animal: string; glyph: string; note: string }> = {
   judah: { animal: '獅子', glyph: '獅', note: '精讀本：畫著獅子的綠旗，依創49:9「猶大是個小獅子」' },
-  reuben: { animal: '人', glyph: '人', note: '精讀本：畫著人的紅旗，流便作為長子是家族的頭' },
+  reuben: { animal: '人', glyph: '人', note: '精讀本：畫著人的紅旗，可能因流便身為長子，是家族的頭' },
   ephraim: { animal: '牛', glyph: '牛', note: '精讀本：畫著牛犢的黃旗' },
-  dan: { animal: '鷹', glyph: '鷹', note: '精讀本：畫著鷹的紅白旗，但不喜歡被描述成蛇（創49:17），選了蛇的天敵鷹' },
+  dan: { animal: '鷹', glyph: '鷹', note: '精讀本：畫著鷹的紅白旗，據說因不願被比作蛇（創49:17），改選蛇的天敵鷹' },
 };
