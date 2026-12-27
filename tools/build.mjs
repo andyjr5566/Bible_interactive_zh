@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { REPO_ROOT, SITES_ROOT } from './vault.mjs';
 import { discoverSites, writeManifest, siteConfig, manifestPath } from './manifest.mjs';
 import { injectPassage, passageFor } from './passage.mjs';
+import { injectVisitCount } from './visitCount.mjs';
 
 const outDir = join(REPO_ROOT, 'dist');
 const homeModule = join(REPO_ROOT, 'home', 'build.mjs');
@@ -69,11 +70,11 @@ async function main() {
             const destination = join(outDir, key);
             rmSync(destination, { recursive: true, force: true });
             copyTree(join(cwd, 'dist'), destination);
+            const index = join(destination, 'index.html');
             const passage = passageFor(key);
-            if (passage) {
-              const index = join(destination, 'index.html');
-              writeFileSync(index, injectPassage(readFileSync(index, 'utf8'), passage));
-            }
+            if (passage) writeFileSync(index, injectPassage(readFileSync(index, 'utf8'), passage));
+            // 每個網站都算瀏覽次數，不需登記
+            writeFileSync(index, injectVisitCount(readFileSync(index, 'utf8'), key));
             console.log('完成 ' + key);
           } catch (error) {
             result.ok = false;
@@ -93,6 +94,8 @@ async function main() {
   const manifest = writeManifest();
   mkdirSync(outDir, { recursive: true });
   await buildHome({ manifest, siteConfig, outDir });
+  const home = join(outDir, 'index.html');
+  writeFileSync(home, injectVisitCount(readFileSync(home, 'utf8'), 'home'));
   copyTree(join(REPO_ROOT, 'covers'), join(outDir, 'covers'));
   copyFileSync(manifestPath, join(outDir, 'sites.json'));
   writeFileSync(join(outDir, '.nojekyll'), '');

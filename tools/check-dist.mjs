@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { REPO_ROOT } from './vault.mjs';
-import { readJson, siteConfig } from './manifest.mjs';
+import { discoverSites, readJson, siteConfig } from './manifest.mjs';
 import { encodeKey } from '../registry/registry.mjs';
 import { passageFor } from './passage.mjs';
+import { VISIT_MARK } from './visitCount.mjs';
 
 const dist = join(REPO_ROOT, 'dist');
 const errors = [];
@@ -70,6 +71,11 @@ for (const site of manifest.sites) {
       if (!existsSync(join(dist, site.key, file))) errors.push(site.key + '：缺少轉場圖片 ' + file);
     }
   }
+}
+// 瀏覽計數：總覽首頁和每一個網站（含沒列進清單的）都要有
+for (const key of ['', ...discoverSites()]) {
+  const index = join(dist, key, 'index.html');
+  if (!existsSync(index) || !readFileSync(index, 'utf8').includes(VISIT_MARK)) errors.push((key || '總覽首頁') + '：缺少瀏覽計數程式');
 }
 walk(dist);
 for (const [key, found] of backMenuFound) {
