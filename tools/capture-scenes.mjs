@@ -41,13 +41,10 @@ const through = (selector, from, to, seconds, warm = 70) => ({ seconds, warm, at
 const closer = (selector, from, to, seconds) => ({ seconds, warm: 10, at: u => `(scrollTo(0,0),document.querySelector('${selector}').style.transform='scale(${(from + (to - from) * u).toFixed(4)})')` });
 const page = (from, to, seconds, warm = 90) => ({ seconds, warm, at: u => `(document.documentElement.style.scrollBehavior='auto',scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*${(from + (to - from) * u).toFixed(6)}))` });
 
-// 家譜圖要用拖的才會畫出新的人物；從某個人開始，往下拖 distance 像素
-const press = (type, y) => `document.querySelector('.ag-canvas').dispatchEvent(new PointerEvent('${type}',{bubbles:true,cancelable:true,pointerId:7,pointerType:'mouse',button:0,buttons:1,isPrimary:true,clientX:640,clientY:${y}}))`;
-const pan = (name, distance, seconds) => ({
-  seconds, warm: 40,
-  before: `(()=>{const i=document.querySelector('.ag-search-input');i.focus();i.value='${name}';i.dispatchEvent(new Event('input',{bubbles:true}))})()`,
-  then: `document.querySelector('.ag-search-results button')?.click()`,
-  at: u => (u === 0 ? press('pointerdown', 700) + ';' : '') + press('pointermove', (700 - distance * u).toFixed(1)) + (u === 1 ? ';' + press('pointerup', 700 - distance) : ''),
+// 家譜的星空：從某一句開口後的第幾秒，走到第幾秒
+const starry = (voice, from, to, seconds) => ({
+  seconds, warm: 6,
+  at: u => `(()=>{const s=window.__sky,v=s.film.voices.find(v=>v.id==='${voice}');s.seek(v.at+${(from + (to - from) * u).toFixed(4)})})()`,
 });
 // 士師記地圖：直接跳到某一步，讓路線和支派的光在鏡頭裡亮起來，同時慢慢推近（push 是每一格推多少）
 const judges = (step, seconds, push, warm = 4) => ({
@@ -123,19 +120,17 @@ const SCENES = {
     crf: 34,
     shots: [page(0.0, 0.006, 2.8), page(0.05, 0.058, 2.8), page(0.262, 0.268, 2.8), page(0.4775, 0.482, 2.6)],
   },
-  // 這兩站是圖表和文字，進站時標題要壓得住，定格先模糊、調暗
   genealogy: {
     key: '全聖經/亞當到耶穌',
-    ready: "!!document.querySelector('.ag-canvas .ag-scene')",
-    settle: 1500,
-    prep: "[...document.querySelectorAll('button')].find(b=>b.textContent.includes('直接看'))?.click()",
-    css: '.ag-header,.ag-footer,.ag-canvas-legend-panel,.ag-tour-layer,.ag-modal-layer,.ag-info-card,.ag-rd-panel{visibility:hidden!important;opacity:0!important}',
-    still: `(async()=>{const wait=ms=>new Promise(r=>setTimeout(r,ms));const i=document.querySelector('.ag-search-input');i.focus();i.value='大衛';i.dispatchEvent(new Event('input',{bubbles:true}));await wait(700);document.querySelector('.ag-search-results button')?.click();await wait(1200)})()`,
-    stillFilter: DIM(9),
-    clip: [107, 108, 1066, 666],
+    query: '?t=0',
+    ready: '!!window.__sky',
+    settle: 2000,
+    css: '.sky-view>*:not(canvas){visibility:hidden!important;opacity:0!important}.sky-view>*:not(canvas) *{visibility:hidden!important}',
+    still: "(()=>{const s=window.__sky;s.seek(s.film.end)})()",
     crf: 30,
-    shots: [pan('亞當', 420, 3.4), pan('雅各', 300, 3.2), pan('大衛', 420, 3.4)],
+    shots: [starry('s2-1', 1, 4.4, 3.2), starry('s5-2', 0, 4, 3.4), starry('s6-3', 6, 13, 3.8), starry('s8-5', 21, 29, 4.6)],
   },
+  // 圖表和文字的網站，進站時標題要壓得住，定格先模糊、調暗
   law: {
     key: '摩西五經/律法地圖',
     ready: "!!document.querySelector('.lm-hero')",
@@ -288,7 +283,7 @@ async function launch(width, height, dpr = 1) {
 
 async function open(scene, width, height, dpr, css = scene.css) {
   const tab = await launch(width, height, dpr);
-  await tab.send('Page.navigate', { url: BASE + scene.key.split('/').map(encodeURIComponent).join('/') + '/' });
+  await tab.send('Page.navigate', { url: BASE + scene.key.split('/').map(encodeURIComponent).join('/') + '/' + (scene.query ?? '') });
   for (let i = 0; i < 120; i += 1) {
     await sleep(250);
     try { if (await tab.run(scene.ready ?? 'document.readyState === "complete"')) break; } catch { /* 還在換頁 */ }
