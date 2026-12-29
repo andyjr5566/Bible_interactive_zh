@@ -1,6 +1,6 @@
 import type { Frame, Framing, GroundFrame, Part, Shot, SkyFrame } from '../types';
 
-// 樣張先做第一到第四幕、第六幕。經文只用和合本原句；每一句旁白和大字由 scripts/check-sky-story.mjs 逐字對過。
+// 經文只用和合本原句；每一句旁白和大字由 scripts/check-sky-story.mjs 逐字對過。
 const ground = (x: number, y: number, z: number, pitch: number, yaw = 0): GroundFrame => ({ kind: 'ground', eye: [x, y, z], yaw, pitch });
 const sky = (x: number, y: number, w: number, h: number, roll = 0): SkyFrame => ({ kind: 'sky', x, y, w, h, roll });
 const f = (wide: Frame, tall?: Frame): Framing => (tall ? { wide, tall } : { wide });
@@ -18,6 +18,14 @@ const MAN_AND_STAR = f(ground(-0.3, 1.1, -0.5, 18), ground(-0.9, 1.2, -0.5, 21))
 const TENT_AND_STAR = f(ground(0, 1.2, 2, 11.5), ground(0, 1.3, 1, 16.5));
 // 跟著燈走：站在燈後面高一點的地方，前面同時看得到四、五盞
 const ROAD = f(ground(0, 4.6, 14, -11), ground(0, 5, 14, -9));
+const FAMILY = f(sky(800, 585, 1540, 1030), sky(825, 555, 890, 1600, 65));
+const BIRTH = f(sky(1765, 755, 520, 312), sky(1725, 728, 175, 370));
+const TENT_NIGHT = f(ground(0, .15, 1, 6), ground(-.75, .15, 1, 9));
+const TENT_SKY = f(ground(0, .15, 1, 6.6), ground(-.75, .15, 1, 10));
+const WHOLE = f(sky(960, 520, 2060, 1250), sky(960, 470, 1900, 2200));
+const MEETING = f(sky(1715, 704, 220, 142), sky(1715, 704, 151, 265));
+const MARY = '馬利亞#耶穌的母親';
+const JOSEPH = '約瑟#馬利亞的丈夫';
 
 const STORY: Part[] = [
   {
@@ -192,24 +200,60 @@ const STORY: Part[] = [
     ],
   },
   {
+    id: 5, title: '雅各的十二個兒子', ref: '創世記 35:22–26、46:27；申命記 10:22',
+    more: '利未的子孫在會幕裡服事神，分到的是城和周圍的郊野（書 21 章）。約瑟的兩個兒子各成一個支派，所以分地的仍有十二個支派。',
+    beats: [
+      {
+        say: '以撒生了雅各。雅各又叫以色列。', lead: 1.5,
+        shot: { frame: f(sky(308, 682, 220, 135), sky(308, 682, 120, 210)), via: 'dark',
+          drift: f(sky(323, 647, 250, 150), sky(323, 647, 135, 225)) },
+        set: { ground: { to: 0, at: .8, over: .2 }, birth: { to: 0, at: .8, over: .2 },
+          beam: { to: 0, at: .8, over: .2 }, density: { to: .005, at: .8, over: .2 },
+          band: { to: 0, at: .8, over: .2 }, common: { to: 1, at: .8, over: .2 }, tribes: 1 },
+        light: [{ who: '以色列', at: 2.55 }], names: ['以撒', '以色列'],
+        amb: { night: .6 },
+      },
+      {
+        say: '雅各有十二個兒子，他們的子孫成了以色列的十二個支派。',
+        shot: { frame: FAMILY, over: 4.6 },
+        light: [{ who: '猶大', at: .5 }, { who: 'sons', at: .95, step: .39 }],
+        names: ['以色列', '猶大', 'sons'],
+      },
+      {
+        say: '後來鬧饑荒，雅各全家搬到埃及，一共七十個人。',
+        shot: { frame: FAMILY, drift: f(sky(810, 585, 1590, 1050), sky(825, 555, 900, 1600, 65)) },
+        set: { egypt: { to: 1, over: .9 } },
+        light: [{ who: 'seventy', at: 1.8, step: .025 }],
+      },
+      {
+        say: '四百三十年後，神叫摩西領他們離開埃及。',
+        shot: { frame: f(sky(840, 520, 1640, 1020), sky(830, 540, 945, 1700, 62)), over: 5 },
+        set: { egypt: { to: 0, over: 1.4 } },
+        light: [{ who: 'twelve', at: 1.2, generations: 2.1 }], names: [],
+      },
+      {
+        say: '摩西對他們說，當年下埃及的只有七十個人，現在，神「使你如同天上的星那樣多」。',
+        rest: 6.3,
+        shot: { frame: f(WHOLE.wide, sky(820, 510, 1100, 2100, 58)), at: 2.2, over: 6.3 },
+        light: [{ who: 'twelve', at: 5.3, step: .003 }],
+        set: { density: { to: .95, at: 5.1, over: 3.2 }, shine: { to: .85, at: 5.1, over: 3 },
+          band: { to: 1, at: 5.1, over: 3.2 } },
+        big: { text: '使你如同天上的星那樣多', ref: '申命記 10:22', place: 'right', at: 4.8 },
+      },
+    ],
+  },
+  {
     id: 6, title: '大衛以後，兩條線', ref: '撒母耳記下 7:16；馬太福音 1；路加福音 3',
     more: '兩條線走到撒拉鐵和所羅巴伯，名字又相同，之後再分開。馬太略過了幾位王，也寫了四位母親：他瑪、喇合、路得、烏利亞的妻子。',
     beats: [
       {
         say: '十二支派裡，猶大這一支後來出了大衛王。',
-        lead: 3, rest: 1.6,
-        shot: [
-          { frame: f(sky(780, 500, 1560, 920), sky(700, 470, 760, 1560, 60)), via: 'dark' },
-          { frame: f(sky(0, 0, 700, 400), sky(0, 0, 250, 540, 58)), path: { on: 'common', from: 2.4, to: 12.5 }, over: 3.4, at: 2.8 },
-        ],
-        set: {
-          ground: { to: 0, over: 0.3, at: 0.7 }, man: { to: 0, over: 0.3, at: 0.7 }, birth: { to: 0, over: 0.3, at: 0.7 }, beam: { to: 0, over: 0.3, at: 0.7 },
-          density: { to: 0.8, over: 0.3, at: 0.7 }, shine: { to: 0.75, over: 0.3, at: 0.7 }, band: { to: 1, over: 0.3, at: 0.7 },
-          common: { to: 1, over: 0.3, at: 0.7 }, tribes: { to: 1, over: 0.3, at: 0.7 },
-        },
-        light: [{ who: 'sons', at: 0.6 }, { who: 'tribes', at: 0.6 }, { who: 'common', at: 0.6 }],
+        lead: .5, rest: 2.8,
+        shot: { frame: f(sky(0, 0, 700, 400), sky(0, 0, 250, 540, 58)),
+          path: { on: 'common', from: 2, to: 12, at: 1.8, over: 5.05 }, over: 2.7 },
+        set: { density: .8, shine: .75 },
+        light: [{ who: 'judah', at: 2, step: .45 }, { who: 'later', at: 5.8, step: .012 }],
         names: ['common'],
-        big: [{ title: true, place: 'center', at: -2 }, { at: 0.4 }],
         amb: { night: 0.4 }, music: 0.6,
       },
       {
@@ -246,16 +290,117 @@ const STORY: Part[] = [
       },
       {
         say: '可是神答應過大衛，他的國位要直到永遠。國家都亡了，這句話要怎麼成就呢？',
-        rest: 5,
+        rest: 3,
         shot: { frame: f(sky(1330, 420, 1180, 840), sky(1350, 440, 420, 1240, 58)), drift: f(sky(1390, 470, 1140, 800), sky(1372, 462, 420, 1220, 55)), over: 6 },
         set: {
           david: [{ to: 1, over: 1.2, at: 1.4 }, { to: 0.4, over: 3, at: 4 }],
           gold: { to: 0.8, over: 4, at: 4.5 }, cyan: { to: 0.8, over: 4, at: 4.5 }, shine: { to: 0.7, over: 4, at: 3 }, band: { to: 0.9, over: 4, at: 3 },
-          dawn: { to: 0.5, over: 7, at: 6 },
         },
         light: [{ who: 'goldLate', at: 6, step: 0.3 }, { who: 'cyanLate', at: 6, step: 0.17 }],
         names: ['大衛', 'middle'],
         music: 0.6,
+      },
+    ],
+  },
+  {
+    id: 7, title: '耶穌降生', ref: '馬太福音 1:16–25；路加福音 1:26–35、3:23；啟示錄 22:16',
+    more: '啟示錄 22:16 後半節是「我是大衛的根，又是他的後裔。我是明亮的晨星。」「根」有兩種解釋：大衛從他而來；或他出自大衛這一家。約瑟的父親，馬太寫雅各，路加寫希里，各家的解釋列在「經文不同的地方」。',
+    beats: [
+      {
+        say: '兩條線最後都到了馬利亞的丈夫約瑟。', rest: 1.8,
+        shot: { frame: MEETING, drift: BIRTH, over: 4.3 },
+        light: [{ who: MARY, at: 2.6 }, { who: JOSEPH, at: 3.8 }],
+        names: ['雅各#馬但', '希里', JOSEPH, MARY],
+        set: { gold: 1, cyan: 1, david: 0 },
+      },
+      {
+        say: '馬利亞還沒有嫁過去的時候，就從聖靈懷了孕。',
+        shot: { frame: BIRTH, over: 1.9 },
+        set: { maryGlow: { to: 1, at: 3.15, over: 1.1 },
+          maryBeam: { to: .29, at: 3.15, over: 2.55, ease: 'steady' } },
+      },
+      {
+        say: '約瑟照天使的話把她娶過來。她生下一個兒子，取名叫耶穌。',
+        shot: { frame: BIRTH, drift: f(sky(1760, 755, 460, 302), sky(1725, 728, 170, 360)) },
+        light: [{ who: '耶穌', at: 6.95 }], names: [MARY, JOSEPH, '耶穌'],
+        set: { maryBeam: { to: 1, over: 6.7, ease: 'steady' } },
+        big: { text: '那稱為基督的耶穌是從馬利亞生的', ref: '馬太福音 1:16', place: 'right', at: 5.9 },
+      },
+      {
+        say: '天使對馬利亞說過，神要把大衛的位給這個孩子，「他的國也沒有窮盡」。',
+        shot: { frame: { ...f(sky(1460, 565, 1300, 1040), sky(1370, 470, 600, 1760, 49)),
+          low: sky(1460, 575, 1300, 1350) }, over: 4.2 },
+        names: ['大衛', '耶穌'],
+        set: { maryGlow: { to: 0, over: 3.5 }, maryBeam: { to: 0, at: 3.5, over: 0 },
+          david: [{ to: 1, at: 2.4, over: 1.6 }, { to: 0, at: 4.3, over: 2 }] },
+        big: [{ at: 0 }, { text: '他的國也沒有窮盡', ref: '路加福音 1:33', place: 'right', at: 4.2 }],
+      },
+      {
+        say: '神答應大衛的國位，就在耶穌身上成就了。', rest: 1.5,
+        set: { reunion: { to: 1, at: .4, over: 4.2, ease: 'steady' } }, big: null,
+      },
+      {
+        say: '聖經的最後一章，耶穌說自己是大衛的後裔，又說：「我是明亮的晨星。」',
+        rest: 7,
+        shot: { frame: f(sky(1728, 695, 930, 635), sky(1728, 675, 435, 900)), over: 6.6 },
+        names: ['耶穌'],
+        set: { reunion: { to: 0, over: 1.6 }, dawn: { to: 1, at: 1.2, over: 5.4 },
+          morning: { to: 1, at: 1.2, over: 5.4 }, shine: { to: .13, at: 1.2, over: 5.4 },
+          band: { to: .22, at: 1.2, over: 5.4 } },
+        big: { text: '我是明亮的晨星', ref: '啟示錄 22:16', place: 'right', at: 4.4 },
+      },
+    ],
+  },
+  {
+    id: 8, title: '亞伯拉罕的後裔', ref: '加拉太書 3:29；羅馬書 4:16–18',
+    more: '保羅在羅馬書也引用「你的後裔將要如此」，說效法亞伯拉罕去信的人，都算在他的後裔裡（羅 4:16–18）。大約七百位，是從亞伯拉罕順著父母和子孫的記載往下數的。',
+    beats: [
+      {
+        say: '亞伯拉罕的子孫，家譜上有名字的大約七百位。', lead: 1.6,
+        shot: { frame: TENT_NIGHT, via: 'dark' },
+        set: { dawn: { to: 0, at: .7, over: .2 }, morning: { to: 0, at: .7, over: .2 },
+          ground: { to: 1, at: .7, over: .2 }, man: { to: 1, at: .7, over: .2 },
+          density: { to: 0, at: .7, over: .2 }, band: { to: 0, at: .7, over: .2 },
+          shine: [{ to: .35, at: .7, over: .2 }, { to: 1, at: 2, over: 1.4 }],
+          heirs: { to: 1, at: .7, over: .2 },
+          regions: 1 },
+        light: [{ who: 'heirs', at: .8 }], amb: { night: .8 },
+      },
+      {
+        say: '一代一代傳下去，他的子孫多得數不過來。',
+        voice: '一代一代傳下去，他的子孫多德屬不過來。',
+        shot: { frame: TENT_NIGHT, drift: TENT_SKY },
+        set: { density: { to: .59, over: 5, ease: 'steady' } },
+      },
+      {
+        say: '使徒保羅寫信給加拉太的教會，那裡有很多外族人。他說：「你們既屬乎基督，就是亞伯拉罕的後裔。」',
+        shot: { frame: TENT_SKY, drift: f(ground(0, .15, 1, 7), ground(-.75, .15, 1, 11)) },
+        set: { density: { to: 1, over: 9 }, band: { to: 1, over: 9 }, regions: { to: 0, over: 9 } },
+        big: { text: '你們既屬乎基督，就是亞伯拉罕的後裔', ref: '加拉太書 3:29', place: 'right' },
+      },
+      {
+        say: '神那一晚說的後裔，也包括他們。', rest: 3.65, big: null,
+        shot: [
+          { frame: f(ground(0, .15, 1, 42), ground(-.75, .15, 1, 51)), over: 2.35 },
+          { frame: WHOLE, at: 2.35, over: 4.25 },
+        ],
+        set: {
+          ground: { to: 0, at: 2.35, over: 0 },
+          heirs: { to: 0, at: 2.35, over: 3.35 },
+          returning: [{ to: 1, over: 0 }, { to: 0, at: 5.7, over: .8 }],
+        },
+      },
+      {
+        say: '「你的後裔將要如此。」',
+        rest: 14,
+        shot: [
+          { frame: f(sky(960, 315, 2060, 1250), sky(960, 180, 1900, 2200)), over: 3.2 },
+          { frame: WHOLE, at: 10.8, over: 4.5 },
+        ],
+        set: { gather: [{ to: 1, over: 3.2, at: .6 }, { to: 0, at: 10.8, over: 3.6 }],
+          density: { to: .75, at: 10.8, over: 4 }, shine: { to: .55, at: 10.8, over: 4 },
+          dawn: { to: .3, at: 10.8, over: 4 } },
+        big: { text: '你的後裔將要如此', ref: '創世記 15:5', stars: true, place: 'center', at: 0.6 },
       },
     ],
   },

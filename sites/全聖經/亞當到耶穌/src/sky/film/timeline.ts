@@ -1,9 +1,9 @@
-import type { Big, Durations, Film, FilmBig, LevelKey, Levels, Part, Shot, SkyMap } from '../types';
+import type { Big, Durations, Film, FilmBig, LevelKey, FilmLevels, Part, Shot, SkyMap } from '../types';
 
 export const VOICE = 1.07;
 export const REST = 1.4;
 
-export const initial: Levels = {
+export const initial: FilmLevels = {
   light: 1,
   shine: 1,
   density: 0,
@@ -23,6 +23,14 @@ export const initial: Levels = {
   tribes: 0,
   david: 0,
   beam: 0,
+  maryBeam: 0,
+  maryGlow: 0,
+  egypt: 0,
+  returning: 0,
+  reunion: 0,
+  morning: 0,
+  heirs: 0,
+  regions: 0,
 };
 export const keys = Object.keys(initial) as LevelKey[];
 
@@ -130,6 +138,19 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
         }
       }
       for (const cue of beat.light ?? []) {
+        if (cue.generations) {
+          const pending = new Set(expand(cue.who).filter(id => !film.born.has(id)));
+          const parents = new Map(map.links.map(link => [link.b, link.a]));
+          for (let generation = 0; pending.size; generation++) {
+            const next = [...pending].filter(id => !pending.has(parents.get(id) ?? ''));
+            if (!next.length) throw new Error('支派世代循環');
+            for (const id of next) {
+              film.born.set(id, now + warp((cue.at ?? 0) + generation * cue.generations));
+              pending.delete(id);
+            }
+          }
+          continue;
+        }
         expand(cue.who).forEach((person, i) => {
           const time = now + warp((cue.at ?? 0) + i * (cue.step ?? 0));
           film.born.set(person, Math.min(time, film.born.get(person) ?? Infinity));

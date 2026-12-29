@@ -1,6 +1,6 @@
 import { Euler, Quaternion, Vector3 } from 'three';
 import { facingSky, fovFor, isTall, roadPoint, SKY_QUATERNION } from '../world';
-import type { CameraPose, Film, FilmBig, FilmShot, Framing, Levels, SkyMap, ShotPath } from '../types';
+import type { CameraPose, Film, FilmBig, FilmShot, Framing, FilmLevels, SkyMap, ShotPath } from '../types';
 import { initial, keys, last } from './timeline';
 
 const rad = Math.PI / 180;
@@ -9,7 +9,7 @@ const progress = (dt: number, over: number) => (over > 0 ? clamp(dt / over) : 1)
 const soft = (x: number) => x * x * x * (10 + x * (-15 + 6 * x));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-export function levelsAt(film: Film, t: number): Levels {
+export function levelsAt(film: Film, t: number): FilmLevels {
   const levels = { ...initial };
   for (const key of keys) {
     let value = initial[key];
@@ -101,7 +101,8 @@ export function pathIndex(shot: FilmShot, t: number) {
 export function cameraAt(film: Film, t: number, aspect: number, map: SkyMap): CameraPose {
   const fov = fovFor(aspect);
   const height = 2 * Math.tan((fov * rad) / 2);
-  const frameFor = (framing: Framing) => (isTall(aspect) ? (framing.tall ?? framing.wide) : framing.wide);
+  const frameFor = (framing: Framing) => isTall(aspect) ? framing.tall ?? framing.wide :
+    aspect > 1.95 ? framing.low ?? framing.wide : framing.wide;
 
   function own(shot: FilmShot): Pose {
     const elapsed = Math.max(0, t - shot.at);

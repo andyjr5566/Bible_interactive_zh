@@ -15,9 +15,13 @@ export function sky(scene:T.Scene,u:Uniforms,renderer:T.WebGLRenderer,camera:T.C
       vec3 col=vec3(5,8,22)+vec3(9,15,30)*v+vec3(16,18,22)*sq(sat((v-.55)/.45));
       if(dawn>0.){
         vec2 d=dawnXY(gl_FragCoord.xy/ratio-size*.5);
+        d.y+=morning*.17;
         float x=sq(d.x/.55),y=sq(max(0.,d.y+.055)/.62);
         col+=dawn*(vec3(214,118,38)*exp(-1.25*x-9.*y)
           +vec3(52,26,30)*exp(-.8*x-3.2*y)+vec3(6,22,40)*exp(-.4*x-1.2*y));
+        col+=morning*vec3(24,36,64)*(1.-smoothstep(.05,.7,d.y));
+        col+=morning*vec3(28,6,-24)*exp(-sq(d.y/.19));
+        col=mix(col,vec3(13,18,34),morning*(1.-aboveHorizon(gl_FragCoord.xy/ratio-size*.5)));
       }
       float grain=texture(noiseMap,gl_FragCoord.xy/256.).r-.5;
       gl_FragColor=vec4((col+grain*2.6)*light/255.,1);
@@ -66,7 +70,8 @@ export function sky(scene:T.Scene,u:Uniforms,renderer:T.WebGLRenderer,camera:T.C
       float detail=1.+.5*(fbm(mat2(.8,.6,-.6,.8)*p*.09)-.48);
       vec2 d=dawnXY(gl_FragCoord.xy/ratio-size*.5)/vec2(.34,.42);
       float fade=1.-.9*dawn*exp(-dot(d,d));
-      gl_FragColor=vec4(texture(cloud,coord).rgb*detail*band*light*fade,0);
+      fade*=skyVisibility(gl_FragCoord.xy/ratio-size*.5);
+      gl_FragColor=vec4(texture(cloud,coord).rgb*detail*band*light*fade*(1.-.7*gather),0);
     }`,new T.PlaneGeometry(2048,1280))
   plane.position.copy(mapToWorld(960,540,-4))
   plane.quaternion.copy(SKY_QUATERNION)

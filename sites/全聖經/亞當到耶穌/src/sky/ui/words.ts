@@ -40,6 +40,13 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
       const block = h('div', { className: 'sky-line' });
       const text = big.text ?? '';
       const lines = big.title ? [text] : text.split(/(?<=[，。；：、！？])/u);
+      if (text.includes('耶穌是從')) {
+        const split = text.indexOf('是從');
+        lines.splice(0, 1, text.slice(0, split), text.slice(split));
+      } else if ((tall || low) && lines.length === 1 && text.length > 12) {
+        const half = Math.ceil(text.length / 2);
+        lines.splice(0, 1, text.slice(0, half), text.slice(half));
+      }
       for (const line of lines.filter(Boolean)) {
         const phrase = h('span', { className: 'sky-phrase' });
         for (const char of line) {

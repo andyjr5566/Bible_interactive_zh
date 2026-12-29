@@ -1,6 +1,6 @@
 import { h } from '../../ui/dom';
 import { namesAt } from '../film/director';
-import type { Anchor, Film, Levels, SkyMap, SkyTag, Stage } from '../types';
+import type { Anchor, Film, FilmLevels, SkyMap, SkyTag, Stage } from '../types';
 
 type Box = Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>;
 type Point = { x: number; y: number };
@@ -23,6 +23,26 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
     const saved = directions.get(key);
     if (saved) return saved;
     const star = map.stars.get(id)!;
+    if (map.groups.sons.includes(id)) {
+      if (tall) {
+        if (id === '拿弗他利') return { x: 0, y: -1 };
+        if (id === '但' || id === '流便') return { x: 1, y: 0 };
+        if (id === '西布倫') return { x: -1, y: 0 };
+        if (id === '便雅憫') return { x: 1, y: 0 };
+      }
+      if (id === '西布倫') return { x: 0, y: 1 };
+      if (id === '但') return { x: -1, y: 1 };
+      if (id === '迦得') return { x: -1, y: 1 };
+      if (id === '便雅憫') return { x: -1, y: 1 };
+      if (id === '流便') return { x: 0, y: 1 };
+      if (id === '以薩迦') return { x: 0, y: -1 };
+      if (id === '利未') return { x: 0, y: 1 };
+      return { x: star.x < 350 ? -1 : 1, y: 0 };
+    }
+    if (id === '耶穌') return { x: -1, y: 0 };
+    if (id === map.joseph) return { x: 1, y: 1 };
+    if (id === '希里') return { x: -1, y: 0 };
+    if (id === '馬利亞#耶穌的母親') return { x: 1, y: 0 };
     const links = map.links.filter(link => link.line === star.line);
     const prev = links.find(link => link.b === id)?.a ?? id;
     const next = links.find(link => link.a === id)?.b ?? id;
@@ -85,7 +105,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
     }
   }
 
-  function draw(t: number, levels: Levels, tall: boolean, width: number, height: number, blocked: Box[]) {
+  function draw(t: number, levels: FilmLevels, tall: boolean, width: number, height: number, blocked: Box[]) {
     const items: { key: string; box: Box; rank: number; distance: number; opacity: number }[] = [];
     const phone = width < 700 || height < 500;
     const names = namesAt(film, t);
@@ -100,7 +120,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
         layer.append(node);
         nodes.set(key, node);
       }
-      const gap = Math.max(8, size * .55);
+      const gap = key === '耶穌' ? 16 + 42 * levels.morning : Math.max(8, size * .55);
       const x = anchor.x + dir.x * gap, y = anchor.y + dir.y * gap;
       const w = size * text.length, heightOfText = size * 1.25;
       const left = x - (.5 - .5 * dir.x) * w, top = y - (.5 - .5 * dir.y) * heightOfText;
@@ -116,14 +136,17 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
     for (const id of names.ids) {
       const star = map.stars.get(id)!;
       const anchor = stage.star(id);
-      if (!anchor.visible) continue;
-      const rank = id === '大衛' ? 6 : id === '以撒' ? 5 : middle.has(id) ? 4 :
+      if (!anchor.visible || anchor.y >= blocked.at(-1)!.top) continue;
+      const rank = id === '大衛' || id === '耶穌' ? 6 : id === '以撒' ? 5 : middle.has(id) ? 4 :
         star.line === 'm' || star.line === 'l' ? 3 : star.line === 'c' ? 2 : 1;
       const color = star.line === 'm' ? '#ffd78f' : star.line === 'l' ? '#a5eef8' :
         star.line === 'c' ? '#fff0cf' : '#dfe6ff';
       const size = rank >= 5 ? (phone ? 28 : big) : (phone ? 15.5 : small);
       const opacity = Math.min(1, (t - (film.born.get(id) ?? t)) / .4);
-      add(id, star.name === '以色列' ? '雅各' : star.name, anchor, normal(id, tall), size, color, rank, opacity);
+      const direction = id === '猶大' && tall && names.ids.includes('利未') ? { x: 1, y: 0 } :
+        id === '以色列' && names.ids.includes('猶大') ? { x: -1, y: 0 } :
+        id === '大衛' && tall && names.ids.includes('耶穌') ? { x: -1, y: 1 } : normal(id, tall);
+      add(id, star.name === '以色列' ? '雅各' : star.name, anchor, direction, size, color, rank, opacity);
     }
     if (levels.lamps > 0) map.ancestors.forEach(({ name }, i) => {
       if (levels.lamps <= i + .3 || (levels.ark > .5 && name !== '挪亞')) return;
@@ -141,7 +164,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
     if (tall) setTags();
     items.sort((a, b) => b.rank - a.rank || a.distance - b.distance);
     for (const item of items) {
-      if (blocked.some(box => overlaps(box, item.box, visible.has(item.key) ? 2 : 10))) continue;
+      if (blocked.some(box => overlaps(box, item.box, map.groups.sons.includes(item.key) ? 2 : 10))) continue;
       blocked.push(item.box);
       kept.add(item.key);
       const node = nodes.get(item.key)!;

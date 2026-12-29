@@ -34,7 +34,9 @@ export function dust(scene:T.Scene,u:Uniforms,phone:boolean){
     void main(){
       vec4 p=projectionMatrix*viewMatrix*vec4(position,1.);
       gl_Position=p;
-      float a=smoothstep(0.,.009,density-details.y);
+      float region=.5+.5*sin(position.x*.0017+position.z*.0012);
+      float a=smoothstep(0.,.009,density-details.y-regions*.38*(region-.5));
+      a*=1.-regions*(1.-smoothstep(region-.12,region+.12,density));
       radius=details.x;
       float twinkle=.91+.09*sin(tick*(1.1+details.w*2.3)+details.z*340.);
       energy=(.19+.62*sq(details.w)+.28*radius)*a*shine*twinkle;
@@ -52,6 +54,7 @@ export function dust(scene:T.Scene,u:Uniforms,phone:boolean){
       float aa=.54/ratio;
       float core=(1.-smoothstep(radius-aa,radius+aa,r))*min(1.,radius*ratio*1.65);
       float halo=radius>.95?.25*exp(-r/(radius*1.45)):0.;
-      gl_FragColor=vec4(tint*energy*(core+halo),0.);
+      float seen=skyVisibility(gl_FragCoord.xy/ratio-size*.5);
+      gl_FragColor=vec4(tint*energy*seen*(core+halo),0.);
     }`,geometry,'points')
 }

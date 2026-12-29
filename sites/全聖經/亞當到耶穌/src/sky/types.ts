@@ -49,7 +49,12 @@ export type GroupKey =
   | 'goldLate'  // 所羅巴伯之後，馬太
   | 'cyanLate'  // 所羅巴伯之後，路加
   | 'sons'      // 雅各的兒子（支派的頭一顆星）
-  | 'tribes';   // 其他所有旁支的星
+  | 'tribes'
+  | 'seventy'
+  | 'twelve'
+  | 'heirs'
+  | 'judah'
+  | 'later';
 
 export interface SkyMap {
   stars: Map<string, SkyStar>;
@@ -77,7 +82,7 @@ export interface GroundFrame { kind: 'ground'; eye: [number, number, number]; ya
 export interface SkyFrame { kind: 'sky'; x: number; y: number; w: number; h: number; roll?: number }
 export type Frame = GroundFrame | SkyFrame;
 /** wide 給橫的畫面，tall 給直拿的手機；沒寫 tall 就用 wide */
-export interface Framing { wide: Frame; tall?: Frame }
+export interface Framing { wide: Frame; tall?: Frame; low?: Frame }
 
 export interface ShotPath {
   /** road：跟著一盞一盞的燈走；其他是跟著星線走 */
@@ -106,6 +111,16 @@ export interface Shot {
 
 /* ---------- 場面的數值：每一項都是 0–1，只有 lamps 是盞數 ---------- */
 
+export interface FilmLevels extends Levels {
+  maryBeam: number;
+  maryGlow: number;
+  egypt: number;
+  returning: number;
+  reunion: number;
+  morning: number;
+  heirs: number;
+  regions: number;
+}
 export interface Levels {
   /** 沒有名字的星出現多少 */
   density: number;
@@ -143,12 +158,12 @@ export interface Levels {
   /** 整個畫面的明暗，1 是正常 */
   light: number;
 }
-export type LevelKey = keyof Levels;
+export type LevelKey = keyof FilmLevels;
 /** 直接寫數字＝一秒半內變過去；要別的時間就寫 to、over、at；一句裡變好幾次就寫成陣列 */
 export type LevelCue = number | { to: number; over?: number; at?: number; ease?: 'soft' | 'steady' };
 
 /** 點亮星星：who 是人物編號或名單；一個接一個就寫 step */
-export interface LightCue { who: string | GroupKey; at?: number; step?: number }
+export interface LightCue { who: string | GroupKey; at?: number; step?: number; generations?: number }
 
 /** 線的名字。near 是希望靠近的那一代；直拿手機很窄，改放在 tall 那一代的名字的位置 */
 export interface SkyTag { text: string; near: string; tall?: string; tone: 'gold' | 'cyan' }
@@ -247,7 +262,7 @@ export interface FrameState {
   /** 真實時間（秒）：只給星星閃爍、火光晃動用；故事暫停時也照走 */
   clock: number;
   camera: CameraPose;
-  levels: Levels;
+  levels: Levels & Partial<FilmLevels>;
   /** 0 是故事，1 是讀者自己操作的星空：每個人都亮、下面是地上的燈；中間是兩者交替 */
   explore: number;
 }

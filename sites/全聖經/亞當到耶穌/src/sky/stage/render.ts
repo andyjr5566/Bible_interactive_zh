@@ -1,9 +1,10 @@
 import * as T from 'three'
-import type { Levels } from '../types'
+import type { LevelKey } from '../types'
 
-export const keys: (keyof Levels)[] = [
+export const keys: LevelKey[] = [
   'density','shine','band','dawn','ground','fire','man','sit','birth','lamps','ark',
-  'gather','common','gold','cyan','tribes','david','beam','light'
+  'gather','common','gold','cyan','tribes','david','beam','light',
+  'maryBeam','maryGlow','reunion','morning','heirs','regions','egypt','returning'
 ]
 
 export function uniforms() {
@@ -63,6 +64,14 @@ float fbm(vec2 p){
 vec2 screenXY(vec4 p){return p.xy/p.w*size*.5;}
 vec2 dawnXY(vec2 pixel){
   return (pixel-east)/size;
+}
+float aboveHorizon(vec2 pixel){
+  vec2 d=dawnXY(pixel);
+  float ridge=.015*(fbm(vec2(d.x*9.,2.))-.5);
+  return smoothstep(-.006,.002,d.y+morning*.17-ridge);
+}
+float skyVisibility(vec2 pixel){
+  return morning>0.?mix(1.,aboveHorizon(pixel),morning):1.;
 }
 float dimWords(vec2 p){
   vec2 d=abs(p-vec2(0,.19*size.y))-wordsBox;

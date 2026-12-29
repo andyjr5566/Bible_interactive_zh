@@ -1,15 +1,116 @@
 import { expect, it } from 'vitest';
-import { Quaternion, Vector3 } from 'three';
+import { PerspectiveCamera, Quaternion, Vector3 } from 'three';
 import { DATA } from '../../data/model';
 import { story } from '../content/story';
+import durations from '../content/voice.json';
 import { buildSkyMap } from '../map';
-import { mapToWorld } from '../world';
+import { mapToWorld, TENT, MAN } from '../world';
 import { bigAt, cameraAt, levelsAt, namesAt, partAt, pathIndex } from './director';
 import { createFilm } from './timeline';
+import { linkStart } from '../stage/people';
 
 const map = buildSkyMap(DATA);
 const film = createFilm(story, {}, map);
 const aspects = [16 / 9, 390 / 844, 844 / 390];
+
+it('故事名單都有星位，支派只收各自的星', () => {
+  for (const [key, count] of [['seventy', 83], ['twelve', 878], ['heirs', 721]] as const) {
+    const ids = map.groups[key];
+    expect(ids).toHaveLength(count);
+    expect(new Set(ids).size).toBe(count);
+    for (const id of ids) expect(map.stars.has(id)).toBe(true);
+  }
+  for (const id of map.groups.twelve)
+    expect(map.tribes.some(t => t.name === map.stars.get(id)!.place)).toBe(true);
+});
+
+it('錄音順序、各幕長度與最後的收光', () => {
+  const recorded = createFilm(story, durations, map);
+  expect(recorded.parts.map(p => p.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  expect(recorded.voices.map(v => v.id)).toEqual(story.flatMap(p => p.beats.map((_, i) => `s${p.id}-${i + 1}`)));
+  expect(recorded.parts.map(p => +(p.to - p.from).toFixed(2))).toEqual(
+    [44.57, 24.03, 30.59, 64.57, 33.54, 51.54, 41.43, 39.38],
+  );
+  const birth = (id: string) => recorded.born.get(id)!;
+  expect(birth('以撒')).toBeLessThan(birth('以色列'));
+  expect(birth('以色列')).toBeLessThan(birth('猶大'));
+  expect(birth('猶大')).toBeLessThan(birth('大衛'));
+  expect(birth('大衛')).toBeLessThan(birth(map.joseph));
+  expect(birth(map.joseph)).toBeLessThan(birth(map.jesus));
+  expect(levelsAt(recorded, recorded.end)).toMatchObject({
+    maryBeam: 0, reunion: 0, morning: 0, heirs: 0, regions: 0, gather: 0,
+  });
+});
+
+it('耶穌亮起前，馬利亞的光已經往下走', () => {
+  const recorded = createFilm(story, durations, map);
+  const start = (id: string) => recorded.voices.find(v => v.id === id)!.at;
+  const birth = recorded.born.get(map.jesus)!;
+  let previous = 0;
+  for (const t of [start('s7-2') + 4.5, start('s7-3') + 2, start('s7-3') + 5]) {
+    const levels = levelsAt(recorded, t);
+    expect(t).toBeLessThan(birth);
+    expect(linkStart(recorded, null)).toBeLessThan(t);
+    expect(linkStart(recorded, [map.joseph, map.jesus])).toBe(birth);
+    expect(levels.maryGlow).toBeGreaterThan(0);
+    expect(levels.maryBeam).toBeGreaterThan(previous);
+    expect(levels.maryBeam).toBeLessThan(1);
+    previous = levels.maryBeam;
+  }
+  expect(levelsAt(recorded, birth - .1).maryBeam).toBe(1);
+});
+
+it('馬利亞的光留到拉遠，後裔回到星位才接線', () => {
+  const recorded = createFilm(story, durations, map);
+  const start = (id: string) => recorded.voices.find(v => v.id === id)!.at;
+  expect(levelsAt(recorded, start('s7-3')).maryGlow).toBe(1);
+  expect(levelsAt(recorded, recorded.born.get(map.jesus)!).maryBeam).toBe(1);
+  expect(levelsAt(recorded, start('s7-5')).maryBeam).toBe(0);
+  expect(levelsAt(recorded, start('s8-3') + 8).heirs).toBe(1);
+  expect(levelsAt(recorded, start('s8-4') + 1.5).heirs).toBe(1);
+  const arrival = recorded.levels.returning.at(-1)!.at;
+  expect(levelsAt(recorded, arrival).heirs).toBe(0);
+  expect(levelsAt(recorded, arrival).returning).toBe(1);
+  expect(levelsAt(recorded, start('s8-5')).heirs).toBe(0);
+  expect(levelsAt(recorded, start('s8-5')).returning).toBe(0);
+  expect(levelsAt(recorded, start('s5-3') + 2).egypt).toBe(1);
+  expect(levelsAt(recorded, start('s5-5')).egypt).toBe(0);
+});
+
+it.each([1440 / 900, 390 / 844, 844 / 390])('抬頭時帳棚腳留在地平線下，離開地面才移動鏡頭 %f', aspect => {
+  const recorded = createFilm(story, durations, map);
+  const start = recorded.levels.returning[0].at;
+  const leave = recorded.levels.ground.at(-1)!.at;
+  const end = recorded.shots.find(s => s.at === leave)!.until;
+  const eye = cameraAt(recorded, start, aspect, map).position;
+  const camera = new PerspectiveCamera(45, aspect, .05, 15000);
+  for (let t = start; t < end; t += 1 / 60) {
+    const levels = levelsAt(recorded, t);
+    const pose = cameraAt(recorded, t, aspect, map);
+    if (levels.ground <= .02) continue;
+    expect(pose.position).toEqual(eye);
+    expect(levels.heirs).toBe(1);
+    camera.position.fromArray(pose.position);
+    camera.quaternion.fromArray(pose.quaternion);
+    camera.fov = pose.fov;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    const foot = new Vector3(TENT.x, 0, TENT.z).project(camera);
+    const horizon = new Vector3(TENT.x, eye[1], TENT.z).project(camera);
+    if (Math.abs(foot.x) <= 1 && Math.abs(foot.y) <= 1) expect(foot.y).toBeLessThan(horizon.y);
+  }
+  const up = cameraAt(recorded, leave, aspect, map);
+  camera.quaternion.fromArray(up.quaternion);
+  camera.updateMatrixWorld();
+  const roof = TENT.width * TENT.imageHeight / TENT.imageWidth * TENT.groundLine;
+  expect(new Vector3(TENT.x, roof, TENT.z).project(camera).y).toBeLessThan(-1);
+  expect(new Vector3(MAN.x, MAN.height, MAN.z).project(camera).y).toBeLessThan(-1);
+  expect(levelsAt(recorded, leave).ground).toBe(0);
+  const settled = cameraAt(recorded, end - .4, aspect, map);
+  const next = cameraAt(recorded, end, aspect, map);
+  expect(new Vector3(...settled.position).distanceTo(new Vector3(...next.position))).toBeLessThan(1e-6);
+  expect(new Quaternion(...settled.quaternion).angleTo(new Quaternion(...next.quaternion))).toBeLessThan(1e-6);
+});
 
 function project(t: number, aspect: number, point: Vector3) {
   const { position, quaternion, fov } = cameraAt(film, t, aspect, map);
@@ -26,12 +127,13 @@ it('人物都有星位，旁白依序播放', () => {
   for (const { ids, tags } of film.names) {
     for (const id of [...ids, ...tags.map((tag) => tag.near)]) expect(map.stars.has(id)).toBe(true);
   }
+  expect(film.parts.map(({ id }) => id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   film.voices.forEach((voice, i) => expect(voice.at).toBeGreaterThanOrEqual(film.voices[i - 1]?.until ?? 0));
   const isaac = film.born.get('以撒')!;
   expect(namesAt(film, isaac - 0.01).ids).not.toContain('以撒');
   expect(namesAt(film, isaac).ids).toContain('以撒');
   expect(bigAt(film, film.parts[0].to)).toBeNull();
-  expect(partAt(film, film.parts[3].to).id).toBe(6);
+  expect(partAt(film, film.parts[3].to).id).toBe(5);
 });
 
 it('任意跳回同一秒，場面都一樣', () => {
