@@ -1384,29 +1384,22 @@ export function createCanvas(data: GenealogyData, onSelect: (person: Person) => 
       }
       const family = (data.families ?? []).find((item) => item.id === id);
       const targets = family?.roots ?? family?.members ?? (graph.byId.has(id) ? [id] : []);
-      const directRoots = new Set(branchRoots(data, graph).map(({ rootId }) => rootId));
-      const focus = new Set<string>();
+      // 兒女收在母親或「母親未記載」底下，要從上面一層一層打開才看得到
       for (const target of targets) {
-        focus.add(target);
-        if (directRoots.has(target)) expanded.add(target);
-        else {
-          const children = branchRoots(data, graph).filter((item) => item.parentId === target);
-          for (const child of children) { expanded.add(child.rootId); focus.add(child.rootId); }
-          if (!children.length && graph.byId.has(target)) {
-            let current = target;
-            const visited = new Set<string>();
-            while (!visited.has(current)) {
-              visited.add(current);
-              if (layout.nodes.some((node) => node.id === current && node.collapsed)) expanded.add(current);
-              const parent = graph.byId.get(current)?.parents?.[0];
-              if (!parent) break;
-              current = parent.id;
-            }
-          }
-        }
+        openAncestors(target);
+        expanded.add(target);
       }
       refresh(true);
-      focusIds([...focus], true);
+      // 連兒女一起看；人太多放不下，就從這一家的頭開始，看得下幾個就幾個
+      const rect = svg.getBoundingClientRect();
+      const fits = (ids: string[]) => {
+        const nodes = ids.map(nodeFor).filter((node): node is LayoutNode => Boolean(node));
+        return Math.max(...nodes.map((node) => node.x + node.width / 2)) - Math.min(...nodes.map((node) => node.x - node.width / 2)) <= rect.width / READABLE_ZOOM &&
+          Math.max(...nodes.map((node) => node.y + node.height / 2)) - Math.min(...nodes.map((node) => node.y - node.height / 2)) <= rect.height / READABLE_ZOOM;
+      };
+      const ids = [...targets, ...targets.flatMap((target) => graph.children.get(target) ?? [])].filter(nodeFor);
+      while (ids.length > 1 && !fits(ids)) ids.pop();
+      focusIds(ids, true);
     },
     expandAll() {
       for (const node of data.placements?.nodes ?? []) expanded.add(node.id);
