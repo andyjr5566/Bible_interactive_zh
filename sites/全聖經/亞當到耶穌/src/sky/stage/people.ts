@@ -90,19 +90,20 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       if(flag==5.)radius*=1.+pulse*.28;
       radius*=1.+.46*flare;
       spike=flag==1.?16.:flag==4.?24.:flag==3.?12.:k==0.?8.:flag==2.?9.:0.;
-      if(flag==4.)spike=mix(0.,spike,explore);
+      if(flag==4.)spike=mix(32.*morning,spike,explore);
       radius*=1.+egypt*family.w*(.26+.66*flare);
       radius=mix(radius,.58+1.55*pow(fract(family.y*311.),3.),heirs);
       spike*=1.-heirs;
-      extent=min(142.,radius*max(7.,spike));
+      extent=min(142.+(flag==4.?morning*120.:0.),radius*max(7.,spike));
       halo=1.+pulse*.5+flare;
-      if(flag==4.)halo+=morning*.85;
+      if(flag==4.)halo+=morning*1.3;
       tint=k==1.?vec3(1,.745,.33):k==2.?vec3(.44,.88,.94):k==3.?vec3(.77,.84,1):k==6.?vec3(1,.6,.24):vec3(1,.94,.82);
       tint=mix(tint,vec3(1.,.88,.68),heirs);
+      if(flag==4.)tint=mix(tint,vec3(1.,.78,.46),morning);
       energy=power*light*smoothstep(0.,.19,age)*(1.+.88*flare+.36*pulse)
         *(k==3.?mix(.74,.95,explore):1.)*(k==6.?.93+.07*sin(tick*4.+info.w):.97+.03*sin(tick*1.6+info.w))
         *arrive*mix(1.,.13+1.1*focus,explore);
-      energy*=flag==4.?1.+morning*.34:1.-morning*.78;
+      energy*=flag==4.?1.+morning*.44:1.-morning*(k==1.||k==2.||k==0.?.08:.86);
       energy*=mix(1.,.35+.85*shine,heirs)*(1.-.96*gather);
       energy*=1.+egypt*family.w*(.15+.66*flare);
       gl_PointSize=2.*extent*ratio;
@@ -205,7 +206,8 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       kindValue=k;
       travel=route.y>0.?mix(route.x,route.y,t):-1.;
       strengthValue=power*light*arrive*(k==5.||k==9.?1.:mix(1.,.1+1.05*litNow(lit),explore));
-      strengthValue*=(1.-max(heirs,returning))*(1.-morning*.9)*(1.-.99*gather);
+      float fade=k==1.||k==2.? .04:k==10.? .65:.9;
+      strengthValue*=(1.-max(heirs,returning))*(1.-morning*fade)*(1.-.99*gather);
       tint=k==5.?vec3(1,.92,.81):vec3(${colors[0].join(',')})/255.;
       if(k==1.)tint=vec3(${colors[1].join(',')})/255.;
       if(k==2.)tint=vec3(${colors[2].join(',')})/255.;

@@ -67,8 +67,8 @@ vec2 dawnXY(vec2 pixel){
 }
 float aboveHorizon(vec2 pixel){
   vec2 d=dawnXY(pixel);
-  float ridge=.015*(fbm(vec2(d.x*9.,2.))-.5);
-  return smoothstep(-.006,.002,d.y+morning*.17-ridge);
+  float ridge=.047*(fbm(vec2(d.x*9.,2.))-.5);
+  return smoothstep(-.003,.001,d.y+morning*.095-ridge);
 }
 float skyVisibility(vec2 pixel){
   return morning>0.?mix(1.,aboveHorizon(pixel),morning):1.;

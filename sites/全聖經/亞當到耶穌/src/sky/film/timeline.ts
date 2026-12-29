@@ -164,7 +164,10 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
       if (beat.big === null) entries.push({ at: now, until: 0 });
       for (const big of [beat.big ?? []].flat() as Big[]) {
         const content = big.title ? { text: part.title, ref: part.ref } : {};
-        entries.push({ ...big, ...content, at: Math.max(now, now + warp(lead + (big.at ?? 0))), until: 0 });
+        const phraseTimes = big.spoken ? big.text?.split(/(?<=[，。])/u).map(phrase =>
+          at + seconds * beat.say.indexOf(phrase) / beat.say.length) : undefined;
+        entries.push({ ...big, ...content, phraseTimes,
+          at: phraseTimes?.[0] ?? Math.max(now, now + warp(lead + (big.at ?? 0))), until: 0 });
       }
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });

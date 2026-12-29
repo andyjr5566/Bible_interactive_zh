@@ -15,6 +15,7 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
   host.append(words, live, caption);
   let shown: FilmBig | null = null;
   let letters: HTMLElement[] = [];
+  let phrases: HTMLElement[] = [];
   let pattern = '';
   let layout = '';
 
@@ -30,12 +31,16 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
   function build(big: FilmBig | null, tall: boolean, low: boolean) {
     shown = big;
     letters = [];
+    phrases = [];
     words.replaceChildren();
     words.hidden = !big;
     live.textContent = big ? [big.text, big.ref].join(' ') : '';
     if (!big) return;
-    const place = big.stars ? 'stars' : big.title ? 'title' : tall ? 'tall' : low ? 'right' : big.place ?? 'right';
+    const place = big.stars ? 'stars' : big.title ? 'title' : tall ? 'tall' : low && !big.spoken ? 'right' : big.place ?? 'right';
     words.className = 'sky-words sky-' + place;
+    words.style.left = big.spoken && !tall ? '18%' : '';
+    words.style.top = big.spoken && !tall ? '20%' : '';
+    words.style.fontSize = big.spoken && low ? '5dvh' : '';
     if (!big.stars) {
       const block = h('div', { className: 'sky-line' });
       const text = big.text ?? '';
@@ -49,6 +54,7 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
       }
       for (const line of lines.filter(Boolean)) {
         const phrase = h('span', { className: 'sky-phrase' });
+        phrases.push(phrase);
         for (const char of line) {
           const span = h('span', {}, char);
           letters.push(span);
@@ -92,7 +98,11 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
       if (big) {
         const age = t - big.at;
         const gap = Math.min(.09, 1.7 / letters.length);
-        letters.forEach((span, i) => { span.style.opacity = String(fade((age - i * gap) / .55)); });
+        if (big.phraseTimes) {
+          phrases.forEach((phrase, i) => { phrase.style.opacity = String(fade((t - big.phraseTimes![i]) / .55)); });
+        } else {
+          letters.forEach((span, i) => { span.style.opacity = String(fade((age - i * gap) / .55)); });
+        }
         words.style.opacity = String(fade((big.until - t) / .45) * levels.light);
         ref.style.opacity = String(big.stars ? fade((levels.gather - .96) / .04) : fade((age - 1) / .6));
       }

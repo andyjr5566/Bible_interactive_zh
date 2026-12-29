@@ -304,7 +304,7 @@ const STORY: Part[] = [
   },
   {
     id: 7, title: '耶穌降生', ref: '馬太福音 1:16–25；路加福音 1:26–35、3:23；啟示錄 22:16',
-    more: '啟示錄 22:16 後半節是「我是大衛的根，又是他的後裔。我是明亮的晨星。」「根」有兩種解釋：大衛從他而來；或他出自大衛這一家。約瑟的父親，馬太寫雅各，路加寫希里，各家的解釋列在「經文不同的地方」。',
+    more: '「大衛的根」有兩種解釋：大衛從他而來；或他出自大衛這一家。約瑟的父親，馬太寫雅各，路加寫希里，各家的解釋列在「經文不同的地方」。',
     beats: [
       {
         say: '兩條線最後都到了馬利亞的丈夫約瑟。', rest: 1.8,
@@ -340,14 +340,15 @@ const STORY: Part[] = [
         set: { reunion: { to: 1, at: .4, over: 4.2, ease: 'steady' } }, big: null,
       },
       {
-        say: '聖經的最後一章，耶穌說自己是大衛的後裔，又說：「我是明亮的晨星。」',
-        rest: 7,
-        shot: { frame: f(sky(1728, 695, 930, 635), sky(1728, 675, 435, 900)), over: 6.6 },
-        names: ['耶穌'],
+        say: '聖經的最後一章，耶穌說：「我是大衛的根，又是他的後裔。我是明亮的晨星。」',
+        rest: 7.63,
+        shot: { frame: { ...f(sky(1560, 659, 930, 555), sky(1680, 610, 390, 910)),
+          low: sky(1540, 680, 1050, 620) }, over: 3.6 },
+        names: ['goldLate', 'cyanLate', JOSEPH, '耶穌'],
         set: { reunion: { to: 0, over: 1.6 }, dawn: { to: 1, at: 1.2, over: 5.4 },
-          morning: { to: 1, at: 1.2, over: 5.4 }, shine: { to: .13, at: 1.2, over: 5.4 },
-          band: { to: .22, at: 1.2, over: 5.4 } },
-        big: { text: '我是明亮的晨星', ref: '啟示錄 22:16', place: 'right', at: 4.4 },
+          morning: { to: 1, at: 1.2, over: 5.4 }, shine: { to: .52, at: 1.2, over: 5.4 },
+          band: { to: .65, at: 1.2, over: 5.4 }, gold: 1, cyan: 1 },
+        big: { text: '我是大衛的根，又是他的後裔。我是明亮的晨星。', ref: '啟示錄 22:16', place: 'left', spoken: true },
       },
     ],
   },

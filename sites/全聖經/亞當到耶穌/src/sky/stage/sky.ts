@@ -15,13 +15,15 @@ export function sky(scene:T.Scene,u:Uniforms,renderer:T.WebGLRenderer,camera:T.C
       vec3 col=vec3(5,8,22)+vec3(9,15,30)*v+vec3(16,18,22)*sq(sat((v-.55)/.45));
       if(dawn>0.){
         vec2 d=dawnXY(gl_FragCoord.xy/ratio-size*.5);
-        d.y+=morning*.17;
+        d.y+=morning*.095;
         float x=sq(d.x/.55),y=sq(max(0.,d.y+.055)/.62);
         col+=dawn*(vec3(214,118,38)*exp(-1.25*x-9.*y)
           +vec3(52,26,30)*exp(-.8*x-3.2*y)+vec3(6,22,40)*exp(-.4*x-1.2*y));
         col+=morning*vec3(24,36,64)*(1.-smoothstep(.05,.7,d.y));
         col+=morning*vec3(28,6,-24)*exp(-sq(d.y/.19));
-        col=mix(col,vec3(13,18,34),morning*(1.-aboveHorizon(gl_FragCoord.xy/ratio-size*.5)));
+        float hills=1.-aboveHorizon(gl_FragCoord.xy/ratio-size*.5);
+        col=mix(col,vec3(10,10,20),morning*hills);
+        col=mix(col,vec3(5,5,11),morning*smoothstep(.017,.034,-d.y+.009*grainAt(vec2(d.x*12.,8.))));
       }
       float grain=texture(noiseMap,gl_FragCoord.xy/256.).r-.5;
       gl_FragColor=vec4((col+grain*2.6)*light/255.,1);

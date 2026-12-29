@@ -177,6 +177,7 @@ export interface Big {
   /** 由星星排成（配合 gather），不另外用文字畫 */
   stars?: boolean;
   place?: 'right' | 'left' | 'center';
+  spoken?: boolean;
   at?: number;
 }
 
@@ -213,7 +214,7 @@ export type Durations = Record<string, { seconds: number; text: string }>;
 
 export interface FilmShot extends Shot { at: number; until: number; via: 'glide' | 'dark' | 'cut'; over: number }
 export interface LevelKeyframe { at: number; over: number; to: number; ease: 'soft' | 'steady' }
-export interface FilmBig extends Big { at: number; until: number }
+export interface FilmBig extends Big { at: number; until: number; phraseTimes?: number[] }
 export interface FilmVoice { id: string; at: number; seconds: number; until: number; text: string }
 export interface FilmPart { id: number; title: string; ref: string; from: number; to: number; more?: string }
 

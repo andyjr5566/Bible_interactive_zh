@@ -109,6 +109,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
     const items: { key: string; box: Box; rank: number; distance: number; opacity: number }[] = [];
     const phone = width < 700 || height < 500;
     const names = namesAt(film, t);
+    const dawn = names.ids.includes(map.jesus) && names.ids.includes(map.groups.goldLate[0]);
     const small = Math.min(24, Math.max(16, width * .0136)), big = Math.min(46, Math.max(30, width * .026));
 
     function add(key: string, text: string, anchor: Anchor, dir: Point, size: number,
@@ -120,7 +121,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
         layer.append(node);
         nodes.set(key, node);
       }
-      const gap = key === '耶穌' ? 16 + 42 * levels.morning : Math.max(8, size * .55);
+      const gap = key === '耶穌' ? 16 + 34 * levels.morning : Math.max(8, size * .55);
       const x = anchor.x + dir.x * gap, y = anchor.y + dir.y * gap;
       const w = size * text.length, heightOfText = size * 1.25;
       const left = x - (.5 - .5 * dir.x) * w, top = y - (.5 - .5 * dir.y) * heightOfText;
@@ -141,9 +142,14 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
         star.line === 'm' || star.line === 'l' ? 3 : star.line === 'c' ? 2 : 1;
       const color = star.line === 'm' ? '#ffd78f' : star.line === 'l' ? '#a5eef8' :
         star.line === 'c' ? '#fff0cf' : '#dfe6ff';
-      const size = rank >= 5 ? (phone ? 28 : big) : (phone ? 15.5 : small);
+      const size = dawn && id === map.jesus ? (phone ? 30 : 46) :
+        dawn && id === map.joseph ? (phone ? 19 : 25) :
+        rank >= 5 ? (phone ? 28 : big) : (phone ? 15.5 : small);
       const opacity = Math.min(1, (t - (film.born.get(id) ?? t)) / .4);
-      const direction = id === '猶大' && tall && names.ids.includes('利未') ? { x: 1, y: 0 } :
+      const direction = dawn && id === map.jesus ? { x: 1, y: -1 } :
+        dawn && (id === map.joseph || star.line === 'l') ? { x: -1, y: 0 } :
+        dawn && star.line === 'm' ? { x: 1, y: 0 } :
+        id === '猶大' && tall && names.ids.includes('利未') ? { x: 1, y: 0 } :
         id === '以色列' && names.ids.includes('猶大') ? { x: -1, y: 0 } :
         id === '大衛' && tall && names.ids.includes('耶穌') ? { x: -1, y: 1 } : normal(id, tall);
       add(id, star.name === '以色列' ? '雅各' : star.name, anchor, direction, size, color, rank, opacity);

@@ -29,7 +29,7 @@ it('錄音順序、各幕長度與最後的收光', () => {
   expect(recorded.parts.map(p => p.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
   expect(recorded.voices.map(v => v.id)).toEqual(story.flatMap(p => p.beats.map((_, i) => `s${p.id}-${i + 1}`)));
   expect(recorded.parts.map(p => +(p.to - p.from).toFixed(2))).toEqual(
-    [44.57, 24.03, 30.59, 64.57, 33.54, 51.54, 41.43, 39.38],
+    [44.57, 24.03, 30.59, 64.57, 33.54, 51.54, +(35.6154285714 + durations['s7-6'].seconds).toFixed(2), 39.38],
   );
   const birth = (id: string) => recorded.born.get(id)!;
   expect(birth('以撒')).toBeLessThan(birth('以色列'));
@@ -40,6 +40,20 @@ it('錄音順序、各幕長度與最後的收光', () => {
   expect(levelsAt(recorded, recorded.end)).toMatchObject({
     maryBeam: 0, reunion: 0, morning: 0, heirs: 0, regions: 0, gather: 0,
   });
+});
+
+it('晨星經文依旁白分三段出現，讀完保留五秒再淡出', () => {
+  const recorded = createFilm(story, durations, map);
+  const voice = recorded.voices.find(v => v.id === 's7-6')!;
+  const verse = bigAt(recorded, voice.until)!;
+  expect(verse.text).toBe('我是大衛的根，又是他的後裔。我是明亮的晨星。');
+  const times = verse.phraseTimes!;
+  expect(times).toHaveLength(3);
+  expect(times[0]).toBeGreaterThan(voice.at);
+  expect(times[1]).toBeGreaterThan(times[0]);
+  expect(times[2]).toBeGreaterThan(times[1]);
+  expect(times[2] + .55).toBeLessThan(voice.until);
+  expect(verse.until - voice.until - .45).toBeCloseTo(5);
 });
 
 it('耶穌亮起前，馬利亞的光已經往下走', () => {
