@@ -7,6 +7,8 @@ import { words } from './words'
 import { people } from './people'
 import { ground } from './ground'
 import { camp,loadCamp } from './camp'
+import { land } from './land'
+import { relate } from './relate'
 import { mapToWorld } from '../world'
 
 export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
@@ -25,6 +27,8 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   const phone=host.clientWidth<700
   const background=sky(scene,u,renderer,camera)
   const chart=people(scene,u,map)
+  const country=land(scene,u,map,textures[0])
+  const relations=relate(scene,u,chart.positions)
   const desert=ground(scene,u)
   const shelter=camp(scene,u,textures)
   const sentence=words(scene,u,phone)
@@ -76,6 +80,9 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
     }
     u.time.value=state.t
     u.tick.value=state.clock
+    u.explore.value=state.explore
+    country.show(state.explore>0)
+    relations.show(state.explore>0)
     for(let i=0;i<keys.length;i++)u[keys[i]].value=state.levels[keys[i]]
     const levels=state.levels
     background.plane.visible=levels.band>0
@@ -104,6 +111,8 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   function missing():Anchor{return {x:0,y:0,depth:0,visible:false}}
   return {
     draw,resize,setFilm:chart.setFilm,setWords:sentence.setWords,
+    setFocus(focus){relations.setFocus(focus);chart.setFocus(focus)},setHover:relations.setHover,
+   
     star(id){const p=chart.positions.get(id);return p?project(p):missing()},
     lamp(index){
       const p=desert.road[index]

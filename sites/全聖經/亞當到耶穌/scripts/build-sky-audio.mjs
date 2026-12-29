@@ -15,7 +15,7 @@ const voiceDir = join(site, 'public/sky/voice'), audioDir = join(site, 'public/s
 const cache = join(tmpdir(), 'adam-sky-audio');
 const materials = process.env.MATERIALS || join(root, 'materials');
 const SOUND = { 著: '着' };
-const SPEED = 1.05;
+const SPEED = 1.12;
 
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, { encoding: 'utf8', windowsHide: true, maxBuffer: 1 << 26, ...options });

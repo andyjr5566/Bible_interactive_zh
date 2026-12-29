@@ -1,0 +1,26 @@
+/* 星空和畫布共用的切換鈕：兩邊在畫面的同一個角落，大小一樣，只有底色跟著各自的畫面。 */
+.view-switch {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--view-line, rgb(120 110 90 / .4));
+  border-radius: 30px;
+  background: var(--view-back, #fffdf8);
+  color: var(--view-ink, inherit);
+}
+.view-switch button {
+  min-width: 68px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  color: inherit;
+  font: 500 16px/1 inherit;
+  font-family: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.view-switch [aria-pressed="true"] { background: var(--view-on, #ffe2a0); color: #191724; }
+.view-switch button:focus-visible { outline: 2px solid var(--view-on, #c8892b); outline-offset: 2px; }
+@media (max-width: 520px) { .view-switch button { min-width: 54px; padding: 0 10px; } }

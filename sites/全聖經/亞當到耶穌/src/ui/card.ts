@@ -3,6 +3,7 @@ import { buildGraph, childrenOf, firstReference, personQualifier, WIKI_BASE } fr
 import { button, h, linkButton } from './dom';
 
 export interface CardActions {
+  relate?(id: string): void;
   select(id: string): void;
   tree(id: string): void;
   verse(ref: string): void;
@@ -91,6 +92,9 @@ export function createPersonCard(data: GenealogyData, actions: CardActions): Per
             name.as, name.ref ? refButton(name.ref) : null, index < (person.names?.length ?? 0) - 1 ? h('i', {}, '；') : null))),
         firstReference(person) ? h('small', {}, `首見 ${firstReference(person)}`) : null),
     );
+    if (actions.relate) {
+      body.append(button('看和另一個人的關係', () => actions.relate!(person.id), 'ag-button sky-relate'));
+    }
     const meaning = person.nameMeaning;
     if (meaning) {
       const hasMeaning = Boolean(meaning.meaningEn) || meaning.scripture.length > 0;

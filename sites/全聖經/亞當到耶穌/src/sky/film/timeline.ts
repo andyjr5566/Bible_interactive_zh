@@ -1,5 +1,8 @@
 import type { Big, Durations, Film, FilmBig, LevelKey, Levels, Part, Shot, SkyMap } from '../types';
 
+export const VOICE = 1.07;
+export const REST = 1.4;
+
 export const initial: Levels = {
   light: 1,
   shine: 1,
@@ -99,26 +102,36 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
     if (!beats[0]?.names) film.names.push({ at: now, ids: [], tags: [] });
     beats.forEach((beat, index) => {
       const id = 's' + part.id + '-' + (index + 1);
-      const at = now + (beat.lead ?? 0.3);
-      const seconds = durations[id]?.seconds ?? beat.say.length * 0.24;
+      const lead = beat.lead ?? 0.3;
+      const scoreSeconds = durations[id] ? durations[id].seconds * VOICE : beat.say.length * 0.24;
+      const warp = (x: number) => x <= lead ? x / REST
+        : x <= lead + scoreSeconds ? lead / REST + (x - lead) / VOICE
+        : lead / REST + scoreSeconds / VOICE + (x - lead - scoreSeconds) / REST;
+      const at = now + warp(lead);
+      const seconds = scoreSeconds / VOICE;
       film.voices.push({ id, at, seconds, until: at + seconds, text: beat.say });
       for (const shot of [beat.shot ?? []].flat()) {
-        shots.push({ ...shot, at: now + (shot.at ?? 0) });
+        const shotAt = shot.at ?? 0;
+        const path = shot.path ? { ...shot.path,
+          at: shot.path.at === undefined ? undefined : warp(shotAt + shot.path.at) - warp(shotAt),
+          over: shot.path.over === undefined ? undefined : warp(shotAt + (shot.path.at ?? 0) + shot.path.over) - warp(shotAt + (shot.path.at ?? 0)),
+        } : undefined;
+        shots.push({ ...shot, path, at: now + warp(shotAt), over: shot.over === undefined ? undefined : warp(shotAt + shot.over) - warp(shotAt) });
       }
       for (const key of keys) {
         for (const cue of [beat.set?.[key] ?? []].flat()) {
           const move = typeof cue === 'number' ? { to: cue } : cue;
           film.levels[key].push({
-            at: now + (move.at ?? 0),
+            at: now + warp(move.at ?? 0),
             to: move.to,
-            over: move.over ?? 1.5,
+            over: warp((move.at ?? 0) + (move.over ?? 1.5)) - warp(move.at ?? 0),
             ease: move.ease ?? 'soft',
           });
         }
       }
       for (const cue of beat.light ?? []) {
         expand(cue.who).forEach((person, i) => {
-          const time = now + (cue.at ?? 0) + i * (cue.step ?? 0);
+          const time = now + warp((cue.at ?? 0) + i * (cue.step ?? 0));
           film.born.set(person, Math.min(time, film.born.get(person) ?? Infinity));
         });
       }
@@ -130,11 +143,11 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
       if (beat.big === null) entries.push({ at: now, until: 0 });
       for (const big of [beat.big ?? []].flat() as Big[]) {
         const content = big.title ? { text: part.title, ref: part.ref } : {};
-        entries.push({ ...big, ...content, at: Math.max(now, at + (big.at ?? 0)), until: 0 });
+        entries.push({ ...big, ...content, at: Math.max(now, now + warp(lead + (big.at ?? 0))), until: 0 });
       }
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
-      now = at + seconds + (beat.rest ?? 0.55);
+      now += warp(lead + scoreSeconds + (beat.rest ?? 0.55));
     });
     film.parts.push({ ...part, from, to: now });
     entries.sort(sort);

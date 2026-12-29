@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3 } from 'three';
-import { fovFor, isTall, mapToWorld, roadPoint, SKY_QUATERNION } from '../world';
+import { facingSky, fovFor, isTall, roadPoint, SKY_QUATERNION } from '../world';
 import type { CameraPose, Film, FilmBig, FilmShot, Framing, Levels, SkyMap, ShotPath } from '../types';
 import { initial, keys, last } from './timeline';
 
@@ -122,10 +122,7 @@ export function cameraAt(film: Film, t: number, aspect: number, map: SkyMap): Ca
       }
       const centre = path && path.on !== 'road' ? follow(map, path.on, p) : frame;
       const distance = Math.max(frame.w / aspect, frame.h) / height;
-      const rotation = SKY_QUATERNION.clone().multiply(
-        new Quaternion().setFromAxisAngle(back, (frame.roll ?? 0) * rad),
-      );
-      return { position: mapToWorld(centre.x, centre.y, distance), rotation, distance };
+      return { ...facingSky(centre.x, centre.y, distance, frame.roll), distance };
     }
     const first = pose(shot.frame);
     if (!shot.drift || length <= 0) return first;

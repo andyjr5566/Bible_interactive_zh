@@ -1,15 +1,20 @@
 import * as T from 'three'
-import type { Film,SkyMap,SkyStar } from '../types'
+import type { Film,Focus,SkyMap,SkyStar } from '../types'
 import { COLORS,mapToWorld,TENT } from '../world'
 import { buffer,layer,type Uniforms } from './render'
 
 const levels=`
 float strength(float kind){
-  return kind==1.?gold:kind==2.?cyan:kind>=3.?tribes:commonLevel;
+  return kind==6.||kind==8.?explore:kind==1.?gold:kind==2.?cyan:kind>=3.?tribes:commonLevel;
 }
+// 選了人以後的亮暗：x 是原來的，y 是要變成的
+float litNow(vec2 lit){return mix(lit.x,lit.y,smoothstep(0.,.5,tick-focusAt));}
 `
+/** 沒選人的時候大家一樣的亮度 */
+const EVEN=.7
 const colors=[COLORS.common,COLORS.matthew,COLORS.luke,COLORS.side,COLORS.side]
-function kind(line:string){return 'cmlth'.indexOf(line==='x'?'c':line)}
+// 5 留給帳棚連到以撒的光
+function kind(line:string){return line==='a'?6:'cmlth'.indexOf(line==='x'?'c':line)}
 function special(s:SkyStar){
   return s.id==='以撒'||s.name==='以撒'?1:s.id==='以實瑪利'||s.name==='以實瑪利'?2:
     s.id==='大衛'||s.name==='大衛'?3:s.line==='x'?4:0
@@ -21,6 +26,8 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
   const pos=buffer(stars,'position',n,3)
   const attributes=buffer(stars,'info',n,4)
   const births=buffer(stars,'born',n,1)
+  const lit=buffer(stars,'lit',n,2)
+  lit.array.fill(EVEN)
   let i=0,isaac:T.Vector3|undefined
   for(const s of map.stars.values()){
     const p=mapToWorld(s.x,s.y)
@@ -34,17 +41,22 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
   layer(scene,u,6,levels+`
     attribute vec4 info;
     attribute float born;
+    attribute vec2 lit;
     varying vec3 tint;
     varying float radius,extent,energy,spike,halo;
     void main(){
       gl_Position=projectionMatrix*viewMatrix*vec4(position,1);
       float age=time-born,flag=info.z,k=info.y;
+      // 操作的時候每個人都在，故事裡還沒出生的跟著 explore 亮起來
+      float arrive=age>0.?1.:explore;
+      if(explore>0.)age=max(age,3.);
+      float focus=litNow(lit);
       float power=flag==1.||flag==2.?1.:strength(k);
       if(age<=0.||power<=0.||gl_Position.w<=0.){gl_Position=vec4(2,2,2,1);gl_PointSize=1.;return;}
       float pulse=flag==3.?david:0.;
       float flare=sin(3.14159*sat(age))*exp(-age*2.);
       float zoom=clamp(sqrt(size.y/(2.*field.y*gl_Position.w)),.8,2.4);
-      radius=info.x*(k==0.?2.8:k==3.?2.1:2.45)*zoom;
+      radius=mix(info.x,max(info.x,.5),explore)*(k==0.?2.8:k==3.?2.1:2.45)*zoom*(1.+.5*explore*max(0.,focus-.7));
       if(flag==1.)radius=max(8.,radius);
       if(flag==2.)radius=max(4.,radius);
       if(flag==3.)radius=max(5.7,radius)*(1.+pulse*.28);
@@ -52,9 +64,10 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       spike=flag==1.?16.:flag==4.?24.:flag==3.?12.:k==0.?8.:flag==2.?9.:0.;
       extent=min(142.,radius*max(7.,spike));
       halo=1.+pulse*.5+flare;
-      tint=k==1.?vec3(1,.745,.33):k==2.?vec3(.44,.88,.94):k==3.?vec3(.77,.84,1):vec3(1,.94,.82);
+      tint=k==1.?vec3(1,.745,.33):k==2.?vec3(.44,.88,.94):k==3.?vec3(.77,.84,1):k==6.?vec3(1,.6,.24):vec3(1,.94,.82);
       energy=power*light*smoothstep(0.,.19,age)*(1.+.88*flare+.36*pulse)
-        *(k==3.?.74:1.)*(.97+.03*sin(tick*1.6+info.w));
+        *(k==3.?mix(.74,.95,explore):1.)*(k==6.?.93+.07*sin(tick*4.+info.w):.97+.03*sin(tick*1.6+info.w))
+        *arrive*mix(1.,.13+1.1*focus,explore);
       gl_PointSize=2.*extent*ratio;
     }`,`
     varying vec3 tint;
@@ -77,6 +90,8 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
   const end=buffer(links,'endpoint',segments*4,3)
   const info=buffer(links,'info',segments*4,4)
   const times=buffer(links,'born',segments*4,1)
+  const linkLit=buffer(links,'lit',segments*4,2)
+  linkLit.array.fill(EVEN)
   const indices:number[]=[]
   const ids:([string,string]|null)[]=[]
   function add(a:T.Vector3,b:T.Vector3,k:number,from:number,to:number,idsPair:[string,string]|null){
@@ -92,7 +107,9 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
   for(const l of map.links){
     const a=positions.get(l.a),b=positions.get(l.b)
     if(!a||!b)continue
-    const k=kind(l.line)
+    // 主線的人連到旁邊那一群的線，平常很淡，滿天才不會拉出一把一把的扇子
+    const branch=!map.stars.get(l.a)?.place!==!map.stars.get(l.b)?.place
+    const k=branch&&(l.line==='t'||l.line==='a')?(l.line==='t'?7:8):kind(l.line)
     const idsPair:[string,string]=[l.a,l.b]
     if(l.line==='h'){
       const p=map.stars.get(l.a)!,q=map.stars.get(l.b)!
@@ -109,11 +126,13 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
     attribute vec3 endpoint;
     attribute vec4 info;
     attribute float born;
+    attribute vec2 lit;
     varying vec3 tint;
     varying float strengthValue,kindValue,along,sidePx,distanceAlong;
     void main(){
       float k=info.z;
-      float growth=k==5.?beam:sat((time-born)/.6);
+      float growth=k==5.?beam:max(explore>0.?1.:0.,sat((time-born)/.6));
+      float arrive=k==5.||time>born?1.:explore;
       float power=k==5.?beam:strength(k);
       float from=k==4.?floor(info.w*12.+.01)/12.:0.;
       if(k==4.&&info.x>0.)from-=1./12.;
@@ -125,16 +144,17 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       float fraction=sat((growth-from)*(k==4.?12.:1.));
       float t=info.x*fraction;
       vec2 normal=normalize(vec2(-delta.y,delta.x)+.00001);
-      sidePx=info.y*(k>=3.?2.:5.);
+      sidePx=info.y*(k>=3.&&k!=6.?2.:5.);
       gl_Position=vec4((screenXY(a)+delta*t+normal*sidePx)*2./size,0,1);
       along=mix(from,info.w,t);
       distanceAlong=mix(position.x,endpoint.x,t);
       kindValue=k;
-      strengthValue=power*light;
+      strengthValue=power*light*arrive*(k==5.?1.:mix(1.,.1+1.05*litNow(lit),explore));
       tint=k==5.?vec3(1,.92,.81):vec3(${colors[0].join(',')})/255.;
       if(k==1.)tint=vec3(${colors[1].join(',')})/255.;
       if(k==2.)tint=vec3(${colors[2].join(',')})/255.;
-      if(k==3.||k==4.)tint=vec3(${colors[3].join(',')})/255.;
+      if(k==3.||k==4.||k==7.)tint=vec3(${colors[3].join(',')})/255.;
+      if(k==6.||k==8.)tint=vec3(${COLORS.lamp.join(',')})/255.;
     }`,`
     varying vec3 tint;
     varying float strengthValue,kindValue,along,sidePx,distanceAlong;
@@ -143,6 +163,8 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       float core=1.-smoothstep((k>=3.?.4:.6)-aa,(k>=3.?.4:.6)+aa,d);
       float value=.86*core+.25*exp(-d*d*.5)+.1*exp(-d*d*.09);
       if(k==3.||k==4.)value=core*(k==4.?.14:.34);
+      if(k==6.)value*=.42;
+      if(k>6.)value=core*.12;
       if(k==1.||k==2.)value*=1.+.075*sin(distanceAlong*.028-tick*1.1);
       if(k==5.)value=core*(.06+.82*along*along);
       gl_FragColor=vec4(tint*strengthValue*value,0.);
@@ -156,5 +178,21 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
     })
     times.needsUpdate=births.needsUpdate=true
   }
-  return {positions,setFilm}
+  const order=[...positions.keys()]
+  let present:Focus|null=null
+  // 換人的時候從現在的亮度接著變，連點好幾個人也不會跳
+  function setFocus(focus:Focus|null){
+    if(focus===present)return
+    present=focus
+    const x=Math.min(1,Math.max(0,(u.tick.value-u.focusAt.value)/.5)),mix=x*x*(3-2*x)
+    const step=(attr:T.BufferAttribute,i:number,to:number)=>attr.setXY(i,attr.getX(i)+(attr.getY(i)-attr.getX(i))*mix,to)
+    order.forEach((id,i)=>step(lit,i,focus?focus.stars.get(id)??0:EVEN))
+    ids.forEach((pair,i)=>{
+      const to=!focus||!pair?EVEN:Math.min(focus.stars.get(pair[0])??0,focus.stars.get(pair[1])??0)*.6
+      for(let j=0;j<4;j++)step(linkLit,i*4+j,to)
+    })
+    lit.needsUpdate=linkLit.needsUpdate=true
+    u.focusAt.value=u.tick.value
+  }
+  return {positions,setFilm,setFocus}
 }

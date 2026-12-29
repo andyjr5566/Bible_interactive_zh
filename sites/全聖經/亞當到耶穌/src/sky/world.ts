@@ -34,6 +34,21 @@ export function mapToWorld(x: number, y: number, lift = 0, out = new Vector3()):
   return out.set(x - MAP.width / 2, MAP.height / 2 - y, -MAP.distance + lift).applyMatrix4(SKY_MATRIX);
 }
 
+/** 讀者操作時看得到的整片天地（星圖座標）。horizon 以下是地：亞當到亞伯拉罕的燈在這裡 */
+export const WORLD = { left: -40, top: -20, right: 1960, bottom: 1740, horizon: 1140 };
+/** 地上那條路，亞當（第一點）走到帳棚前的亞伯拉罕（最後一點） */
+export const LAND_ROAD: [number, number][] = [
+  [1660, 1640], [1180, 1668], [700, 1600], [520, 1500], [760, 1420], [1150, 1395], [1330, 1330], [1080, 1262], [700, 1240], [420, 1200], [236, 1122],
+];
+
+/** 正對星圖、離它 distance 遠的鏡頭；看得到的高度是 2·tan(視角/2)·distance */
+export function facingSky(x: number, y: number, distance: number, roll = 0) {
+  return {
+    position: mapToWorld(x, y, distance),
+    rotation: SKY_QUATERNION.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), roll * RAD)),
+  };
+}
+
 /** 垂直視角：橫的畫面 45 度，直拿放大到 62 度，中間平順地變 */
 export function fovFor(aspect: number): number {
   const t = Math.min(1, Math.max(0, (1.25 - aspect) / 0.7));

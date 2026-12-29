@@ -207,7 +207,8 @@ export function createCanvas(data: GenealogyData, onSelect: (person: Person) => 
     const full = { x0: 0, y0: 0, x1: 1, y1: 1 };
     const rect = svg.getBoundingClientRect();
     if (rect.width < 1 || rect.height < 1) return full;
-    const covers = [...document.querySelectorAll<HTMLElement>('.ag-info-card.ag-card-open, .ag-rd-panel:not([hidden])')];
+    // 只看畫布自己的；星空也有一張人物卡
+    const covers = [...(svg.closest('.ag-main') ?? document).querySelectorAll<HTMLElement>('.ag-info-card.ag-card-open, .ag-rd-panel:not([hidden])')];
     const gap = 12;
     const clamp = (value: number) => Math.max(0, Math.min(1, value));
     const area = { ...full };

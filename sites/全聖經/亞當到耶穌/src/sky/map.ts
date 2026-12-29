@@ -1,17 +1,10 @@
+import { buildGraph } from '../data/model';
+import { LAND_ROAD } from './world';
+import { layout } from './map/layout';
 import type { GenealogyData } from '../data/types';
-import type { SkyMap, LineKind } from './types';
+import type { SkyMap, LineKind, SkyPlace } from './types';
 type Point = [number, number];
 type Circle = [number, number, number];
-// 示意圖用的排版：真的人物資料 → 天上的位置（世界座標 1920×1080）
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(s ^ (s >>> 15), 1 | s);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 const CTRL: Point[] = [
   [236, 842],
   [282, 742],
@@ -34,37 +27,41 @@ function cr(p0: number, p1: number, p2: number, p3: number, t: number) {
     0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3)
   );
 }
-const LUT: Point[] = [];
-for (let i = 0; i < CTRL.length - 1; i++) {
-  const a = CTRL[Math.max(0, i - 1)],
-    b = CTRL[i],
-    c = CTRL[i + 1],
-    d = CTRL[Math.min(CTRL.length - 1, i + 2)];
-  for (let k = 0; k < 60; k++) {
-    const t = k / 60;
-    LUT.push([cr(a[0], b[0], c[0], d[0], t), cr(a[1], b[1], c[1], d[1], t)]);
+function curve(CTRL: Point[]) {
+  const LUT: Point[] = [];
+  for (let i = 0; i < CTRL.length - 1; i++) {
+    const a = CTRL[Math.max(0, i - 1)],
+      b = CTRL[i],
+      c = CTRL[i + 1],
+      d = CTRL[Math.min(CTRL.length - 1, i + 2)];
+    for (let k = 0; k < 60; k++) {
+      const t = k / 60;
+      LUT.push([cr(a[0], b[0], c[0], d[0], t), cr(a[1], b[1], c[1], d[1], t)]);
+    }
   }
+  LUT.push(CTRL.at(-1)!);
+  const LEN = [0];
+  for (let i = 1; i < LUT.length; i++)
+    LEN.push(LEN[i - 1] + Math.hypot(LUT[i][0] - LUT[i - 1][0], LUT[i][1] - LUT[i - 1][1]));
+  return (u: number) => {
+    const L = u * LEN.at(-1)!;
+    let i = LEN.findIndex((v) => v >= L);
+    if (i < 1) i = 1;
+    const f = (L - LEN[i - 1]) / (LEN[i] - LEN[i - 1]);
+    const p = LUT[i - 1],
+      q = LUT[i];
+    const dx = q[0] - p[0],
+      dy = q[1] - p[1],
+      n = Math.hypot(dx, dy) || 1;
+    return { x: p[0] + dx * f, y: p[1] + dy * f, nx: -dy / n, ny: dx / n };
+  };
 }
-LUT.push(CTRL.at(-1)!);
-const LEN = [0];
-for (let i = 1; i < LUT.length; i++)
-  LEN.push(LEN[i - 1] + Math.hypot(LUT[i][0] - LUT[i - 1][0], LUT[i][1] - LUT[i - 1][1]));
-function arch(u: number) {
-  const L = u * LEN.at(-1)!;
-  let i = LEN.findIndex((v) => v >= L);
-  if (i < 1) i = 1;
-  const f = (L - LEN[i - 1]) / (LEN[i] - LEN[i - 1]);
-  const p = LUT[i - 1],
-    q = LUT[i];
-  const dx = q[0] - p[0],
-    dy = q[1] - p[1],
-    n = Math.hypot(dx, dy) || 1;
-  return { x: p[0] + dx * f, y: p[1] + dy * f, nx: -dy / n, ny: dx / n };
-}
+const arch = curve(CTRL);
+const road = curve(LAND_ROAD);
 const TRIBES: Record<string, Circle> = {
   利未: [880, 585, 190],
   約瑟: [1210, 560, 92],
-  便雅憫: [1385, 720, 92],
+  便雅憫: [1385, 720, 105],
   亞設: [205, 330, 80],
   以薩迦: [605, 640, 48],
   西緬: [455, 250, 62],
@@ -73,23 +70,64 @@ const TRIBES: Record<string, Circle> = {
   但: [505, 800, 26],
   拿弗他利: [1215, 400, 30],
   西布倫: [470, 665, 26],
-  猶大: [715, 165, 112],
+  猶大: [703, 135, 138],
+};
+const anchors: Record<string, string> = { 大衛的親屬:'大衛', 以掃: '以撒', 以實瑪利: '亞伯拉罕', 基土拉的後代: '亞伯拉罕' };
+const names: Record<string, string> = {
+  約瑟: '約瑟的兩個支派',
+  亞當: '該隱一家',
+  挪亞: '挪亞的後代',
+  閃: '閃的後代',
+  希伯: '約坍一家',
+  他拉: '他拉一家',
+  大衛: '大衛的兒女',
+  大衛的親屬: '大衛的親屬',
+  以實瑪利: '以實瑪利一家',
+  以掃: '以掃一家',
+  基土拉的後代: '基土拉的後代',
+};
+const circles: Record<string, Circle> = {
+  亞當: [1730, 1540, 48],
+  挪亞: [810, 1530, 73],
+  閃: [995, 1490, 34],
+  希伯: [1420, 1260, 54],
+  他拉: [330, 1320, 61],
+  亞伯拉罕: [155, 1190, 22],
+  以色列: [280, 575, 19],
+  撒門: [730, 352, 10],
+  波阿斯: [868, 296, 19],
+  所羅門: [989, 154, 22],
+  羅波安: [1129, 113, 26],
+  亞撒: [1144, 151, 8],
+  亞哈謝: [1220, 112, 21],
+  約阿施: [1248, 145, 10],
+  亞瑪謝: [1275, 168, 10],
+  '亞撒利雅#猶大王': [1326, 172, 14],
+  亞哈斯: [1374, 182, 14],
+  希西家: [1406, 205, 10],
+  '瑪拿西#猶大王': [1433, 229, 12],
+  亞們: [1455, 251, 9],
+  約西亞: [1490, 272, 24],
+  約雅敬: [1498, 317, 15],
+  法勒斯: [510, 510, 26],
+  '約瑟#馬利亞的丈夫': [1760, 674, 24],
+  大衛的親屬: [915, 77, 68],
+  大衛: [1052, 116, 43],
+  約沙法: [1144, 204, 22],
+  約蘭: [1176, 129, 12],
+  所羅巴伯: [1574, 366, 42],
+  耶哥尼雅: [1399, 417, 31],
+  以實瑪利: [90, 705, 42],
+  以掃: [145, 545, 68],
+  基土拉的後代: [70, 850, 34],
+  '區域:被擄和歸回時期的人': [1680, 260, 60],
+  '區域:北國以色列的王': [1312, 91, 46],
+  '區域:猶大亡國前的先知': [1470, 170, 40],
+  '區域:新約時代的家庭': [1590, 790, 66],
 };
 export function buildSkyMap(d: GenealogyData): SkyMap {
-  const by = new Map(d.persons.map((p) => [p.id, p])),
-    spine = new Set(Object.values(d.spine.lines).flat());
-  const kids = new Map<string, string[]>();
-  for (const p of d.persons) {
-    const ps = p.parents || [];
-    const f =
-      ps.find((r) => r.role !== '母' && by.has(r.id)) ||
-      ps.find((r) => by.has(r.id)) ||
-      (p.descends || []).find((r) => by.has(r.id));
-    if (f && f.id !== p.id) {
-      if (!kids.has(f.id)) kids.set(f.id, []);
-      kids.get(f.id)!.push(p.id);
-    }
-  }
+  const graph = buildGraph(d);
+  const by = new Map(d.persons.map((p) => [p.id, p]));
   const stars: SkyMap['stars'] = new Map(),
     links: SkyMap['links'] = [];
   const M = d.spine.lines['馬太'],
@@ -121,7 +159,13 @@ export function buildSkyMap(d: GenealogyData): SkyMap {
   const seg = (arr: string[], u0: number, u1: number, sgn: number, amp: number, line: LineKind) =>
     arr.forEach((id, i) => {
       const t = (i + 1) / (arr.length + 1);
-      put(id, u0 + (u1 - u0) * t, sgn * Math.sin(Math.PI * t) ** 0.62 * amp + (i % 2 ? -3.5 : 3.5), 0.72, line);
+      put(
+        id,
+        u0 + (u1 - u0) * t,
+        sgn * Math.sin(Math.PI * t) ** 0.62 * amp + (i % 2 ? -3.5 : 3.5),
+        0.72,
+        line,
+      );
     });
   const m1 = M.slice(iD + 1, M.indexOf(S)),
     l1 = L.slice(L.indexOf('大衛') + 1, L.indexOf(S)),
@@ -145,158 +189,39 @@ export function buildSkyMap(d: GenealogyData): SkyMap {
   chain([Z, ...m2, J], 'm');
   chain([Z, ...l2, J], 'l');
   links.push({ a: J, b: X, line: 'x' });
-  const R = rng(77);
-  const place = (roots: string[], extra: string[], cx: number, cy: number, rad: number, tag: string) => {
-    // 一個支派一個星座：形狀由父子關係長出來
-    const ids: string[] = [],
-      ed: [string, string][] = [];
-    const seen = new Set<string>();
-    const go = (i: string) => {
-      if (seen.has(i) || stars.has(i) || spine.has(i)) return;
-      seen.add(i);
-      ids.push(i);
-      for (const k of kids.get(i) || [])
-        if (!stars.has(k) && !spine.has(k) && !seen.has(k)) {
-          ed.push([i, k]);
-          go(k);
-        }
-    };
-    roots.forEach(go);
-    extra.forEach(go);
-    const n = ids.length;
-    if (!n) return;
-    const ix = new Map(ids.map((v, i) => [v, i]));
-    const P = ids.map<Point>((_, i) => {
-      const a = i * 2.399,
-        r = Math.sqrt((i + 0.5) / n);
-      return [Math.cos(a) * r, Math.sin(a) * r];
+  const ancestors = M.slice(0, iA + 1).map((id) => ({
+    id,
+    name: id === '亞伯拉罕' ? '亞伯蘭' : by.get(id)!.name,
+  }));
+  const land = new Set(L.slice(0, L.indexOf('亞伯拉罕') + 1));
+  ancestors.forEach(({ id }, i) => {
+    const { x, y } = road(i / (ancestors.length - 1));
+    stars.set(id, {
+      id,
+      name: by.get(id)!.name,
+      x,
+      y,
+      line: 'a',
+      k: ['亞當', '挪亞', '亞伯拉罕'].includes(id) ? 1.35 : 1.1,
     });
-    const E = ed.map<Point>(([a, b]) => [ix.get(a)!, ix.get(b)!]);
-    const deg = new Array(n).fill(0);
-    E.forEach(([a, b]) => {
-      deg[a]++;
-      deg[b]++;
-    });
-    const l0 = 1.15 / Math.sqrt(n);
-    const F = P.map<Point>(() => [0, 0]);
-    for (let it = 0; it < 420; it++) {
-      const T = 0.09 * (1 - it / 420) + 0.004;
-      for (const force of F) force[0] = force[1] = 0;
-      for (let i = 0; i < n; i++)
-        for (let j = i + 1; j < n; j++) {
-          const dx = P[i][0] - P[j][0],
-            dy = P[i][1] - P[j][1],
-            q = dx * dx + dy * dy + 1e-5;
-          const f = (l0 * l0 * 0.55) / q;
-          F[i][0] += dx * f;
-          F[i][1] += dy * f;
-          F[j][0] -= dx * f;
-          F[j][1] -= dy * f;
-        }
-      for (const [a, b] of E) {
-        const dx = P[b][0] - P[a][0],
-          dy = P[b][1] - P[a][1],
-          q = Math.hypot(dx, dy) + 1e-6,
-          f = (q - l0) * 1.6;
-        F[a][0] += (dx / q) * f;
-        F[a][1] += (dy / q) * f;
-        F[b][0] -= (dx / q) * f;
-        F[b][1] -= (dy / q) * f;
-      }
-      for (let i = 0; i < n; i++) {
-        F[i][0] -= P[i][0] * 0.5;
-        F[i][1] -= P[i][1] * 0.5;
-        const m = Math.hypot(...F[i]) || 1,
-          s = Math.min(T, m * 0.12) / m;
-        P[i][0] += F[i][0] * s;
-        P[i][1] += F[i][1] * s;
-      }
-    }
-    let mx = 0;
-    for (const p of P) mx = Math.max(mx, Math.hypot(...p));
-    ids.forEach((id, i) =>
-      stars.set(id, {
-        id,
-        name: by.get(id)!.name,
-        x: cx + (P[i][0] / mx) * rad * 1.12,
-        y: cy + (P[i][1] / mx) * rad * 0.95,
-        k: id === roots[0] ? 0.85 : deg[i] > 2 ? 0.5 : 0.26 + R() * 0.14,
-        line: 't',
-        tag,
-        loose: deg[i] === 0,
-      }),
-    );
-    for (const [a, b] of ed) links.push({ a, b, line: 't' });
-  };
-  const placements = d.placements ?? { nodes: [], items: [] };
-  const lists: Record<string, string[]> = {};
-  for (const it of placements.items) {
-    (lists[it.under] ??= []).push(it.root);
-  }
-  const under: Record<string, string[]> = {};
-  for (const n of placements.nodes) (under[n.under] ??= []).push(n.id);
-  const extraOf = (ids: string[]) => ids.flatMap((i) => (under[i] || []).flatMap((n) => lists[n] || []));
-  const sons = kids.get('以色列');
-  const heads: string[] = [];
-  for (const [t, [x, y, r]] of Object.entries(TRIBES)) {
-    if (t === '猶大') {
-      const roots = [
-        ...(kids.get('猶大') || []),
-        ...(kids.get('法勒斯') || []),
-        ...(kids.get('希斯崙') || []),
-      ].filter((i) => !spine.has(i));
-      place(roots, extraOf(['猶大', '基路拜']), x, y, r, t);
-      continue;
-    }
-    const id = sons?.find((i) => by.get(i)!.name === t);
-    if (!id) continue;
-    const ex = extraOf([id, ...(t === '利未' ? ['亞倫'] : []), ...(t === '約瑟' ? ['瑪拿西#支派'] : [])]);
-    place([id], ex, x, y, r, t);
-    if (stars.has(id)) {
-      heads.push(id);
-      links.push({ a: '以色列', b: id, line: 'h' });
-    }
-  }
-  place(
-    (kids.get('大衛') || []).filter((i) => !spine.has(i)),
-    [],
-    1090,
-    95,
-    50,
-    '大衛的兒女',
+  });
+  const detour = '該南#亞法撒';
+  const a = stars.get('亞法撒')!,
+    b = stars.get('沙拉')!;
+  stars.set(detour, {
+    id: detour,
+    name: by.get(detour)!.name,
+    x: (a.x + b.x) / 2 + 11,
+    y: (a.y + b.y) / 2 - 24,
+    k: 1.1,
+    line: 'a',
+  });
+  chain(
+    ancestors.map((v) => v.id),
+    'a',
   );
-  place(
-    (kids.get(Z) || []).filter((i) => !spine.has(i)),
-    [],
-    1590,
-    330,
-    42,
-    '所羅巴伯的兒女',
-  );
-  place(['以實瑪利'], [], 90, 705, 42, '以實瑪利');
-  place(['以掃'], extraOf(['以掃']), 150, 560, 46, '以掃');
-  place(
-    (kids.get('亞伯拉罕') || []).filter((i) => !spine.has(i) && i !== '以實瑪利'),
-    [],
-    70,
-    850,
-    30,
-    '基土拉',
-  );
-  const reg = placements.nodes.filter((n) => n.kind === 'region');
-  for (const n of reg) {
-    const own = [...(lists[n.id] || []), ...(under[n.id] || []).flatMap((q) => lists[q] || [])];
-    const c: Circle | undefined = (
-      {
-        被擄和歸回時期的人: [1665, 300, 60],
-        北國以色列的王: [1300, 105, 46],
-        猶大亡國前的先知: [1470, 170, 40],
-        新約時代的家庭: [1590, 790, 66],
-      } as Record<string, Circle>
-    )[n.title];
-    if (c) place([], own, ...c, n.title);
-  }
-
+  chain(['亞法撒', detour, '沙拉'], 'a');
+  const heads = Object.keys(TRIBES).filter((id) => id !== '猶大');
   const groups = {
     common: com,
     gold: m1,
@@ -307,9 +232,92 @@ export function buildSkyMap(d: GenealogyData): SkyMap {
     sons: heads,
     tribes: [] as string[],
   };
-  const used = new Set([...Object.values(groups).flat(), J, X]);
-  groups.tribes = Array.from(stars.keys()).filter((id) => !used.has(id));
-  const ancestors = M.slice(0, 20).map((id) => ({ id, name: id === '亞伯拉罕' ? '亞伯蘭' : by.get(id)!.name }));
-  const tribes = Object.entries(TRIBES).map(([name, [x, y, r]]) => ({ name, x, y, r }));
-  return { stars, links, groups, ancestors, tribes, joseph: J, jesus: X };
+  const nodes = new Map(d.placements?.nodes.map((n) => [n.id, n]));
+  const wives = new Map([...graph.wifeSlots.values()].map((v) => [v.wife, v.husband]));
+  const fathers = new Map<string, string>();
+  const parents = new Map<string, string>();
+  for (const p of d.persons) {
+    const father = p.parents?.find((r) => r.role !== '母' && by.has(r.id));
+    const mother = p.parents?.find((r) => by.has(r.id));
+    const descendant = p.descends?.find((r) => by.has(r.id));
+    const ancestor = father ?? descendant;
+    if (ancestor) fathers.set(p.id, ancestor.id);
+    const parent = (father ?? mother ?? descendant)?.id ?? wives.get(p.id);
+    if (parent) parents.set(p.id, parent);
+  }
+  // 父系優先。名單裡的人再沿畫布上的掛接位置找支派或同時代的區域。
+  const kings = new Set([...M.slice(iD), ...L.slice(L.indexOf('大衛'))]);
+  const family = (id: string) => {
+    for (let cur: string | undefined = id; cur; cur = fathers.get(cur)) {
+      if (Object.hasOwn(TRIBES, cur)) return cur;
+      if (kings.has(cur)) return cur;
+      if (fathers.get(cur) === '亞伯拉罕' && cur !== '以撒') return cur === '以實瑪利' ? cur : '基土拉的後代';
+    }
+  };
+  const locate = (id: string) => {
+    let child = id;
+    for (
+      let cur: string | undefined = id;
+      cur;
+      cur = graph.wifeSlots.get(cur)?.husband ?? graph.treeParent.get(cur)
+    ) {
+      const node = nodes.get(cur);
+      if (node?.kind === 'region') return cur;
+      if (stars.has(cur)) {
+        if (cur === '大衛' && !wives.has(id)) return '大衛的親屬';
+        if (cur === '以撒' && child === '以掃') return child;
+        return cur;
+      }
+      const branch = family(cur);
+      if (branch) return branch;
+      if (by.has(cur)) child = cur;
+    }
+    throw Error(id);
+  };
+  const places = new Map<string, SkyPlace>();
+  for (const p of d.persons) {
+    if (stars.has(p.id)) continue;
+    const id = locate(p.id);
+    const ground = land.has(id);
+    const line = ground ? 'a' : 't';
+    if (!ground) groups.tribes.push(p.id);
+    if (!places.has(id)) {
+      const isTribe = Object.hasOwn(TRIBES, id);
+      const anchor = nodes.get(id)?.under ?? (isTribe ? '以色列' : (anchors[id] ?? id));
+      const name = nodes.get(id)?.title ?? names[id] ?? (isTribe ? id + '支派' : by.get(id)!.name + '的家人');
+      const [x, y, r] = TRIBES[id] ?? circles[id];
+      places.set(id, { id, anchor, name, x, y, r, ids: [] });
+    }
+    places.get(id)!.ids.push(p.id);
+    const parent = parents.get(p.id);
+    if (parent) {
+      const link: SkyMap['links'][number] = { a: parent, b: p.id, line: heads.includes(p.id) ? 'h' : line };
+      if (!p.parents?.length && p.descends?.some((v) => v.id === parent)) link.dashed = true;
+      links.push(link);
+    }
+  }
+  for (const place of places.values()) {
+    if (kings.has(place.id) && place.ids.every(id => family(id) === place.id))
+      place.name = by.get(place.id)!.name + '的兒女';
+    const positions = layout(place, parents);
+    place.ids.forEach((id, i) => {
+      const [x, y, k] = positions[i];
+      stars.set(id, {
+        id,
+        name: by.get(id)!.name,
+        x,
+        y,
+        k,
+        line: land.has(place.id) ? 'a' : 't',
+        tag: Object.hasOwn(TRIBES, place.id) ? place.id : place.name,
+        place: place.id,
+        loose: !parents.has(id),
+      });
+    });
+  }
+  const tribes = Object.keys(TRIBES).map((name) => {
+    const { x, y, r } = places.get(name)!;
+    return { name, x, y, r };
+  });
+  return { stars, links, groups, ancestors, tribes, places: [...places.values()], joseph: J, jesus: X };
 }

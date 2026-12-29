@@ -3,8 +3,8 @@
 
 /* ---------- 星圖：人物資料排成天上的位置 ---------- */
 
-/** c 共同主線、m 馬太、l 路加、x 耶穌、t 支派和旁支；h 是雅各連到各支派的線 */
-export type LineKind = 'c' | 'm' | 'l' | 'x' | 't';
+/** c 共同主線、m 馬太、l 路加、x 耶穌、t 支派和旁支、a 地上的燈（亞當到亞伯拉罕，和掛在他們旁邊的人）；h 是雅各連到各支派的線 */
+export type LineKind = 'c' | 'm' | 'l' | 'x' | 't' | 'a';
 
 export interface SkyStar {
   id: string;
@@ -21,9 +21,24 @@ export interface SkyStar {
   tag?: string;
   /** 經文沒有寫父母，只有星、沒有連線 */
   loose?: boolean;
+  /** 屬於哪一群（SkyPlace.id）；主線上的人沒有 */
+  place?: string;
 }
 
-export interface SkyLink { a: string; b: string; line: LineKind | 'h' }
+/** dashed：經文只說是後裔，沒有寫代數 */
+export interface SkyLink { a: string; b: string; line: LineKind | 'h'; dashed?: boolean }
+
+/** 一群人住的那塊天（或地）：一個支派、某人的家人、同時代的人 */
+export interface SkyPlace {
+  id: string;
+  name: string;
+  x: number;
+  y: number;
+  r: number;
+  /** 這一群掛在主線的哪一個人旁邊 */
+  anchor: string;
+  ids: string[];
+}
 
 /** 名單：故事裡用這些名字一次點亮一群人 */
 export type GroupKey =
@@ -46,6 +61,8 @@ export interface SkyMap {
   jesus: string;
   /** 支派名字寫在天上的位置 */
   tribes: { name: string; x: number; y: number; r: number }[];
+  /** 所有主線以外的人，一群一群；每個人只在一群裡 */
+  places: SkyPlace[];
 }
 
 /* ---------- 鏡頭 ---------- */
@@ -200,6 +217,21 @@ export interface Film {
   end: number;
 }
 
+/* ---------- 和畫布互換 ---------- */
+
+export interface SkyView {
+  /**
+   * explore：直接到可以操作的星空，不放封面和故事。
+   * settle：鏡頭馬上就位、不滑過去，緊接著就能拿 positions()。
+   */
+  show(start?: { personId?: string | null; explore?: boolean; settle?: boolean }): void;
+  hide(): void;
+  /** 選著的人；故事還在播就是 null */
+  selected(): string | null;
+  /** 看得見的星現在在畫面的哪裡（畫面座標，CSS 像素） */
+  positions(): Map<string, { x: number; y: number }>;
+}
+
 /* ---------- 每一格要給畫面的東西 ---------- */
 
 export interface CameraPose {
@@ -216,6 +248,23 @@ export interface FrameState {
   clock: number;
   camera: CameraPose;
   levels: Levels;
+  /** 0 是故事，1 是讀者自己操作的星空：每個人都亮、下面是地上的燈；中間是兩者交替 */
+  explore: number;
+}
+
+/* ---------- 讀者自己操作的星空 ---------- */
+
+/** up：往上一路連到亞當；route：兩個人之間的路 */
+export type RelationKind = 'up' | 'parent' | 'child' | 'spouse' | 'sibling' | 'kin' | 'descends' | 'route';
+
+/** 和某個人有直接關係的人。word 是「他是那個人的什麼人」：父親、妻子、女兒、母舅…… */
+export interface Relative { id: string; kind: RelationKind; word: string }
+
+/** 點了一個人（或兩個人）以後，誰亮、哪些線亮；沒列到的人退到背景 */
+export interface Focus {
+  ids: string[];
+  stars: Map<string, number>;
+  links: { a: string; b: string; kind: RelationKind }[];
 }
 
 /** 名字、數字標在畫面上的哪裡 */
@@ -228,6 +277,10 @@ export interface Stage {
   setWords(lines: string[] | null): Promise<void>;
   resize(width: number, height: number): void;
   draw(state: FrameState): void;
+  /** 操作星空時誰亮誰暗；null 是都一樣亮。換人時自己平順地變 */
+  setFocus(focus: Focus | null): void;
+  /** 滑鼠停在哪顆星上 */
+  setHover(id: string | null): void;
   /** 人物星（星圖）在畫面上的位置，draw 之後才準 */
   star(id: string): Anchor;
   /** 第幾盞祖先的燈（0 是亞當） */

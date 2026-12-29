@@ -9,13 +9,29 @@ export interface PlayerSound {
   hush(): void;
   pause(): void;
   resume(): void;
+  setRate(rate: number): void;
 }
+
+export const RATES = [0.75, 1, 1.25, 1.5, 2] as const;
 
 export function createPlayer(film: Film, sound: PlayerSound) {
   let stalled = 0;
   let silent = '';
+  let rate = 1;
+  try {
+    const saved = localStorage.getItem('adam-jesus:speed');
+    if (RATES.some(value => String(value) === saved)) rate = Number(saved);
+  } catch { /* 儲存空間可能不可用 */ }
+  sound.setRate(rate);
   const player = {
     film, t: 0, playing: false, ended: false,
+    get rate() { return rate; },
+    set rate(value: number) {
+      if (!RATES.includes(value as typeof RATES[number])) return;
+      rate = value;
+      sound.setRate(rate);
+      try { localStorage.setItem('adam-jesus:speed', String(rate)); } catch { /* 儲存空間可能不可用 */ }
+    },
     play, pause, seek, tick,
   };
 
@@ -42,7 +58,7 @@ export function createPlayer(film: Film, sound: PlayerSound) {
   function tick(dt: number) {
     if (!player.playing) return;
     const start = player.t;
-    const next = Math.min(start + Math.min(dt, .25), film.end);
+    const next = Math.min(start + Math.min(dt, .25) * rate, film.end);
     const voice = film.voices[last(film.voices, next)];
     sound.ahead(film.voices.filter(v => v.until > start && v.at < start + 25).map(v => v.id));
     if (voice && next < voice.until && voice.id !== silent) {

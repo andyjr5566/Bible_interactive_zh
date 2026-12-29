@@ -15,11 +15,29 @@ npm run preview    # http://127.0.0.1:4201/
 
 ## 星空
 
-打開網站先看到「星空」：從亞伯蘭數算眾星講起，一代一代傳到耶穌的有聲故事；右上角隨時切換「星空｜畫布」。網址帶 `#p=`、`#family=`、`#read=` 時照舊直接開畫布，不載入星空。瀏覽器沒有 WebGL2 時也直接開畫布。
+同一份家譜的另一種看法：地上一排燈從亞當走到亞伯拉罕，天上的主線從以撒越過大衛、分成兩條再合到耶穌，各支派和各人的家人是旁邊的星座。資料裡的每一個人都在，和畫布一樣多。
 
-- 程式在 `src/sky/`，選了星空才載入（three.js）；`src/entry.ts` 決定先開哪一邊。文字、鏡頭、亮燈的次序全在 `src/sky/content/story.ts`；位置和顏色在 `world.ts`；星星與連線由家譜資料算出（`map.ts`）。
-- 每一格畫面只由時間決定，可以跳到任何一秒。`?t=秒` 或 `?part=幕&beat=句&plus=秒` 會停在那裡，檢查畫面用。
-- 改了旁白：`node scripts/build-sky-audio.mjs voice` 只重錄改過的句子（要有 `video_maker` 專案），再用 `listen` 聽打核對；改了畫面上的字：`python scripts/subset_sky_font.py <LXGWWenKaiTC-Regular.ttf> <LXGWWenKai-Regular.ttf>`（TC 版的「為、真、既、鄉」是舊字形，這幾個字取自另一版）；改了經文引句：`node scripts/check-sky-story.mjs` 對知識庫逐字核對。
+讀者怎麼用：
+
+- 第一次打開是封面，可以「看故事」（約四分鐘的有聲故事，可調 0.75–2 倍速，隨時能略過）或「直接看星空」；來過的直接到可以操作的星空。
+- 拖曳、滾輪、雙指放大；點一個人看他的家人和人物卡；「看和另一個人的關係」再點第二個人，看兩人之間一步一步的關係；搜尋和畫布同一套。鍵盤：方向鍵移動、`+` `-` 縮放、`0` 看全部、`Esc` 關卡片。
+- 右上角「星空｜畫布」隨時互換，換過去還是同一個人，星星飛到他的名牌上。上次用哪一邊會記住。
+
+網址：`#star=人物` 開星空並選好人；`#p=`、`#family=`、`#read=` 直接開畫布，不載入星空。沒有 WebGL2 的瀏覽器也直接開畫布。
+
+| 程式 | 負責什麼 |
+| --- | --- |
+| `src/entry.ts`、`src/morph.ts` | 決定先開哪一邊、兩邊互換與轉場 |
+| `src/sky/map.ts`、`map/layout.ts` | 每個人在星圖的位置，由家譜資料算出 |
+| `src/sky/explore/` | 操作：`camera` 移動縮放、`labels` 名字排法、`relations` 誰是誰的什麼人與兩人之間的路、`panel` 人物卡與按鈕 |
+| `src/sky/stage/` | 用 three.js 畫星星、連線、地面、帳棚 |
+| `src/sky/content/story.ts`、`film/` | 故事的文字、鏡頭、亮燈次序；整體快慢是 `film/timeline.ts` 的 `VOICE`、`REST` |
+| `src/sky/sound.ts`、`stretch.ts` | 旁白與配樂；變速不變調 |
+
+- 名字不接收滑鼠（`.sky-names` 是 `pointer-events: none`），不然從名字上開始拖或滾輪，星空不會動；點到哪個名字由 `labels.at` 判斷。
+- 稱呼只用資料裡寫明的；看不出男女寫「兒女」「兄弟姊妹」，不猜。
+- 故事的每一格畫面只由時間決定。檢查畫面用：`?t=秒`、`?part=幕&beat=句&plus=秒` 停在故事的那裡；`?explore=1`、`?star=人物` 直接開可操作的星空。
+- 改了旁白：`node scripts/build-sky-audio.mjs voice` 只重錄改過的句子（要有 `video_maker` 專案），再用 `listen` 聽打核對。改了星空的字、人名或稱呼：`python scripts/subset_sky_font.py <LXGWWenKaiTC-Regular.ttf> <LXGWWenKai-Regular.ttf>`（TC 版的「為、真、既、鄉」是舊字形，這幾個字取自另一版）。改了經文引句：`node scripts/check-sky-story.mjs` 對知識庫逐字核對。
 
 | 素材 | 來源 |
 | --- | --- |

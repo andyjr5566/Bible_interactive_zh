@@ -10,7 +10,8 @@ export function uniforms() {
   const u: Record<string,T.IUniform> = {
     size: {value:new T.Vector2()}, ratio:{value:1}, time:{value:0}, tick:{value:0},
     east:{value:new T.Vector2()}, field:{value:new T.Vector2()},
-    wordsBox:{value:new T.Vector2()}, noiseMap:{value:noiseTexture()}
+    wordsBox:{value:new T.Vector2()}, noiseMap:{value:noiseTexture()},
+    explore:{value:0}, focusAt:{value:-10}
   }
   for (const key of keys) u[key]={value:0}
   u.commonLevel=u.common
@@ -45,7 +46,7 @@ function noiseTexture(){
 const header = `
 uniform vec2 size,field,wordsBox;
 uniform vec2 east;
-uniform float ratio,time,tick;
+uniform float ratio,time,tick,explore,focusAt;
 uniform float ${keys.join(',').replace('common','commonLevel')};
 uniform sampler2D noiseMap;
 float sat(float x){return clamp(x,0.,1.);}

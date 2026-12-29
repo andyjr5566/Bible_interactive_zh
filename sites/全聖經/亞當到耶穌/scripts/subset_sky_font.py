@@ -20,6 +20,12 @@ MODERN = "為真既鄉"
 ALWAYS = "0123456789０１２３４５６７８９一二三四五六七八九十百千萬零第章節卷代上下，。、；：！？「」『』（）【】—…·・ "
 
 
+def titles(value: object) -> str:
+    if isinstance(value, dict):
+        return "".join(text if key == "title" and isinstance(text, str) else titles(text) for key, text in value.items())
+    return "".join(map(titles, value)) if isinstance(value, list) else ""
+
+
 def used_characters() -> str:
     chars = set(ALWAYS)
     for path in sorted((SITE / "src/sky/content").glob("*.ts")):
@@ -36,6 +42,11 @@ def used_characters() -> str:
         chars.update(person.get("qualifier", "") or "")
         for alias in person.get("names", []) or []:
             chars.update(alias.get("as", ""))
+        for relative in [*(person.get("kin") or []), *(person.get("siblings") or [])]:
+            if isinstance(relative, dict):
+                chars.update(relative.get("rel", "") or "")
+    # 星座的名字取自大圖上的牌子
+    chars.update(titles(genealogy.get("placements", {})))
     chars.update("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz")
     return "".join(sorted(char for char in chars if char.isprintable()))
 

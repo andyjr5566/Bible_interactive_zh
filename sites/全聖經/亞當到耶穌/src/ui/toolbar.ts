@@ -2,6 +2,7 @@ import { createBackMenu } from '../../../../../shared/backMenu';
 import type { GenealogyData, Person } from '../data/types';
 import { h } from './dom';
 import { createSearch } from './search';
+import { createViewSwitch } from './view-switch';
 import { FONT_SCALE_EVENT, PAGE_SCALE_MAX, PAGE_SCALE_MIN, PAGE_SCALE_STEP, getPageScale, setPageScale } from './fontscale';
 
 export type PageId = 'catalog' | 'tree' | 'compare' | 'ages' | 'notes' | 'roles' | 'returns';
@@ -104,14 +105,12 @@ export function createToolbar(data: GenealogyData, actions: ToolbarActions): { e
   window.addEventListener(FONT_SCALE_EVENT, syncFont);
   syncFont();
   const controls = h('div', { className: 'ag-controls' }, readButton, lineGroup, zoomOut, zoomIn, fit, restart, fontGroup, theme, motion);
-  if (actions.openSky) controls.prepend(h('button', {
-    className: 'ag-quiet-button', type: 'button', onclick: actions.openSky, style: 'min-height:44px;min-width:44px',
-  }, '星空'));
   const header = h('header', { className: 'ag-header' },
     h('div', { className: 'ag-brand' }, createBackMenu(),
       h('span', { className: 'ag-brand-mark', 'aria-hidden': 'true' }, '譜'),
       h('div', {}, h('strong', {}, '從亞當到耶穌'), h('small', {}, '家譜畫布'))),
     search.el,
+    actions.openSky ? createViewSwitch('canvas', actions.openSky) : null,
     controls,
     tabBar);
   const setState = () => {

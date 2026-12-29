@@ -1,14 +1,16 @@
 import './styles.css';
 import './reading.css';
 import { showSky } from './entry';
-import { DATA, READING, VERSES, buildGraph, isPlacementNode, loadRoles, loadRoster, loadWall, lookupVerses, makeSyntheticData, pathToFirstAncestor } from './data/model';
+import type { Spot } from './morph';
+import { DATA, READING, VERSES, buildGraph, loadRoles, loadRoster, loadWall, makeSyntheticData, pathToFirstAncestor } from './data/model';
 import { SPEECH_FIXES } from './data/speech-fixes';
-import type { GenealogyData, GenealogyNote, Person } from './data/types';
+import type { GenealogyData, Person } from './data/types';
 import { createAges } from './ui/ages';
 import { createCanvas, type CanvasApi } from './ui/canvas';
 import { createCompare } from './ui/compare';
 import { createPersonCard, type PersonCard } from './ui/card';
-import { button, h } from './ui/dom';
+import { createDialogs, traceMessage } from './ui/dialogs';
+import { h } from './ui/dom';
 import { createNotes } from './ui/notes';
 import { createToolbar, type LineFilter, type PageId } from './ui/toolbar';
 import { createReader } from './ui/reader';
@@ -29,42 +31,12 @@ let page: PageId = 'tree';
 
 const app = document.querySelector<HTMLElement>('#app');
 if (!app) throw new Error('Missing #app root');
-const verseLayer = h('div', { className: 'ag-modal-layer', hidden: true });
-
-const closeDialog = () => { verseLayer.hidden = true; verseLayer.replaceChildren(); };
-// 點視窗外的暗處或按 Esc 也能關閉（按下與放開都要在暗處，避免拖曳選字時誤關）
-const showDialog = (dialog: HTMLElement) => {
-  const scrim = h('div', { className: 'ag-dialog-scrim' }, dialog);
-  let pressedOnScrim = false;
-  let releasedOnScrim = false;
-  scrim.addEventListener('pointerdown', (event) => { pressedOnScrim = event.target === scrim; releasedOnScrim = false; });
-  scrim.addEventListener('pointerup', (event) => { releasedOnScrim = event.target === scrim; });
-  scrim.addEventListener('click', (event) => { if (pressedOnScrim && releasedOnScrim && event.target === scrim) closeDialog(); });
-  verseLayer.hidden = false;
-  verseLayer.replaceChildren(scrim);
-};
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !verseLayer.hidden) closeDialog(); });
-
-const openVerse = (ref: string) => {
-  const lines = lookupVerses(ref);
-  const found = lines.some((line) => line.text);
-  const verseBody = !found
-    ? h('p', { className: 'ag-empty-state' }, '這節經文暫時沒有收錄。')
-    : lines.length === 1
-      ? h('p', { className: 'ag-verse-text' }, lines[0]!.text!)
-      : h('div', { className: 'ag-verse-list' }, ...lines.map((line) => h('p', { className: 'ag-verse-text' },
-        h('span', { className: 'ag-verse-no' }, line.key.replace(/^.*:/, '')), line.text ?? '（這節暫時沒有收錄）')));
-  const dialog = h('section', { className: 'ag-verse-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ag-verse-title' },
-    h('div', { className: 'ag-dialog-head' }, h('div', {}, h('p', { className: 'ag-eyebrow' }, '經文全文'), h('h2', { id: 'ag-verse-title' }, ref)),
-      button('關閉', closeDialog, 'ag-card-close')),
-    verseBody);
-  showDialog(dialog);
-};
+const { verseLayer, openVerse, openNote } = createDialogs(data, graph, person => selectPerson(person));
 
 let canvas: CanvasApi;
 let card: PersonCard;
 let activeCardPerson: Person | null = null;
-const selectPerson = (person: Person | null) => {
+const selectPerson = (person: Person | null, animate = true) => {
   if (!person) {
     activeCardPerson = null;
     card.show(null);
@@ -79,11 +51,11 @@ const selectPerson = (person: Person | null) => {
   canvas.select(focusId);
   // 先開人物卡，鏡頭才知道卡片蓋住哪裡，把人移到看得到的地方
   card.show(person);
-  if (focusId) canvas.focusPerson(focusId, true);
+  if (focusId) canvas.focusPerson(focusId, animate);
   history.replaceState(null, '', `${location.pathname}${location.search}#p=${encodeURIComponent(person.id)}`);
 };
 
-canvas = createCanvas(data, selectPerson, openNote);
+canvas = createCanvas(data, (person) => selectPerson(person), openNote);
 card = createPersonCard(data, {
   select: (id) => {
     const person = graph.byId.get(id);
@@ -165,10 +137,11 @@ function applyPage() {
 
 const toolbar = createToolbar(data, {
   selectPerson,
-  openSky: () => showSky(() => {
+  openSky: () => {
     if (reader.isOpen()) reader.close();
     tour.stop(false);
-  }),
+    void showSky();
+  },
   setPage(id) {
     // 讀經時分頁照常看得到；點分頁就離開讀經、到那一頁
     if (reader.isOpen()) reader.close();
@@ -279,12 +252,55 @@ function applyDeepLink() {
 
 window.addEventListener('hashchange', applyDeepLink);
 requestAnimationFrame(() => {
-  if (!location.hash && window.matchMedia('(max-width: 520px)').matches) {
+  if (!location.hash && !activeCardPerson && window.matchMedia('(max-width: 520px)').matches) {
     const first = Object.values(data.spine.lines)[0]?.[0];
     if (first) canvas.focusPerson(first, false);
   }
   requestAnimationFrame(applyDeepLink);
 });
+
+/** 給星空用：兩邊互換時停在同一個人，並知道每張名牌在畫面的哪裡 */
+export const canvasView = {
+  el: canvas.el,
+  selected: () => activeCardPerson?.id ?? null,
+  select(id: string | null) {
+    const person = id ? graph.byId.get(id) : null;
+    tour.stop(false);
+    if (person) selectPerson(person, false);
+    else if (activeCardPerson) selectPerson(null);
+  },
+  tone(id: string) {
+    const lines = graph.byId.get(id)?.lines ?? [];
+    return lines.includes('common') ? 'common' : lines[0] ?? 'side';
+  },
+  spots() {
+    const spots = new Map<string, Spot>();
+    if (treePage.hidden) return spots;
+    for (const node of canvas.el.querySelectorAll<SVGGElement>('.ag-node[data-id], .ag-ov-person[data-id]')) {
+      const box = node.getBoundingClientRect();
+      if (!box.width || box.right < 0 || box.bottom < 0 || box.left > innerWidth || box.top > innerHeight) continue;
+      spots.set(node.dataset.id!, { x: box.left + box.width / 2, y: box.top + box.height / 2, width: box.width, height: box.height });
+    }
+    return spots;
+  },
+  /** 收合在誰的名牌裡：往上找第一個看得見的祖先 */
+  ancestorIn(id: string, seen: { has(id: string): boolean }) {
+    let layer = [id];
+    const done = new Set(layer);
+    while (layer.length) {
+      const next: string[] = [];
+      for (const at of layer) {
+        for (const parent of graph.byId.get(at)?.parents ?? []) {
+          if (seen.has(parent.id)) return parent.id;
+          if (!done.has(parent.id)) { done.add(parent.id); next.push(parent.id); }
+        }
+      }
+      layer = next;
+    }
+    return null;
+  },
+  links: () => canvas.layoutNow().edges.map((edge): [string, string] => [edge.from, edge.to]),
+};
 
 function traceToAdam(id: string) {
   const person = graph.byId.get(id);
@@ -293,15 +309,7 @@ function traceToAdam(id: string) {
   if (!route) {
     canvas.expandFor(id);
     canvas.setTrace([], []);
-    // 往上找他掛在哪一塊名單牌子底下
-    let upward = graph.treeParent.get(id);
-    while (upward && !isPlacementNode(graph.byId.get(upward))) upward = graph.treeParent.get(upward);
-    const holder = upward ? graph.byId.get(upward) : undefined;
-    const message = holder?.kind === 'list'
-      ? `經文把他列在『${holder.name}』這段名單裡，沒有寫他接在哪一代底下。`
-      : !person.parents?.length && !holder
-        ? '經文沒有記載他的父母。'
-        : '經文沒有記載他和主線的關係。';
+    const message = traceMessage(person, graph);
     card.setTraceMessage(message, false);
     const focusId = focusIdForPerson(person);
     if (focusId) canvas.focusPerson(focusId, true);
@@ -317,40 +325,4 @@ function traceToAdam(id: string) {
   card.setTraceMessage('', route.hasUnknownGenerations);
   // 路徑可能一路到亞當、上千個單位高：放不下時以他自己所在的位置為準，往上看祖先
   canvas.focusIds(route.ids, true, undefined, id);
-}
-
-function openNote(noteId: string) {
-  const note = data.notes.find((item) => item.id === noteId);
-  if (!note) return;
-  showDialog(noteDialog(note));
-}
-
-function noteDialog(note: GenealogyNote): HTMLElement {
-  const dialog = h('section', { className: 'ag-note-dialog', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ag-note-dialog-title' },
-    h('div', { className: 'ag-dialog-head' }, h('div', {}, h('p', { className: 'ag-eyebrow' }, '經文不同的地方'), h('h2', { id: 'ag-note-dialog-title' }, note.title)),
-      button('關閉', closeDialog, 'ag-card-close')));
-  for (const item of note.scripture ?? []) {
-    const text = item.quote ?? VERSES[item.ref] ?? '這節經文暫時沒有收錄。';
-    dialog.append(h('blockquote', {}, h('p', {}, `「${text}」`), button(item.ref, () => openVerse(item.ref), 'ag-text-button')));
-  }
-  if (note.text) dialog.append(h('p', { className: 'ag-note-text' }, note.text));
-  for (const view of note.views ?? []) {
-    dialog.append(h('section', { className: 'ag-view-card' },
-      view.source ? h('h3', {}, String(view.source)) : null,
-      view.quote ? h('blockquote', {}, `「${String(view.quote)}」`) : null,
-      view.translation ? h('p', {}, String(view.translation)) : null,
-      view.paraphrase ? h('p', {}, String(view.paraphrase)) : null,
-      view.url ? h('a', { href: String(view.url), target: '_blank', rel: 'noopener noreferrer' }, '查看來源網址') : null));
-  }
-  const attached = h('div', { className: 'ag-chip-list' });
-  for (const id of note.attach ?? []) {
-    const person = graph.byId.get(id);
-    if (!person) continue;
-    attached.append(button(person.name, () => {
-      closeDialog();
-      selectPerson(person);
-    }, 'ag-person-link'));
-  }
-  if (attached.childElementCount) dialog.append(h('p', {}, '相關人物'), attached);
-  return dialog;
 }
