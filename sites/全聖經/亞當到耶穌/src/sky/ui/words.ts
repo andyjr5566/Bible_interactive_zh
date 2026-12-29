@@ -1,7 +1,7 @@
 import { h } from '../../ui/dom';
 import { bigAt } from '../film/director';
 import { chunks, last } from '../film/timeline';
-import type { Film, FilmBig, Levels, Stage } from '../types';
+import type { Film, FilmBig, FilmLevels, Stage } from '../types';
 
 const fade = (t: number) => Math.min(1, Math.max(0, t));
 
@@ -20,12 +20,18 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
   let layout = '';
 
   function prepare(t: number, tall: boolean) {
-    const stars = sentences.find(big => t >= big.at - 12 && t < big.until);
-    const lines = !stars?.text ? null : tall ? [stars.text.slice(0, 4), stars.text.slice(4)] : [stars.text];
+    const ending = t >= film.parts.at(-1)!.from;
+    const stars = ending ? sentences.at(-2) : sentences.find(big => t >= big.at - 12 && t < big.until);
+    const split = (text: string) => {
+      const cut = text.startsWith('我們也真是') ? 5 : 4;
+      return tall ? [text.slice(0, cut), text.slice(cut)] : [text];
+    };
+    const lines = stars?.text ? split(stars.text) : null;
+    const next = ending && sentences.at(-1)?.text ? split(sentences.at(-1)!.text!) : undefined;
     const key = lines?.join('|') ?? '';
     if (pattern === key) return;
     pattern = key;
-    void stage.setWords(lines).catch(() => {});
+    void stage.setWords(lines, next).catch(() => {});
   }
 
   function build(big: FilmBig | null, tall: boolean, low: boolean) {
@@ -36,11 +42,16 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
     words.hidden = !big;
     live.textContent = big ? [big.text, big.ref].join(' ') : '';
     if (!big) return;
-    const place = big.stars ? 'stars' : big.title ? 'title' : tall ? 'tall' : low && !big.spoken ? 'right' : big.place ?? 'right';
+    const ending = big.at >= film.parts.at(-1)!.from;
+    const place = big.stars ? 'stars' : big.title ? 'title' : tall || ending ? 'tall' : low && !big.spoken ? 'right' : big.place ?? 'right';
     words.className = 'sky-words sky-' + place;
     words.style.left = big.spoken && !tall ? '18%' : '';
-    words.style.top = big.spoken && !tall ? '20%' : '';
-    words.style.fontSize = big.spoken && low ? '5dvh' : '';
+    words.style.top = big.spoken && !tall ? '20%' : ending && big.title ? (tall ? '22%' : '18%') : '';
+    words.style.fontSize = ending && !tall && !big.title && !big.stars ? 'min(6.2dvh, 3.9vw)' : big.spoken && low ? '5dvh' : '';
+    const compact = ending && low && !big.title && !big.stars && !tall;
+    words.style.lineHeight = compact ? '1.22' : '';
+    words.style.gap = compact ? '2px' : '';
+    if (ending && !big.title && !big.stars && !tall) words.style.top = low ? '14%' : '12%';
     if (!big.stars) {
       const block = h('div', { className: 'sky-line' });
       const text = big.text ?? '';
@@ -48,8 +59,8 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
       if (text.includes('耶穌是從')) {
         const split = text.indexOf('是從');
         lines.splice(0, 1, text.slice(0, split), text.slice(split));
-      } else if ((tall || low) && lines.length === 1 && text.length > 12) {
-        const half = Math.ceil(text.length / 2);
+      } else if ((tall || low && !ending) && lines.length === 1 && text.length > 12) {
+        const half = ending ? text.indexOf('耶穌') + 2 : Math.ceil(text.length / 2);
         lines.splice(0, 1, text.slice(0, half), text.slice(half));
       }
       for (const line of lines.filter(Boolean)) {
@@ -64,7 +75,7 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
       }
       words.append(block);
     }
-    ref.textContent = big.ref ?? '';
+    ref.textContent = ending && big.title ? '' : big.ref ?? '';
     words.append(ref);
   }
 
@@ -87,7 +98,7 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
 
   return {
     prepare,
-    draw(t: number, levels: Levels, tall: boolean, low: boolean, cover: boolean) {
+    draw(t: number, levels: FilmLevels, tall: boolean, low: boolean, cover: boolean) {
       const big = cover ? null : bigAt(film, t);
       const mode = tall + ':' + low;
       if (big !== shown || mode !== layout) {
@@ -104,7 +115,8 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
           letters.forEach((span, i) => { span.style.opacity = String(fade((age - i * gap) / .55)); });
         }
         words.style.opacity = String(fade((big.until - t) / .45) * levels.light);
-        ref.style.opacity = String(big.stars ? fade((levels.gather - .96) / .04) : fade((age - 1) / .6));
+        const ready = big === sentences.at(-1) ? levels.morph : levels.gather;
+        ref.style.opacity = String(big.stars ? fade((ready - .96) / .04) : fade((age - 1) / .6));
       }
       return [words, caption].filter(node => !node.hidden).map(node => node.getBoundingClientRect());
     },

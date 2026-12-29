@@ -20,8 +20,6 @@ const TENT_AND_STAR = f(ground(0, 1.2, 2, 11.5), ground(0, 1.3, 1, 16.5));
 const ROAD = f(ground(0, 4.6, 14, -11), ground(0, 5, 14, -9));
 const FAMILY = f(sky(800, 585, 1540, 1030), sky(825, 555, 890, 1600, 65));
 const BIRTH = f(sky(1765, 755, 520, 312), sky(1725, 728, 175, 370));
-const TENT_NIGHT = f(ground(0, .15, 1, 6), ground(-.75, .15, 1, 9));
-const TENT_SKY = f(ground(0, .15, 1, 6.6), ground(-.75, .15, 1, 10));
 const WHOLE = f(sky(960, 520, 2060, 1250), sky(960, 470, 1900, 2200));
 const MEETING = f(sky(1715, 704, 220, 142), sky(1715, 704, 151, 265));
 const MARY = '馬利亞#耶穌的母親';
@@ -353,55 +351,81 @@ const STORY: Part[] = [
     ],
   },
   {
-    id: 8, title: '亞伯拉罕的後裔', ref: '加拉太書 3:29；羅馬書 4:16–18',
-    more: '保羅在羅馬書也引用「你的後裔將要如此」，說效法亞伯拉罕去信的人，都算在他的後裔裡（羅 4:16–18）。大約七百位，是從亞伯拉罕順著父母和子孫的記載往下數的。',
+    id: 8, title: '神的兒女', ref: '路加福音 3:38；使徒行傳 17:26；創世記 12:3、15:5；加拉太書 3:26；約翰一書 3:1',
+    more: '當時有人說，外族人信了耶穌，還要受割禮、守摩西的律法（徒 15:1、5）。保羅說，大家在基督裡成為一了，「你們既屬乎基督，就是亞伯拉罕的後裔」（加 3:28–29）。',
     beats: [
       {
-        say: '亞伯拉罕的子孫，家譜上有名字的大約七百位。', lead: 1.6,
-        shot: { frame: TENT_NIGHT, via: 'dark' },
-        set: { dawn: { to: 0, at: .7, over: .2 }, morning: { to: 0, at: .7, over: .2 },
-          ground: { to: 1, at: .7, over: .2 }, man: { to: 1, at: .7, over: .2 },
-          density: { to: 0, at: .7, over: .2 }, band: { to: 0, at: .7, over: .2 },
-          shine: [{ to: .35, at: .7, over: .2 }, { to: 1, at: 2, over: 1.4 }],
-          heirs: { to: 1, at: .7, over: .2 },
-          regions: 1 },
-        light: [{ who: 'heirs', at: .8 }], amb: { night: .8 },
-      },
-      {
-        say: '一代一代傳下去，他的子孫多得數不過來。',
-        voice: '一代一代傳下去，他的子孫多德屬不過來。',
-        shot: { frame: TENT_NIGHT, drift: TENT_SKY },
-        set: { density: { to: .59, over: 5, ease: 'steady' } },
-      },
-      {
-        say: '使徒保羅寫信給加拉太的教會，那裡有很多外族人。他說：「你們既屬乎基督，就是亞伯拉罕的後裔。」',
-        shot: { frame: TENT_SKY, drift: f(ground(0, .15, 1, 7), ground(-.75, .15, 1, 11)) },
-        set: { density: { to: 1, over: 9 }, band: { to: 1, over: 9 }, regions: { to: 0, over: 9 } },
-        big: { text: '你們既屬乎基督，就是亞伯拉罕的後裔', ref: '加拉太書 3:29', place: 'right' },
-      },
-      {
-        say: '神那一晚說的後裔，也包括他們。', rest: 3.65, big: null,
+        say: '家譜最早的一代，寫的是：「亞當是神的兒子。」',
+        lead: 5.6, rest: 1.3, names: [],
         shot: [
-          { frame: f(ground(0, .15, 1, 42), ground(-.75, .15, 1, 51)), over: 2.35 },
-          { frame: WHOLE, at: 2.35, over: 4.25 },
+          { frame: f(sky(980, 501, 1920, 1160), sky(960, 510, 1740, 2000)), over: 2.5 },
+          { frame: f(ground(0, 4.6, 14, -7), ground(0, 5, 14, -9)),
+            path: { on: 'road', from: 19, to: 0, at: 3.1, over: 3.25 }, at: 2.5, via: 'dark', over: 1.6 },
         ],
         set: {
-          ground: { to: 0, at: 2.35, over: 0 },
-          heirs: { to: 0, at: 2.35, over: 3.35 },
-          returning: [{ to: 1, over: 0 }, { to: 0, at: 5.7, over: .8 }],
+          reverse: [{ to: 1, over: 2.5, ease: 'steady' }, { to: 0, at: 2.6, over: .6 }],
+          morning: { to: 0, over: 2 }, dawn: { to: 0, over: 2 },
+          hideChart: { to: 1, at: 2.5, over: .8 }, ground: { to: 1, at: 3.3, over: 0 },
+          lamps: { to: 20, at: 3.3, over: 0 }, fire: { to: 1, at: 3.3, over: 0 },
+          density: { to: .23, at: 3.3, over: 0 }, band: { to: .15, at: 3.3, over: 0 },
         },
+        big: [{ title: true, at: -2.1 }, { at: 0 }, { text: '亞當是神的兒子', ref: '路加福音 3:38', at: 2.1 }],
+        amb: { night: .8 },
+      },
+      {
+        say: '萬族都從亞當而來，每一個人都是神所生的。',
+        voice: '萬族兜從亞當而來，每一個人兜是神所生的。',
+        lead: .3, rest: 1.8, big: null,
+        shot: { frame: f(ground(1, 12, 143, -12), ground(1, 13, 143, -13)), over: 2.6 },
+        set: { nations: { to: 1, at: .8, over: 5.2, ease: 'steady' } },
+      },
+      {
+        say: '神應許亞伯拉罕：「地上的萬族都要因你得福。」',
+        voice: '神英許亞伯拉罕：「地上的萬族兜要因你德福。」',
+        lead: .2, rest: 2.4,
+        shot: { frame: f(ground(0, 8, 23, -6), ground(0, 9, 28, -7)), over: 5.9 },
+        set: { blessing: { to: 1, at: 2.4, over: 4.3, ease: 'steady' } },
+        big: { text: '地上的萬族都要因你得福', ref: '創世記 12:3' },
+      },
+      {
+        say: '耶穌來了，這福就臨到每一個信他的人。「你們因信基督耶穌都是神的兒子。」',
+        voice: '耶穌來了，這福就臨到每一個信他的人。「你們因信基督耶穌兜是神的兒子。」',
+        lead: .2, rest: 1.2,
+        shot: { frame: f(ground(0, 8, 23, 41), ground(0, 9, 28, 46)), at: 1.1, over: 6.7 },
+        set: {
+          lamps: { to: 0, at: .4, over: 7.5 },
+          rise: { to: 1, at: .4, over: 7.5, ease: 'steady' },
+          density: { to: 1, at: 1, over: 6.8 }, shine: { to: 1, over: 7.8 },
+          band: { to: .55, at: 1, over: 6.8 },
+        },
+        big: { text: '你們因信基督耶穌都是神的兒子', ref: '加拉太書 3:26' },
+      },
+      {
+        say: '「你看父賜給我們是何等的慈愛，使我們得稱為神的兒女；我們也真是他的兒女。」',
+        voice: '「你看父賜給我們是何等的慈愛，使我們德稱維神的兒女；我們也真是他的兒女。」',
+        lead: .2, rest: 1.5,
+        set: { gather: { to: 1, at: 2.2, over: 3.45 } },
+        big: { text: '我們也真是他的兒女', ref: '約翰一書 3:1', stars: true, place: 'center' },
       },
       {
         say: '「你的後裔將要如此。」',
-        rest: 14,
+        lead: 3, rest: 18.5,
         shot: [
-          { frame: f(sky(960, 315, 2060, 1250), sky(960, 180, 1900, 2200)), over: 3.2 },
-          { frame: WHOLE, at: 10.8, over: 4.5 },
+          { frame: NIGHT, over: 3 },
+          { frame: FAR, at: 9.16, over: 3.4 },
+          { frame: f(ground(0, 1.6, 18, 42), ground(0, 1.6, 22, 51)), at: 14.56, over: 2.8 },
+          { frame: WHOLE, at: 17.36, over: 4.3 },
         ],
-        set: { gather: [{ to: 1, over: 3.2, at: .6 }, { to: 0, at: 10.8, over: 3.6 }],
-          density: { to: .75, at: 10.8, over: 4 }, shine: { to: .55, at: 10.8, over: 4 },
-          dawn: { to: .3, at: 10.8, over: 4 } },
-        big: { text: '你的後裔將要如此', ref: '創世記 15:5', stars: true, place: 'center', at: 0.6 },
+        set: {
+          morph: [{ to: 1, over: 3 }, { to: 0, at: 12.56, over: 0 }], man: { to: 1, at: 1.3, over: 1.6 },
+          gather: { to: 0, at: 9.16, over: 3.4 },
+          blessing: { to: 0, at: 9.16, over: 3.4 },
+          nations: { to: 0, at: 17.36, over: 4.3 }, rise: { to: 0, at: 21.66, over: 0 },
+          ground: { to: 0, at: 17.36, over: 0 }, hideChart: { to: 0, at: 17.36, over: 4.3 },
+          density: { to: .75, at: 17.36, over: 4.3 }, shine: { to: .55, at: 17.36, over: 4.3 },
+          dawn: { to: .3, at: 17.36, over: 4.3 }, band: { to: 1, at: 17.36, over: 4.3 },
+        },
+        big: [{ at: -3 }, { text: '你的後裔將要如此', ref: '創世記 15:5', stars: true, place: 'center' }, { at: 6.16 }],
       },
     ],
   },

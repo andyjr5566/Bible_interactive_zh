@@ -34,9 +34,7 @@ export function dust(scene:T.Scene,u:Uniforms,phone:boolean){
     void main(){
       vec4 p=projectionMatrix*viewMatrix*vec4(position,1.);
       gl_Position=p;
-      float region=.5+.5*sin(position.x*.0017+position.z*.0012);
-      float a=smoothstep(0.,.009,density-details.y-regions*.38*(region-.5));
-      a*=1.-regions*(1.-smoothstep(region-.12,region+.12,density));
+      float a=smoothstep(0.,.009,density-details.y);
       radius=details.x;
       float twinkle=.91+.09*sin(tick*(1.1+details.w*2.3)+details.z*340.);
       energy=(.19+.62*sq(details.w)+.28*radius)*a*shine*twinkle;

@@ -26,11 +26,14 @@ export const initial: FilmLevels = {
   maryBeam: 0,
   maryGlow: 0,
   egypt: 0,
-  returning: 0,
   reunion: 0,
   morning: 0,
-  heirs: 0,
-  regions: 0,
+  reverse: 0,
+  hideChart: 0,
+  nations: 0,
+  blessing: 0,
+  rise: 0,
+  morph: 0,
 };
 export const keys = Object.keys(initial) as LevelKey[];
 
@@ -111,12 +114,13 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
     beats.forEach((beat, index) => {
       const id = 's' + part.id + '-' + (index + 1);
       const lead = beat.lead ?? 0.3;
-      const scoreSeconds = durations[id] ? durations[id].seconds * VOICE : beat.say.length * 0.24;
-      const warp = (x: number) => x <= lead ? x / REST
+      const rate = part.id === 8 ? 1 : VOICE;
+      const scoreSeconds = durations[id] ? durations[id].seconds * rate : beat.say.length * 0.24;
+      const warp = (x: number) => part.id === 8 ? x : x <= lead ? x / REST
         : x <= lead + scoreSeconds ? lead / REST + (x - lead) / VOICE
         : lead / REST + scoreSeconds / VOICE + (x - lead - scoreSeconds) / REST;
       const at = now + warp(lead);
-      const seconds = scoreSeconds / VOICE;
+      const seconds = scoreSeconds / rate;
       film.voices.push({ id, at, seconds, until: at + seconds, text: beat.say });
       for (const shot of [beat.shot ?? []].flat()) {
         const shotAt = shot.at ?? 0;

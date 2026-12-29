@@ -319,21 +319,21 @@ export function buildSkyMap(d: GenealogyData): SkyMap {
     const { x, y, r } = places.get(name)!;
     return { name, x, y, r };
   });
-  const heirs = new Set(['亞伯拉罕']);
-  for (const id of heirs) {
+  const descendants = new Set(['亞伯拉罕']);
+  for (const id of descendants) {
     for (const p of d.persons) {
-      if (p.parents?.some(r => r.id === id) || p.descends?.some(r => r.id === id)) heirs.add(p.id);
+      if (p.parents?.some(r => r.id === id) || p.descends?.some(r => r.id === id)) descendants.add(p.id);
     }
   }
-  heirs.delete('亞伯拉罕');
+  descendants.delete('亞伯拉罕');
   const twelve = tribes.flatMap(t => places.get(t.name)!.ids);
-  const cited = d.persons.filter(p => heirs.has(p.id) &&
+  const cited = d.persons.filter(p => descendants.has(p.id) &&
     [...p.parents ?? [], ...p.descends ?? [], ...p.names ?? []].some(r => r.ref?.startsWith('創46:')));
   const seventy = cited.length >= 60 && cited.length <= 70 ? cited.map(p => p.id) :
     [...heads, '猶大', ...d.persons.filter(p => p.parents?.some(r => heads.includes(r.id) || r.id === '猶大')).map(p => p.id)];
   // 故事名單會重疊，逐群列舉整張星圖時只算原來的分區。
   const storyGroups = {
-    seventy, twelve, heirs: [...heirs], judah: com.slice(3),
+    seventy, twelve, judah: com.slice(3),
     later: groups.tribes.filter(id => !twelve.includes(id) && !seventy.includes(id) && id !== '馬利亞#耶穌的母親'),
   };
   for (const [key, value] of Object.entries(storyGroups)) Object.defineProperty(groups, key, { value });

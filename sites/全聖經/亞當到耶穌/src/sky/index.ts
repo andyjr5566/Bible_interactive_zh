@@ -173,7 +173,7 @@ export async function openSky(host: HTMLElement, options: { onCanvas(personId: s
     const levels = levelsAt(film, t);
     const camera = cameraAt(film, t, width / height, map);
     words.prepare(t, tall);
-    stage.draw({ t, clock, levels, camera, explore: 0 });
+    stage.draw({ t, clock: t >= film.parts.at(-1)!.from ? t : clock, levels, camera, explore: 0 });
     const blocked = words.draw(t, levels, tall, height < 500, chrome.cover);
     blocked.push(...chrome.update());
     labels.draw(t, levels, tall, width, height, blocked);

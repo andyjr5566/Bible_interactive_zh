@@ -50,8 +50,11 @@ export function ground(scene:T.Scene,u:Uniforms){
         }
         vec2 door=p-lampAt.xz-vec2(0,1.);
         warm+=fire*1.3*exp(-sq(door.x*.74)-sq(door.y*.48));
+        float wave=length(p-lampAt.xz)-blessing*620.;
+        float ring=exp(-sq(wave/18.))*smoothstep(0.,.02,blessing)*exp(-depth/65.)*(1.-rise);
         vec3 sand=vec3(7,7,11)+vec3(9,6,3)*worn*(.25+lamps*.04)
           +vec3(110,59,24)*warm*(.45+grain*.65);
+        sand+=vec3(78,43,17)*ring*(.5+grain*.5);
         if(ark>0.){
           vec2 waves=vec2(p.x*2.,p.y*19.);
           float ripple=grainAt(waves+vec2(tick*.6,tick*2.))+grainAt(waves*2.2-tick*1.5);
@@ -82,7 +85,8 @@ export function ground(scene:T.Scene,u:Uniforms){
     varying float intensity,phase;
     void main(){
       vec4 center=projectionMatrix*viewMatrix*vec4(lamp.xyz,1);
-      intensity=lamp.w;
+      float warm=1.-smoothstep(-8.,8.,length(lamp.xz-vec2(0.,-15.))-620.*blessing);
+      intensity=lamp.w*(1.+warm*.55)*(1.-smoothstep(.02,.3,rise));
       phase=float(gl_InstanceID)*4.7;
       if(center.w<=.1){gl_Position=vec4(2,2,2,1);return;}
       float zoom=size.y/(2.*field.y*center.w);
@@ -123,7 +127,7 @@ export function ground(scene:T.Scene,u:Uniforms){
     geometry.instanceCount=count
     for(let i=0;i<20;i++){
       const p=road[i]
-      const energy=Math.min(1,Math.max(0,u.lamps.value-i))*(1-ark)
+      const energy=Math.min(1,Math.max(0,u.lamps.value-i))*(1-ark)*(1-u.rise.value)
       lights[i].z=energy
       lamps.setXYZW(i,p.x,.255,p.z,energy)
     }

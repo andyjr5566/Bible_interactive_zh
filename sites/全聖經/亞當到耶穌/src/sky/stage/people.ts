@@ -1,7 +1,7 @@
 import * as T from 'three'
 import type { Film,Focus,SkyMap,SkyStar } from '../types'
 import { COLORS,mapToWorld,TENT } from '../world'
-import { buffer,layer,random,type Uniforms } from './render'
+import { buffer,layer,type Uniforms } from './render'
 
 const levels=`
 float strength(float kind){
@@ -30,10 +30,8 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
   const pos=buffer(stars,'position',n,3)
   const attributes=buffer(stars,'info',n,4)
   const births=buffer(stars,'born',n,1)
-  const family=buffer(stars,'family',n,4)
-  const rand=random(71)
+  const egyptian=buffer(stars,'egyptian',n,1)
   const egypt=new Set(map.groups.seventy)
-  const heirs=new Set(map.groups.heirs)
   const lit=buffer(stars,'lit',n,2)
   lit.array.fill(EVEN)
   let i=0,isaac:T.Vector3|undefined
@@ -43,39 +41,25 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
     const flag=special(s)
     if(flag===1)isaac=p
     pos.setXYZ(i,p.x,p.y,p.z)
-    family.setXYZW(i,rand()*2-1,rand(),heirs.has(s.id)?1:0,egypt.has(s.id)&&s.line==='t'?1:0)
+    egyptian.setX(i,egypt.has(s.id)&&s.line==='t'?1:0)
     attributes.setXYZW(i++,flag===5?1:s.k,s.id===map.joseph||flag===5?0:kind(s.line),flag,s.x)
   }
   births.array.fill(1e8)
   layer(scene,u,6,levels+`
     attribute vec4 info;
     attribute float born;
-    attribute vec4 family;
-    uniform mat4 nightView;
+    attribute float egyptian;
     attribute vec2 lit;
     varying vec3 tint;
     varying float radius,extent,energy,spike,halo;
     void main(){
       gl_Position=projectionMatrix*viewMatrix*vec4(position,1);
-      if(heirs>0.){
-        mat4 view=returning>0.?nightView:viewMatrix;
-        vec4 peak=projectionMatrix*view*vec4(0.,4.55,-15.,1.);
-        vec4 head=projectionMatrix*view*vec4(-2.1,2.25,-9.2,1.);
-        float horizon=-(view[1].z+.045)/field.y;
-        float x=family.x;
-        float tent=1.-smoothstep(.0,.25/field.x,abs(x-peak.x/peak.w));
-        float manTop=1.-smoothstep(.04/field.x,.09/field.x,abs(x-head.x/head.w));
-        float bottom=max(mix(horizon,peak.y/peak.w+.04,tent),mix(horizon,head.y/head.w+.04,manTop));
-        vec2 night=vec2(x,mix(bottom,1.,sqrt(family.y)));
-        gl_Position.xy=mix(gl_Position.xy,night*gl_Position.w,heirs);
-      }
       float age=time-born,flag=info.z,k=info.y;
       // 操作的時候每個人都在，故事裡還沒出生的跟著 explore 亮起來
       float arrive=age>0.?1.:explore;
       if(explore>0.)age=max(age,3.);
       float focus=litNow(lit);
-      float power=mix(flag==1.||flag==2.?1.:strength(k),1.,heirs);
-      if(family.z==0.)power*=1.-max(heirs,returning);
+      float power=(flag==1.||flag==2.?1.:strength(k))*(1.-hideChart);
       if(age<=0.||power<=0.||gl_Position.w<=0.){gl_Position=vec4(2,2,2,1);gl_PointSize=1.;return;}
       float pulse=flag==3.?david:0.;
       if(flag==5.)pulse=maryGlow;
@@ -91,21 +75,18 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       radius*=1.+.46*flare;
       spike=flag==1.?16.:flag==4.?24.:flag==3.?12.:k==0.?8.:flag==2.?9.:0.;
       if(flag==4.)spike=mix(32.*morning,spike,explore);
-      radius*=1.+egypt*family.w*(.26+.66*flare);
-      radius=mix(radius,.58+1.55*pow(fract(family.y*311.),3.),heirs);
-      spike*=1.-heirs;
+      radius*=1.+egypt*egyptian*(.26+.66*flare);
       extent=min(142.+(flag==4.?morning*120.:0.),radius*max(7.,spike));
       halo=1.+pulse*.5+flare;
       if(flag==4.)halo+=morning*1.3;
       tint=k==1.?vec3(1,.745,.33):k==2.?vec3(.44,.88,.94):k==3.?vec3(.77,.84,1):k==6.?vec3(1,.6,.24):vec3(1,.94,.82);
-      tint=mix(tint,vec3(1.,.88,.68),heirs);
       if(flag==4.)tint=mix(tint,vec3(1.,.78,.46),morning);
       energy=power*light*smoothstep(0.,.19,age)*(1.+.88*flare+.36*pulse)
         *(k==3.?mix(.74,.95,explore):1.)*(k==6.?.93+.07*sin(tick*4.+info.w):.97+.03*sin(tick*1.6+info.w))
         *arrive*mix(1.,.13+1.1*focus,explore);
       energy*=flag==4.?1.+morning*.44:1.-morning*(k==1.||k==2.||k==0.?.08:.86);
-      energy*=mix(1.,.35+.85*shine,heirs)*(1.-.96*gather);
-      energy*=1.+egypt*family.w*(.15+.66*flare);
+      energy*=(1.-.96*gather);
+      energy*=1.+egypt*egyptian*(.15+.66*flare);
       gl_PointSize=2.*extent*ratio;
     }`,`
     varying vec3 tint;
@@ -170,6 +151,12 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       for(let j=0;j<4;j++)route.setXY(index*4+j,length[i-1]/length.at(-1)!,length[i]/length.at(-1)!)
     }
   }
+  const common=map.groups.common
+  const trunk=common.slice(common.indexOf('以撒'))
+  for(let i=1;i<trunk.length;i++){
+    const index=ids.findIndex(pair=>pair?.[0]===trunk[i-1]&&pair[1]===trunk[i])
+    for(let j=0;j<4;j++)route.setXY(index*4+j,-1+(i-1)/(trunk.length-1),-1+i/(trunk.length-1))
+  }
   links.setIndex(indices)
   times.array.fill(1e8)
   layer(scene,u,5,levels+`
@@ -199,15 +186,15 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       float fraction=sat((growth-from)*(k==4.?12.:1.));
       float t=info.x*fraction;
       vec2 normal=normalize(vec2(-delta.y,delta.x)+.00001);
-      sidePx=info.y*(k==9.||route.y>0.?12.:k>=3.&&k!=6.?2.:5.);
+      sidePx=info.y*(k==9.||(route.y>0.||route.x<0.&&reverse>0.)?12.:k>=3.&&k!=6.?2.:5.);
       gl_Position=vec4((screenXY(a)+delta*t+normal*sidePx)*2./size,0,1);
       along=mix(from,info.w,t);
       distanceAlong=mix(position.x,endpoint.x,t);
       kindValue=k;
-      travel=route.y>0.?mix(route.x,route.y,t):-1.;
+      travel=route.y>0.||route.x<0.?mix(route.x,route.y,t):-2.;
       strengthValue=power*light*arrive*(k==5.||k==9.?1.:mix(1.,.1+1.05*litNow(lit),explore));
       float fade=k==1.||k==2.? .04:k==10.? .65:.9;
-      strengthValue*=(1.-max(heirs,returning))*(1.-morning*fade)*(1.-.99*gather);
+      strengthValue*=(1.-hideChart)*(1.-morning*fade)*(1.-.99*gather);
       tint=k==5.?vec3(1,.92,.81):vec3(${colors[0].join(',')})/255.;
       if(k==1.)tint=vec3(${colors[1].join(',')})/255.;
       if(k==2.)tint=vec3(${colors[2].join(',')})/255.;
@@ -227,6 +214,11 @@ export function people(scene:T.Scene,u:Uniforms,map:SkyMap){
       if(k==5.)value=core*(.06+.82*along*along);
       if(k==9.)value=core*(.18+.8*along*along)+.42*exp(-d*.28-abs(along)*18.);
       if(k==10.)value=mix(.48*core,value,explore);
+      if(travel>=-1. && reverse>0.){
+        float head=1.-2.*reverse;
+        float tail=travel-head;
+        value+=smoothstep(-.025,0.,tail)*exp(-max(0.,tail)*9.)*(3.*core+2.*exp(-d*.17));
+      }
       if(travel>=0.&&reunion>0.){
         float tail=reunion-travel;
         value+=smoothstep(-.008,0.,tail)*exp(-max(0.,tail)*24.)*(2.4*core+1.25*exp(-d*.24));

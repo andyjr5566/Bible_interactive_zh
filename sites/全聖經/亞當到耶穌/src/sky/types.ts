@@ -52,7 +52,6 @@ export type GroupKey =
   | 'tribes'
   | 'seventy'
   | 'twelve'
-  | 'heirs'
   | 'judah'
   | 'later';
 
@@ -115,11 +114,14 @@ export interface FilmLevels extends Levels {
   maryBeam: number;
   maryGlow: number;
   egypt: number;
-  returning: number;
   reunion: number;
   morning: number;
-  heirs: number;
-  regions: number;
+  reverse: number;
+  hideChart: number;
+  nations: number;
+  blessing: number;
+  rise: number;
+  morph: number;
 }
 export interface Levels {
   /** 沒有名字的星出現多少 */
@@ -290,7 +292,7 @@ export interface Stage {
   /** 換一份時間軸時呼叫一次，把每顆星亮起來的時間交給顯示卡 */
   setFilm(film: Film): void;
   /** 要用星星排成的字；null 收掉。lines 一行一個字串，橫排 */
-  setWords(lines: string[] | null): Promise<void>;
+  setWords(lines: string[] | null, next?: string[]): Promise<void>;
   resize(width: number, height: number): void;
   draw(state: FrameState): void;
   /** 操作星空時誰亮誰暗；null 是都一樣亮。換人時自己平順地變 */

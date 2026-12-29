@@ -154,14 +154,16 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
         id === '大衛' && tall && names.ids.includes('耶穌') ? { x: -1, y: 1 } : normal(id, tall);
       add(id, star.name === '以色列' ? '雅各' : star.name, anchor, direction, size, color, rank, opacity);
     }
-    if (levels.lamps > 0) map.ancestors.forEach(({ name }, i) => {
+    const ending = t >= film.parts.at(-1)!.from;
+    if (levels.lamps > 0 && (!ending || t >= film.voices.at(-6)!.at)) map.ancestors.forEach(({ name }, i) => {
+      if (ending && (levels.nations > .25 || i > 0 && levels.nations > 0)) return;
       if (levels.lamps <= i + .3 || (levels.ark > .5 && name !== '挪亞')) return;
       const lamp = stage.lamp(i);
-      if (lamp.depth > 45) return;
+      if (lamp.depth > 45 || ending && i > 0 && lamp.depth > 24) return;
       const size = Math.max(14, Math.min(30, 30 - (lamp.depth - 7) * 15 / 23));
       // 挪亞一家是八盞燈，名字放在這一群的上面
       const above = levels.ark * size * 1.5;
-      add('lamp:' + i, name, { ...lamp, y: lamp.y - above }, { x: 0, y: -1 }, size, highlights.has(name) ? '#ffe2a0' : '#f6dcb4', 0, 1);
+      add('lamp:' + i, name, { ...lamp, y: lamp.y - above }, { x: 0, y: -1 }, size, highlights.has(name) ? '#ffe2a0' : '#f6dcb4', 0, ending ? Math.max(0, 1 - levels.nations * 4) : 1);
     });
 
     // 已經能讀的名字要讓出一點空間，才放回被擋住的名字。

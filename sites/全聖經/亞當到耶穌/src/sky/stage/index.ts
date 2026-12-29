@@ -1,6 +1,5 @@
 import * as T from 'three'
-import type { Anchor,Film,FrameState,SkyMap,Stage } from '../types'
-import { cameraAt } from '../film/director'
+import type { Anchor,FrameState,SkyMap,Stage } from '../types'
 import { keys,release,uniforms } from './render'
 import { sky } from './sky'
 import { dust } from './dust'
@@ -25,16 +24,6 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   })
   const camera=new T.PerspectiveCamera(45,1,.05,15000)
   const scene=new T.Scene(),u=uniforms()
-  const nightView=new T.Matrix4()
-  u.nightView={value:nightView}
-  let film:Film|undefined
-  function prepareNight(){
-    const start=film?.levels.returning[0]
-    if(!film||!start)return
-    // 星星飛回家譜時，起點固定在帳棚最後一格的天空。
-    const pose=cameraAt(film,start.at,u.size.value.x/u.size.value.y,map)
-    nightView.compose(new T.Vector3(...pose.position),new T.Quaternion(...pose.quaternion),new T.Vector3(1,1,1)).invert()
-  }
   const phone=host.clientWidth<700
   const background=sky(scene,u,renderer,camera)
   const chart=people(scene,u,map)
@@ -42,7 +31,7 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   const relations=relate(scene,u,chart.positions)
   const desert=ground(scene,u)
   const shelter=camp(scene,u,textures)
-  const sentence=words(scene,u,phone)
+  const sentence=words(scene,u,phone,host.clientHeight<500)
   const point=new T.Vector3()
   const east=mapToWorld(1728,800)
   function project(p:T.Vector3):Anchor{
@@ -63,7 +52,6 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
     canvas.style.width=width+'px'
     canvas.style.height=height+'px'
     sentence.resize()
-    prepareNight()
   }
   function draw(state:FrameState){
     if(lost||disposed)return
@@ -98,6 +86,7 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
     for(const key of keys)u[key].value=state.levels[key]??0
     const levels=state.levels
     background.plane.visible=levels.band>0
+    sentence.show(levels.gather>0 || (levels.nations??0)>0)
     const on=levels.ground>0
     desert.floor.visible=desert.sprites.visible=shelter.house.visible=on
     shelter.glow.visible=on&&levels.fire>0
@@ -122,7 +111,7 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   const lampPoint=new T.Vector3()
   function missing():Anchor{return {x:0,y:0,depth:0,visible:false}}
   return {
-    draw,resize,setFilm(value){film=value;chart.setFilm(value);prepareNight()},setWords:sentence.setWords,
+    draw,resize,setFilm(value){chart.setFilm(value)},setWords:sentence.setWords,
     setFocus(focus){relations.setFocus(focus);chart.setFocus(focus)},setHover:relations.setHover,
    
     star(id){const p=chart.positions.get(id);return p?project(p):missing()},

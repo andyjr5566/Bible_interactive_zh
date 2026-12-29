@@ -4,7 +4,7 @@ import type { LevelKey } from '../types'
 export const keys: LevelKey[] = [
   'density','shine','band','dawn','ground','fire','man','sit','birth','lamps','ark',
   'gather','common','gold','cyan','tribes','david','beam','light',
-  'maryBeam','maryGlow','reunion','morning','heirs','regions','egypt','returning'
+  'maryBeam','maryGlow','reunion','morning','egypt','reverse','hideChart','nations','blessing','rise','morph'
 ]
 
 export function uniforms() {
