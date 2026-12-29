@@ -15,3 +15,6 @@ vault.local.json
 # 本機裝的紙雕工具包；用到的程式已經放進網站裡
 /.agents/
 /skills-lock.json
+
+# 本機裝的 three.js 參考資料
+/.claude/skills/

@@ -8,6 +8,7 @@ export type PageId = 'catalog' | 'tree' | 'compare' | 'ages' | 'notes' | 'roles'
 export type LineFilter = 'both' | '馬太' | '路加';
 
 export interface ToolbarActions {
+  openSky?(): void;
   selectPerson(person: Person): void;
   setPage(page: PageId): void;
   setLine(line: LineFilter): void;
@@ -103,6 +104,9 @@ export function createToolbar(data: GenealogyData, actions: ToolbarActions): { e
   window.addEventListener(FONT_SCALE_EVENT, syncFont);
   syncFont();
   const controls = h('div', { className: 'ag-controls' }, readButton, lineGroup, zoomOut, zoomIn, fit, restart, fontGroup, theme, motion);
+  if (actions.openSky) controls.prepend(h('button', {
+    className: 'ag-quiet-button', type: 'button', onclick: actions.openSky, style: 'min-height:44px;min-width:44px',
+  }, '星空'));
   const header = h('header', { className: 'ag-header' },
     h('div', { className: 'ag-brand' }, createBackMenu(),
       h('span', { className: 'ag-brand-mark', 'aria-hidden': 'true' }, '譜'),

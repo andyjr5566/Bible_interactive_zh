@@ -1,5 +1,6 @@
 import './styles.css';
 import './reading.css';
+import { showSky } from './entry';
 import { DATA, READING, VERSES, buildGraph, isPlacementNode, loadRoles, loadRoster, loadWall, lookupVerses, makeSyntheticData, pathToFirstAncestor } from './data/model';
 import { SPEECH_FIXES } from './data/speech-fixes';
 import type { GenealogyData, GenealogyNote, Person } from './data/types';
@@ -164,6 +165,10 @@ function applyPage() {
 
 const toolbar = createToolbar(data, {
   selectPerson,
+  openSky: () => showSky(() => {
+    if (reader.isOpen()) reader.close();
+    tour.stop(false);
+  }),
   setPage(id) {
     // 讀經時分頁照常看得到；點分頁就離開讀經、到那一頁
     if (reader.isOpen()) reader.close();

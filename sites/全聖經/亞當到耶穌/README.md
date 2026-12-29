@@ -13,6 +13,23 @@ npm run preview    # http://127.0.0.1:4201/
 
 部署時只需 `dist/`。Vite 使用相對路徑，網站可放在子目錄。`?synthetic=1` 在 dev 模式載入合成壓力測試資料，正式 build 不會啟用。建置請用 PowerShell 執行。
 
+## 星空
+
+打開網站先看到「星空」：從亞伯蘭數算眾星講起，一代一代傳到耶穌的有聲故事；右上角隨時切換「星空｜畫布」。網址帶 `#p=`、`#family=`、`#read=` 時照舊直接開畫布，不載入星空。瀏覽器沒有 WebGL2 時也直接開畫布。
+
+- 程式在 `src/sky/`，選了星空才載入（three.js）；`src/entry.ts` 決定先開哪一邊。文字、鏡頭、亮燈的次序全在 `src/sky/content/story.ts`；位置和顏色在 `world.ts`；星星與連線由家譜資料算出（`map.ts`）。
+- 每一格畫面只由時間決定，可以跳到任何一秒。`?t=秒` 或 `?part=幕&beat=句&plus=秒` 會停在那裡，檢查畫面用。
+- 改了旁白：`node scripts/build-sky-audio.mjs voice` 只重錄改過的句子（要有 `video_maker` 專案），再用 `listen` 聽打核對；改了畫面上的字：`python scripts/subset_sky_font.py <LXGWWenKaiTC-Regular.ttf> <LXGWWenKai-Regular.ttf>`（TC 版的「為、真、既、鄉」是舊字形，這幾個字取自另一版）；改了經文引句：`node scripts/check-sky-story.mjs` 對知識庫逐字核對。
+
+| 素材 | 來源 |
+| --- | --- |
+| 帳棚、坐著與站著的亞伯蘭、抱嬰孩的人（`public/sky/*.webp`） | 本專案以 AI 作畫後去背 |
+| 星空、地面、燈、水 | 程式即時畫出，沒有用照片 |
+| 旁白（`public/sky/voice/`） | Kokoro TTS，聲音 zm_031，Apache-2.0 |
+| 夜風、燈火、河水（`public/sky/audio/`） | Freesound，CC0：felix.blume 651241、HECKFRICKER 729395、AugustSandberg 677397 |
+| 配樂 `music.mp3` | Yoiyami〈First Light Particles〉，OpenGameArt，CC0，<https://opengameart.org/content/first-light-particles-%E2%80%93-cc0-atmospheric-pianoambient-track> |
+| 星空的楷書字型 `src/assets/fonts/sky-kai.woff2` | 霞鶩文楷 TC 與霞鶩文楷（<https://github.com/lxgw/LxgwWenKai>），SIL OFL 1.1，只留用到的字 |
+
 ## 頁面
 
 | 頁面 | 內容 |
