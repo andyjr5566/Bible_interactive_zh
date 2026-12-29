@@ -8,7 +8,6 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
   const geometry=new T.BufferGeometry()
   const targets=buffer(geometry,'position',count,3)
   const seeds=buffer(geometry,'seeds',count,4)
-  const second=buffer(geometry,'second',count,2)
   const village=buffer(geometry,'village',count,3)
   const rand=random(78)
   for(let i=0;i<count;){
@@ -29,7 +28,6 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
   }
   const mesh=layer(scene,u,3,`
     attribute vec4 seeds;
-    attribute vec2 second;
     attribute vec3 village;
     varying float flame;
     varying vec2 trail;
@@ -45,7 +43,7 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
         start.y=mix(h,slope>0.?.5:-.5,seeds.y);
       }
       start*=size;
-      vec2 finish=position.xy*wordsBox+vec2(0,.19*size.y);
+      vec2 finish=position.xy*wordsBox+vec2(0,wordsHeight());
       float delay=.32*grainAt(position.xy*vec2(9,2)+13.)+.14*seeds.z;
       float t=smoothstep(delay,delay+.54,gather);
       vec2 bend=(seeds.z-.5)*vec2(.16,-.24)*size;
@@ -65,7 +63,8 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
         float lift=smoothstep(0.,.36,rise-.64*sqrt(seeds.z));
         vec4 lamp=projectionMatrix*viewMatrix*vec4(village,1.);
         vec2 origin=lamp.xy/max(1.,lamp.w)*size*.5;
-        vec2 target=mix(finish,second*wordsBox+vec2(0,.19*size.y),morph);
+        float scale=mix(1.,size.x<size.y?.24:.2,withdraw);
+        vec2 target=position.xy*wordsBox*scale+vec2(0,wordsHeight());
         vec2 star=(seeds.xy-.5)*size;
         float horizon=clamp(.5*viewMatrix[1].z/slope,-.5,.45);
         star.y=mix(horizon,.5,seeds.y)*size.y;
@@ -78,11 +77,12 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
         float zoom=clamp(size.y/(2.*field.y*max(1.,lamp.w)),1.,120.);
         float distant=smoothstep(30.,260.,lamp.w);
         radius=mix((.56+seeds.w*.54+zoom*.015)*(1.-.45*distant),.56+1.22*pow(seeds.w,4.),lift);
+        radius*=mix(1.,pow(scale,.75),gatherTime);
         glow=mix(.56+warm*.38,.2+.42*sq(seeds.w),lift);
         vec3 starColor=seeds.z>.84?vec3(1,.93,.82):vec3(.79,.86,1);
         tint=mix(mix(vec3(1.,.38,.085),vec3(1.,.63,.21),warm),starColor,lift);
         energy=light*twinkle*mix(lit*(.46+.34*seeds.w+.52*warm)*(1.-.52*distant),.56+.57*seeds.w,lift);
-        energy*=mix(1.,.58,lift*(1.-gather));
+        energy*=mix(1.,.58,lift*(1.-gather))*(1.-.28*withdraw*gatherTime);
         if(gl_VertexID<20)energy*=smoothstep(.02,.3,rise);
         energy*=max(smoothstep(1.,6.,lamp.w),smoothstep(.1,.65,lift));
         energy*=mix(smoothstep(0.,.08,nations),nations,lift);
@@ -112,12 +112,12 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
     const width=Math.min(1500,x*(tall ? .84 : .72))
     u.wordsBox.value.set(width/2,width*aspect/2)
   }
-  async function setWords(lines:string[]|null,next?:string[]){
+  async function setWords(lines:string[]|null,finale=false){
     const token=++generation
-    mesh.visible=ready=false
-    ending=!!next
+    if(!lines?.length)mesh.visible=ready=false
+    ending=finale
     if(!lines?.length)return
-    await document.fonts.load(font,lines.join('')+(next?.join('')??''))
+    await document.fonts.load(font,lines.join(''))
     if(token!==generation)return
     function sample(lines:string[],points:T.BufferAttribute){
       const canvas=document.createElement('canvas')
@@ -167,25 +167,7 @@ export function words(scene:T.Scene,u:Uniforms,phone:boolean,low:boolean){
       return n
     }
     const n=sample(lines,targets)
-    const total=next?Math.min(n,sample(next,second),low?1700:count):n
-    if(next){
-      // 把兩句的筆畫分成相同數量的小區塊，讓星星就近移動。
-      const copy=second.array.slice()
-      function pair(from:number[],to:number[],axis:number){
-        if(from.length<=1){
-          second.setXY(from[0],copy[2*to[0]],copy[2*to[0]+1])
-          return
-        }
-        from.sort((a,b)=>targets.array[3*a+axis]-targets.array[3*b+axis])
-        to.sort((a,b)=>copy[2*a+axis]-copy[2*b+axis])
-        const half=Math.floor(from.length/2)
-        pair(from.slice(0,half),to.slice(0,half),1-axis)
-        pair(from.slice(half),to.slice(half),1-axis)
-      }
-      const ids=Array.from({length:total},(_,i)=>i)
-      if(total)pair(ids,ids.slice(),lines.length>1?1:0)
-    }
-    geometry.setDrawRange(0,total)
+    geometry.setDrawRange(0,ending&&low?Math.min(n,1700):n)
     tall=lines.length>1
     resize()
     ready=true

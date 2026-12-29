@@ -155,7 +155,7 @@ export function createLabels(host: HTMLElement, map: SkyMap, film: Film, stage: 
       add(id, star.name === '以色列' ? '雅各' : star.name, anchor, direction, size, color, rank, opacity);
     }
     const ending = t >= film.parts.at(-1)!.from;
-    if (levels.lamps > 0 && (!ending || t >= film.voices.at(-6)!.at)) map.ancestors.forEach(({ name }, i) => {
+    if (levels.lamps > 0 && (!ending || t >= film.voices.at(-5)!.at)) map.ancestors.forEach(({ name }, i) => {
       if (ending && (levels.nations > .25 || i > 0 && levels.nations > 0)) return;
       if (levels.lamps <= i + .3 || (levels.ark > .5 && name !== '挪亞')) return;
       const lamp = stage.lamp(i);

@@ -50,19 +50,21 @@ interface Pose {
   position: Vector3;
   rotation: Quaternion;
   distance?: number;
+  fov: number;
 }
 
 const back = new Vector3(0, 0, 1);
 const normal = back.clone().applyQuaternion(SKY_QUATERNION);
 
 function blend(a: Pose, b: Pose, t: number): Pose {
+  const fov = mix(a.fov, b.fov, t);
   const position = a.position.lerp(b.position, t);
   const rotation = a.rotation.slerp(b.rotation, t);
-  if (a.distance === undefined || b.distance === undefined) return { position, rotation };
+  if (a.distance === undefined || b.distance === undefined) return { position, rotation, fov };
   // 先沿平面移動中心，再按比例推近或拉遠。
   const distance = Math.exp(mix(Math.log(a.distance), Math.log(b.distance), t));
   position.addScaledVector(normal, distance - mix(a.distance, b.distance, t));
-  return { position, rotation, distance };
+  return { position, rotation, distance, fov };
 }
 
 function follow(map: SkyMap, on: Exclude<ShotPath['on'], 'road'>, p: number) {
@@ -119,11 +121,11 @@ export function cameraAt(film: Film, t: number, aspect: number, map: SkyMap): Ca
           position.add(point);
         }
         const rotation = new Quaternion().setFromEuler(new Euler(frame.pitch * rad, -frame.yaw * rad, 0, 'YXZ'));
-        return { position, rotation };
+        return { position, rotation, fov: frame.fov ?? fov };
       }
       const centre = path && path.on !== 'road' ? follow(map, path.on, p) : frame;
       const distance = Math.max(frame.w / aspect, frame.h) / height;
-      return { ...facingSky(centre.x, centre.y, distance, frame.roll), distance };
+      return { ...facingSky(centre.x, centre.y, distance, frame.roll), distance, fov };
     }
     const first = pose(shot.frame);
     if (!shot.drift || length <= 0) return first;
@@ -146,5 +148,5 @@ export function cameraAt(film: Film, t: number, aspect: number, map: SkyMap): Ca
   while (index > 0 && film.shots[index].via === 'dark' && t < film.shots[index].at + film.shots[index].over / 2)
     index--;
   const pose = moving(index);
-  return { position: pose.position.toArray(), quaternion: pose.rotation.toArray(), fov };
+  return { position: pose.position.toArray(), quaternion: pose.rotation.toArray(), fov: pose.fov };
 }

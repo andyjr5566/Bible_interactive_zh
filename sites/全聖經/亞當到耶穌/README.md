@@ -36,7 +36,7 @@ npm run preview    # http://127.0.0.1:4201/
 
 - 名字不接收滑鼠（`.sky-names` 是 `pointer-events: none`），不然從名字上開始拖或滾輪，星空不會動；點到哪個名字由 `labels.at` 判斷。
 - 稱呼只用資料裡寫明的；看不出男女寫「兒女」「兄弟姊妹」，不猜。
-- 故事的每一格畫面只由時間決定；場面的數值在 `film/timeline.ts`，名單（十二支派、下埃及的一家）在 `map.ts`。最後一幕首尾呼應：大地的燈、升起的星、「我們也真是他的兒女」和「你的後裔將要如此」都是 `stage/words.ts` 的同一批點，鏡頭停在第二幕和第一幕的同一個畫面；改第一、二幕的鏡位（`FAR`、`NIGHT`），最後一幕會跟著變。`stage/render.ts` 的共用著色碼頂點和片段都會用到，不能寫 `gl_FragCoord`；片段裡不能改 `varying`。寫錯了測試照樣會過，但星星整片不見，改完一定要開瀏覽器看。檢查畫面用：`?t=秒`、`?part=幕&beat=句&plus=秒` 停在故事的那裡；`?explore=1`、`?star=人物` 直接開可操作的星空。
+- 故事的每一格畫面只由時間決定；場面的數值在 `film/timeline.ts`，名單（十二支派、下埃及的一家）在 `map.ts`。最後一幕首尾呼應：大地的燈、升起的星、「我們也真是他的兒女」和「你的後裔將要如此」都是 `stage/words.ts` 的同一批點。唸完「我們也真是他的兒女」以後不再說話，只有音樂：回到第二幕的帳棚，頭上排出「你的後裔將要如此」，鏡頭再一直後退（數值 `withdraw`），星星越來越多，最後接到可以操作的星空。改第一、二幕的鏡位（`FAR`、`NIGHT`），最後一幕會跟著變。`stage/render.ts` 的共用著色碼頂點和片段都會用到，不能寫 `gl_FragCoord`；片段裡不能改 `varying`。寫錯了測試照樣會過，但星星整片不見，改完一定要開瀏覽器看。檢查畫面用：`?t=秒`、`?part=幕&beat=句&plus=秒` 停在故事的那裡；`?explore=1`、`?star=人物` 直接開可操作的星空。
 - 改了旁白：`node scripts/build-sky-audio.mjs voice` 只重錄改過的句子（要有 `video_maker` 專案），再用 `listen` 聽打核對。改了星空的字、人名或稱呼：`python scripts/subset_sky_font.py <LXGWWenKaiTC-Regular.ttf> <LXGWWenKai-Regular.ttf>`（TC 版的「為、真、既、鄉」是舊字形，這幾個字取自另一版）。改了經文引句：`node scripts/check-sky-story.mjs` 對知識庫逐字核對。
 
 | 素材 | 來源 |

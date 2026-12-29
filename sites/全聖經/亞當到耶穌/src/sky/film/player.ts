@@ -72,7 +72,12 @@ export function createPlayer(film: Film, sound: PlayerSound) {
     }
     stalled = 0;
     player.t = next;
-    sound.mix(film.ambs[last(film.ambs, next)]?.mix ?? {}, film.musics[last(film.musics, next)]?.level ?? 0);
+    const index = last(film.musics, next);
+    const cue = film.musics[index];
+    const previous = film.musics[index - 1]?.level ?? 0;
+    const progress = cue?.over ? Math.min(1, (next - cue.at) / cue.over) : 1;
+    const music = previous + ((cue?.level ?? 0) - previous) * progress;
+    sound.mix(film.ambs[last(film.ambs, next)]?.mix ?? {}, music);
     if (next === film.end) {
       player.ended = true;
       pause();

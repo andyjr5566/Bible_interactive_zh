@@ -30,8 +30,8 @@ it('錄音順序、各幕長度與最後的收光', () => {
   expect(recorded.voices.map(v => v.id)).toEqual(story.flatMap(p => p.beats.map((_, i) => `s${p.id}-${i + 1}`)));
   expect(recorded.parts.map(p => +(p.to - p.from).toFixed(2))).toEqual(
     [44.57, 24.03, 30.59, 64.57, 33.54, 51.54, +(35.6154285714 + durations['s7-6'].seconds).toFixed(2),
-      +(36.2 + durations['s8-1'].seconds + durations['s8-2'].seconds + durations['s8-3'].seconds
-        + durations['s8-4'].seconds + durations['s8-5'].seconds + durations['s8-6'].seconds).toFixed(2)],
+      +(43.4 + durations['s8-1'].seconds + durations['s8-2'].seconds + durations['s8-3'].seconds
+        + durations['s8-4'].seconds + durations['s8-5'].seconds).toFixed(2)],
   );
   const birth = (id: string) => recorded.born.get(id)!;
   expect(birth('以撒')).toBeLessThan(birth('以色列'));
@@ -40,7 +40,8 @@ it('錄音順序、各幕長度與最後的收光', () => {
   expect(birth('大衛')).toBeLessThan(birth(map.joseph));
   expect(birth(map.joseph)).toBeLessThan(birth(map.jesus));
   expect(levelsAt(recorded, recorded.end)).toMatchObject({
-    maryBeam: 0, reunion: 0, hideChart: 0, nations: 0, blessing: 0, rise: 0, morph: 0, gather: 0,
+    maryBeam: 0, reunion: 0, hideChart: 0, nations: 0, blessing: 0, rise: 0, withdraw: 0, ground: 0, gather: 0,
+    man: 0, fire: 0, lamps: 0,
   });
 });
 
@@ -48,9 +49,9 @@ it('末幕的燈、祝福、升起與兩句星字依序接上', () => {
   const recorded = createFilm(story, durations, map);
   const part = recorded.parts.at(-1)!;
   expect(part.to - part.from).toBeLessThanOrEqual(80);
-  const voices = recorded.voices.slice(-6);
+  const voices = recorded.voices.slice(-5);
   for (let i = 1; i < 5; i++) expect(voices[i].at - voices[i - 1].until).toBeLessThanOrEqual(3);
-  const cues = ['reverse', 'nations', 'blessing', 'rise', 'gather', 'morph'] as const;
+  const cues = ['reverse', 'nations', 'blessing', 'rise', 'gather', 'withdraw'] as const;
   let previous = part.from;
   for (const key of cues) {
     const cue = recorded.levels[key].find(c => c.at >= part.from)!;
@@ -60,37 +61,50 @@ it('末幕的燈、祝福、升起與兩句星字依序接上', () => {
     expect(levelsAt(recorded, recorded.end)[key]).toBe(0);
   }
   expect(levelsAt(recorded, voices[3].until)).toMatchObject({ rise: 1, lamps: 0, density: 1 });
-  expect(levelsAt(recorded, voices[5].at)).toMatchObject({ morph: 1, gather: 1, man: 1 });
-  for (const offset of [10, 12, 14]) {
-    expect(levelsAt(recorded, voices[5].at + offset)).toMatchObject({ nations: 1, rise: 1, gather: 0 });
-  }
+  const last = voices.at(-1)!;
+  expect(last.id).toBe('s8-5');
+  expect(recorded.voices.at(-1)).toBe(last);
+  expect(levelsAt(recorded, last.until + 5.5)).toMatchObject({ gather: 0, man: 1 });
+  expect(levelsAt(recorded, last.until + 10)).toMatchObject({ gather: 1, man: 1 });
+  expect(levelsAt(recorded, recorded.end + 1)).toEqual(levelsAt(recorded, recorded.end));
+  expect(recorded.musics.slice(-3).map(c => c.level)).toEqual([2, 5.5, 0]);
+  expect(recorded.ambs.at(-1)!.mix).toEqual({});
 });
 
-it.each(aspects)('末幕回到原來的兩個鏡位，抬頭後地面離開畫面 %f', aspect => {
+it.each(aspects)('末幕回到仰望星空的鏡位，帳棚一路縮小 %f', aspect => {
   const recorded = createFilm(story, durations, map);
   const pose = (t: number) => cameraAt(recorded, t, aspect, map);
   const last = recorded.voices.at(-1)!;
-  const shots = recorded.shots.slice(-4);
   const opening = recorded.shots.find(s => s.at === recorded.parts[1].from)!;
-  expect(pose(last.at)).toEqual(pose(opening.until));
-  expect(pose(shots[2].at)).toEqual(pose(0));
-  const points = [new Vector3(0, 0, -15), new Vector3(-2.1, 0, -9.2)];
-  for (let t = shots[2].at; t <= shots[3].at; t += 1 / 60) {
-    const camera = pose(t);
+  expect(pose(last.until + 5.5)).toEqual(pose(opening.until));
+  const pull = recorded.shots.at(-3)!;
+  let width = Infinity;
+  for (let i = 0; i <= 480; i++) {
+    const camera = pose(pull.at + pull.over * i / 480);
     const q = new Quaternion(...camera.quaternion).invert();
     const eye = new Vector3(...camera.position);
     const horizon = new Vector3(0, 0, -1).applyQuaternion(q);
-    for (const point of points) {
-      const local = point.clone().sub(eye).applyQuaternion(q);
-      expect(local.z).toBeLessThan(0);
-      expect(local.y / -local.z).toBeLessThan(horizon.y / -horizon.z);
-    }
+    const foot = new Vector3(0, 0, -15).sub(eye).applyQuaternion(q);
+    expect(foot.y / -foot.z).toBeLessThan(horizon.y / -horizon.z);
+    const next = 7.2 / (-foot.z * Math.tan(camera.fov * Math.PI / 360) * 2 * aspect);
+    expect(next).toBeLessThan(width);
+    width = next;
   }
-  const raised = pose(shots[3].at);
+  expect(width).toBeLessThan(.08);
+  const [lift, travel] = recorded.shots.slice(-2);
+  expect(levelsAt(recorded, travel.at - .01).ground).toBe(1);
+  expect(levelsAt(recorded, travel.at).ground).toBe(0);
+  for (let t = lift.at; t <= travel.at; t += 1 / 60) {
+    const camera = pose(t);
+    const q = new Quaternion(...camera.quaternion).invert();
+    const foot = new Vector3(0, 0, -15).sub(new Vector3(...camera.position)).applyQuaternion(q);
+    const horizon = new Vector3(0, 0, -1).applyQuaternion(q);
+    expect(foot.y / -foot.z).toBeLessThan(horizon.y / -horizon.z);
+  }
+  const raised = pose(travel.at);
   const bottom = new Vector3(0, -Math.tan(raised.fov * Math.PI / 360), -1)
     .normalize().applyQuaternion(new Quaternion(...raised.quaternion));
   expect(bottom.y).toBeGreaterThan(.065);
-  expect(levelsAt(recorded, shots[3].at).ground).toBe(0);
 });
 
 it('晨星經文依旁白分三段出現，讀完保留五秒再淡出', () => {

@@ -24,14 +24,14 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
   })
   const camera=new T.PerspectiveCamera(45,1,.05,15000)
   const scene=new T.Scene(),u=uniforms()
-  const phone=host.clientWidth<700
+  const phone=host.clientWidth<700,low=host.clientHeight<500
   const background=sky(scene,u,renderer,camera)
   const chart=people(scene,u,map)
   const country=land(scene,u,map,textures[0])
   const relations=relate(scene,u,chart.positions)
   const desert=ground(scene,u)
   const shelter=camp(scene,u,textures)
-  const sentence=words(scene,u,phone,host.clientHeight<500)
+  const sentence=words(scene,u,phone,low)
   const point=new T.Vector3()
   const east=mapToWorld(1728,800)
   function project(p:T.Vector3):Anchor{
@@ -42,7 +42,7 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
     const x=(1+point.x)*w*.5,y=(1-point.y)*h*.5
     return {x,y,depth,visible:front&&x>=-40&&y>=-40&&x<=w+40&&y<=h+40}
   }
-  dust(scene,u,phone)
+  dust(scene,u,phone,low)
   let ratio=Math.min(window.devicePixelRatio||1,2)
   let last=0,slow=0,lost=false,disposed=false
   function resize(width:number,height:number){

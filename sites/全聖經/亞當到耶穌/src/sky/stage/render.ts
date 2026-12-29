@@ -4,7 +4,7 @@ import type { LevelKey } from '../types'
 export const keys: LevelKey[] = [
   'density','shine','band','dawn','ground','fire','man','sit','birth','lamps','ark',
   'gather','common','gold','cyan','tribes','david','beam','light',
-  'maryBeam','maryGlow','reunion','morning','egypt','reverse','hideChart','nations','blessing','rise','morph'
+  'maryBeam','maryGlow','reunion','morning','egypt','reverse','hideChart','nations','blessing','rise','withdraw'
 ]
 
 export function uniforms() {
@@ -73,8 +73,9 @@ float aboveHorizon(vec2 pixel){
 float skyVisibility(vec2 pixel){
   return morning>0.?mix(1.,aboveHorizon(pixel),morning):1.;
 }
+float wordsHeight(){return mix(.19,-.2,withdraw)*size.y;}
 float dimWords(vec2 p){
-  vec2 d=abs(p-vec2(0,.19*size.y))-wordsBox;
+  vec2 d=abs(p-vec2(0,wordsHeight()))-wordsBox*mix(1.,.2,withdraw);
   return 1.-.7*gather*(1.-smoothstep(0.,size.y*.08,max(d.x,d.y)));
 }
 `

@@ -73,7 +73,7 @@ export function sky(scene:T.Scene,u:Uniforms,renderer:T.WebGLRenderer,camera:T.C
       vec2 d=dawnXY(gl_FragCoord.xy/ratio-size*.5)/vec2(.34,.42);
       float fade=1.-.9*dawn*exp(-dot(d,d));
       fade*=skyVisibility(gl_FragCoord.xy/ratio-size*.5);
-      gl_FragColor=vec4(texture(cloud,coord).rgb*detail*band*light*fade*(1.-.7*gather),0);
+      gl_FragColor=vec4(texture(cloud,coord).rgb*detail*band*light*fade*(1.-.7*gather*(1.-withdraw)),0);
     }`,new T.PlaneGeometry(2048,1280))
   plane.position.copy(mapToWorld(960,540,-4))
   plane.quaternion.copy(SKY_QUATERNION)

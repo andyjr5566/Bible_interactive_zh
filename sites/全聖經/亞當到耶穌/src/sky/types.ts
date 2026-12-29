@@ -76,7 +76,7 @@ export interface SkyMap {
  * 祖先的燈沿著 +z 往後排，亞當最遠。
  * 星圖是一個大平面，離眼睛 1300，抬頭 38 度、往右 30.7 度的地方，讓「以撒」正好在帳棚上方。
  */
-export interface GroundFrame { kind: 'ground'; eye: [number, number, number]; yaw: number; pitch: number }
+export interface GroundFrame { kind: 'ground'; eye: [number, number, number]; yaw: number; pitch: number; fov?: number }
 /** 正對星圖平面。x、y 是畫面中央；w、h 是至少要看得到的範圍（星圖座標）；roll 是鏡頭轉的角度（度） */
 export interface SkyFrame { kind: 'sky'; x: number; y: number; w: number; h: number; roll?: number }
 export type Frame = GroundFrame | SkyFrame;
@@ -121,7 +121,7 @@ export interface FilmLevels extends Levels {
   nations: number;
   blessing: number;
   rise: number;
-  morph: number;
+  withdraw: number;
 }
 export interface Levels {
   /** 沒有名字的星出現多少 */
@@ -203,7 +203,7 @@ export interface Beat {
   /** null 是收掉大字 */
   big?: Big | Big[] | null;
   amb?: Record<string, number>;
-  music?: number;
+  music?: number | Exclude<LevelCue, number>[];
   /** 說完停下來等讀者 */
 }
 
@@ -227,7 +227,7 @@ export interface Film {
   levels: Record<LevelKey, LevelKeyframe[]>;
   bigs: FilmBig[];
   ambs: { at: number; mix: Record<string, number> }[];
-  musics: { at: number; level: number }[];
+  musics: { at: number; level: number; over?: number }[];
   /** 每個人的星在第幾秒亮起來；不在裡面的還沒亮 */
   born: Map<string, number>;
   /** 每個時段要寫出名字的人 */
@@ -292,7 +292,7 @@ export interface Stage {
   /** 換一份時間軸時呼叫一次，把每顆星亮起來的時間交給顯示卡 */
   setFilm(film: Film): void;
   /** 要用星星排成的字；null 收掉。lines 一行一個字串，橫排 */
-  setWords(lines: string[] | null, next?: string[]): Promise<void>;
+  setWords(lines: string[] | null, ending?: boolean): Promise<void>;
   resize(width: number, height: number): void;
   draw(state: FrameState): void;
   /** 操作星空時誰亮誰暗；null 是都一樣亮。換人時自己平順地變 */

@@ -33,7 +33,7 @@ export const initial: FilmLevels = {
   nations: 0,
   blessing: 0,
   rise: 0,
-  morph: 0,
+  withdraw: 0,
 };
 export const keys = Object.keys(initial) as LevelKey[];
 
@@ -174,7 +174,11 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
           at: phraseTimes?.[0] ?? Math.max(now, now + warp(lead + (big.at ?? 0))), until: 0 });
       }
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
-      if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
+      if (typeof beat.music === 'number') film.musics.push({ at: now, level: beat.music });
+      else for (const cue of beat.music ?? []) {
+        const at = cue.at ?? 0;
+        film.musics.push({ at: now + warp(at), level: cue.to, over: warp(at + (cue.over ?? 1.5)) - warp(at) });
+      }
       now += warp(lead + scoreSeconds + (beat.rest ?? 0.55));
     });
     film.parts.push({ ...part, from, to: now });

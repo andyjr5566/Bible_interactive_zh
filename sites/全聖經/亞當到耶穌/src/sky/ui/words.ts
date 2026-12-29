@@ -21,17 +21,16 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
 
   function prepare(t: number, tall: boolean) {
     const ending = t >= film.parts.at(-1)!.from;
-    const stars = ending ? sentences.at(-2) : sentences.find(big => t >= big.at - 12 && t < big.until);
+    const stars = ending ? sentences.at(t >= sentences.at(-2)!.until + 3 ? -1 : -2) : sentences.find(big => t >= big.at - 12 && t < big.until);
     const split = (text: string) => {
       const cut = text.startsWith('我們也真是') ? 5 : 4;
       return tall ? [text.slice(0, cut), text.slice(cut)] : [text];
     };
     const lines = stars?.text ? split(stars.text) : null;
-    const next = ending && sentences.at(-1)?.text ? split(sentences.at(-1)!.text!) : undefined;
     const key = lines?.join('|') ?? '';
     if (pattern === key) return;
     pattern = key;
-    void stage.setWords(lines, next).catch(() => {});
+    void stage.setWords(lines, ending).catch(() => {});
   }
 
   function build(big: FilmBig | null, tall: boolean, low: boolean) {
@@ -115,8 +114,8 @@ export function createWords(host: HTMLElement, film: Film, stage: Stage) {
           letters.forEach((span, i) => { span.style.opacity = String(fade((age - i * gap) / .55)); });
         }
         words.style.opacity = String(fade((big.until - t) / .45) * levels.light);
-        const ready = big === sentences.at(-1) ? levels.morph : levels.gather;
-        ref.style.opacity = String(big.stars ? fade((ready - .96) / .04) : fade((age - 1) / .6));
+        const ready = levels.gather;
+        ref.style.opacity = String(big.stars ? fade((ready - .96) / .04) * fade(1 - levels.withdraw * 60) : fade((age - 1) / .6));
       }
       return [words, caption].filter(node => !node.hidden).map(node => node.getBoundingClientRect());
     },
