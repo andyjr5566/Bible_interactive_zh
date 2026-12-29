@@ -14,7 +14,8 @@ export function createSound() {
     param.setTargetAtTime(value, ctx!.currentTime, time);
   }
 
-  function load(path: string, ready?: (buffer: AudioBuffer) => void) {
+  // 沒載到就隔一下再要一次；網路偶爾斷一下，不能讓那一句或整段音樂從此沒聲音。
+  function load(path: string, ready?: (buffer: AudioBuffer) => void, wait = 300) {
     const audio = ctx;
     if (!audio || buffers.has(path)) return;
     buffers.set(path, null);
@@ -25,7 +26,11 @@ export function createSound() {
       if (!buffers.has(path)) return;
       buffers.set(path, buffer);
       ready?.(buffer);
-    }).catch(() => {});
+    }).catch(() => setTimeout(() => {
+      if (buffers.get(path) !== null) return;
+      buffers.delete(path);
+      load(path, ready, Math.min(wait * 2, 8000));
+    }, wait));
   }
 
   // 兩輪頭尾疊在一起，環境聲才不會在接縫處突然斷掉。
