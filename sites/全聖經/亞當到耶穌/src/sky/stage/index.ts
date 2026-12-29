@@ -38,7 +38,7 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
     const x=(1+point.x)*w*.5,y=(1-point.y)*h*.5
     return {x,y,depth,visible:front&&x>=-40&&y>=-40&&x<=w+40&&y<=h+40}
   }
-  const stars=dust(scene,u,phone,project,camera)
+  dust(scene,u,phone)
   let ratio=Math.min(window.devicePixelRatio||1,2)
   let last=0,slow=0,lost=false,disposed=false
   function resize(width:number,height:number){
@@ -109,7 +109,6 @@ export async function createStage(host:HTMLElement,map:SkyMap):Promise<Stage>{
       const p=desert.road[index]
       return p?project(lampPoint.set(p.x,.37,p.z)):missing()
     },
-    ...stars,
     dispose(){
       if(disposed)return
       disposed=true

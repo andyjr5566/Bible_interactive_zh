@@ -78,7 +78,6 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
     voices: [],
     shots: [],
     bigs: [],
-    stops: [],
     ambs: [],
     musics: [],
     born: new Map(),
@@ -136,7 +135,6 @@ export function createFilm(parts: Part[], durations: Durations, map: SkyMap): Fi
       if (beat.amb) film.ambs.push({ at: now, mix: beat.amb });
       if (beat.music !== undefined) film.musics.push({ at: now, level: beat.music });
       now = at + seconds + (beat.rest ?? 0.55);
-      if (beat.stop) film.stops.push({ at: now, kind: beat.stop, part: part.id });
     });
     film.parts.push({ ...part, from, to: now });
     entries.sort(sort);

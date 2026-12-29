@@ -170,7 +170,6 @@ export interface Beat {
   amb?: Record<string, number>;
   music?: number;
   /** 說完停下來等讀者 */
-  stop?: 'count';
 }
 
 export interface Part { id: number; title: string; ref: string; beats: Beat[]; more?: string }
@@ -184,7 +183,6 @@ export interface FilmShot extends Shot { at: number; until: number; via: 'glide'
 export interface LevelKeyframe { at: number; over: number; to: number; ease: 'soft' | 'steady' }
 export interface FilmBig extends Big { at: number; until: number }
 export interface FilmVoice { id: string; at: number; seconds: number; until: number; text: string }
-export interface FilmStop { at: number; kind: 'count'; part: number }
 export interface FilmPart { id: number; title: string; ref: string; from: number; to: number; more?: string }
 
 export interface Film {
@@ -193,7 +191,6 @@ export interface Film {
   shots: FilmShot[];
   levels: Record<LevelKey, LevelKeyframe[]>;
   bigs: FilmBig[];
-  stops: FilmStop[];
   ambs: { at: number; mix: Record<string, number> }[];
   musics: { at: number; level: number }[];
   /** 每個人的星在第幾秒亮起來；不在裡面的還沒亮 */
@@ -235,10 +232,5 @@ export interface Stage {
   star(id: string): Anchor;
   /** 第幾盞祖先的燈（0 是亞當） */
   lamp(index: number): Anchor;
-  /** 數星星：找離這一點最近的亮星（畫素內），沒有就回傳原來的點。會讓那顆星亮一下 */
-  touch(x: number, y: number, within: number): { x: number; y: number };
-  /** 數過的星要跟著鏡頭走，所以給一個可以再問位置的方法 */
-  marks(): Anchor[];
-  clearMarks(): void;
   dispose(): void;
 }

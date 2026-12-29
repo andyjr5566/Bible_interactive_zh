@@ -5,7 +5,7 @@ import type { Player } from '../film/player';
 import type { createSound } from '../sound';
 
 export function createChrome(host: HTMLElement, player: Player, sound: ReturnType<typeof createSound>,
-  seek: (t: number) => void, onCanvas: () => void, count: () => void, cover: boolean) {
+  seek: (t: number) => void, onCanvas: () => void, cover: boolean) {
   const { film } = player;
   const action = (label: string, click: () => void, kind = '') => button(label, click, 'sky-button ' + kind);
   const sky = action('星空', () => {});
@@ -27,8 +27,7 @@ export function createChrome(host: HTMLElement, player: Player, sound: ReturnTyp
   }
   const start = h('section', { className: 'sky-start' }, h('h1', {}, '從亞當到耶穌'),
     action('開始', play, 'sky-primary'), action('直接看畫布', onCanvas, 'sky-quiet'));
-  const ask = h('div', { className: 'sky-ask' }, action('點天上的星，數數看', count), action('繼續', play, 'sky-primary'));
-  const end = h('div', { className: 'sky-ask' },
+  const end = h('div', { className: 'sky-end' },
     action('從頭再看', () => { seek(0); play(); }, 'sky-primary'), action('看家譜畫布', onCanvas));
 
   const sheet = h('dialog', { className: 'sky-sheet' });
@@ -71,7 +70,7 @@ export function createChrome(host: HTMLElement, player: Player, sound: ReturnTyp
   }, h('span', { className: 'sky-track' }, ...film.parts.map(p =>
     h('i', { style: 'left:' + p.from / film.end * 100 + '%' })), thumb));
   const bottom = h('nav', { className: 'sky-bottom', 'aria-label': '播放' }, pause, slider, part, more, audio);
-  host.append(top, start, ask, end, bottom, sheet);
+  host.append(top, start, end, bottom, sheet);
 
   let dragging = false, resume = false;
   const move = (event: PointerEvent) => {
@@ -117,9 +116,8 @@ export function createChrome(host: HTMLElement, player: Player, sound: ReturnTyp
   function update() {
     const current = partAt(film, player.t);
     start.hidden = !cover;
-    ask.hidden = !player.waiting;
     end.hidden = !player.ended || dragging;
-    bottom.hidden = cover || !!player.waiting || (player.ended && !dragging);
+    bottom.hidden = cover || (player.ended && !dragging);
     const label = player.playing ? '暫停' : '播放';
     if (pause.textContent !== label) pause.textContent = label;
     if (part.textContent !== current.title) part.textContent = current.title;
@@ -132,7 +130,7 @@ export function createChrome(host: HTMLElement, player: Player, sound: ReturnTyp
     slider.setAttribute('aria-valuenow', String(Math.min(film.end, Math.round(player.t * 10) / 10)));
     slider.style.setProperty('--sky-progress', player.t / film.end * 100 + '%');
     host.classList.toggle('sky-dim', player.playing && performance.now() - lastMove > 3000);
-    const controls = [...top.children, bottom, ask, end];
+    const controls = [...top.children, bottom, end];
     return controls.filter(node => !node.hasAttribute('hidden')).map(node => node.getBoundingClientRect());
   }
 

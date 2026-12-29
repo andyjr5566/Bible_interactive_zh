@@ -1,4 +1,4 @@
-import type { Film, FilmStop } from '../types';
+import type { Film } from '../types';
 import { last } from './timeline';
 
 export interface PlayerSound {
@@ -12,11 +12,10 @@ export interface PlayerSound {
 }
 
 export function createPlayer(film: Film, sound: PlayerSound) {
-  let passed: FilmStop | null = null;
   let stalled = 0;
   let silent = '';
   const player = {
-    film, t: 0, playing: false, waiting: null as FilmStop | null, ended: false,
+    film, t: 0, playing: false, ended: false,
     play, pause, seek, tick,
   };
 
@@ -27,9 +26,7 @@ export function createPlayer(film: Film, sound: PlayerSound) {
 
   function seek(time: number) {
     sound.hush();
-    if (player.waiting) sound.pause();
     player.t = Math.max(0, Math.min(film.end, Number.isFinite(time) ? time : 0));
-    player.waiting = passed = null;
     player.ended = player.t === film.end;
     stalled = 0;
     silent = '';
@@ -38,10 +35,6 @@ export function createPlayer(film: Film, sound: PlayerSound) {
 
   function play() {
     if (player.ended) seek(0);
-    if (player.waiting) {
-      passed = player.waiting;
-      player.waiting = null;
-    }
     player.playing = true;
     sound.resume();
   }
@@ -49,8 +42,7 @@ export function createPlayer(film: Film, sound: PlayerSound) {
   function tick(dt: number) {
     if (!player.playing) return;
     const start = player.t;
-    const stop = film.stops.find(s => s.at >= start && s !== passed);
-    const next = Math.min(start + Math.min(dt, .25), stop?.at ?? film.end, film.end);
+    const next = Math.min(start + Math.min(dt, .25), film.end);
     const voice = film.voices[last(film.voices, next)];
     sound.ahead(film.voices.filter(v => v.until > start && v.at < start + 25).map(v => v.id));
     if (voice && next < voice.until && voice.id !== silent) {
@@ -65,11 +57,7 @@ export function createPlayer(film: Film, sound: PlayerSound) {
     stalled = 0;
     player.t = next;
     sound.mix(film.ambs[last(film.ambs, next)]?.mix ?? {}, film.musics[last(film.musics, next)]?.level ?? 0);
-    if (stop && next === stop.at) {
-      player.waiting = stop;
-      player.playing = false;
-      sound.hush();
-    } else if (next === film.end) {
+    if (next === film.end) {
       player.ended = true;
       pause();
     }

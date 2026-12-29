@@ -10,7 +10,6 @@ import { createPlayer, type Player } from './film/player';
 import { createSound } from './sound';
 import { createStage } from './stage';
 import { createChrome } from './ui/chrome';
-import { createCounter } from './ui/count';
 import { createLabels } from './ui/labels';
 import { createWords } from './ui/words';
 import { isTall } from './world';
@@ -58,8 +57,7 @@ export async function openSky(host: HTMLElement, options: { onCanvas(personId?: 
   stage.setFilm(film);
   const labels = createLabels(host, map, film, stage);
   const words = createWords(host, film, stage);
-  const counter = createCounter(host, stage);
-  const chrome = createChrome(host, player, sound, seek, () => options.onCanvas(), () => counter.touch(), initial === undefined);
+  const chrome = createChrome(host, player, sound, seek, () => options.onCanvas(), initial === undefined);
   let width = 0, height = 0, clock = 0, previous = 0, frame = 0;
   let active = false;
   const observer = new ResizeObserver(resize);
@@ -78,7 +76,6 @@ export async function openSky(host: HTMLElement, options: { onCanvas(personId?: 
   function seek(t: number) {
     player.seek(t);
     chrome.reveal();
-    counter.reset();
     words.prepare(player.t, isTall(width / height));
   }
 
@@ -86,9 +83,6 @@ export async function openSky(host: HTMLElement, options: { onCanvas(personId?: 
   if (import.meta.env.DEV || initial !== undefined) {
     window.__sky = { player, film, seek(t) { chrome.stop(); seek(t); } };
   }
-  host.querySelector('canvas')?.addEventListener('click', event => {
-    if (player.waiting) counter.touch(event.offsetX, event.offsetY);
-  });
 
   function draw(now: number) {
     const dt = (now - previous) / 1000;
@@ -99,10 +93,8 @@ export async function openSky(host: HTMLElement, options: { onCanvas(personId?: 
     const t = chrome.cover ? 1.6 : player.t;
     const levels = levelsAt(film, t);
     const camera = cameraAt(film, t, width / height, map);
-    counter.update(levels, clock, !!player.waiting);
     words.prepare(t, tall);
     stage.draw({ t, clock, levels, camera });
-    counter.draw();
     const blocked = words.draw(t, levels, tall, height < 500, chrome.cover);
     blocked.push(...chrome.update());
     labels.draw(t, levels, tall, width, height, blocked);
