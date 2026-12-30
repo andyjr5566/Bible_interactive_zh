@@ -1,0 +1,410 @@
+import { music, updateMusic } from './music'
+import './skin.css'
+import './styles.css'
+import plans from './data/journey.json'
+import { fresh, restore, score, jump, type Case, type State } from './engine/game'
+import { advance, beginCase, finish, loadRun, position, preview, start, today, length, type Run, type Mode } from './engine/journey'
+import type { CastMember, CreateStage, Stage, Light } from './scene/contract'
+import { createStage as fallback } from './ui/fallbackStage'
+import { mount } from './ui/play'
+import { createBackMenu } from '@shared/backMenu'
+import { button } from './ui/pages'
+import { openPaper,closePaper,scroll } from './ui/paper'
+import { tellStory } from './ui/story'
+import { home,historyPage,information,interlude,summary,lab,labPage,labRows,entries,label,type LabData } from './ui/lobby'
+import { startSound,toggleSound } from './sound'
+
+const prefix='wilderness-judge:'
+const main=document.querySelector('main')!
+const header=document.querySelector('header')!
+const names=document.querySelector<HTMLElement>('#names')!
+const aside=document.querySelector('aside')!
+const query=new URLSearchParams(location.search)
+const check=query.has('check')
+const memory=new Map<string,unknown>()
+function read(key:string) {
+  if (memory.has(key)) return memory.get(key)
+  try { return JSON.parse(localStorage.getItem(prefix+key)??'null') } catch { return null }
+}
+function write(key:string,value:unknown) {
+  memory.set(key,value)
+  try { localStorage.setItem(prefix+key,JSON.stringify(value)) } catch {}
+}
+function clear() {
+  memory.clear()
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith(prefix)) localStorage.removeItem(key)
+  } catch {}
+}
+function getRun(mode:Mode) {
+  return loadRun(read(mode),mode,entries)
+}
+const stamps=new Map<string,boolean[]>()
+function marks(value:unknown):value is boolean[] {
+  return Array.isArray(value) && value.length===3 && value.every(v=>typeof v==='boolean')
+}
+const savedRecord=read('record') as {unlocked?:boolean,played?:unknown[],started?:boolean}|null
+let unlocked=savedRecord?.unlocked===true || getRun('days')?.phase==='total'
+let started=savedRecord?.started===true || !!getRun('days')
+for (const entry of entries) {
+  const old=read('stamps:'+entry.id)
+  if (marks(old)) stamps.set(entry.id,old)
+}
+if (Array.isArray(savedRecord?.played)) for (const row of savedRecord.played) {
+  if (Array.isArray(row) && entries.some(c=>c.id===row[0]) && marks(row[1])) stamps.set(row[0],row[1])
+}
+function record() {
+  write('record',{unlocked,started,played:[...stamps]})
+}
+
+type Loaded=Case & {version:string}
+const files=new Map<string,Promise<Loaded>>()
+function fetchCase(id:string) {
+  const cached=files.get(id)
+  if (cached) return cached
+  const request=fetch(import.meta.env.BASE_URL+'case-files/'+id+'.json').then(async response=>{
+    if (!response.ok) throw Error(id)
+    const c=await response.json() as Loaded
+    if (c.id!==id || !c.story || !c.cast || !c.account) throw Error(id)
+    return c
+  }).catch(error=>{files.delete(id);throw error})
+  files.set(id,request)
+  return request
+}
+
+let canvas=document.querySelector('canvas')!
+const modules=import.meta.glob<{createStage:CreateStage}>('./scene/index.ts')
+const options={base:import.meta.env.BASE_URL}
+let stage:Stage|undefined
+let list=false
+try {
+  const scene=query.has('plain')?undefined:await modules['./scene/index.ts']?.()
+  if (scene) {
+    stage=scene.createStage(canvas,options)
+    await stage.setCast(plans.home as CastMember[])
+    await stage.ready
+  }
+} catch {
+  stage?.dispose()
+  stage=undefined
+  list=true
+}
+if (!stage) {
+  const replacement=canvas.cloneNode() as HTMLCanvasElement
+  canvas.replaceWith(replacement)
+  canvas=replacement
+  stage=fallback(canvas,options)
+  await stage.setCast(plans.home as CastMember[])
+}
+const scene=stage as Stage & {setWaiting?:(n:number)=>void}
+canvas.classList.add('ready')
+if (scene.orbit) (await import('./ui/drag')).enableDrag(canvas,scene)
+
+let dispose=()=>{}
+let lifetime=new AbortController()
+let run:Run|null=null
+let state:State|undefined
+let loaded:Loaded|undefined
+let direct=''
+let expanded=false
+let jumpTo=''
+let teaching=false
+let testing=false
+let previewRun:Run|null=null
+let cast='home'
+let waiting=0
+let pending=Promise.resolve()
+function setCast(id:string,members:CastMember[]) {
+  pending=pending.then(async()=>{
+    if (cast===id) return
+    await scene.setCast(members)
+    cast=id
+    waiting=0
+  })
+  return pending
+}
+function light(value:Light,n:number) {
+  scene.setLight(value)
+  if (waiting!==n) scene.setWaiting?.(n)
+  waiting=n
+}
+function daylight() {
+  const p=run && position(run)
+  light((p?.light??'dawn') as Light,p?.waiting??12)
+}
+function saveRun() {
+  if (run && !testing) write(run.mode,run)
+}
+function save() {
+  const c=loaded!
+  const s=state!
+  if (!testing && (s.phase==='result' && !s.next || s.original)) {
+    const report=score(c,s)
+    if (run && !run.counted) {
+      finish(run,{marks:report.marks,testimony:report.text?report.speaker+'「'+report.text+'」':'',
+        rank:Math.max(0,c.best.findIndex(([,who,text])=>who===report.speaker && text===report.text))},entries)
+      daylight()
+      if (run.next) void fetchCase(run.next).catch(()=>{})
+    }
+    const best=report.marks.map((v,i)=>v || !!stamps.get(c.id)?.[i])
+    if (!run || !stamps.has(c.id) || stamps.get(c.id)?.some((v,i)=>v!==best[i]) ||
+        [...stamps.keys()].at(-1)!==c.id) {
+      stamps.delete(c.id)
+      stamps.set(c.id,best)
+      record()
+    }
+  }
+  if (run) {
+    run.state=s
+    run.version=c.version
+    saveRun()
+  } else if (!testing) write(c.id,{version:c.version,state:s})
+}
+function resetCurrent(r:Run) {
+  if (!r.counted) return
+  r.count--
+  r.reports.pop()
+  r.counted=false
+  r.next=''
+  r.streak=r.stopped || Math.max(0,r.streak-1)
+  r.stopped=0
+  r.used=r.used.filter(id=>id!==r.id)
+  r.previous=r.used.at(-1)??''
+}
+function next() {
+  if (run) {
+    advance(run,entries)
+    saveRun()
+    void render()
+  } else go(testing?'lab':'cases')
+}
+function showCase(c:Loaded,s:State) {
+  state=s
+  loaded=c
+  const p=run && position(run)
+  const teach=teaching || (!testing && (run?run.first && !run.count:!read('guide')))
+  teaching=false
+  if (check) Object.assign(window,{__game:{stage:scene,state:s,run,music,load}})
+  header.replaceChildren()
+  dispose=mount(c,s,scene,list,save,{
+    label:run?label(run):'',waiting:run?.mode==='days'?p?.waiting:undefined,
+    next:run?today(run).length===length(run)?'太陽下山了':'下一件':testing?'回試玩間':'審過的案子',
+    advance:next,tutorial,restart:()=>{if(run)resetCurrent(run)},stopped:()=>run?.mode==='endless'?run.stopped:0,teach,light:daylight
+  })
+}
+async function load(saved:string|null) {
+  if (!loaded) return
+  dispose()
+  const c=loaded
+  await scene.setCast(c.cast)
+  daylight()
+  showCase(c,restore(c,saved))
+}
+function page(content:string,style='result lobby') {
+  if (!header.firstChild) header.append(createBackMenu())
+  main.className=style
+  main.innerHTML=content
+  main.hidden=false
+  layout()
+}
+function layout() {
+  if (!main.classList.contains('lobby')) return
+  const portrait=matchMedia('(max-aspect-ratio:11/10)').matches // 和 styles.css 的直排一致
+  const opening=main.classList.contains('open')
+  const title=main.querySelector('h1')
+  const top=header.offsetHeight
+  main.style.setProperty('--top',top+'px')
+  scene.setInsets({top:portrait && title?title.getBoundingClientRect().bottom:top,
+    left:opening && !portrait?main.offsetWidth:0,
+    right:!opening && !portrait && !main.classList.contains('story')?main.offsetWidth:0,
+    bottom:portrait || main.classList.contains('story')?innerHeight-main.getBoundingClientRect().top:0,whole:true})
+}
+window.addEventListener('resize',layout)
+function showHome() {
+  page(home(getRun('days'),getRun('endless'),unlocked,stamps.size>0,expanded),'open lobby')
+}
+function showInterlude(r:Run,signal:AbortSignal) {
+  if (r.phase==='total') {
+    if (!testing) { unlocked=true;record();history.replaceState({summary:true},'') }
+    page(summary(r))
+    return
+  }
+  const {lines,html}=interlude(r)
+  page(html,'story lobby '+r.phase)
+  header.insertAdjacentHTML('beforeend',button('home','回主畫面'))
+  const paper=main.querySelector<HTMLElement>('.story-paper')!
+  const reveal=(n:number)=>{
+    r.lines=n
+    paper.querySelectorAll('p').forEach((line,i)=>{if(i<n)line.classList.remove('waiting')})
+    saveRun()
+  }
+  paper.onclick=()=>reveal(lines.length)
+  void tellStory(r.lines,lines.length,reveal,ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+    ()=>!signal.aborted && r.lines<lines.length)
+  if (r.phase==='sunset') {
+    const {waiting}=position(r)
+    light('sunset',waiting)
+    const timers=[setTimeout(()=>canvas.classList.add('dim'),2600),setTimeout(()=>{
+      light('night',waiting)
+      canvas.classList.remove('dim')
+    },3200)]
+    signal.addEventListener('abort',()=>{
+      timers.forEach(clearTimeout)
+      canvas.classList.remove('dim')
+    })
+  }
+}
+async function render() {
+  lifetime.abort()
+  lifetime=new AbortController()
+  const {signal}=lifetime
+  dispose()
+  dispose=()=>{}
+  state=undefined
+  loaded=undefined
+  main.hidden=false
+  names.hidden=aside.hidden=true
+  header.replaceChildren()
+  canvas.style.filter=''
+  canvas.style.transition=''
+  scene.focus(null)
+  canvas.dataset.camera=''
+  updateMusic({started:false,speaking:false,folder:false,hush:false,acting:false,result:false})
+  const hash=location.hash.slice(1)
+  const entry=hash.startsWith('case-')?entries.find(c=>[c.id,c.law].includes(hash.slice(5))):undefined
+  direct=entry?.id??''
+  if (!direct && !run && !['','cases',...(lab?['lab']:[])].includes(hash)) {
+    history.replaceState(null,'',location.pathname+location.search)
+  }
+  if (check) Object.assign(window,{__game:{stage:scene,run,music,load}})
+  const id=direct || (run?.phase==='case'?run.id:'')
+  if (!id) {
+    await setCast('home',plans.home as CastMember[])
+    if (signal.aborted) return
+    daylight()
+    if (run) showInterlude(run,signal)
+    else if (hash==='cases') page(historyPage(stamps))
+    else if (hash==='lab' && lab) {
+      labData=(await import('./data/lab.json')).default
+      if (signal.aborted) return
+      page(labPage(),'result lobby lab')
+      filter('')
+      main.querySelector('input')!.oninput=()=>filter(main.querySelector<HTMLElement>('[data-action=filter].selected')!.dataset.id!)
+    } else showHome()
+    return
+  }
+  page(scroll('<p>稍等一下……</p>',button('home','回主畫面')))
+  try {
+    const c=await fetchCase(id)
+    if (signal.aborted) return
+    await setCast('',c.cast)
+    if (signal.aborted) return
+    daylight()
+    const old=read(id)??read(c.law)
+    const saved=run?run.state:old?.state??old
+    const version=run?run.version:old?.version
+    const s=jumpTo?jump(c,jumpTo):version && version!==c.version?fresh(c):restore(c,JSON.stringify(saved))
+    jumpTo=''
+    if (teaching) s.phase='play'
+    if (run && run.counted && s.phase==='story') resetCurrent(run)
+    if (direct && saved && !testing && !check && !teaching && !freshStart && (s.phase!=='story'||s.storyLines)) {
+      page(scroll('<h2>'+c.title+'</h2>',button('continueCase','接著審')+button('startCase','從頭審')+button('home','回主畫面')))
+      loaded=c
+      state=s
+    } else showCase(c,s)
+    freshStart=false
+  } catch (error) {
+    if (signal.aborted) return
+    console.error(error)
+    page(scroll('<p>這一案沒有送到，再試一次</p>',button('reload','再試一次')+button('home','回主畫面')))
+  }
+}
+let labData:LabData
+function filter(status:string) {
+  for (const b of main.querySelectorAll<HTMLElement>('[data-action=filter]')) b.classList.toggle('selected',b.dataset.id===status)
+  main.querySelector('.rows')!.innerHTML=labRows(main.querySelector('input')!.value,status,labData)
+}
+let freshStart=false
+function go(hash:string) {
+  if (location.hash==='#'+hash) {
+    history.replaceState(null,'')
+    route()
+  } else location.hash=hash
+}
+function tutorial() {
+  teaching=true
+  freshStart=true
+  jumpTo='start'
+  go('case-'+plans.first)
+}
+function route() {
+  const hash=location.hash.slice(1)
+  expanded=false
+  run=null
+  testing=!!previewRun || (lab && !!jumpTo && hash.startsWith('case-') && !freshStart && !teaching)
+  if (previewRun) {
+    run=previewRun
+    previewRun=null
+  } else if (hash==='days' || hash==='endless' && unlocked) {
+    run=getRun(hash)
+    if (!run || run.phase==='total' && !history.state?.summary) {
+      run=start(hash,hash==='days' && !started)
+      if (hash==='days') { started=true;record() }
+      else beginCase(run,entries)
+      saveRun()
+    }
+  }
+  void render()
+}
+window.addEventListener('hashchange',route)
+document.addEventListener('click',event=>{
+  const b=(event.target as Element).closest<HTMLButtonElement>('button[data-action]')
+  if (!b || !main.classList.contains('lobby')) return
+  const {action,id=''}=b.dataset
+  if (action==='home') { if (location.hash) location.hash=''; else route() }
+  if (action==='closePaper') closePaper()
+  if (action==='back') showHome()
+  if (action==='about') page(information())
+  if (action==='sound') {toggleSound(false);showHome()}
+  if (action==='days' || action==='endless') {
+    if (action==='endless' && !unlocked) {expanded=!expanded;showHome();return}
+    startSound()
+    go(action)
+  }
+  if (action==='unlock') {unlocked=true;record();go('endless')}
+  if (action==='resetDays' || action==='clear') {
+    openPaper(action==='clear'?'<p>所有進度、章和紀錄都會清掉。</p>'+button('clearAll','清掉全部進度'):
+      '<p>從第一天重來，這一輪的進度會清掉。</p>'+button('restartDays','從第一天重來'),lifetime.signal,'取消')
+  }
+  if (action==='restartDays') {write('days',null);go('days')}
+  if (action==='clearAll') {
+    clear()
+    unlocked=started=false
+    stamps.clear()
+    closePaper()
+    page(scroll('<p>全部進度已清掉。</p>',button('lab','回試玩間')+button('home','回主畫面')))
+  }
+  if (action==='cases' || action==='lab') go(action)
+  if (action==='filter') {
+    filter(id)
+    b.animate([{filter:'brightness(1.4)'},{filter:'none'}],350)
+  }
+  if (action==='tutorial') tutorial()
+  if (action==='replay' || action==='jump') {
+    const [caseId,pos]=id.split('/')
+    freshStart=action!=='jump'
+    jumpTo=pos??'start'
+    go('case-'+caseId)
+  }
+  if (action==='visit') {
+    const [day,phase]=id.split(':')
+    const mode=phase==='endless'?'endless':'days'
+    previewRun=preview(+day,phase!=='morning',entries,mode)
+    if (phase==='finale') advance(previewRun,entries)
+    go(mode)
+  }
+  if (action==='advance') next()
+  if (action==='reload') void render()
+  if (action==='continueCase' || action==='startCase') showCase(loaded!,action==='startCase'?fresh(loaded!):state!)
+})
+route()

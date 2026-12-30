@@ -1,11 +1,28 @@
 // 工具共用：開一個自己的 headless Chrome（獨立設定檔），回傳操作它的方法。只關自己開的 Chrome。
 import { spawn } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve as resolvePath } from 'node:path';
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const WINDOWS_CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+// 找 Chrome：環境變數 CHROME_PATH → 各系統常見的位置。
+const CHROME = process.env.CHROME_PATH || [
+  WINDOWS_CHROME,
+  '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+].find((path) => existsSync(path)) || WINDOWS_CHROME;
+// 只有這種 Windows 顯示卡設定用得到 d3d11；其他系統，或設了 LOOK_SOFTWARE=1，一律改用軟體繪圖（慢，但畫得出來）。
+const HAS_GPU = process.platform === 'win32' && !process.env.LOOK_SOFTWARE;
+/** 沒有顯示卡：立體畫面全靠處理器畫，一次只開一兩個瀏覽器、等久一點。 */
+export const SLOW = !HAS_GPU;
+/** 同時最多做 count 件，照順序拿。 */
+export async function pool(items, count, work) {
+  const queue = [...items];
+  await Promise.all(Array.from({ length: Math.min(count, queue.length) }, async () => {
+    while (queue.length) await work(queue.shift());
+  }));
+}
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function launch({ width = 1440, height = 900, mobile = false, dpr = 1, headless = true, gpu = false, ua = null } = {}) {
@@ -17,7 +34,8 @@ export async function launch({ width = 1440, height = 900, mobile = false, dpr =
     '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required',
     `--window-size=${width},${height}`,
   ];
-  if (!gpu) args.push('--enable-unsafe-swiftshader', '--use-angle=swiftshader');
+  if (process.platform === 'linux') args.push('--no-sandbox', '--disable-dev-shm-usage'); // 容器裡多半要這兩個才開得起來
+  if (!gpu || !HAS_GPU) args.push('--enable-unsafe-swiftshader', '--use-angle=swiftshader');
   else args.push('--use-angle=d3d11', '--enable-gpu-rasterization');
   if (headless) args.unshift('--headless=new');
   const proc = spawn(CHROME, [...args, 'about:blank'], { stdio: 'ignore', windowsHide: headless });
@@ -46,7 +64,7 @@ export async function launch({ width = 1440, height = 900, mobile = false, dpr =
       } catch {}
       await sleep(250);
     }
-    if (!ws) throw new Error('Chrome 沒有開起來');
+    if (!ws) throw new Error('Chrome 沒有開起來：' + CHROME + '（可用環境變數 CHROME_PATH 指定位置）');
     await new Promise((resolve, reject) => {
       const timeout = setTimeout(() => reject(new Error('Chrome debugger connection timed out')), 3000);
       ws.addEventListener('open', () => { clearTimeout(timeout); resolve(); }, { once: true });

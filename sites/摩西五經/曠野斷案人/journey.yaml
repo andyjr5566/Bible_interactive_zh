@@ -1,0 +1,39 @@
+home:
+  - {id: judge, name: 摩西, spot: judge}
+  - {"id": "owner", "name": "牛主人", "spot": "left", "look": {"kind": "person", "body": "round", "robe": "#a84630", "sash": "#f1c980", "skin": "#bd8357", "hair": "curly", "hairColor": "#48372c", "beard": "short", "brows": "thick", "extras": ["patches"]}, "evidence": false}
+  - {"id": "neighbor", "name": "鄰居", "spot": "right", "look": {"kind": "person", "body": "slim", "robe": "#43877e", "sash": "#f1c980", "skin": "#bd8357", "hair": "short", "hairColor": "#48372c", "beard": "short", "brows": "thick", "extras": ["grass"]}, "evidence": false}
+  - {"id": "elder", "name": "隊伍裡的老先生", "spot": "queue", "look": {"kind": "person", "body": "old", "robe": "#87704a", "sash": "#f1c980", "skin": "#bd8357", "hair": "bald", "hairColor": "#ccccbd", "beard": "long", "brows": "thick", "extras": ["staff"]}, "evidence": false}
+  - {"id": "aaron", "name": "亞倫", "spot": "judge", "look": {"kind": "person", "body": "slim", "robe": "#4a6382", "sash": "#f1c980", "skin": "#bd8357", "hair": "wrap", "hairColor": "#48372c", "beard": "long", "brows": "thick", "extras": ["board"]}, "evidence": false}
+  - {"id": "ox", "name": "活牛", "spot": "leftBack", "look": {"kind": "animal", "model": "ox", "coat": "#966345", "dead": false, "hornCloth": true}, "evidence": false}
+first: ox-gores-ox
+verse: {ref: "出 22:26", chapter: 22, verses: [26]}
+days:
+  - waiting: [12, 15, 19]
+    lights: [dawn, noon, sunset]
+    prefer: level1
+    morning:
+      - 第一天。太陽剛出來，帳棚外有 12 個人。
+      - 他們都要找你。
+    sunset:
+      - 今天審了 2 件。外面還有 19 個人。
+      - 他們說，明天再來。
+  - waiting: [47, 63, 86]
+    lights: [dawn, noon, sunset]
+    prefer: level2
+    morning:
+      - 第二天。天還沒亮，外面已經有 47 個人。
+      - 昨天那些人，把鄰居也帶來了。
+    sunset:
+      - 今天審了 2 件。外面還有 86 個人。
+      - 他們乾脆在帳棚旁邊睡了。
+      - 亞倫：「我的筆寫禿了。」
+  - waiting: [156, 201, 254, 312]
+    lights: [dawn, noon, sunset, night]
+    prefer: short
+    morning:
+      - 第三天。外面有 156 個人。
+      - 隊伍最後面有一位老人。債主拿走他的外衣，當作抵押。
+      - 他只有那一件。
+    sunset:
+      - 今天審了 3 件。外面有 312 個人。
+      - 那位老人還在等。天黑了，他沒有外衣。

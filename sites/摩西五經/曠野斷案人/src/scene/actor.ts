@@ -1,0 +1,544 @@
+import * as T from 'three'
+import { bake, ball, joint, model, sides, vector, type Models } from './models'
+import type { CastMember, Gesture, Mood, Spot } from './contract'
+
+const expressions = {
+  calm:[.07,0,1.2,0,0,'flat',0],
+  smug:[.45,.001,.31,.033,-.007,'smile',-.19],
+  guilty:[-.59,.015,.89,-.048,-.012,'frown',.16],
+  angry:[.66,-.014,.24,0,-.009,'open',-.06],
+  cry:[-.64,.021,.32,0,-.025,'wail',-.15],
+  shock:[0,.05,1.52,0,.005,'round',.065],
+  tired:[-.14,-.02,-.025,.025,-.026,'flat',.22]
+} as const
+
+export const places:Record<Spot,[number,number,number]> = {
+  judge:[-3.93,0,-1.45],left:[-.86,0,0],right:[.94,0,0],
+  leftBack:[-2.16,0,-1.82],rightBack:[3.17,0,-.5],center:[0,0,-1.36],
+  queue:[2.43,0,-2.12],offstage:[6,0,-1]
+}
+const retreatDuration=2.65
+const duration:Partial<Record<Gesture,number>>={wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const {sin,PI}=Math
+export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
+export const ease=(x:number)=>1-(1-clamp(x))**3
+const mix=T.MathUtils.lerp
+const water=new T.MeshPhongMaterial({color:0x89eaff,specular:0xffffff,shininess:60})
+const gold=new T.MeshBasicMaterial({color:0xffd170,transparent:true,opacity:1,side:T.DoubleSide})
+const ring=new T.RingGeometry(.78,1,48)
+const shell=new T.SphereGeometry(1,10,8)
+const invisible=new T.MeshBasicMaterial({visible:false})
+
+export class Actor {
+  enabled=true
+  root=new T.Group()
+  spacing=vector()
+  rig:T.Object3D
+  head:T.Object3D
+  hit=new T.Mesh(shell,invisible)
+  halo=new T.Mesh(ring,gold)
+  mood:Mood='calm'
+  private previous=expressions.calm as readonly (number|string)[]
+  private changed=-1
+  gesture:Gesture='idle'
+  private start=0
+  private retreat=vector()
+  turn=0
+  private finish?:()=>void
+  private talking=false
+  private talkDone?:()=>void
+  private resting=new Map<T.Object3D,T.Euler>()
+  private rightShoulder=0
+  private phase:number
+  yaw=0
+  private baseY=0
+  private sweatAt=-5
+  walk=0
+  pull=0
+  feed=0
+  reach=0
+  arm='R'
+  halfOath=false
+  pant=0
+  glance=0
+  wet=false
+  private splash=new T.Group()
+  private sitting=0
+  private bare=false
+  private body?:T.Object3D
+  private hem?:T.Object3D
+  private feet?:T.Object3D
+  private wobbleLeg?:T.Mesh
+  private legs?:T.Object3D
+  private stones?:T.Object3D
+  carrying=0
+  readonly loads=new Set<string>()
+  readonly bags=new Map<string,T.Object3D>()
+  constructor(models:Models,readonly member:CastMember,index:number){
+    this.phase=index*1.71
+    const {id,look,spot}=member
+    this.rig=model(models,look)
+    this.root.add(this.rig,this.hit,this.halo)
+    this.head=joint(this.rig,'head')??this.rig
+    this.halo.rotation.x=-PI/2
+    this.halo.position.y=.014
+    this.halo.scale.setScalar(.76)
+    this.halo.visible=false
+    this.root.visible=spot!=='offstage'
+    this.root.position.fromArray(places[spot])
+    if(look.kind==='person'){
+      this.yaw=spot==='judge'?1.26:spot==='right'?-.39:spot==='left'?.42:-.51
+      this.hit.scale.set(.59,1.04,.5)
+      this.hit.position.y=.96
+      if(look.body==='child'){
+        this.hit.scale.set(.37,.67,.36)
+        this.hit.position.y=.64
+        this.halo.scale.setScalar(.54)
+      }
+      this.rightShoulder=joint(this.rig,'upperArm_R').position.x
+      this.body=joint(this.rig,'body_'+(look.body==='child'?'slim':look.body))
+      this.hem=joint(this.rig,'raised')
+      this.feet=joint(this.rig,'feet')
+      this.legs=joint(this.rig,'crossed')
+      this.stones=joint(this.rig,'stones')
+      for(const part of [this.feet,this.legs,this.stones]){
+        if(!part) continue
+        this.root.add(part)
+        part.scale.copy(this.rig.scale)
+      }
+      this.bare=!!this.feet
+      if(this.feet){
+        const leg=new T.Mesh(new T.CylinderGeometry(.065,.075,.5,10),new T.MeshLambertMaterial({color:look.skin}))
+        leg.position.set(0,.2,0)
+        leg.visible=false
+        joint(this.feet,'foot_R').add(leg)
+        this.wobbleLeg=leg
+      }
+      this.sitting=look.pose==='sit'?1:0
+      this.posture()
+      if(id==='judge'){
+        this.root.position.set(-2.23,.43,2.15)
+        this.yaw=2.05
+        this.rig.scale.y=.82
+        const legs=new T.Group()
+        this.rig.add(legs)
+        const robe=new T.MeshLambertMaterial({color:look.robe})
+
+        const skin=new T.MeshLambertMaterial({color:look.skin})
+        const fold=(material:T.Material,x:number,y:number,z:number,w:number,h:number,d:number)=>{
+          const mesh=new T.Mesh(ball,material)
+          mesh.position.set(x,y,z)
+          mesh.scale.set(w,h,d)
+          legs.add(mesh)
+          return mesh
+        }
+        for(const s of [-1,1]){
+          const x=s*.145
+          fold(robe,x,.155,.27,.19,.17,.38).rotation.x=.22
+          fold(robe,x,.13,.55,.177,.21,.18)
+          fold(robe,x,-.12,.565,.155,.26,.154)
+          fold(skin,x,-.422,.68,.092,.055,.161)
+
+        }
+        bake(legs)
+        for(const s of [-1,1]){
+          const sandal=joint(models.details,'shoe').clone()
+          sandal.position.set(s*.145,-.506,.68)
+          bake(sandal)
+          legs.add(sandal)
+        }
+        this.head.add(this.splash)
+        for(const x of [-.19,-.06,.12,.21]){
+          const drop=new T.Mesh(ball,water)
+          drop.position.set(x,.23+x*.58,.245-Math.abs(x)*.23)
+          drop.scale.set(.022,.085,.02)
+          this.splash.add(drop)
+        }
+        const tuft=new T.Mesh(ball,new T.MeshLambertMaterial({color:look.hairColor}))
+        tuft.position.set(.09,.64,.08)
+        tuft.rotation.z=-.55
+        tuft.scale.set(.048,.14,.052)
+        this.splash.add(tuft)
+        this.splash.visible=false
+      }
+      for(const side of sides){
+        const tear=joint(this.rig,'tear_'+side)
+        const stream=new T.Mesh(ball,water)
+        stream.position.set(0,-.09,-.014)
+        stream.scale.set(.017,.12,.016)
+        tear.add(stream)
+        for(const name of ['upperArm_','forearm_']){
+          const arm=joint(this.rig,name+side)
+          if(look.extras?.includes('patches')){
+            arm.rotation.x=name==='upperArm_'?-.51:-.85
+            arm.rotation.z=0
+          }
+          this.resting.set(arm,arm.rotation.clone())
+        }
+      }
+    } else if(look.kind==='animal'){
+      this.yaw=look.dead?-.91:.16
+      if(look.model==='donkey'){
+        this.yaw=look.dead?PI/2:.32
+      }else if(look.dead) this.rig.scale.setScalar(.76)
+      this.hit.scale.set(look.dead?1.24:.88,look.dead?.56:.96,look.dead?.8:1.32)
+      this.hit.position.y=look.dead?.52:.93
+      this.halo.scale.set(1.04,1.53,1)
+      if(look.model==='donkey'&&!look.dead){
+        this.hit.scale.set(.55,.84,.9)
+        this.hit.position.y=.81
+        this.halo.scale.set(.66,1,1)
+      }
+      if(look.dead){
+        this.rig.updateWorldMatrix(true,true)
+        const worldBox=new T.Box3().setFromObject(this.rig)
+        const inverseRoot=this.root.matrixWorld.clone().invert()
+        const box=new T.Box3()
+        for(let x=0;x<2;x++) for(let y=0;y<2;y++) for(let z=0;z<2;z++){
+          box.expandByPoint(vector(
+            x?worldBox.max.x:worldBox.min.x,
+            y?worldBox.max.y:worldBox.min.y,
+            z?worldBox.max.z:worldBox.min.z
+          ).applyMatrix4(inverseRoot))
+        }
+        const center=box.getCenter(vector())
+        const half=box.getSize(vector()).multiplyScalar(.5)
+        this.hit.position.x=center.x
+        this.hit.position.z=center.z
+        this.hit.scale.x=half.x
+        this.hit.scale.z=half.z
+        this.hit.position.y=center.y
+        this.hit.scale.y=half.y
+        this.halo.position.x=center.x
+        this.halo.position.z=center.z
+        this.halo.scale.set(half.x+.18,half.z+.18,1)
+      }
+    } else {
+      this.hit.scale.set(.37,.24,.26)
+      this.halo.scale.setScalar(.36)
+      if(look.model==='shoe'){
+        this.hit.scale.set(.24,.12,.24)
+        this.hit.position.y=.07
+        this.halo.scale.setScalar(.22)
+      }
+      if(look.model==='sacks'){
+        for(const side of sides) this.bags.set(side,joint(this.rig,'bag_'+side))
+        this.hit.scale.set(.68,.49,.34)
+        this.hit.position.y=.48
+        this.halo.scale.set(.77,.48,1)
+      }
+    }
+    this.baseY=this.rig.position.y
+    this.root.rotation.y=this.yaw
+  }
+
+  showExtra(name:string,visible:boolean){
+    if(name==='strap'&&this.member.look.kind==='thing'&&this.member.look.model==='sacks'){
+      const bag=this.bags.get('L')!
+      joint(bag,'strap').visible=visible
+      joint(bag,'openBag').visible=!visible
+      for(const part of bag.children) if(part instanceof T.Mesh) part.visible=visible
+    }
+    if(this.member.look.kind!=='person') return
+    if(name==='bareFoot'&&this.feet){
+      this.bare=visible
+      this.posture()
+    }
+    if(name==='stones'&&this.stones) this.stones.visible=visible
+    if(name==='knot'){
+      const knot=joint(this.rig,'knot')
+      if(knot) knot.visible=visible
+    }
+  }
+
+  stand(progress:number){
+    if(!this.sitting) return
+    this.sitting=1-progress
+    this.posture()
+  }
+
+  private posture(){
+    if(!this.hem||!this.body) return
+    const seated=this.sitting>0
+    this.body.visible=!this.feet&&!seated
+    this.hem.visible=!this.body.visible
+    const shod=this.feet&&!this.bare
+    this.hem.scale.y=(shod?.93:.85)-.18*this.sitting
+    this.hem.position.y=(this.bare?.29:shod?.14:.2)+.24*this.sitting
+    if(this.feet){
+      this.feet.visible=!seated
+      joint(this.feet,'foot_L').visible=this.bare
+      joint(this.feet,'shodLeft').visible=!this.bare
+      joint(this.feet,'foot_R').position.z=this.bare?.065:.215
+      joint(this.feet,'foot_R').position.x=this.bare?-.106:-.19
+      joint(this.feet,'shodLeft').position.set(.19,0,.215)
+    }
+    if(this.legs){
+      this.legs.visible=seated
+      this.legs.scale.z=this.rig.scale.z*this.sitting
+      this.hit.position.y=(1.04-.23*this.sitting)*this.rig.scale.y
+      this.hit.scale.y=(1.04-.25*this.sitting)*this.rig.scale.y
+    }
+    this.baseY=-.43*this.sitting*this.rig.scale.y
+    this.rig.position.y=this.baseY
+  }
+
+  watch(point:T.Vector3){
+    const look=this.member.look
+    if(look.kind==='thing'||look.kind==='animal'&&look.dead) return
+    const direction=this.rig.worldToLocal(point.clone()).sub(this.head.position)
+    const angle=Math.atan2(direction.x,direction.z)
+    this.head.rotation.y+=T.MathUtils.clamp(angle,-.76,.76)
+    for(const side of sides){
+      const pupil=joint(this.head,'pupil_'+side)
+      pupil.position.x=T.MathUtils.clamp(angle*.048,-.042,.042)
+      if(look.kind==='person') pupil.position.z=.054-3*pupil.position.x**2
+    }
+  }
+
+  presentRope(){
+    for(const side of sides){
+      const upper=joint(this.rig,'upperArm_'+side)
+      upper.rotation.set(-.65,side==='L'?-.25:.25,0)
+      joint(this.rig,'forearm_'+side).rotation.x=-1.02
+    }
+    this.head.rotation.x=.09
+    for(const child of this.head.children){
+      if(child.name.startsWith('mouth_')) child.visible=child.name==='mouth_frown'
+    }
+  }
+
+  setMood(mood:Mood,t:number){
+    if(this.mood===mood) return
+    this.previous=expressions[this.mood]
+    this.mood=mood
+    this.changed=t
+    if(mood==='guilty') this.sweatAt=t
+  }
+  act(gesture:Gesture,t:number){
+    if(gesture==='talk'){
+      this.endTalk()
+      this.talking=true
+      return new Promise<void>(resolve=>this.talkDone=resolve)
+    }
+    this.stop()
+    this.gesture=gesture
+    if(gesture==='stepBack'){
+      const {x,z}=this.root.position
+      const side=x<0?-1:1
+      const animal=this.member.look.kind==='animal'
+      this.retreat.set(side*(animal?.3:.46),0,animal?-.55:z>1?.32:-.38)
+      if(this.member.spot==='left'||this.member.spot==='right') this.retreat.z=.32
+      if(this.member.spot==='queue') this.retreat.set(.58,0,.22)
+      if(this.member.spot==='judge') this.retreat.set(-.45,0,.42)
+      this.retreat.applyAxisAngle(vector(0,1,0),-this.yaw)
+    }
+    this.start=t
+    if(gesture==='sweat') this.sweatAt=t
+    if(gesture==='idle') return Promise.resolve()
+    return new Promise<void>(resolve=>this.finish=resolve)
+  }
+  stop(){
+    this.finish?.()
+    this.finish=undefined
+    if(this.gesture==='stepBack'){
+      this.rig.position.set(0,this.baseY,0)
+      this.rig.rotation.z=0
+    }
+    this.gesture='idle'
+  }
+  endTalk(){
+    this.talking=false
+    this.talkDone?.()
+    this.talkDone=undefined
+  }
+  settle(){
+    this.stop()
+    this.endTalk()
+    this.changed=-1
+    this.sweatAt=-5
+  }
+
+  update(t:number){
+    const {look}=this.member
+    const g=this.gesture
+    const p=clamp((t-this.start)/(duration[g]??.84))
+    const pulse=sin(p*PI)
+    const local=t+this.phase
+    if(p>=1) this.stop()
+    this.halo.material.opacity=.82+.18*sin(t*3)
+    if(look.kind==='thing'||(look.kind==='animal'&&look.dead)) return
+    const turn=g==='turnBack'?ease(p*4.4)*ease((1-p)*4.4):0
+    this.turn=turn
+    this.root.rotation.y=this.yaw+(PI+.35)*turn
+    const retreat=g==='stepBack'
+    const hops=clamp(p*retreatDuration/.84)*3
+    const returnWalk=clamp((p*retreatDuration-1.84)/.81)
+    const back=retreat?(Math.floor(hops)+ease(hops%1))/3-ease(returnWalk):0
+    const step=retreat?sin((hops+returnWalk*4)*PI):sin(this.walk*PI)
+    this.rig.position.copy(this.retreat).multiplyScalar(back)
+    this.rig.position.y=this.baseY+Math.abs(step)*(retreat&&hops<3?.17:.075)
+    this.rig.rotation.z=step*.075
+    const nod=g==='nod'?sin(p*PI*4)*.21*pulse:0
+    const shake=g==='shake'?sin(p*PI*5)*.39*pulse:0
+    if(look.kind==='animal'){
+      const lick=g==='lick'?pulse:0
+      const away=g==='lookAway'?ease(p*2.4)*ease((1-p)*4):0
+      this.head.rotation.set(.05*sin(local*1.7)+nod+.56*this.feed-.24*lick-back*.42,
+        shake+away*1.12-lick*.45,lick*.26*sin(p*PI*3))
+      this.head.position.y=(look.model==='donkey'?1.19:1.03)-.23*this.feed
+      joint(this.rig,'tail').rotation.z=sin(local*3.1)*.56
+      const jaw=joint(this.rig,'jaw')
+      jaw.rotation.x=.07+.06*sin(local*4)+(g==='moo'||g==='bite'?pulse*.5:0)+lick*.33
+      const tongue=joint(this.rig,'tongue')
+      tongue.visible=lick>.04
+      tongue.scale.set(1,1,1+lick*2.9)
+      tongue.rotation.x=-lick*.71
+      tongue.rotation.y=lick*.55*sin(p*PI*3)
+      for(const side of sides){
+        const s=side==='L'?1:-1
+        joint(this.rig,'ear_'+side).rotation.z=s*.3*Math.max(0,sin(local*3+s))**9
+        joint(this.rig,'pupil_'+side).position.x=-s*.018-away*.052
+        joint(this.rig,'lid_'+side).position.y=.109-.15*Math.max(0,sin(local*1.57))**80
+        joint(this.rig,'front_'+side).rotation.x=step*.34*s
+        joint(this.rig,'back_'+side).rotation.x=-step*.34*s
+      }
+      return
+    }
+    const expression=expressions[this.mood]
+    const blend=clamp((t-this.changed)/.15)
+    const weight=1+(blend-1)**2*(2.7*blend-1)
+    const value=(i:number)=>mix(Number(this.previous[i]),Number(expression[i]),weight)
+    const breath=sin(local*2.14)
+    const speech=this.talking?(.5+.5*sin(local*16+sin(local*7))):0
+    const flinch=g==='flinch'?pulse:0
+    const cough=g==='cough'?pulse*Math.abs(sin(p*PI*3)):0
+    this.rig.position.y+=.009*breath+.026*speech+.035*flinch
+    this.rig.rotation.x=-this.pull*.28+.14*this.feed+.12*this.pant*breath
+    this.head.rotation.set((look.body==='old'?.18:0)+nod-.2*flinch+.21*cough-back*.16,
+      shake+.04*breath+value(6)*.48+this.glance,-value(6))
+    const blink=g==='stare'?0:Math.max(0,sin(local*1.35))**110
+    const mouth=this.talking||cough||this.pant?'open':expression[5]
+    for(const child of this.head.children) {
+      if(child.name.startsWith('mouth_')) child.visible=child.name==='mouth_'+mouth
+    }
+    joint(this.head,'mouth_open').scale.y=.42+speech*.86+cough+this.pant*(.6+.35*breath)
+    for(const side of sides){
+      const s=side==='L'?1:-1
+      const brow=joint(this.head,'brows_'+look.brows+'_'+side)
+      const ask=this.mood==='smug'&&s===1
+      brow.rotation.z=ask?-.17:s*value(0)
+      brow.position.y=.373+value(1)+(ask?.058:0)
+      if(look.body==='child'){
+        brow.position.z=.193-.32*(brow.position.y-.373)
+      }
+      joint(this.head,'lid_'+side).rotation.x=-value(2)-(ask?.51:0)+blink*1.9
+      const pupil=joint(this.head,'pupil_'+side)
+      const gaze=value(3)+.019*Math.max(0,sin(local*.78))**7
+      pupil.position.set(gaze,value(4),.054-3*gaze*gaze)
+      pupil.scale.set(this.mood==='shock'?.69:1,this.mood==='shock'?.73:1,1)
+      const tear=joint(this.head,'tear_'+side)
+      tear.visible=this.mood==='cry'
+      tear.scale.y=1+.22*sin(local*5+s)
+      joint(this.head,'rim_'+side).visible=tear.visible||!!look.extras?.includes('grass')
+      const upper=joint(this.rig,'upperArm_'+side)
+      const fore=joint(this.rig,'forearm_'+side)
+      upper.rotation.copy(this.resting.get(upper)!)
+      fore.rotation.copy(this.resting.get(fore)!)
+      upper.rotation.z+=s*(g==='shrug'?pulse*.73:0)
+      upper.rotation.x+=s*step*.29-this.pull*.69-back*.55
+      if(side==='R'){
+        upper.rotation.x-=this.feed*.96+(g==='point'?pulse*1.24:0)
+        fore.rotation.x-=cough*1.1
+      }
+    }
+    const wobble=g==='wobble'?pulse:0
+    const oath=(this.halfOath?.53:1)*(g==='oath'?T.MathUtils.smoothstep(p,0,1/3.5)*(1-T.MathUtils.smoothstep(p,2.5/3.5,1)):0)
+    if(this.reach){
+      const upper=joint(this.rig,'upperArm_'+this.arm)
+      const fore=joint(this.rig,'forearm_'+this.arm)
+      upper.rotation.x=mix(upper.rotation.x,-1.42,this.reach)
+      upper.rotation.z=mix(upper.rotation.z,0,this.reach)
+      fore.rotation.x=mix(fore.rotation.x,-.15,this.reach)
+    }
+    const hand=joint(this.rig,'hand_R')
+    joint(hand,'palm').visible=oath>.35
+    for(const part of hand.children) if(part instanceof T.Mesh) part.visible=oath<=.35
+    if(g==='oath'){
+      this.head.rotation.x+=.32*T.MathUtils.smoothstep(p,.71,.94)
+      this.head.rotation.z=0
+      this.head.rotation.y*=.3
+      this.head.rotation.x-=.03*oath
+    }
+    if(this.sitting){
+      this.rig.position.y=this.baseY
+      this.head.position.y=(look.body==='child'||look.body==='slim'?1.34:look.body==='old'?1.09:1.19)+.018*speech
+    }
+    if(this.bare&&!this.sitting){
+      this.rig.rotation.z+=.066
+      this.rig.position.x-=.055*this.rig.scale.x
+    }
+    if(wobble){
+      this.rig.rotation.z+=wobble*.18*sin(p*PI*5)
+      this.rig.position.x-=.08*wobble*this.rig.scale.x
+      this.rig.position.y+=.042*wobble
+    }
+    if(this.feet){
+      const right=joint(this.feet,'foot_R')
+      right.position.y=.25*wobble
+      if(this.wobbleLeg) this.wobbleLeg.visible=wobble>.05
+    }
+    if(this.carrying) this.rig.position.y-=this.carrying*(.075+.047*Math.abs(step))
+    if(this.feet){
+      const left=joint(this.feet,'foot_L')
+      left.position.y=.142+.085*wobble
+      left.position.x=-.067+.15*wobble
+      left.rotation.z=-.22*wobble
+    }
+    for(const side of sides){
+      const s=side==='L'?1:-1
+      const upper=joint(this.rig,'upperArm_'+side)
+      const fore=joint(this.rig,'forearm_'+side)
+      if(wobble){
+        upper.rotation.z+=s*wobble*(1.04+.16*sin(p*PI*4+s))
+        upper.rotation.x-=.24*wobble
+      }
+      if(side==='R') upper.position.x=this.rightShoulder-.038*oath
+      if(oath&&side==='R'){
+        upper.rotation.x=mix(upper.rotation.x,0,oath)
+        upper.rotation.z=mix(upper.rotation.z,-PI/2,oath)
+        fore.rotation.x=mix(fore.rotation.x,0,oath)
+        fore.rotation.z=-PI/2*oath
+      }
+      if(this.carrying&&this.loads.has(side)){
+        const elbow=vector(s*.17,-.035,.12)
+        const grip=vector(s*.115,.185,.09)
+        const down=vector(0,-1,0)
+        const raised=new T.Quaternion().setFromUnitVectors(down,elbow.normalize())
+        const bent=new T.Quaternion().setFromUnitVectors(down,grip.normalize())
+        upper.quaternion.slerp(raised,this.carrying)
+        fore.quaternion.slerp(raised.invert().multiply(bent),this.carrying)
+      }
+    }
+    const sweat=joint(this.head,'sweat')
+    const drop=clamp((t-this.sweatAt)/1.13)
+    sweat.visible=drop<1
+    sweat.position.y=.313-drop*drop*.76
+    sweat.position.x=.235+drop*.09
+    this.splash.visible=this.wet
+  }
+  point(){
+    const {look}=this.member
+    if(look.kind==='thing') return this.hit.getWorldPosition(vector())
+    if(look.kind==='animal'&&look.model==='donkey'&&look.dead) return this.hit.getWorldPosition(vector())
+    if(look.kind==='animal' && look.dead) return this.rig.localToWorld(vector(0,1.1,1.24))
+    return this.head.localToWorld(look.kind==='person'?vector(0,.24,.14):vector(0,.12,.55))
+  }
+  anchor(){
+    const point=this.point()
+    const look=this.member.look
+    point.y+=look.kind==='thing'?look.model==='shoe'?.08:look.model==='sacks'?.52:.28:
+      look.kind==='person'?look.body==='child'?.32:.43:look.model==='donkey'&&look.dead?.4:.68
+    return point
+  }
+}

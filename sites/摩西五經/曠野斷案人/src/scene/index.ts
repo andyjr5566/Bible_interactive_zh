@@ -1,0 +1,616 @@
+import * as T from 'three'
+import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract'
+import { Actor, ease } from './actor'
+import { camp } from './camp'
+import { load, joint, vector, type Models } from './models'
+import { performanceFor, measure } from './play'
+
+const portraitPlaces:Partial<Record<Spot,[number,number,number]>>={
+  judge:[-1.5,0,-2.3],leftBack:[-.1,0,-2.6],queue:[1.5,0,-2.3],
+  left:[-.8,0,-.6],right:[.85,0,-.6],rightBack:[.6,0,1.0]
+}
+
+import judgeData from './judge.json'
+const judge=judgeData as CastMember
+
+export const createStage:CreateStage=(canvas,{base})=>{
+  const renderer=new T.WebGLRenderer({canvas,antialias:true})
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.type=T.PCFShadowMap
+  renderer.setPixelRatio(Math.min(2,devicePixelRatio))
+  const scene=new T.Scene()
+  const camera=new T.PerspectiveCamera(40,1,.04,100)
+  const actors=new Map<string,Actor>()
+  const ground=new T.Group()
+  scene.add(ground)
+  const callbacks=new Set<()=>void>()
+  const rope=new T.Mesh(new T.CylinderGeometry(.022,.022,1,8),new T.MeshLambertMaterial({color:0xa36738}))
+  rope.visible=false
+  scene.add(rope)
+  let models:Models
+  let landscape:ReturnType<typeof camp>
+  let playback:ReturnType<typeof performanceFor>|undefined
+  let shotInsets:typeof insets|undefined
+  let report=false
+  let manual=false
+  let disposed=false,frame=0,time=0,last=0
+  let width=0,height=0
+  let insets:Parameters<Stage['setInsets']>[0]={left:0,right:0,top:0,bottom:0}
+  let part:FocusPart='face'
+  let focus:string|null=null
+  let highlighted=new Set<string>()
+  let elapsed=1
+  const start=vector()
+  const rotation=new T.Quaternion()
+  const offset=new T.Vector2()
+  let initialZoom=1
+  const initialOffset=new T.Vector2()
+  const destination=new T.PerspectiveCamera()
+  const arranged=new T.PerspectiveCamera()
+  const pivot=vector()
+  const initialPivot=vector()
+  const clamp=T.MathUtils.clamp
+  let yaw=0, pitch=0, scale=1
+  let resetYaw=0, resetPitch=0, resetScale=1, resetTime=1
+  const ray=new T.Raycaster()
+  let resolveReady:()=>void,rejectReady:(error:unknown)=>void
+  const ready=new Promise<void>((resolve,reject)=>{resolveReady=resolve;rejectReady=reject})
+  const loaded=load(base).then(value=>{
+    models=value
+    if(disposed) return
+    landscape=camp(scene)
+    landscape.light('dawn')
+  })
+  function move(id:string|null,reset=id!==focus){
+    if(reset){
+      resetYaw=yaw
+      resetPitch=pitch
+      resetScale=scale
+      resetTime=0
+    }
+    focus=id
+    start.copy(arranged.position)
+    rotation.copy(arranged.quaternion)
+    initialPivot.copy(pivot)
+    initialOffset.copy(offset)
+    initialZoom=camera.zoom
+    elapsed=0
+  }
+  const opening=new Map<Actor,T.Vector3>()
+  const initialYaw=new Map<Actor,number>()
+  function arrange(){
+    for(const [actor,position] of opening){
+      const {id,spot,place}=actor.member
+      const portrait=width<height
+      const custom=portrait?place?.tall:place?.wide
+      const mobile=id==='judge'?[-1.15,.43,1]:portraitPlaces[spot]
+      if(custom){
+        actor.root.position.set(custom[0],custom[1],custom[2])
+      }else if(portrait&&mobile) actor.root.position.fromArray(mobile).add(actor.spacing)
+      else actor.root.position.copy(position)
+      actor.yaw=custom?.[3]??initialYaw.get(actor)!
+    }
+  }
+  function fixedFrame(){
+    const {left,right,top,bottom}=shotInsets??insets
+    const w=Math.max(1,width-left-right)
+    const h=Math.max(1,height-top-bottom)
+    const portrait=width<height
+    const frame=playback?.frame??{span:portrait?5.75:7.7,height:3.3,level:1.16,center:0,tilt:.24}
+    const distance=Math.max(frame.span*height/w,frame.height*height/h)/.728
+    const lens=Math.min(1,10/distance)
+    const aim=vector(frame.center,frame.level,0)
+    camera.position.copy(aim).addScaledVector(vector(0,frame.tilt,1).normalize(),distance*lens)
+    camera.lookAt(aim)
+    camera.zoom=lens
+    camera.setViewOffset(width,height,(right-left)/2,(bottom-top)/2,width,height)
+    camera.updateMatrixWorld()
+    landscape.clearSight(camera.position,aim,1)
+    landscape.crowd.frame(camera,[],false,1)
+    landscape.seat.visible=false
+    const fog=scene.fog as T.Fog
+    fog.near=distance*lens+4
+    fog.far=fog.near+29
+  }
+  function compose(dt:number){
+    const {left,right,top,bottom}=insets
+    const w=Math.max(1,width-left-right)
+    const h=Math.max(1,height-top-bottom)
+    const turning=[...actors.values()].find(a=>a.gesture==='turnBack')
+    const portrait=width<height
+    const shortView=!portrait&&height<=500&&h<=240
+    const narrow=!portrait&&w<h*1.1
+    const compactViewport=narrow&&!insets.whole
+    const crowdClose=focus==='crowd'
+    const selected=focus?actors.get(focus):undefined
+    const selectedLook=selected?.member.look
+    const clue=selectedLook?.kind==='thing'&&['shoe','sacks'].includes(selectedLook.model)||
+      selectedLook?.kind==='animal'&&selectedLook.model==='donkey'
+    const placed=[...actors.values()].some(a=>a.member.place?.[portrait?'tall':'wide'])
+    const actor=crowdClose||compactViewport&&!placed&&!clue&&part==='face'
+      ?undefined:turning??selected
+    const close=crowdClose?undefined:actor
+    const holder=actor?.member.look.kind==='thing'?actors.get(actor.member.look.heldBy??''):undefined
+    const openingPortrait=portrait&&opening.size>0
+    const target=vector(0,openingPortrait?.92:portrait?.8:.96,openingPortrait?-.46:portrait?.35:0)
+    const direction=vector(0,portrait?.68:.19,1)
+    let distance=Math.max((portrait?4.36:9.25)*height/w,(portrait?openingPortrait?4.7:5.65:3.9)*height/h)/.728
+    if(portrait&&!openingPortrait&&!actor) distance*=1.12
+    let center=.51
+    let framingTurn=0
+    if(compactViewport){
+      target.set(0,1,-.35)
+      direction.y=.18
+      distance=Math.max(2.3*height/w,1.72*height/h)/.728
+    }
+    if(narrow&&insets.whole){
+      target.set(.1,1.1,0)
+      center=.6
+      framingTurn=1
+      distance=7.2*height/w/.728
+    }
+    if(placed&&!actor){
+      target.set(portrait?-.32:0,.86,portrait?-.14:0)
+      direction.set(0,portrait?.69:.31,1)
+      distance=Math.max((portrait?5.85:9.6)*height/w,(portrait?5.7:3.65)*height/h)/.728
+    }
+    if(crowdClose){
+      target.set(portrait?-.97:0,.72,portrait?-5.56:-5.0)
+      direction.set(portrait?0:0,.16,1)
+      center=portrait?.42:.44
+      const standing=landscape.crowd.standing
+      if(standing){
+        target.y=1
+        center=.55
+      }
+      distance=Math.max((portrait?3.42:3.95)*height/w,(standing?2.62:1.62)*height/h)/.728
+    } else if(actor){
+      const look=actor.member.look
+      const animal=look.kind==='animal'
+      const turn=Math.max(actor.turn,T.MathUtils.smoothstep(Math.abs(yaw),1.3,2.4))
+      target.copy(actor.point())
+      direction.set(0,animal?.09:.06,1)
+      let size=animal?2.38:look.kind==='thing'?(portrait?1.18:1.12):1.52
+      if(holder){
+        target.lerp(holder.point(),.42)
+        target.y-=.13
+        direction.set(0,.04,1)
+        size=portrait?1.6:1.12
+      }else if(look.kind==='thing'){
+        direction.y=.23
+        target.y-=.07
+      }else if(animal&&look.dead){
+        direction.y=.64
+        size=2.05
+      }else if(!animal){
+        target.y=T.MathUtils.lerp(target.y-.08,actor.root.position.y+1.04,turn)
+        target.x=T.MathUtils.lerp(target.x,actor.root.position.x,turn)
+        target.z=T.MathUtils.lerp(target.z,actor.root.position.z,turn)
+        size=T.MathUtils.lerp(size,actor.member.id==='judge'?1.28:2.48,turn)
+        center=T.MathUtils.lerp(.47,.52,turn)
+        direction.y+=turn*.16
+        if(actor.member.id==='judge'){
+          target.y+=.19
+          direction.y=.16
+        }
+      }
+      const ownerView=placed&&!portrait&&actor.member.id==='owner'&&actors.has('donkey')
+      const angle=ownerView?actor.yaw-.08:actor.member.id==='judge'?(portrait?-.21:1.18):actor.member.spot==='queue'?-.35:holder?.yaw??(actor.yaw+(animal?-.18:.35))
+      direction.applyAxisAngle(vector(0,1,0),angle)
+      if(actor.member.spot==='queue') size=1.86
+      if(actor.member.id==='judge') size=1.28
+      if(shortView){
+        if(holder){
+          target.copy(actor.point())
+          size=.66
+          center=.42
+        }else if(animal){
+          size=look.dead?1.35:1.48
+          center=look.dead?.68:.54
+        }else if(look.kind==='person'){
+          framingTurn=Math.max(actor.turn,T.MathUtils.smoothstep(Math.abs(yaw),0,.55))
+          size=T.MathUtils.lerp(actor.member.spot==='queue'?.91:1.02,2.32,framingTurn)
+          center=T.MathUtils.lerp(.59,.5,framingTurn)
+          target.lerp(actor.hit.getWorldPosition(vector()),framingTurn)
+          target.y-=.08*(1-framingTurn)
+        }
+      }
+      let clueWidth=0
+      if(look.kind==='person'&&look.body==='child'&&part==='face'&&!turn){
+        size=shortView?.69:.8
+        target.y+=.07
+        framingTurn=1
+      }
+      if(look.kind==='person'&&(part!=='face'||actor.gesture==='oath'||actor.carrying)){
+        const child=look.body==='child'
+        const full=actor.gesture==='oath'||actor.carrying||part==='whole'
+        const level=full?(child?.54:1.04):part==='feet'?(child?.14:.32):(child?.36:portrait?.62:.7)
+        target.copy(actor.root.position)
+        target.y+=level
+        direction.set(0,full?.12:.31,1).applyAxisAngle(vector(0,1,0),actor.yaw+(part==='feet'?-.32:.12))
+        size=full?(child?1.34:actor.carrying?2.65:actor.gesture==='oath'?2.35:shortView?2.1:2.35):part==='feet'?.82:.88
+        clueWidth=full?(child?.92:1.45):portrait?.68:1.04
+        center=.5
+        framingTurn=1
+      }else if(clue){
+        center=.5
+        framingTurn=1
+        if(look.kind==='thing'){
+          target.copy(actor.point())
+          direction.set(0,.18,1)
+          size=look.model==='shoe'?.85:1.34
+          const animal=look.under&&actors.get(look.under)
+          if(look.model==='shoe'&&animal){
+            target.copy(actor.point())
+            target.y=.14
+            direction.set(0,.47,1)
+            size=.88
+            clueWidth=1.28
+          }
+        }else if(look.kind==='animal'&&look.dead){
+          target.copy(actor.point())
+          direction.set(0,.19,1)
+          size=1.64
+        }
+      }
+      if(height<=500&&clue&&look.kind==='animal'&&look.model==='donkey'){
+        size=.96
+        clueWidth=2.5
+        center=.5
+      }
+      if(height<=500&&clue&&look.kind==='thing'&&look.model==='sacks'){
+        size=1.04
+        clueWidth=1.34
+      }
+      const aspect=clueWidth||(clue&&look.kind==='animal'&&look.dead?2.82:clue&&look.kind==='thing'&&look.model==='sacks'?1.54:size*.73)
+      distance=Math.max(size*height/h,aspect*height/w)/.728
+    }
+    // Keep the camera inside the hills even when the dialogue leaves a narrow strip.
+    const lens=framingTurn?Math.min(1,10/distance):1
+    destination.position.copy(target).addScaledVector(direction.normalize(),distance*lens)
+    destination.lookAt(target)
+    elapsed+=dt
+    const p=ease(elapsed/.61)
+    arranged.position.lerpVectors(start,destination.position,p)
+    arranged.quaternion.slerpQuaternions(rotation,destination.quaternion,p)
+    pivot.lerpVectors(initialPivot,target,p)
+    camera.position.copy(arranged.position)
+    camera.quaternion.copy(arranged.quaternion)
+    if(resetTime<1){
+      resetTime=Math.min(1,resetTime+dt/.61)
+      const remaining=1-ease(resetTime)
+      yaw=resetYaw*remaining
+      pitch=resetPitch*remaining
+      scale=1+(resetScale-1)*remaining
+    }
+    const moved=yaw!==0||pitch!==0||scale!==1
+    if(moved){
+      const spherical=new T.Spherical().setFromVector3(camera.position.sub(pivot))
+      spherical.theta+=yaw
+      const sideView=Math.sin(yaw)
+      const extra=close||crowdClose?0:(portrait?.42:.16)*sideView*sideView
+      spherical.radius*=clamp(scale+extra*(1-Math.abs(scale-1)),.55,1.7)
+      const basePitch=Math.PI/2-spherical.phi
+      const minimum=Math.asin(clamp((.35-pivot.y)/spherical.radius,-1,1))
+      const elevation=clamp(basePitch+pitch,minimum,Math.PI/3)
+      pitch=elevation-basePitch
+      spherical.phi=Math.PI/2-elevation
+      const outward=vector().setFromSpherical(spherical).normalize()
+      const path=new T.Ray(pivot,outward)
+      for(const person of actors.values()){
+        if(!person.root.visible||person.member.look.kind==='thing') continue
+        const center=person.hit.getWorldPosition(vector())
+        const half=person.hit.scale.clone().addScalar(.16)
+        if(person.member.look.kind==='animal') half.x=half.z=Math.max(half.x,half.z)
+        const box=new T.Box3(center.clone().sub(half),center.add(half))
+        if(!box.containsPoint(path.at(spherical.radius,vector()))) continue
+        const exit=new T.Ray(path.at(spherical.radius+5,vector()),outward.clone().negate()).intersectBox(box,vector())
+        if(exit) spherical.radius=exit.distanceTo(pivot)
+      }
+      camera.position.copy(pivot).addScaledVector(outward,spherical.radius)
+      camera.lookAt(pivot)
+    }
+    landscape.clearSight(camera.position,pivot,dt)
+    const offsetX=width/2-left-w/2-(shortView&&actor?w*.14*(1-framingTurn):0)
+    const offsetY=height/2-top-h*center
+    offset.set(offsetX,offsetY).lerp(initialOffset,1-p)
+    camera.zoom=T.MathUtils.lerp(initialZoom,lens,p)
+    camera.setViewOffset(width,height,offset.x,offset.y,width,height)
+    camera.updateMatrixWorld()
+    const titlePage=opening.size>0&&highlighted.size===0
+    const subjectsInView=holder?[holder,actor!]:actor?[actor]:[]
+    landscape.crowd.frame(camera,subjectsInView.map(subject=>subject.point()),portrait&&titlePage,dt)
+    const fog=scene.fog as T.Fog
+    fog.near=camera.position.distanceTo(target)+4
+    fog.far=fog.near+29
+    const forward=camera.getWorldDirection(vector())
+    const depth=target.clone().sub(camera.position).dot(forward)
+    const sight=(holder??close)?.point()
+    const closeDepth=close?.hit.getWorldPosition(vector()).sub(camera.position).dot(forward)
+    for(const other of actors.values()){
+      const subject=other===actor||other===holder
+      const relative=other.hit.getWorldPosition(vector()).sub(camera.position)
+      const ahead=relative.dot(forward)
+      const lateral=relative.addScaledVector(forward,-ahead).length()
+      const radius=other.member.look.kind==='animal'?1.25:.62
+      const compact=compactViewport&&!close&&!placed
+      const foreground=!!actor&&!subject&&closeDepth!==undefined&&ahead<closeDepth-.5
+      const visible=moved&&!close ? ahead>radius||lateral>radius :
+        foreground?false:compact?['left','right','leftBack'].includes(other.member.spot):
+        !close||subject||ahead>radius&&(ahead>=depth-.2||lateral>radius+ahead*.24)
+      other.rig.visible=visible&&!crowdClose
+      if(sight&&other!==close&&other!==holder) other.watch(sight)
+      other.halo.visible=other.rig.visible&&!actor&&highlighted.has(other.member.id)
+    }
+    for(const other of actors.values()){
+      const look=other.member.look
+      if(look.kind==='thing'&&look.heldBy) other.rig.visible=!!actors.get(look.heldBy)?.rig.visible
+      if(look.kind==='thing'&&look.under){
+        const animal=actors.get(look.under)
+        if(animal&&actor===other) animal.rig.visible=true
+        if(animal) other.rig.visible=animal.rig.visible
+      }
+      if(look.kind==='person'){
+        for(const part of other.root.children){
+          if(['feet','crossed','stones'].includes(part.name)) part.traverse(o=>o.layers.set(other.rig.visible?0:1))
+        }
+      }
+    }
+    landscape.seat.visible=actors.get('judge')!.rig.visible
+  }
+  function update(dt:number){
+    time+=dt
+    playback?.advance(dt)
+    const judge=actors.get('judge')!
+    const crowd=landscape.crowd
+    const selected=focus?actors.get(focus):undefined
+    const gaze=playback?.subjects[0]?.root.position??selected?.root.position??null
+    crowd.update(time,judge.root.position,width<height,gaze,dt,!!playback||report)
+    landscape.seat.position.copy(judge.root.position)
+    landscape.seat.position.y=0
+    for(const actor of actors.values()) actor.update(time)
+    playback?.contact()
+    if(!playback&&!report) for(const actor of actors.values()){
+      const look=actor.member.look
+      if(look.kind!=='thing') continue
+      if(look.model==='shoe'&&look.under){
+        const animal=actors.get(look.under)
+        if(animal){
+          actor.root.position.copy(animal.root.position)
+          actor.root.position.add(vector(-.06,0,-.48).applyAxisAngle(vector(0,1,0),animal.yaw-Math.PI/2))
+          actor.root.rotation.y=animal.yaw-Math.PI/2
+          actor.root.visible=actor.enabled&&animal.root.visible
+        }
+        continue
+      }
+      if(!look.heldBy) continue
+      const holder=actors.get(look.heldBy)
+      if(!holder) continue
+      const hand=joint(holder.rig,'hand_R')
+      const presenting=actor.member.id===focus&&look.model==='rope'
+      if(presenting){
+        holder.presentRope()
+        const left=joint(holder.rig,'hand_L').getWorldPosition(vector())
+        actor.root.position.copy(hand.getWorldPosition(vector())).lerp(left,.5)
+        actor.root.position.y+=.035
+        actor.root.rotation.y=holder.yaw
+      }else{
+        actor.root.position.copy(hand.localToWorld(vector(.045,-.065,.08)))
+        actor.root.rotation.y=holder.yaw*.45
+      }
+      actor.rig.rotation.x=presenting?0:.06
+      actor.rig.scale.setScalar(.92)
+      actor.root.visible=holder.root.visible&&actor.enabled
+    }
+    if(playback||report) fixedFrame()
+    else compose(dt)
+    landscape.sky.position.copy(camera.position)
+    renderer.render(scene,camera)
+    callbacks.forEach(fn=>fn())
+  }
+  function tick(now:number){
+    if(disposed||document.hidden) return
+    frame=requestAnimationFrame(tick)
+    if(!canvas.clientWidth||!canvas.clientHeight) return
+    if(width!==canvas.clientWidth||height!==canvas.clientHeight){
+      width=canvas.clientWidth
+      height=canvas.clientHeight
+      renderer.setSize(width,height,false)
+      if(!playback&&!report) arrange()
+    }
+    if(!manual) update(Math.min(.1,(now-last)/1000))
+    last=now
+    resolveReady()
+  }
+  function resume(){
+    cancelAnimationFrame(frame)
+    if(!document.hidden) frame=requestAnimationFrame(tick)
+  }
+  function clear(){
+    landscape?.crowd.reset()
+    playback?.skip()
+    playback=undefined
+    report=false
+    shotInsets=undefined
+    rope.visible=false
+    for(const actor of actors.values()){
+      actor.settle()
+      actor.root.removeFromParent()
+      actor.root.traverse(o=>{if(o instanceof T.Mesh && o.geometry!==actor.hit.geometry && o.geometry!==actor.halo.geometry) o.geometry.dispose()})
+    }
+    actors.clear()
+    ground.traverse(part=>{if(part instanceof T.Mesh) part.geometry.dispose()})
+    ground.clear()
+    initialYaw.clear()
+    opening.clear()
+  }
+  const stage:Stage={
+    ready,
+    async setCast(cast){
+      try{
+        await loaded
+        if(disposed) return
+        clear()
+        const occupied=new Map<Spot,number>()
+        const override=cast.find(member=>member.id==='judge')
+        const members=cast.filter(member=>member.id!=='judge')
+        for(const [i,member] of [...members,{...judge,place:override?.place}].entries()){
+          const actor=new Actor(models,member,i)
+          if(member.id!=='judge'&&member.look.kind!=='thing'&&member.spot!=='offstage'){
+            const radius=member.look.kind==='animal'?1.25:.675
+            const edge=occupied.get(member.spot)
+            actor.spacing.x=edge===undefined?0:edge+radius
+            occupied.set(member.spot,actor.spacing.x+radius)
+            actor.root.position.add(actor.spacing)
+          }
+          actors.set(member.id,actor)
+          initialYaw.set(actor,actor.yaw)
+          opening.set(actor,actor.root.position.clone())
+          scene.add(actor.root)
+        }
+        arrange()
+        move(null,true)
+        elapsed=1
+        await renderer.compileAsync(scene,camera)
+        if(!disposed) resume()
+      }catch(error){rejectReady(error);throw error}
+    },
+    setLight(light){landscape.light(light)},
+    focus(id,view='face'){part=view;move(id)},
+    orbit(dx,dy){
+      resetTime=1
+      const rate=2.8/Math.min(canvas.clientWidth||700,700)
+      yaw=T.MathUtils.euclideanModulo(yaw-dx*rate+Math.PI,2*Math.PI)-Math.PI
+      pitch+=dy*rate
+    },
+    zoom(factor){
+      if(!(factor>0)) return
+      resetTime=1
+      scale=clamp(scale/factor,.55,1.7)
+    },
+    turned(){return Math.abs(yaw)},
+    focusJudge(mood='shock',wet=false){
+      const actor=actors.get('judge')!
+      actor.wet=wet
+      actor.setMood(mood,time)
+      part='face'
+      move('judge',true)
+    },
+    mood(id,mood){actors.get(id)?.setMood(mood,time)},
+    act(id,gesture){return actors.get(id)?.act(gesture,time)??Promise.resolve()},
+    crowd(reaction){
+      if(disposed||!landscape||!actors.size) return Promise.resolve()
+      return landscape.crowd.react(reaction,time)
+    },
+    talkEnd(id){actors.get(id)?.endTalk()},
+    show(id,visible){
+      const actor=actors.get(id)
+      if(!actor&&id.includes('.')){
+        const split=id.lastIndexOf('.')
+        actors.get(id.slice(0,split))?.showExtra(id.slice(split+1),visible)
+        return
+      }
+      if(actor) actor.root.visible=actor.enabled=visible
+      // A removable horn covering can be an inventory item without its own actor.
+      if(actor&&!(actor.member.look.kind==='thing'&&actor.member.look.model==='cloth')) return
+      for(const member of actors.values()){
+        const look=member.member.look
+        if(look.kind!=='animal'||!look.hornCloth) continue
+        const cloth=member.rig.getObjectByName('hornCloth')
+        if(cloth) cloth.visible=visible
+      }
+    },
+    play([shot],options){
+      playback?.skip()
+      report=false
+      const current=performanceFor(actors,rope,shot,options,()=>time,width<height)
+      shotInsets={...insets}
+      playback=current
+      if(!disposed&&width) update(0)
+      return {done:current.done,skip(){
+        current.skip()
+        if(!disposed&&width) update(0)
+      }}
+    },
+    report(){
+      playback=undefined
+      report=true
+      shotInsets=undefined
+      rope.visible=false
+      landscape.crowd.reset()
+      const people=[...actors.values()].filter(a=>a.member.look.kind==='person'&&a.member.spot!=='offstage'&&a.member.id!=='judge')
+      for(const actor of actors.values()){
+        actor.settle()
+        actor.root.visible=people.includes(actor)
+        actor.rig.visible=true
+        actor.walk=actor.carrying=actor.pull=actor.glance=actor.reach=actor.pant=0
+        actor.rig.getObjectByName('endingBag')?.removeFromParent()
+        actor.halo.visible=false
+      }
+      people.forEach((actor,i)=>{
+        actor.root.position.set((i-(people.length-1)/2)*1.36,0,0)
+        actor.yaw=0
+        actor.stand(1)
+        actor.setMood(actor.member.id==='aaron'?'tired':'calm',time)
+      })
+      if(!disposed&&width) update(0)
+    },
+    pick(x,y){
+      ray.setFromCamera(new T.Vector2(x*2/width-1,1-y*2/height),camera)
+      const hits=[...actors.values()].filter(actor=>actor.root.visible&&actor.rig.visible&&actor.member.id!=='judge')
+      const intersections=ray.intersectObjects(hits.map(actor=>actor.hit),false)
+      const hit=intersections.find(entry=>hits.some(actor=>actor.hit===entry.object&&
+        actor.member.look.kind==='thing'&&actor.member.look.model==='shoe'))??intersections[0]
+      return hits.find(actor=>actor.hit===hit?.object)?.member.id??null
+    },
+    anchor(id){
+      const actor=actors.get(id)
+      if(focus==='crowd'||!actor?.root.visible||!actor.rig.visible) return {x:0,y:0,visible:false}
+      const point=actor.anchor().project(camera)
+      const mobile=width<700&&!focus
+      const drop=actor.member.look.kind==='thing'?(mobile?82:124):0
+      return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,
+        visible:Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1}
+    },
+    onFrame(fn){callbacks.add(fn);return ()=>callbacks.delete(fn)},
+    setInsets(value){
+      if(Object.keys(value).some(key=>value[key as keyof typeof value]!==insets[key as keyof typeof value])){
+        insets=value
+        move(focus,false)
+      }
+    },
+    highlight(ids){highlighted=new Set(ids??[])},
+    dispose(){
+      disposed=true
+      cancelAnimationFrame(frame)
+      document.removeEventListener('visibilitychange',resume)
+      clear()
+      landscape?.dispose()
+      scene.traverse(o=>{if(o instanceof T.Mesh){o.geometry.dispose();o.material.dispose()}})
+      renderer.dispose()
+      callbacks.clear()
+    }
+  }
+  document.addEventListener('visibilitychange',resume)
+  if(new URLSearchParams(location.search).has('check')){
+    stage.probe=()=>({
+      ...(playback?.status??{index:-1,shot:report?'report':null,time:0,duration:0,action:0,speaker:'',text:'',lineEnd:0,reactionAt:-1,reactionLineEnd:-1}),
+      camera:[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom],
+      bodies:measure(actors,camera,width,height),
+      linked:playback?.linked??[]
+    })
+    Object.assign(window,{__scene:{
+      manual(value:boolean){manual=value},
+      advance(seconds:number){update(seconds)},
+      info:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),
+      settle(){
+        playback?.skip()
+        actors.forEach(actor=>actor.settle())
+        elapsed=1
+        update(0)
+      }
+    }})
+  }
+  return stage
+}
+

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="24" viewBox="0 0 264 24" fill="none" stroke="#422b21" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <g id="look"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.3"/></g>
+  <g id="ask" transform="translate(24)"><path d="M2 12L9 6L12 8L15 6L22 12Q12 24 2 12ZM3 12H21"/></g>
+  <g id="touch" transform="translate(48)"><path d="M9 21L3 13Q2 10 5 11L8 14V5Q10 2 12 5V11L14 3Q17 2 17 5L16 11L19 7Q22 6 21 10L18 20Z"/></g>
+  <g id="show" transform="translate(72)"><path d="M2 14H7L11 16H15L20 12Q23 12 21 15L14 21L2 19ZM9 4L15 3L18 8L14 12L8 10Z"/></g>
+  <g id="panorama" transform="translate(96)"><path d="M2 9V4H7M17 4H22V9M2 15V20H7M17 20H22V15M5 15L10 9L14 14L17 11L20 15"/></g>
+  <g id="sound" transform="translate(120)"><path d="M2 9H6L12 4V20L6 15H2ZM16 9Q19 12 16 15M19 6Q25 12 19 18"/></g>
+  <g id="mute" transform="translate(144)"><path d="M2 9H6L12 4V20L6 15H2ZM16 9L22 15M22 9L16 15"/></g>
+  <g id="file" transform="translate(168)"><path d="M5 7H21V3H5Q2 3 2 6V18Q2 21 5 21H20V17H6V7M17 7V17M10 11H13"/></g>
+  <g id="card" transform="translate(192)"><path fill="#d78757" d="M3 7L15 3L21 9L17 20L5 19Z"/><path d="M8 10L15 8M9 14L15 13"/></g>
+  <g id="bag" transform="translate(216)"><path fill="#b27241" d="M8 8L5 3H19L16 8Q29 22 12 21Q-5 22 8 8Z"/><path d="M7 8H17L20 12"/></g>
+  <g id="guide" transform="translate(240)"><path d="M3 4H21V16H12L6 21V16H3Z M7 9H17M7 12H12"/></g>
+</svg>

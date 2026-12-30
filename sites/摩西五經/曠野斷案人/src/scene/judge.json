@@ -1,0 +1,8 @@
+{
+  "id": "judge", "name": "", "spot": "judge",
+  "look": {
+    "kind": "person", "body": "old", "robe": "#bb793d", "sash": "#396b82",
+    "hair": "short", "hairColor": "#e6d9bd", "skin": "#bd8357",
+    "beard": "long", "brows": "bushy"
+  }
+}

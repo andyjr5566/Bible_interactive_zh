@@ -1,0 +1,48 @@
+{
+  "ox-gores-ox": {
+    "endings": [
+      {
+        "key": "sold",
+        "index": 0,
+        "label": "有人買下了「全營"
+      },
+      {
+        "key": "tookBoth",
+        "index": 0,
+        "label": "鄰居一邊曬牛皮一"
+      },
+      {
+        "key": "halfDead",
+        "index": 0,
+        "label": "鄰居一邊曬牛皮一"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
+  "borrowed-donkey": {
+    "endings": [
+      {
+        "key": "paid",
+        "index": 0,
+        "label": "有人今天牽回一頭"
+      },
+      {
+        "key": "paid",
+        "index": 1,
+        "label": "有人今天牽回一頭"
+      },
+      {
+        "key": "oath",
+        "index": 0,
+        "label": "昨天那個人沒有起"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  }
+}

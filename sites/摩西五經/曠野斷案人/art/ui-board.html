@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曠野斷案人</title>
+<script>
+fetch('../src/skin.css').then(r => r.text()).then(css => {
+  const sheet = document.createElement('style')
+  sheet.textContent = css.replaceAll('url("/', 'url("../public/')
+  document.head.insertBefore(sheet, document.querySelector("style"))
+})
+</script>
+<style>
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  background: #604332;
+  gap: 3px;
+  color: #3b2620;
+  font: 19px/1.5 WenKai,serif;
+}
+section {
+  box-sizing: border-box;
+  min-height: calc(50vh - 2px);
+  background: linear-gradient(#bda097,#d6a8a7 15%,#af838b 32%,#91706a 41%,#c08f6a 53%,#dba278 78%,#947763);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 12px;
+}
+h1 { max-width: 560px !important; margin: 0; }
+p { margin: 6px 0; }
+blockquote { margin: 0; max-width: 480px; text-align: center; }
+nav, .tray, header { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+header { width: 100%; justify-content: space-between; align-items: center; }
+header .skin-verb { flex: 0 0 50px; }
+.skin-hide, .skin-scroll { width: 100%; max-width: 590px; }
+.skin-hide { font-size: 20px; }
+.skin-verb { flex: 1 auto; min-height: 50px; }
+.skin-tag { margin: auto; }
+.skin-plaque { font-size: 20px; }
+.skin-plaque small { font-size: 16px; }
+.skin-main { font-size: 20px; min-width: 166px; }
+.skin-scroll { text-align: center; font-size: 18px; }
+.skin-scroll p { text-align: left; }
+.skin-scroll .tray { margin-top: 8px; }
+.skin-banner { font-size: 24px; min-width: 275px; }
+.skin-seal { flex: 1; font-size: 18px; }
+.skin-seal small { font-size: 15px; }
+.stamps { display: flex; justify-content: space-evenly; margin: 14px 0; }
+.result { text-align: center; }
+.result .skin-hide { padding-inline: 35px; }
+.phone { max-width: 390px; margin: auto; grid-template-columns: 1fr; }
+.phone section { min-height: 0; padding: 16px 10px; }
+.phone .skin-title { width: 240px; aspect-ratio: 320/224; background-image: url("../public/ui/title-phone.webp"); }
+.phone .skin-hide {
+  border-image: url("../public/ui/hide-phone.webp") 64 8 28 fill / 32px 4px 14px stretch;
+  padding: 34px 16px 18px;
+  width: calc(100% + 20px);
+  max-width: none;
+}
+.phone .skin-verb { padding: 9px 6px; gap: 2px; }
+.phone .skin-scroll { padding-inline: 13px; font-size: 17px; }
+.phone .skin-slot { min-width: 64px; padding-inline: 13px; }
+.phone .skin-seal { --seal-size: 62px; font-size: 16px; }
+.phone .skin-plaque { padding-inline: 18px; }
+.phone header { justify-content: center; gap: 4px; }
+.phone header .skin-plaque { flex-basis: 100%; max-width: 245px; margin-inline: 50px; }
+.phone header .skin-verb { flex-basis: 44px; }
+.phone .skin-plaque { font-size: 17px; }
+.phone .skin-count { font-size: 15px; gap: 0; }
+.phone .skin-shard { padding-inline: 14px; }
+.phone .skin-tag { margin: 0; }
+</style>
+<body>
+<section>
+  <h1 class="skin-title" aria-label="曠野斷案人"></h1>
+  <blockquote>第二天，摩西坐著審判百姓，百姓從早到晚都站在摩西的左右。<br>出 18:13</blockquote>
+  <button class="skin-main">開始</button>
+</section>
+<section>
+  <header>
+    <div class="skin-plaque">第一案　牛頂死了牛<small>先聽牛主人怎麼說？</small></div>
+    <span class="skin-count"><i class="skin-icon card"></i>3／6</span>
+    <span class="skin-count"><i class="skin-icon bag"></i>1／2</span>
+    <button class="skin-verb" aria-label="聲音"><i class="skin-icon sound"></i></button>
+    <button class="skin-verb" aria-label="案卷"><i class="skin-icon file"></i></button>
+  </header>
+  <button class="skin-tag selected">鄰居</button>
+  <nav>
+    <button class="skin-verb"><i class="skin-icon"></i>看</button>
+    <button class="skin-verb selected"><i class="skin-icon ask"></i>問</button>
+    <button class="skin-verb"><i class="skin-icon touch"></i>摸</button>
+    <button class="skin-verb"><i class="skin-icon show"></i>拿給他看</button>
+  </nav>
+  <div class="skin-hide">
+    <span class="skin-speaker" style="--robe:#a7b99b">鄰居</span>
+    <p>摩西！他的牛把我的牛頂死了！</p>
+  </div>
+</section>
+<section>
+  <div class="skin-scroll">
+    <nav>
+      <button class="skin-ribbon">查明</button>
+      <button class="skin-ribbon">律法卷</button>
+      <button class="skin-ribbon selected">判決</button>
+    </nav>
+    <p>這人的牛若傷了那人的牛，以至於死，他們要賣了活牛，平分價值，也要平分死牛。</p>
+    <div>根據<button class="skin-slot">出 21:35</button>，<button class="skin-slot">他們兩個</button>要<button class="skin-slot selected">？</button><button class="skin-slot">這頭活牛</button>，死牛歸<button class="skin-slot">？</button>。</div>
+    <div class="tray">
+      <button class="skin-shard short">賠</button>
+      <button class="skin-shard medium">賣掉平分</button>
+      <button class="skin-shard medium">拴起來</button>
+      <button class="skin-shard long">用石頭打死</button>
+    </div>
+  </div>
+  <button class="skin-main" disabled>宣判</button>
+</section>
+<section class="result">
+  <div class="skin-banner">營地快報</div>
+  <div class="skin-hide">
+    <p>今天全營的繩子都賣完了。</p>
+    <div class="stamps">
+      <div class="skin-seal eye">明察秋毫<small>線索全找到</small></div>
+      <div class="skin-seal law">按律公斷<small>一次就判對</small></div>
+      <div class="skin-seal squint">火眼金睛<small>讓牛主人說實話</small></div>
+    </div>
+    <button class="skin-quiet">重新審這一案</button>
+  </div>
+</section>
+<script>
+if (new URLSearchParams(location.search).has('phone')) document.body.classList.add('phone')
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+import { python } from './python.mjs'
+import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
+import { parse } from 'yaml'
+import { join } from 'node:path'
+import { createHash } from 'node:crypto'
+import { strict as assert } from 'node:assert'
+
+const vault = '../../../../tools/vault.mjs'
+const { IN_VAULT, VAULT_ROOT, SITES_ROOT } = await import(
+  existsSync(new URL(vault, import.meta.url)) ? vault : '../../../../../../../tools/vault.mjs'
+)
+
+const check = process.argv.includes('--check')
+const read = path => readFileSync(path, 'utf8').replace(/^\uFEFF/, '')
+const jokeCommon = parse(read('common.yaml')).common
+const laws = JSON.parse(read(join(SITES_ROOT, '摩西五經/律法地圖/src/data/explorer.json'))).laws
+const files = readdirSync('cases').filter(file => file.endsWith('.yaml')).sort()
+const ids = new Set()
+// Keep the approved dialogue independent of the generated data.
+const dialogue = {
+  'ox-gores-ox':'d790a006d43e24139d2c9784b08778de63941fa7752021bc2bb0682226298e0a',
+  'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
+}
+function validateEndings(data,file){
+  const required = {
+    give:['from','to','what'],offer:['from','to','what'],take:['who','what'],
+    feed:['who','what'],split:['who','what'],pair:['who'],solo:['who'],walk:['who'],wide:[],night:[]
+  }
+  const cast=new Map(data.cast.map(m=>[m.id,m]))
+  const paths=[
+    ...Object.values(data.success.variants).map(v=>[...v,...data.success.scenes]),
+    ...Object.values(data.next).flat().map(e=>e.scenes),
+    ...data.swaps.filter(s=>s.ending).map(s=>s.ending.scenes)
+  ]
+  for(const [path,scenes] of paths.entries()){
+    const label=file+' 結局 '+(path+1)
+    const count=scenes.length
+    assert(count>=2&&count<=4 || count===5&&(scenes[0].steps?.[0]?.do==='offer'||scenes[2].steps?.[0]?.do==='night'),label+' 幕數')
+    for(const [i,scene] of scenes.entries()){
+      const where=label+' 第 '+(i+1)+' 幕'
+      assert(scene.steps?.length===1&&!scene.light,where+' 每幕只填一個套式')
+      const shot=scene.steps[0]
+      const kind=shot.do
+      assert(Object.hasOwn(required,kind),where+' 不認得的套式 '+kind)
+      for(const key of required[kind]) assert(shot[key],where+' '+kind+' 缺少 '+key)
+      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[])]
+      for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
+      const people=shot.who??[shot.from,shot.to].filter(Boolean)
+      const group=['pair','split','walk'].includes(kind)
+      assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
+      const roles=[people].flat()
+      assert(new Set(roles).size===roles.length&&roles.every(id=>cast.get(id)?.look.kind==='person'),where+' 人物')
+      if(group) assert(kind==='walk'?roles.length>0:roles.length===2,where+' 人數')
+      if(shot.what) assert(cast.get(shot.what)?.look.kind==='animal',where+' 牲畜 '+shot.what)
+      if(shot.carry) assert(cast.get(shot.carry)?.look.model==='sacks',where+' 糧袋')
+      for(const faces of [shot.moods,shot.turns]){
+        for(const [id,mood] of Object.entries(faces??{})){
+          assert(cast.get(id)?.look.kind==='person'&&['calm','smug','guilty','angry','cry','shock','tired'].includes(mood),where+' 表情 '+id)
+        }
+      }
+      if(kind==='night') assert(!scene.lines?.length,where+' 夜幕不可說話')
+      for(const [name,text,cue] of scene.lines??[]){
+        assert(typeof name==='string'&&typeof text==='string'&&text.trim(),where+' 台詞')
+        if(name&&name!==data.crowdName&&!cue?.offstage){
+          const id=data.cast.find(m=>m.name===name)?.id
+          assert(id&&(kind==='wide'||roles.includes(id)||kind==='split'&&id==='aaron'),where+' 說話的人不在場 '+name)
+        }
+        if(cue?.late!==undefined) assert(typeof cue.late==='boolean',where+' late')
+      }
+    }
+  }
+  const lines=paths.map(s=>s.flatMap(x=>x.lines??[]).map(l=>l.slice(0,2)))
+  const hash=createHash('sha256').update(JSON.stringify(lines)).digest('hex')
+  if(dialogue[data.id]) assert.equal(hash,dialogue[data.id],file+' 結局台詞與定稿不同')
+}
+const cases = files.map(file => {
+  const data = parse(read(join('cases', file)))
+  data.size ??= 'normal'
+  assert(['ready','draft'].includes(data.status) && ['normal','short'].includes(data.size) &&
+    [1,2].includes(data.level) && /^[a-z0-9-]+$/.test(data.id), file+' status / size / level / id')
+  for (const member of data.cast) {
+    if (!member.place) continue
+    for (const [key, position] of Object.entries(member.place)) {
+      assert(['wide','tall'].includes(key) && Array.isArray(position) &&
+        [3,4].includes(position.length) && position.every(Number.isFinite), file+' '+member.id+' place')
+    }
+    if (member.id === 'judge') {
+      // The canvas fallback also needs the default appearance and spot.
+      Object.assign(member, JSON.parse(read('src/scene/judge.json')))
+    }
+  }
+  assert(Array.isArray(data.story) && data.story.length>=2 && data.story.length<=4 &&
+    data.story.every(line=>typeof line==='string' && line.trim() && [...line].length<=24),file+' story')
+  data.jokeCommon = jokeCommon
+  assert(!ids.has(data.id) && laws.some(law => law.id === data.law), file)
+  function validateCueFields(value) {
+    if (Array.isArray(value)) return value.forEach(validateCueFields)
+    if (!value || typeof value !== 'object') return
+    if (Object.hasOwn(value, 'frame')) assert(['feet','waist','whole'].includes(value.frame), file+' frame')
+    if (Object.hasOwn(value, 'wet')) assert(typeof value.wet === 'boolean' && Object.hasOwn(value, 'judge'), file+' wet')
+    Object.values(value).forEach(validateCueFields)
+  }
+  validateCueFields(data)
+  validateEndings(data,file)
+  if (data.jokes) {
+    const actors = new Set(data.cast.map(member=>member.name).concat(Object.values(data.targets).map(name=>name.split('裡的').at(-1)),[data.crowdName,'']))
+    const on = new Set(data.cast.map(member=>member.id).concat(['all']))
+    const acts = new Set(['talk','point','nod','shake','shrug','flinch','wobble','stepBack','lookAway','stare','moo','cough','turnBack','bite','sweat'])
+    const moods = new Set(['calm','shock','angry','smug','cry','guilty','tired'])
+    const crowds = new Set(['laugh','hush','stepBack','cheer','whisper','leave'])
+    assert(data.jokes.length>=20, file+' 笑話少於 20 種')
+    for (const [index,joke] of data.jokes.entries()) {
+      assert(Object.keys(joke.match).length && Object.entries(joke.match).every(([key,value])=>data.slots.some(([slot])=>slot===key)&&[value].flat().every(id=>Object.hasOwn(data.slots.find(([slot])=>slot===key)[1],id))), file+' 笑話 match '+index)
+      assert(joke.show.length>=2 && joke.show.length<=3, file+' 笑話句數 '+index)
+      for (const [speaker,line,cue={}] of joke.show) {
+        assert(actors.has(speaker) && [...line].length<=22, file+' 笑話台詞 '+index)
+        if (cue.on) assert([cue.on].flat().every(id=>on.has(id)), file+' 笑話 on '+index)
+        if (cue.act) assert([cue.act].flat().every(id=>acts.has(id)), file+' 笑話 act '+index)
+        if (cue.mood) assert([cue.mood].flat().every(id=>moods.has(id)), file+' 笑話 mood '+index)
+        if (cue.crowd) assert(crowds.has(cue.crowd), file+' 笑話 crowd '+index)
+      }
+    }
+  }
+  ids.add(data.id)
+  for (const swap of data.swaps) {
+    if (swap.link) assert(laws.some(law=>law.id===swap.link), file+' '+swap.link)
+  }
+  for (const key of ['happened','lawAsk']) {
+    assert(typeof data[key] === 'string' && data[key].trim(), file+' 缺少 '+key)
+  }
+  const {events,point} = data.account ?? {}
+  assert(events?.length>=3 && events.length<=5 && events.every(([when,what])=>[...when].length<=5 && [...what].length<=40) &&
+    point && [...point].length<=24, file+' 案件始末 account：三到五件事，時間五個字內、每件四十字內，重點二十四字內')
+  const saved = IN_VAULT ? null : JSON.parse(read('src/data/cases.json')).find(c => c.id === data.id || (!c.law && c.id === data.law))
+  function extract(verse, previous) {
+    if (IN_VAULT) {
+      const lines = read(join(VAULT_ROOT, 'raw_scripture', data.book, '第'+verse.chapter+'章.txt')).split(/\r?\n/)
+      verse.text = verse.verses.map(n => {
+        assert(lines[n-1], verse.ref)
+        return lines[n-1]
+      }).join('')
+    } else {
+      verse.text = previous?.text
+      assert(verse.text, file+' '+verse.ref+'：沒有知識庫，抽不到新的經文。先跑 bash scripts/setup.sh')
+    }
+    assert(verse.text && (verse.marks ?? []).every(word => verse.text.includes(word)), verse.ref)
+  }
+  extract(data.openingVerse, saved?.openingVerse)
+  const uses = Object.values(data.laws).map(law => law.use)
+  assert(new Set(uses).size === uses.length, file+' 律法用途重複')
+  const solutions = [...data.solutions, ...data.swaps.flatMap(swap => swap.solution ? [swap.solution] : [])]
+  for (const [id] of solutions) {
+    const use = data.laws[id].use
+    assert(!uses.some(other => other !== use && other.startsWith(use)), file+' 律法用途是另一條的開頭 '+id)
+  }
+  for (const [id, verse] of Object.entries(data.laws)) extract(verse, saved?.laws[id])
+  function validateAfter(entry) {
+    if (!Object.hasOwn(entry,'after')) return
+    const conditions = [entry.after].flat()
+    assert(conditions.length, file+' after')
+    for (const condition of conditions) {
+      const [kind,id,extra] = String(condition).split('/')
+      const valid = kind==='item' ? Object.hasOwn(data.items,id) :
+        ['ask','confess'].includes(kind) && data.cast.some(member=>member.id===id && member.look.kind==='person')
+      assert(valid && extra===undefined, file+' after '+condition)
+    }
+  }
+  const reactions = [...Object.values(data.scene).flatMap(group=>Object.values(group)), ...Object.values(data.follow)]
+  for (const entry of [...reactions,...Object.values(data.next)].flat(2)) validateAfter(entry)
+  for (const item of Object.values(data.items)) if (item.show) validateAfter(item.show)
+  if (data.readings) {
+    const readingIds = Object.keys(data.readings)
+    const cardIds = Object.keys(data.cards ?? {})
+    assert.equal(new Set([...readingIds, ...cardIds]).size, readingIds.length + cardIds.length, file+' 字卡與讀法識別碼重複')
+    for (const [id, card] of Object.entries(data.cards)) {
+      assert(card.from && card.text && Object.keys(card.reads).every(slot => data.readings[card.reads[slot]]?.slot === Number(slot)), file+' '+id)
+    }
+    for (const beat of reactions.flat(2)) {
+      if (beat && typeof beat === 'object' && beat.cards) for (const id of beat.cards) assert(data.cards[id], file+' '+id)
+    }
+  }
+  return data
+})
+assert(cases.length)
+const journey = parse(read('journey.yaml'))
+const first = cases.find(c=>c.id===journey.first && c.status==='ready')
+assert(first && journey.days.length===3)
+for (const day of journey.days) assert(day.waiting.length===day.lights.length && day.waiting.length>1)
+Object.assign(journey.home.find(m=>m.id==='judge'),JSON.parse(read('src/scene/judge.json')))
+journey.openingVerse = first.openingVerse
+const verse = journey.verse
+verse.text = IN_VAULT
+  ? read(join(VAULT_ROOT,'raw_scripture',first.book,'第'+verse.chapter+'章.txt')).split(/\r?\n/)[verse.verses[0]-1]
+  : JSON.parse(read('src/data/journey.json')).verse.text
+assert(verse.text,verse.ref)
+const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws})=>{
+  assert(follows===undefined || (ids.has(follows) && follows!==id),id+' follows')
+  const ref = book+' '+Object.values(laws).map(v=>v.ref.replace(/^出 /,'')).join('、')
+  return {id,law,title,number,status,size,level,follows,stamps,ref}
+})
+const lab = Object.fromEntries(cases.map(({id,next,swaps})=>{
+  const endings=Object.entries(next).flatMap(([key,value])=>[value].flat().map((ending,index)=>({
+    key,index,label:[...ending.news].slice(0,8).join('')
+  })))
+  return [id,{endings,trials:swaps.flatMap((s,i)=>s.ending?[i]:[])}]
+}))
+const publicIndex=cases.filter(c=>c.status==='ready').map(({id,law,title,number,tone})=>({id,law,title,number,tone}))
+const outputs=[['src/data/cases.json',cases],['public/cases.json',publicIndex],['src/data/catalog.json',catalog],['src/data/lab.json',lab],['src/data/journey.json',journey]]
+for (const c of cases) {
+  const version=createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0,12)
+  outputs.push(['public/case-files/'+c.id+'.json',{...c,version}])
+}
+for (const [path,value] of outputs) {
+  const json = JSON.stringify(value, null, path.endsWith('catalog.json')?0:2) + '\n'
+  if (check) assert.equal(read(path).replace(/\r\n/g, '\n'), json, path)
+  else {
+    mkdirSync(join(path, '..'), { recursive: true })
+    writeFileSync(path, json)
+  }
+}
+if (check) python(['scripts/build-fonts.py', '--check'])
+console.log(cases.length, '案')

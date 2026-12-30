@@ -1,0 +1,26 @@
+{
+  "name": "wilderness-judge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "曠野斷案人：扮演摩西審案的互動遊戲（非商業教育用途）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 3061",
+    "data": "node scripts/build-data.mjs",
+    "build": "npm run verify && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4261",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verify": "node scripts/build-data.mjs --check && npm run typecheck && npm run test"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "yaml": "^2.6.0"
+  },
+  "overrides": { "rollup": "4.62.4" }
+}

@@ -1,0 +1,929 @@
+id: borrowed-donkey
+status: ready
+level: 1
+law: ex22-14
+title: 借來的驢死了
+crowdName: 排隊的人
+number: 第二案
+tone: 輕鬆
+truths: [present, away, guarded]
+opening: 第二案：借來的驢，死在半路上。
+story:
+- 驢主人的驢，死在半路上。
+- 當時牽著牠的，是另一個人。
+- 驢主人要那個人賠。那個人說，不關他的事。
+- 該不該賠？摩西，你來審。
+intro:
+- [驢主人, 摩西！他把我借他的驢弄死了！, {act: wobble, mood: angry, frame: whole}]
+- [借驢的人, 我沒借！我是好心幫他看驢！, {mood: guilty, act: shrug}]
+- [亞倫, 兩位先站好。特別是沒穿鞋那隻腳。, {mood: tired, act: point}]
+book: 出埃及記
+openingVerse:
+  ref: 出 18:16
+  chapter: 18
+  verses: [16]
+laws:
+  10:
+    ref: 出 22:10–11
+    use: 託別人看守的牲畜死了，沒有人看見
+    marks: [交付鄰舍看守, 無人看見]
+    chapter: 22
+    verses: [10, 11]
+  12:
+    ref: 出 22:12
+    use: 託別人看守的牲畜被偷了
+    marks: [被偷去]
+    chapter: 22
+    verses: [12]
+  14:
+    ref: 出 22:14
+    use: 借來的牲畜死了，主人不在旁邊
+    marks: [向鄰舍借, 本主沒有同在一處]
+    chapter: 22
+    verses: [14]
+  15:
+    ref: 出 22:15
+    use: 借來的牲畜死了，主人就在旁邊
+    marks: [若本主同在一處]
+    chapter: 22
+    verses: [15]
+happened: 驢主人的驢死在半路上
+# 案件始末：判完以後看。照時間寫，只寫案子裡查得到的事，不寫判法
+account:
+  events:
+  - [出發前, 借驢的人來借驢，要馱兩袋糧。驢主人借了，沒有算錢。]
+  - [一路上, 驢主人走在驢旁邊數步數，還一直叫借驢的人走慢一點。]
+  - [第四十七步, 驢自己倒下，沒有人打牠。驢主人的左鞋壓在驢底下，他跳著回去了。]
+  - [到你面前, 驢主人說他一直在帳棚裡，借驢的人說他只是幫忙看驢。兩個人都說了謊。]
+  point: 驢是借的。牠倒下時，主人就在旁邊。
+lawAsk: 先看驢是借的還是託他看的，再看主人在不在旁邊。
+lawNote: 「本主」就是牲畜的主人。
+cast:
+- id: owner
+  mood: angry
+  place: {wide: [-0.8, 0, 0.1], tall: [-1.32, 0, -0.36]}
+  name: 驢主人
+  spot: left
+  look:
+    kind: person
+    body: round
+    robe: '#786397'
+    sash: '#dbc376'
+    skin: '#bd8357'
+    hair: wrap
+    hairColor: '#48372c'
+    beard: mustache
+    brows: bushy
+    extras: [bareFoot]
+  evidence: false
+- id: borrower
+  mood: guilty
+  place: {wide: [0.45, 0, 0.18], tall: [1.32, 0, 0.12]}
+  name: 借驢的人
+  spot: right
+  look:
+    kind: person
+    body: slim
+    robe: '#b97337'
+    sash: '#783746'
+    skin: '#bd8357'
+    hair: curly
+    hairColor: '#48372c'
+    beard: none
+    brows: thin
+    extras: [knot]
+  evidence: false
+- id: child
+  mood: calm
+  place: {wide: [-2.15, 0, -1.85, 0.18], tall: [-0.92, 0, -3.62]}
+  name: 小孩
+  spot: queue
+  look:
+    kind: person
+    body: child
+    robe: '#6f8a3f'
+    sash: '#f1c980'
+    skin: '#bd8357'
+    hair: short
+    hairColor: '#48372c'
+    beard: none
+    brows: thin
+    extras: [stones]
+    pose: sit
+  evidence: false
+- id: aaron
+  mood: tired
+  place: {wide: [-3.2, 0, -0.32, 0.46], tall: [-2.34, 0, 1.12, 0.46]}
+  name: 亞倫
+  spot: judge
+  look:
+    kind: person
+    body: slim
+    robe: '#4a6382'
+    sash: '#f1c980'
+    skin: '#bd8357'
+    hair: wrap
+    hairColor: '#48372c'
+    beard: long
+    brows: thick
+    extras: [board]
+  evidence: false
+- id: donkey
+  place: {wide: [3.35, 0, -0.38], tall: [0.72, 0, -2.35]}
+  name: 驢
+  spot: rightBack
+  look:
+    kind: animal
+    model: donkey
+    coat: '#927d65'
+    dead: true
+  evidence: false
+- id: shoe
+  name: 鞋
+  spot: center
+  look:
+    kind: thing
+    model: shoe
+    under: donkey
+  evidence: true
+- id: sacks
+  place: {wide: [1.65, 0, 1.1], tall: [0.68, 0, 2.16]}
+  name: 糧袋
+  spot: center
+  look:
+    kind: thing
+    model: sacks
+    strap: '#783746'
+  evidence: true
+- id: other
+  name: 另一頭驢
+  spot: offstage
+  look:
+    kind: animal
+    model: donkey
+    coat: '#a99780'
+    dead: false
+  evidence: false
+- id: judge
+  place: {wide: [-3.65, 0.43, 1.28, 1.05], tall: [-1.18, 0.43, 2.95, 0.45]}
+targets:
+  owner: 驢主人
+  borrower: 借驢的人
+  child: 小孩
+  aaron: 亞倫
+  donkey: 驢
+  sacks: 糧袋
+verbs:
+  look: 看
+  ask: 問
+  touch: 摸
+  show: 拿給他看
+items:
+  shoe:
+    name: 鞋
+    show:
+      after: confess/owner
+      except: owner
+      text: 你指著驢主人左腳上的那隻鞋。
+  strap: 帶子
+readings:
+  borrowed:
+    slot: 0
+    text: 驢是借去馱糧的
+  guarded:
+    slot: 0
+    text: 驢是託他看守的
+  present:
+    slot: 1
+    text: 主人就在旁邊
+  away:
+    slot: 1
+    text: 主人留在帳棚裡沒跟去
+scene:
+  look:
+    owner:
+    - lines:
+      - ['', 他只穿右鞋，光著左腳踩在右腳背上，站得像一隻大鳥。, {act: wobble, mood: guilty, frame: whole, crowd: laugh}]
+      - [驢主人, 沙子很燙。這隻腳先休息一下。, {mood: guilty, act: shrug}]
+    - lines:
+      - ['', 他光著的左腳背上，還留著鞋帶壓出的紅印子。, {act: wobble, mood: guilty, frame: feet}]
+      - [驢主人, 那是我昨天自己綁著玩的。, {mood: guilty, act: shrug}]
+    - after: confess/owner
+      lines:
+      - ['', 他兩隻鞋都穿好了，站得很穩，話也變少了。, {mood: tired, act: nod, frame: feet}]
+    borrower:
+    - lines:
+      - ['', 他腰上繫著一條粗麻帶子，尾端打著一個又圓又大的結。, {mood: guilty, act: lookAway, frame: waist}]
+    - lines:
+      - ['', 他的眼睛一直往旁邊的糧袋偷瞄，跟你對到眼就馬上轉開。, {mood: guilty, act: lookAway}]
+      - [借驢的人, 我在看天上的雲。, {mood: guilty, act: lookAway}]
+    - after: confess/borrower
+      lines:
+      - ['', 他不偷瞄糧袋了，改成看驢主人的腳。, {mood: tired, act: stare}]
+    child:
+    - lines:
+      - ['', 他蹲在地上排石頭，排成筆直的一長條，頭完全沒抬。, {mood: calm, act: stare}]
+    - lines:
+      - ['', 他坐得太矮，視線剛好跟大家的小腿一樣高。, {mood: calm, act: stare}]
+      - [小孩, 摩西，你左腳大拇指歪歪的。, {mood: smug, act: point, crowd: laugh, judge: shock}]
+    aaron:
+    - lines:
+      - ['', 亞倫把蘆葦筆削得特別尖，一臉嚴肅準備大寫特寫。, {mood: calm, act: stare}]
+    - lines:
+      - ['', 你瞄到板子第一行，寫著「原告：少一隻鞋的人」。, {mood: smug, act: nod, crowd: laugh}]
+      - [亞倫, 還沒問名字，我先做個記號。, {mood: smug, act: nod}]
+    donkey:
+    - lines:
+      - ['', 死掉的驢側躺在沙地上，肚子底下露出一截鞋頭。]
+      cards: [shoePrint]
+    - lines:
+      - ['', 你仔細一瞧，那隻鞋確實是左腳的。驢主人趕緊把左腳往身後縮。, {crowd: whisper, 'on': owner, act: flinch, mood: guilty}]
+    - after: item/shoe
+      lines:
+      - ['', 驢還是側躺著。鞋已經在你手上了。]
+    sacks:
+    - lines:
+      - ['', 兩大袋穀子並排靠在地上，袋口綁得緊緊的。]
+    - lines:
+      - ['', 綁袋口的粗麻帶子，尾端也打著一個又圓又大的結。]
+    - after: item/strap
+      lines:
+      - ['', 有一袋的袋口鬆開了。帶子在你手上。]
+  ask:
+    owner:
+    - lines:
+      - [驢主人, '他來跟我{借|borrow}的。才走出去沒多久，驢就倒了！', {mood: angry, act: point}]
+      - [驢主人, '驢出事的時候，我一直在{帳棚裡|tent}。', {mood: smug, act: nod}]
+      cards: [borrow, tent]
+    - lines:
+      - [驢主人, '牠走得好好的一頭驢。牠走到{第四十七步|steps}就倒了。', {mood: guilty, act: [point, sweat], crowd: hush, judge: shock}]
+      cards: [steps]
+    - after: confess/owner
+      lines:
+      - [驢主人, 我該說的都說了。四十七步，一步都沒少數。, {mood: tired, act: shrug}]
+    borrower:
+    - lines:
+      - [借驢的人, '別聽他亂講！我是幫他{看驢|watch}。', {mood: guilty, act: [lookAway, shrug]}]
+      cards: [watch]
+    - lines:
+      - [借驢的人, 我一根指頭都沒打牠！牠是自己軟腳倒下的！, {mood: angry, act: point}]
+      - [驢主人, 這句我承認。沒人動手，牠是自己倒的。, {mood: calm, act: nod}]
+      - [借驢的人, '我牽得超級小心！一路上都{有人|slow}叫我走慢一點。', {mood: guilty, act: shrug}]
+      cards: [slow]
+    - after: confess/borrower
+      lines:
+      - [借驢的人, 對，是我借的。可是我真的有走慢一點。, {mood: tired, act: nod}]
+    child:
+    - lines:
+      - [小孩, '我一直坐在路邊玩石頭。我看到{八隻腳|feet}走過去。', {mood: smug, act: point}]
+      cards: [feet]
+    - lines:
+      - [小孩, '出發前我有聽到聲音。他說：借我一下，馱{兩袋糧|grain}。', {mood: calm, act: nod, crowd: hush}]
+      cards: [grain]
+    - lines:
+      - [小孩, 還有個人一直在數數。四十五、四十六、四十七，然後碰一聲。, {mood: smug, act: point}]
+      - [驢主人, 小朋友別亂說，那是……那是風在數數。, {mood: guilty, act: sweat, crowd: laugh, judge: tired}]
+    - after: confess/owner
+      lines:
+      - [小孩, 還有個人一直在數數。四十五、四十六、四十七，然後碰一聲。, {mood: smug, act: point}]
+      - [驢主人, 那是我。, {mood: tired, act: nod}]
+    aaron:
+    - lines:
+      - [亞倫, 一個說免費借驢，一個說好心顧驢。兩位都是大好人。, {mood: tired, act: shrug}]
+      tips: true
+    - lines:
+      - [亞倫, 我的工作就是照寫。今天少穿鞋的人講話比較大聲。, {mood: smug, act: nod}]
+      tips: true
+    - lines:
+      - [亞倫, 你別看我。我連驢都還沒問完呢。, {mood: tired, act: shake}]
+      tips: true
+    - after: [confess/owner, confess/borrower]
+      lines:
+      - [亞倫, 兩個人都說實話了。, {mood: calm, act: nod}]
+      tips: true
+    donkey:
+    - lines:
+      - [驢, ……]
+      - [亞倫, 沒有反對。那我寫：當事人沒有意見。, {mood: tired, act: nod, crowd: laugh}]
+    - lines:
+      - [驢, ……]
+      - [亞倫, 牠左耳壓在沙子裡，你要不要換右邊問？, {mood: smug, act: nod}]
+    - lines:
+      - [驢, ……]
+      - [亞倫, 好，兩邊耳朵都問過了，程序非常完整。, {crowd: hush, mood: smug, act: nod}]
+    sacks:
+    - lines:
+      - [糧袋, ……]
+      - [亞倫, 你現在連袋子都問？, {mood: tired, act: shake}]
+    - lines:
+      - ['', 一陣風吹過，袋口晃了一下。]
+      - [亞倫, 那是風吹的。不要把風也寫進筆錄。, {crowd: leave, mood: tired, act: shake}]
+  touch:
+    owner:
+    - lines:
+      - ['', 你輕碰他肩膀一下，他像根木頭一樣晃來晃去。, {mood: shock, act: wobble, frame: whole, crowd: laugh}]
+      - [驢主人, 不要推！我只有一隻腳著地！, {mood: angry, act: shake}]
+    - lines:
+      - ['', 你伸手往他藏在後面的左腳摸去。, {mood: guilty, act: flinch, frame: feet}]
+      - [驢主人, 摸我腳幹嘛！這又不是證物！, {mood: angry, act: flinch}]
+    - after: confess/owner
+      lines:
+      - ['', 你輕碰他肩膀一下。這次他沒有晃。, {mood: tired, act: nod, frame: whole}]
+      - [驢主人, 兩隻腳真好用。, {mood: tired, act: nod, crowd: laugh}]
+    borrower:
+    - lines:
+      - ['', 你伸手碰了一下他腰上的粗麻帶子。, {mood: shock, act: flinch, frame: waist}]
+      - [借驢的人, 欸！不要亂拉別人的衣服！, {mood: angry, act: flinch}]
+    - lines:
+      - ['', 你摸出那條帶子尾端的結，又硬又圓。他立刻把衣角拉下來蓋住。, {mood: guilty, act: flinch, frame: waist}]
+    child:
+    - lines:
+      - ['', 你伸手摸了摸小孩的頭。, {mood: calm, act: stare}]
+      - [小孩, 手拿開啦，擋到光，我石頭數亂了。, {mood: angry, act: shake}]
+    - lines:
+      - ['', 你順手碰了一下他面前那排石頭。, {mood: shock, act: flinch}]
+      - [小孩, 不要弄亂。我剛好排了四十七顆。, {mood: smug, act: point}]
+    aaron:
+    - lines:
+      - ['', 你拍了一下亞倫的肩膀。, {mood: tired, act: flinch}]
+      - [亞倫, 字會歪。我寫字的時候不要拍我。, {mood: tired, act: shake}]
+    - lines:
+      - ['', 你又戳了戳他的手背。, {mood: tired, act: shake}]
+      - [亞倫, 我兩隻鞋都穿得好好的，沒藏東西。, {mood: tired, act: cough}]
+    donkey:
+    - lines:
+      - ['', 你輕輕撥開驢肚子旁邊，把壓在底下的那隻鞋抽了出來。, {'on': owner, act: flinch, mood: shock, crowd: hush, judge: shock}]
+      - ['', 驢主人倒抽一口氣，抬頭假裝看天空。, {mood: shock, act: lookAway, 'on': owner}]
+      item: shoe
+      hide: [shoe]
+      cards: [shoePrint]
+    - lines:
+      - ['', 你輕輕摸了摸驢的背，身體已經涼了，皮毛完好，沒有傷口。]
+      - [亞倫, 確認無外傷。寫進去了。, {mood: smug, act: nod}]
+    sacks:
+    - lines:
+      - ['', 你解開其中一袋袋口的繩結，取下綁袋子的帶子。, {'on': borrower, mood: shock, act: flinch, crowd: stepBack}]
+      item: strap
+      hide: [sacks.strap]
+      cards: [belt]
+    - lines:
+      - ['', 你捏了捏袋身，裝得滿滿的，非常沉。]
+      - [亞倫, 好滿。這兩袋夠一家人吃好幾天。, {mood: tired, act: shake}]
+  show:
+    shoe:
+      owner:
+      - lines:
+        - [驢主人, 這隻鞋？沒看過。, {mood: guilty, act: lookAway}]
+        - [亞倫, 先問問他，驢倒下的時候他在哪裡。, {mood: tired, act: shake}]
+      - after: ask/owner
+        lines:
+        - ['', 他盯著鞋看了三秒，慢慢把左腳放回地上，把鞋穿好。, {mood: shock, act: stare, frame: feet, crowd: hush}]
+        - [驢主人, 好啦，我承認。, {mood: tired, act: nod}]
+        - [驢主人, 我就走在牠旁邊幫牠數步數！, {mood: tired, act: shrug}]
+        - [排隊的人, 終於兩隻腳站地了！, {crowd: cheer}]
+        cards: [counted]
+        confess: true
+        hide: [shoe, owner.bareFoot]
+      - after: confess/owner
+        lines:
+        - [驢主人, 我已經穿好了，不要再看了。, {mood: tired, act: shake}]
+      borrower:
+      - lines:
+        - [借驢的人, 哇，這隻鞋好眼熟喔。, {mood: angry, act: point}]
+        - [借驢的人, 剛才好像一直跟在我旁邊走耶。, {mood: angry, act: point}]
+        - [驢主人, 閉嘴，你也沒講實話！, {mood: angry, act: point}]
+      child:
+      - lines:
+        - [小孩, 對，就是這隻。驢倒下去，它就不見了。, {mood: calm, act: point}]
+        - [小孩, 然後那個人就跳著回去了。, {mood: smug, act: nod}]
+      aaron:
+      - lines:
+        - [亞倫, 左腳。大小跟原告右腳那隻一樣。, {mood: smug, act: nod}]
+        - [亞倫, 請問筆錄要寫「鞋在現場，人不在」嗎？, {mood: smug, act: shrug, crowd: laugh}]
+      donkey:
+      - lines:
+        - [驢, ……]
+        - [亞倫, 這隻鞋剛從牠肚子底下抽出來，牠看過了。, {mood: tired, act: shake}]
+      sacks:
+      - lines:
+        - [糧袋, ……]
+        - [亞倫, 你今天是不是特別想跟沒長眼睛的東西聊？, {mood: tired, act: shake}]
+    strap:
+      borrower:
+      - lines:
+        - [借驢的人, 帶子嘛，大家都有。, {mood: guilty, act: [lookAway, shrug]}]
+        - [亞倫, 先聽他說說，這頭驢是怎麼來的。, {mood: tired, act: shake}]
+      - after: ask/borrower
+        lines:
+        - ['', 粗細、顏色、打結的方法，一模一樣。, {mood: shock, act: flinch, frame: waist, crowd: hush}]
+        - [借驢的人, 我只借驢，沒有借他！他自己跟來的。, {act: point, mood: shock, crowd: laugh}]
+        cards: [admit]
+        confess: true
+      - after: confess/borrower
+        lines:
+        - [借驢的人, 好啦，驢是我借的。人不是。, {mood: tired, act: shrug}]
+      owner:
+      - lines:
+        - [驢主人, 看吧！那是他的糧！他就是借驢去馱的！, {mood: angry, act: point}]
+        - [亞倫, 帶子是被告的，我先記這一件。, {mood: smug, act: nod}]
+      child:
+      - lines:
+        - [小孩, 我爸也有一條，綁柴用的。結沒打這麼醜。, {mood: smug, act: point}]
+        - [借驢的人, 那個結很牢好不好！, {mood: angry, act: point}]
+      aaron:
+      - lines:
+        - [亞倫, 一樣的粗麻，一樣的結。糧袋確實是被告的。, {mood: smug, act: nod}]
+        - [亞倫, 他腰上那條就別拆了，這裡要顧體面。, {mood: tired, act: shake}]
+      donkey:
+      - lines:
+        - [驢, ……]
+        - [亞倫, 這條是綁糧袋的，沒拴在牠身上。牠不認得。, {mood: tired, act: shake}]
+      sacks:
+      - lines:
+        - [亞倫, 你拆了人家的帶子，再拿給它看。麥子要灑了。, {mood: tired, act: shake}]
+follow:
+  borrow:
+    lines:
+    - [驢主人, 借去馱東西，我也沒算他錢。鄰居嘛。, {mood: smug, act: nod}]
+  tent:
+    lines:
+    - [驢主人, 在裡面喝水乘涼。我連門簾都沒掀開過。, {mood: smug, act: nod}]
+  steps:
+  - lines:
+      - [驢主人, 我……我是用猜的。, {mood: guilty, act: sweat}]
+      - [排隊的人, 猜到個位數喔？, {crowd: laugh}]
+      - [亞倫, 記好了：原告很會猜。, {mood: smug, act: nod}]
+  - after: confess/owner
+    lines:
+    - [驢主人, 我數的。四十六、四十七，碰。, {mood: tired, act: nod}]
+  watch:
+    lines:
+    - [借驢的人, 他就說幫我顧一下，我就牽去我帳棚門口顧。, {mood: guilty, act: [lookAway, shrug]}]
+  slow:
+    lines:
+    - [借驢的人, 就……路人嘛！風那麼大，我也沒回頭看是誰！, {mood: guilty, act: [lookAway, shrug]}]
+    - [亞倫, 風還會叫人走慢一點，曠野真奇妙。, {mood: smug, act: nod, crowd: laugh}]
+  feet:
+    lines:
+    - [小孩, 驢的也算喔。後來有一隻光光的。, {mood: smug, act: point}]
+    - [亞倫, 八隻。記下來了。, {mood: smug, act: nod}]
+  grain:
+    lines:
+    - [小孩, 後來就真的兩袋經過。沙地都踩出好深的洞。, {mood: calm, act: nod}]
+tips:
+- [card, borrow, 先問問驢主人。, owner]
+- [card, feet, 去問問小孩。, child]
+- [item, shoe, 去摸摸驢。, donkey]
+- [item, strap, 去摸摸那兩袋糧。, sacks]
+- [card, slow, 再問一次借驢的人。, borrower]
+- [confess, owner, 拿鞋給驢主人看看。, owner]
+- [confess, borrower, 拿帶子給借驢的人看看。, borrower]
+- ['', '', 到〈查明〉寫下來吧。, folder]
+hints:
+  initial: 先點人或東西，再選動作
+  second: 也聽聽別人怎麼說
+  more: 還沒問清楚，可以問亞倫
+heard: [ask/owner, ask/borrower]
+questions: [驢怎麼會在他那裡？, 驢倒下時，主人在哪裡？]
+doubts:
+- [真的只是幫忙看嗎？, 去摸摸那兩袋糧。, sacks]
+- [他真的在帳棚裡嗎？, 去看看驢的肚子底下。, donkey]
+cards:
+  borrow:
+    from: 驢主人
+    text: 「他來跟我借的。」
+    reads:
+      0: borrowed
+  tent:
+    from: 驢主人
+    text: 「我一直在帳棚裡。」
+    reads:
+      1: away
+  steps:
+    from: 驢主人
+    text: 「牠走到第四十七步就倒了。」
+    reads:
+      1: present
+  watch:
+    from: 借驢的人
+    text: 「我是幫他看驢。」
+    reads:
+      0: guarded
+  slow:
+    from: 借驢的人
+    text: 「一路上都有人叫我走慢一點。」
+    reads:
+      1: present
+  feet:
+    from: 小孩
+    text: 「我看到八隻腳走過去。」
+    reads:
+      1: present
+  grain:
+    from: 小孩
+    text: 「他說：借我一下，馱兩袋糧。」
+    reads:
+      0: borrowed
+  shoePrint:
+    from: 你
+    text: 驢肚子底下壓著一隻鞋，跟驢主人腳上那隻一樣
+    reads:
+      1: present
+  belt:
+    from: 你
+    text: 綁糧袋的帶子，跟借驢的人腰上那條一樣
+    reads:
+      0: borrowed
+  counted:
+    from: 驢主人
+    text: 「我就走在牠旁邊幫牠數步數！」
+    reads:
+      1: present
+  admit:
+    from: 借驢的人
+    text: 「我只借驢，沒有借他！他自己跟來的。」
+    reads:
+      0: borrowed
+      1: present
+checks:
+- match:
+    0: [steps, counted]
+  again:
+  - [亞倫, 這是走了幾步，沒說驢是借的還是寄放的。, {mood: tired, act: cough}]
+- match:
+    0: feet
+  again:
+  - [亞倫, 八隻腳只能算人數，算不出他們怎麼講好的。, {mood: tired, act: cough}]
+- match:
+    0: shoePrint
+  again:
+  - [亞倫, 鞋只能證明他掉鞋了，不能證明驢怎麼來的。, {mood: tired, act: cough}]
+- match:
+    0: tent
+  again:
+  - [亞倫, 他在不在帳棚裡，跟驢怎麼到他那裡是兩回事。, {mood: tired, act: cough}]
+- match:
+    0: slow
+  again:
+  - [亞倫, 有人叫他走慢點，這跟借驢還是看驢有什麼關係？, {mood: tired, act: cough}]
+- match:
+    1: [borrow, grain]
+  again:
+  - [亞倫, 這是出發前說的話，沒寫驢倒下時主人在哪裡。, {mood: tired, act: cough}]
+- match:
+    1: belt
+  again:
+  - [亞倫, 帶子只證明糧是他的，總不能證明主人躲袋子裡。, {mood: smug, act: nod}]
+- match:
+    1: watch
+  again:
+  - [亞倫, 這是他自稱看驢，裡面一個字都沒提到主人在哪。, {mood: tired, act: cough}]
+- match:
+    0: guarded
+    1: present
+  again:
+  - [亞倫, 主人就在旁邊，還要託人看守？那他自己在看什麼？, {mood: smug, act: point}]
+correct: [borrowed, present]
+slots:
+- [law, {'10': '出 22:10–11', '12': '出 22:12', '14': '出 22:14', '15': '出 22:15'}]
+- [who, {owner: 驢主人, borrower: 借驢的人, child: 小孩, aaron: 亞倫, donkey: 驢, sacks: 糧袋}]
+- [act, {pay: 要, free: 不必}]
+- [to, {owner: 驢主人, borrower: 借驢的人, child: 小孩, aaron: 亞倫, donkey: 驢}]
+verdictSentence: 根據{0}，{1}{2}賠還{3}。
+rules:
+- match:
+    law: '12'
+  again:
+  - [亞倫, 這條寫的是「被偷去」。, {mood: calm, act: point}]
+  - [亞倫, 驢就躺在你前面。哪個小偷偷完還放原地？, {mood: tired, act: shake}]
+  - [排隊的人, 最懶的小偷。, {crowd: laugh}]
+- match:
+    law: '10'
+  needs:
+    0: guarded
+    1: away
+- match:
+    law: '14'
+  needs:
+    0: borrowed
+    1: away
+- match:
+    law: '15'
+  needs:
+    0: borrowed
+    1: present
+- match:
+    who: child
+  again:
+  - [小孩, 我只有四十七顆石頭。你要哪幾顆？, {crowd: stepBack, mood: smug, act: point}]
+  - [亞倫, 人家只是坐路邊看腳，別叫小孩賠一頭驢。, {mood: tired, act: shake}]
+- match:
+    who: aaron
+  again:
+  - [亞倫, 我只是來抄筆錄的。, {mood: tired, act: cough}]
+  - [亞倫, 明天開始，你自己寫。, {mood: tired, act: shake}]
+- match:
+    who: donkey
+  again:
+  - [亞倫, 牠現在連站起來都有困難。, {mood: tired, act: cough}]
+  - [驢主人, 牠拿什麼賠？拿牠自己嗎？, {mood: angry, act: shrug}]
+- match:
+    who: sacks
+  again:
+  - [借驢的人, 欸，那是我的糧！, {mood: angry, act: point}]
+  - [亞倫, 袋子沒有腳，沒辦法去牽一頭新驢來還。, {mood: tired, act: shake}]
+- match:
+    who: owner
+    to: owner
+  again:
+  - [亞倫, 這行寫上去，大家會以為我抄錯名字。, {mood: tired, act: cough}]
+- match:
+    who: owner
+  again:
+  - [借驢的人, 耶！等一下，我沒掉驢啊。, {mood: angry, act: point}]
+  - [驢主人, 我的驢死了，還要我出錢賠給他？, {mood: angry, act: point}]
+  - [亞倫, 摩西，原告已經沒驢了，你還叫他賠。, {mood: smug, act: nod}]
+- match:
+    law: '15'
+    act: pay
+  again:
+  - [亞倫, 你剛才唸的是「他就不必賠還」。, {mood: tired, act: cough}]
+  - [亞倫, 上面寫不必，你判要。我們要不要重讀同一行？, {mood: tired, act: cough}]
+- match:
+    law: '14'
+    act: free
+  again:
+  - [亞倫, 你剛才唸的是「借的人總要賠還」。, {mood: tired, act: cough}]
+  - [亞倫, 上面寫總要，下面寫不必，我這張板子怎麼交差？, {mood: smug, act: nod}]
+- match:
+    law: '10'
+    act: pay
+  again:
+  - [亞倫, 你剛才唸的是「看守的人不必賠還」。, {mood: tired, act: cough}]
+  - [亞倫, 來，你再唸一次你判的。, {mood: tired, act: cough}]
+- match:
+    to: child
+  again:
+  - [小孩, 太好了！可是我要驢幹嘛？, {mood: calm, act: nod}]
+  - [亞倫, 驢本來就沒他的份，別隨便送小孩牲畜。, {mood: smug, act: nod}]
+- match:
+    to: aaron
+  again:
+  - [亞倫, 謝謝，但我帳棚裡放不下。, {mood: tired, act: shake}]
+  - [亞倫, '而且這叫賄賂。出 23:8。', {mood: tired, act: cough}]
+- match:
+    to: donkey
+  again:
+  - [驢主人, 把賠的東西塞進牠嘴裡嗎？, {mood: shock, act: shrug}]
+  - [亞倫, 判給死掉的驢，等一下誰來點收？, {mood: smug, act: nod}]
+- match:
+    to: borrower
+  again:
+  - [借驢的人, 我自己賠給自己？左手交給右手？, {mood: shock, act: shrug, crowd: laugh}]
+  - [亞倫, 這行寫上去，大家會以為我抄錯名字。, {mood: tired, act: cough}]
+- when: present
+  match:
+    law: '15'
+  win: true
+- when: away
+  match:
+    law: '14'
+  win: true
+- when: guarded
+  match:
+    law: '10'
+  win: true
+- match:
+    law: '14'
+  next: paid
+- match:
+    law: '10'
+  next: oath
+solutions:
+- ['15', borrower, free, owner]
+next:
+  paid:
+  - news: 有人今天牽回一頭賠償的新驢，順便領回自己留在現場的左鞋。
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: give, from: borrower, to: owner, what: other, moods: {borrower: guilty, owner: angry}, turns: {borrower: tired, owner: smug}}]
+    - steps: [{do: pair, who: [owner, borrower], moods: {owner: smug, borrower: calm}, turns: {owner: guilty, borrower: shock}}]
+      lines:
+        - [驢主人, 算你講信用。對了，昨天壓在驢底下的左鞋，順便還我一下。, {mood: smug, act: nod}]
+        - [借驢的人, 等等……你昨天說你在帳棚裡耶？, {mood: shock, act: stare, crowd: hush}]
+        - [驢主人, 哎呀，拿來就對了！, {mood: guilty, act: lookAway}]
+  - after: confess/owner
+    news: 有人今天牽回一頭賠償的新驢。他說，驢倒下的時候，他就在旁邊。
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: give, from: borrower, to: owner, what: other, moods: {borrower: guilty, owner: angry}, turns: {borrower: tired, owner: smug}}]
+    - steps: [{do: pair, who: [owner, borrower], moods: {owner: smug, borrower: calm}, turns: {owner: guilty, borrower: shock}}]
+      lines:
+        - [驢主人, 算你講信用。, {mood: smug, act: nod}]
+        - [借驢的人, 等等……你昨天不是說，你就走在牠旁邊？, {mood: shock, act: stare, crowd: hush}]
+        - [驢主人, 對啊。你怎麼沒跟摩西說？, {mood: angry, act: point}]
+  oath:
+    news: 昨天那個人沒有起誓。他說，驢是他借的。
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: pair, who: [aaron, borrower], moods: {aaron: calm, borrower: shock}, turns: {aaron: tired, borrower: guilty}}]
+      lines:
+        - [亞倫, 照這一條，你要憑著耶和華起誓，手裡未曾拿鄰舍的物。, {crowd: hush, mood: tired, act: shake}]
+        - [借驢的人, 我……我起不了這個誓。驢是我借的。, {act: oath, crowd: hush, mood: guilty}]
+success:
+  slot: act
+  variants:
+    free: []
+  news: 全營今天來借驢的人，第一句都問：「你會不會跟來？」
+  scenes:
+  - steps: [{do: pair, who: [borrower, aaron], moods: {borrower: guilty, aaron: tired}, turns: {borrower: cry, aaron: tired}}]
+    lines:
+      - [借驢的人, 等等。所以我……真的不用賠？, {hide: [shoe, owner.bareFoot], mood: shock, act: stare}]
+      - [亞倫, 不用。驢倒下時，本主就在旁邊。, {mood: calm, act: nod}]
+      - [借驢的人, 那我剛才幹嘛說謊？, {mood: tired, act: shrug}]
+      - [亞倫, 我也想知道。, {crowd: laugh, mood: tired, act: cough}]
+      - [借驢的人, 我從頭到尾講實話就沒事了！, {mood: cry, act: shake}]
+  - steps: [{do: walk, who: [owner, borrower, child], carry: sacks, moods: {owner: angry, borrower: tired, child: calm}, turns: {owner: shock, borrower: angry, child: smug}}]
+    lines:
+      - [驢主人, 你走那麼快幹嘛！慢一點啦！, {mood: angry, act: point}]
+      - [借驢的人, 驢都死了，你還在管我走多快！, {mood: angry, act: point}]
+      - [小孩, 一、二、三、四……, {mood: smug, act: point}]
+  - steps: [{do: wide, moods: {aaron: shock}, turns: {aaron: tired}}]
+    lines:
+      - [驢主人, 誰的井沒有蓋好啊！, {crowd: stepBack, offstage: true, mood: shock, act: flinch}]
+      - [亞倫, 下一案。, {mood: tired, act: cough}]
+swaps:
+- label: 跟今天一樣
+  truth: present
+  facts: [borrowed, present]
+  law: '15'
+  decision: 借驢的人不必賠還驢主人。
+- label: 主人真的在帳棚裡
+  truth: away
+  facts: [borrowed, away]
+  law: '14'
+  decision: 借驢的人要賠還驢主人。
+  solution: ['14', borrower, pay, owner]
+  ending:
+    news: 今天全營借東西照常。借的人都走得特別慢。
+    scenes:
+    - steps: [{do: give, from: borrower, to: owner, what: other, moods: {borrower: guilty, owner: angry}, turns: {borrower: tired, owner: smug}}]
+      lines:
+        - [借驢的人, 驢是我借走的，你當時在帳棚裡什麼都不知道。我賠你一頭。, {mood: calm, act: nod}]
+    - steps: [{do: pair, who: [owner, borrower], moods: {owner: smug, borrower: calm}, turns: {owner: guilty, borrower: shock}}]
+      lines:
+        - [驢主人, 好。借的時候好好的，這樣我們兩邊都算清楚。, {mood: angry, act: point}]
+    - steps: [{do: solo, who: aaron, moods: {aaron: tired}, turns: {aaron: shock}}]
+      lines:
+        - [亞倫, 兩位都沒意見，記下結案。, {mood: smug, act: nod}]
+- label: 驢是託他看守的，沒有人看見
+  truth: guarded
+  link: ex22-10
+  facts: [guarded, away]
+  law: '10'
+  decision: 借驢的人起誓，不必賠還驢主人。
+  solution: ['10', borrower, free, owner]
+  ending:
+    news: 遠行的人依然把牲畜交給鄰居看守，鄰居也敢接。
+    scenes:
+    - steps: [{do: pair, who: [borrower, owner], moods: {borrower: guilty, owner: tired}, turns: {borrower: calm, owner: calm}}]
+      lines:
+        - [借驢的人, 我憑著耶和華起誓，我手裡未曾拿鄰舍的物。, {act: oath, crowd: hush}]
+        - [驢主人, 好，我罷休。你是好心幫我顧的。]
+    - steps: [{do: solo, who: aaron, moods: {aaron: tired}, turns: {aaron: shock}}]
+      lines:
+        - [亞倫, 起誓完畢，本主罷休，看守的人不必賠還。]
+stamps:
+- [明察秋毫, 線索全找到]
+- [按律公斷, 一次就判對]
+- [火眼金睛, 讓兩個人都說實話, 還有人沒說實話]
+titles: [會跟糧袋說話的人, 左鞋神探, 叫誰賠都可以的人, 多走了一趟的人, 四十七步以內破案的人]
+best:
+- [look/owner/2, 驢主人, 那是我昨天自己綁著玩的。]
+- [steps, 驢主人, 我……我是用猜的。]
+- [ask/child/3, 驢主人, 小朋友別亂說，那是……那是風在數數。]
+- [watch, 借驢的人, 他就說幫我顧一下，我就牽去我帳棚門口顧。]
+- [show/borrower/strap, 借驢的人, 我只借驢，沒有借他！他自己跟來的。]
+- ['', 借驢的人, 別聽他亂講！我是幫他看驢。]
+counter: ask/sacks
+counts: [問糧袋, 亞倫聽不下去]
+confess: [owner, borrower]
+
+
+jokes:
+- match: {who: donkey, act: pay, to: owner}
+  show:
+  - [驢主人, 牠賠我一頭驢？那就是牠自己啊！, {mood: angry, act: point}]
+  - [亞倫, 那牠還了。躺在那裡。, {act: nod, crowd: laugh}]
+- match: {who: donkey, act: pay, to: donkey}
+  show:
+  - [驢, ……, {crowd: hush}]
+  - [亞倫, 付的沒動，收的也沒動。, {act: nod}]
+  - [亞倫, 這筆最好記。, {mood: smug, crowd: laugh}]
+- match: {who: donkey, act: pay, to: child}
+  show:
+  - [小孩, 牠要給我什麼？, {act: point}]
+  - [驢, ……, {crowd: hush}]
+  - [小孩, 謝謝。, {act: nod, crowd: laugh}]
+- match: {who: donkey, act: free, to: owner}
+  show:
+  - [亞倫, 恭喜，你不必賠了。, {act: nod}]
+  - [驢, ……, {crowd: hush}]
+  - [亞倫, 牠看起來鬆了一口氣。, {act: cough, crowd: laugh}]
+- match: {who: donkey, act: free, to: donkey}
+  show:
+  - [借驢的人, 牠真好命。, {mood: tired, act: shake}]
+  - [驢主人, 哪裡好！, {mood: angry, act: point, crowd: laugh}]
+- match: {who: sacks, act: pay, to: owner}
+  show:
+  - [驢主人, 好啊，兩袋我都要。, {mood: smug, act: nod}]
+  - [糧袋, ……, {crowd: hush}]
+  - [借驢的人, 袋子又沒有答應！, {mood: shock, act: point, crowd: laugh}]
+- match: {who: sacks, act: pay, to: donkey}
+  show:
+  - [亞倫, 把糧給驢吃，就算賠了。, {act: nod}]
+  - [驢, ……, {crowd: hush}]
+  - [小孩, 牠不餓。, {act: shake}]
+- match: {who: sacks, act: free, to: owner}
+  show:
+  - [亞倫, 兩位可以回去了。, {act: nod}]
+  - [糧袋, ……, {crowd: hush}]
+  - [亞倫, 它們不走。, {act: shrug, crowd: laugh}]
+- match: {who: sacks, act: pay, to: child}
+  show:
+  - [小孩, 我抱不動。, {act: shake}]
+  - [糧袋, ……, {crowd: hush}]
+  - [小孩, 叫它自己走過來。, {mood: smug, act: point, crowd: laugh}]
+- match: {who: child, act: pay, to: owner}
+  show:
+  - [小孩, 用石頭賠可以嗎？, {act: point}]
+  - [驢主人, 你疊得出一頭驢嗎？, {mood: tired, act: shrug}]
+  - [小孩, 我可以疊一隻腳。, {mood: smug, act: nod, crowd: laugh}]
+- match: {who: child, act: pay, to: donkey}
+  show:
+  - [小孩, 最圓的這顆給你。, {act: point}]
+  - [驢, ……, {crowd: hush}]
+  - [小孩, 牠沒有說不要。, {act: nod, crowd: laugh}]
+- match: {who: child, act: free, to: owner}
+  show:
+  - [小孩, 我本來就沒有要賠啊。, {act: shrug}]
+  - [亞倫, 我把你寫上去了，抱歉。, {mood: tired, act: cough, crowd: laugh}]
+- match: {who: child, act: pay, to: child}
+  show:
+  - [小孩, 這顆給我，這顆也給我。, {act: nod}]
+  - [小孩, 我今天賺好多！, {mood: smug, crowd: laugh}]
+- match: {who: aaron, act: pay, to: owner}
+  show:
+  - [亞倫, 我？, {mood: shock, act: flinch}]
+  - [亞倫, 我剛才還覺得今天很順利。, {mood: tired, act: shake}]
+- match: {who: aaron, act: pay, to: aaron}
+  show:
+  - ['', 亞倫伸出一隻手，又伸出另一隻手。, {on: aaron, act: shrug}]
+  - [亞倫, 收到了，謝謝我。, {act: nod, crowd: laugh}]
+- match: {who: aaron, act: free, to: aaron}
+  show:
+  - [亞倫, 這句判得很好。, {mood: smug, act: nod}]
+  - [驢主人, 那我的驢呢？, {mood: angry, act: point}]
+  - [亞倫, 別打斷，我還在抄。, {act: shake}]
+- match: {who: aaron, act: pay, to: donkey}
+  show:
+  - [亞倫, 請問要交給誰？, {act: shrug}]
+  - [驢, ……, {crowd: hush}]
+  - [亞倫, 牠不急，我下次再給。, {act: nod, crowd: laugh}]
+- match: {who: owner, act: pay, to: owner}
+  show:
+  - [驢主人, 好，我賠我自己一頭驢。, {mood: smug, act: nod}]
+  - [驢主人, 等一下，我沒有驢了。, {mood: shock}]
+  - [亞倫, 那先欠著。, {act: nod, crowd: laugh}]
+- match: {who: owner, act: pay, to: borrower}
+  show:
+  - [借驢的人, 真的嗎？那我可以再借一頭嗎？, {mood: smug, act: nod}]
+  - [驢主人, 不可以！, {mood: angry, act: shake}]
+- match: {who: owner, act: pay, to: donkey}
+  show:
+  - [驢主人, 牠以前最愛吃草了。, {mood: cry}]
+  - [驢, ……, {crowd: hush}]
+  - [小孩, 你太晚給了。, {act: shake, crowd: whisper}]
+- match: {who: owner, act: free, to: owner}
+  show:
+  - [驢主人, 所以我不用賠我自己。, {act: nod}]
+  - [驢主人, 可是我還是沒有驢。, {mood: cry}]
+  - [亞倫, 判得很清楚，只是沒有用。, {act: cough, crowd: laugh}]
+- match: {who: owner, act: pay, to: child}
+  show:
+  - [小孩, 我要活的。, {act: point}]
+  - [驢主人, 我也想要活的！, {mood: cry, crowd: laugh}]
+- match: {who: borrower, act: pay, to: borrower}
+  show:
+  - [借驢的人, 好，我現在就賠！, {mood: smug, act: nod}]
+  - [驢主人, 他怎麼答應得這麼快？, {mood: angry, act: point, crowd: laugh}]
+- match: {who: borrower, act: pay, to: donkey}
+  show:
+  - [借驢的人, 我賠給牠，牠再給你？, {act: shrug}]
+  - [驢主人, 牠怎麼給我！, {mood: angry, act: point}]
+  - [驢, ……, {crowd: laugh}]
+- match: {who: borrower, act: pay, to: aaron}
+  show:
+  - ['', 亞倫抬起頭，嘴角動了一下。, {on: aaron, mood: smug}]
+  - [驢主人, 你剛剛笑了。, {mood: angry, act: point}]
+  - [亞倫, 我沒有。, {mood: guilty, act: lookAway, crowd: laugh}]

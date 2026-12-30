@@ -1,0 +1,3806 @@
+{
+  "id": "ox-gores-ox",
+  "status": "ready",
+  "level": 1,
+  "law": "ex21-35",
+  "title": "牛頂死了牛",
+  "guide": {
+    "first": "owner",
+    "target": "把事情問清楚，再照律法判。先點牛主人。",
+    "ask": "按〈問〉。",
+    "follow": "金色的字可以追問。點點看。",
+    "orbit": "按住畫面往旁邊拖，可以繞著他看。",
+    "free": "接下來換你審。卡住了就點我。",
+    "show": "證據到手。選個人，按〈拿給他看〉。",
+    "folder": "兩種說法都有了。打開案卷吧。",
+    "noCards": "字卡還不夠，先收起來，再去問問。",
+    "close": "先收起案卷。",
+    "facts": "三件事，各挑一張你信的字卡。",
+    "file": "按〈就這樣寫下來〉。",
+    "law": "點你覺得對的那一條。選錯了我會說。",
+    "verdict": "一格一格選，拼成你的判決。",
+    "judge": "想好就宣判。判錯了可以重來。",
+    "swap": "換一個情況，判法就不同。隨便點一個。",
+    "done": "以後的案子都這樣審。",
+    "restart": "按〈選單〉裡的〈重新審這一案〉，從頭教一遍。"
+  },
+  "crowdName": "排隊的人",
+  "confess": [
+    "owner"
+  ],
+  "number": "第一案",
+  "tone": "輕鬆",
+  "truths": [
+    "known",
+    "gentle",
+    "unaware"
+  ],
+  "opening": "你就是摩西。今天第一案：一頭牛頂死了另一頭牛。",
+  "story": [
+    "今天早上，鄰居的牛死了。",
+    "鄰居說，是牛主人的牛把牠頂死的。",
+    "鄰居要他賠。該賠嗎？賠多少？",
+    "摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "鄰居",
+      "摩西！他的牛把我的牛頂死了！"
+    ],
+    [
+      "牛主人",
+      "牠們在玩。"
+    ]
+  ],
+  "book": "出埃及記",
+  "openingVerse": {
+    "ref": "出 18:13",
+    "chapter": 18,
+    "verses": [
+      13
+    ],
+    "text": "第二天，摩西坐著審判百姓，百姓從早到晚都站在摩西的左右。"
+  },
+  "laws": {
+    "28": {
+      "ref": "出 21:28",
+      "use": "牛頂死了人",
+      "marks": [
+        "觸死男人或是女人"
+      ],
+      "chapter": 21,
+      "verses": [
+        28
+      ],
+      "text": "牛若觸死男人或是女人，總要用石頭打死那牛，卻不可吃他的肉；牛的主人可算無罪。"
+    },
+    "33": {
+      "ref": "出 21:33–34",
+      "use": "牲畜掉進沒蓋好的井",
+      "marks": [
+        "敞著井口",
+        "不遮蓋"
+      ],
+      "chapter": 21,
+      "verses": [
+        33,
+        34
+      ],
+      "text": "人若敞著井口，或挖井不遮蓋，有牛或驢掉在裡頭，井主要拿錢賠還本主人，死牲畜要歸自己。"
+    },
+    "35": {
+      "ref": "出 21:35",
+      "use": "牛頂死了別人的牛，主人事先不知道",
+      "marks": [
+        "這人的牛若傷了那人的牛"
+      ],
+      "chapter": 21,
+      "verses": [
+        35
+      ],
+      "text": "這人的牛若傷了那人的牛，以至於死，他們要賣了活牛，平分價值，也要平分死牛。"
+    },
+    "36": {
+      "ref": "出 21:36",
+      "use": "牛頂死了別人的牛，主人早就知道，又沒有拴",
+      "marks": [
+        "知道這牛素來是觸人的",
+        "竟不把牛拴著"
+      ],
+      "chapter": 21,
+      "verses": [
+        36
+      ],
+      "text": "人若知道這牛素來是觸人的，主人竟不把牛拴著，他必要以牛還牛，死牛要歸自己。"
+    }
+  },
+  "happened": "牛主人的牛頂死了鄰居的牛",
+  "account": {
+    "events": [
+      [
+        "以前",
+        "這頭牛頂過主人三次。他買了繩子，卻掛在帳棚門口當裝飾，從來沒用過。"
+      ],
+      [
+        "上個月",
+        "牠頂傷了老先生。老先生當天就去告訴牛主人。"
+      ],
+      [
+        "今天早上",
+        "鄰居的牛在吃草。這頭牛衝過去，把牠頂死了。"
+      ],
+      [
+        "到你面前",
+        "牛主人說牛從來沒頂過人、他不知道、平常都有拴。三句都是假的。"
+      ]
+    ],
+    "point": "他早就知道牛會頂，卻沒有拴。"
+  },
+  "lawAsk": "先看發生了什麼事，再看主人知不知道。",
+  "lawNote": "「觸」就是用角頂。",
+  "cast": [
+    {
+      "id": "owner",
+      "name": "牛主人",
+      "spot": "left",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#a84630",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "short",
+        "brows": "thick",
+        "extras": [
+          "patches"
+        ]
+      },
+      "evidence": false,
+      "mood": "smug"
+    },
+    {
+      "id": "neighbor",
+      "name": "鄰居",
+      "spot": "right",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#43877e",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "short",
+        "brows": "thick",
+        "extras": [
+          "grass"
+        ]
+      },
+      "evidence": false,
+      "mood": "cry"
+    },
+    {
+      "id": "elder",
+      "name": "隊伍裡的老先生",
+      "spot": "queue",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#87704a",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "bald",
+        "hairColor": "#ccccbd",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "staff"
+        ]
+      },
+      "evidence": false,
+      "mood": "tired"
+    },
+    {
+      "id": "aaron",
+      "name": "亞倫",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#4a6382",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      },
+      "evidence": false
+    },
+    {
+      "id": "ox",
+      "name": "活牛",
+      "spot": "leftBack",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#966345",
+        "dead": false,
+        "hornCloth": true
+      },
+      "evidence": false
+    },
+    {
+      "id": "dead",
+      "name": "死牛",
+      "spot": "rightBack",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#c1a37a",
+        "dead": true,
+        "hornCloth": false
+      },
+      "evidence": false
+    },
+    {
+      "id": "rope",
+      "name": "牛主人的繩子",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "rope",
+        "heldBy": "owner"
+      },
+      "evidence": true
+    },
+    {
+      "id": "other",
+      "name": "另一頭活牛",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#b38258",
+        "dead": false,
+        "hornCloth": false
+      },
+      "evidence": false
+    },
+    {
+      "id": "buyer",
+      "name": "買牛的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#876347",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "short",
+        "brows": "thick"
+      },
+      "evidence": false
+    }
+  ],
+  "targets": {
+    "owner": "牛主人",
+    "neighbor": "鄰居",
+    "elder": "隊伍裡的老先生",
+    "aaron": "亞倫",
+    "ox": "活牛",
+    "dead": "死牛",
+    "rope": "牛主人的繩子"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "rope": "全新的繩子",
+    "cloth": "牛角上的布"
+  },
+  "readings": {
+    "gores": {
+      "slot": 0,
+      "text": "這頭牛本來就會頂人"
+    },
+    "gentle": {
+      "slot": 0,
+      "text": "這頭牛從來沒頂過人"
+    },
+    "knew": {
+      "slot": 1,
+      "text": "主人早就知道"
+    },
+    "unaware": {
+      "slot": 1,
+      "text": "主人不知道"
+    },
+    "loose": {
+      "slot": 2,
+      "text": "平常沒有拴"
+    },
+    "tied": {
+      "slot": 2,
+      "text": "平常有拴"
+    }
+  },
+  "scene": {
+    "look": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "他笑得很用力。一轉身，衣服後面補了三個洞，高度跟牛角一樣。"
+            ]
+          ],
+          "cards": [
+            "patches"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他笑得很用力。一轉身，衣服後面補了三個洞，高度跟牛角一樣。",
+              {
+                "mood": "smug",
+                "act": "turnBack"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他發現你在看，改成側著站。",
+              {
+                "mood": "guilty"
+              }
+            ]
+          ]
+        }
+      ],
+      "neighbor": [
+        {
+          "lines": [
+            [
+              "",
+              "他眼睛紅紅的，手裡握著一把草，是今天早上要餵牛的。",
+              {
+                "mood": "cry"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他把草遞給你。你不知道該怎麼辦。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "elder": [
+        {
+          "lines": [
+            [
+              "",
+              "排隊的人站累了，都坐下來等。只有這位老先生還站著。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "有人請他坐。他搖頭搖得很快。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "",
+              "亞倫負責記錄。他寫了一個「牛」，又寫了一個「牛」，停下來等你。"
+            ]
+          ]
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "",
+              "很大一頭。牠也在看你。",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "",
+              "右邊的角上勾著一小塊布。"
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "lines": [
+            [
+              "",
+              "很大一頭。牠也在看你。角上的布已經在你手上了。"
+            ]
+          ]
+        }
+      ],
+      "dead": [
+        {
+          "lines": [
+            [
+              "",
+              "側面有兩個洞，跟活牛的兩隻角一樣寬。"
+            ]
+          ]
+        }
+      ],
+      "rope": [
+        {
+          "lines": [
+            [
+              "",
+              "一捆繩子，捆得整整齊齊，牛主人兩手捧著。"
+            ]
+          ]
+        }
+      ]
+    },
+    "ask": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "牛主人",
+              "我的牛{最乖|gentle}了，從來沒頂過人！牠今天怎麼了，我真的{不知道|unaware}。我平常都{有拴|tied}！",
+              {
+                "mood": "smug",
+                "act": "talk"
+              }
+            ]
+          ],
+          "cards": [
+            "claimGentle",
+            "claimUnaware",
+            "claimTied"
+          ]
+        },
+        {
+          "after": "confess/owner",
+          "lines": [
+            [
+              "牛主人",
+              "該說的都說了。牠頂過我。牠很喜歡我。"
+            ]
+          ]
+        }
+      ],
+      "neighbor": [
+        {
+          "lines": [
+            [
+              "鄰居",
+              "我的牛好好地在吃草，他的牛就衝過來了！那頭牛{本來就會|gores}頂人，上個月才頂過我{叔叔|uncle}！",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ]
+          ],
+          "cards": [
+            "uncle"
+          ]
+        }
+      ],
+      "elder": [
+        {
+          "lines": [
+            [
+              "你",
+              "你要不要坐？"
+            ],
+            [
+              "老先生",
+              "不用，謝謝。上個月被那頭牛頂了，到現在還不能坐。我當天就去{告訴牛主人|told}了。",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ],
+          "cards": [
+            "gored",
+            "told"
+          ]
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "活牛",
+              "哞。",
+              {
+                "act": "moo",
+                "pause": 1400
+              }
+            ],
+            [
+              "亞倫",
+              "要記下來嗎？",
+              {
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "活牛",
+              "哞。",
+              {
+                "act": "moo",
+                "pause": 1400
+              }
+            ],
+            [
+              "亞倫",
+              "說法一致。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "活牛",
+              "哞。",
+              {
+                "act": "moo",
+                "pause": 1400
+              }
+            ],
+            [
+              "亞倫",
+              "今天只有牠沒改過口。",
+              {
+                "crowd": "laugh",
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "dead": [
+        {
+          "lines": [
+            [
+              "死牛",
+              "……",
+              {
+                "pause": 1600
+              }
+            ],
+            [
+              "亞倫",
+              "牠保持沉默。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "rope": [
+        {
+          "lines": [
+            [
+              "",
+              "你問繩子。全場安靜下來。",
+              {
+                "crowd": "hush",
+                "on": [
+                  "owner",
+                  "neighbor"
+                ],
+                "mood": "shock"
+              }
+            ],
+            [
+              "亞倫",
+              "你是不是太累了？",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "你",
+              "你覺得呢？"
+            ],
+            [
+              "亞倫",
+              "我覺得今天午飯還是嗎哪。"
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [],
+          "tips": true
+        }
+      ]
+    },
+    "touch": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "你拍拍他的肩膀。全是汗。",
+              {
+                "mood": "guilty",
+                "act": [
+                  "flinch",
+                  "sweat"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "neighbor": [
+        {
+          "lines": [
+            [
+              "",
+              "你拍拍他。他哭得更大聲了。",
+              {
+                "mood": "cry"
+              }
+            ]
+          ]
+        }
+      ],
+      "elder": [
+        {
+          "lines": [
+            [
+              "",
+              "你想扶他坐下。",
+              {
+                "act": "flinch"
+              }
+            ],
+            [
+              "老先生",
+              "不要！",
+              {
+                "mood": "shock"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我不是證物。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "",
+              "牛舔了你一臉。你趁機從牠角上拿下那塊布，花色跟牛主人的衣服一樣。",
+              {
+                "act": "lick",
+                "judge": "shock",
+                "wet": true
+              }
+            ]
+          ],
+          "item": "cloth",
+          "hide": "cloth"
+        },
+        {
+          "lines": [
+            [
+              "",
+              "牛又舔了你一臉。牠真的很喜歡你。",
+              {
+                "act": "lick",
+                "judge": "tired",
+                "wet": true
+              }
+            ]
+          ]
+        }
+      ],
+      "dead": [
+        {
+          "lines": [
+            [
+              "",
+              "已經涼了。鄰居把頭轉過去。",
+              {
+                "on": "neighbor",
+                "mood": "cry"
+              }
+            ]
+          ]
+        }
+      ],
+      "rope": [
+        {
+          "lines": [
+            [
+              "",
+              "又硬又直，一個打過結的痕跡都沒有。這條繩子從來沒用過。"
+            ]
+          ],
+          "item": "rope",
+          "cards": [
+            "newRope"
+          ]
+        }
+      ]
+    },
+    "show": {
+      "rope": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "你",
+                "這條繩子從來沒用過。"
+              ],
+              [
+                "牛主人",
+                "對啊，捨不得用。"
+              ],
+              [
+                "亞倫",
+                "先問問他，這頭牛平常怎麼樣。"
+              ]
+            ]
+          },
+          {
+            "after": "ask/owner",
+            "lines": [
+              [
+                "你",
+                "這條繩子從來沒用過。"
+              ],
+              [
+                "",
+                "牛主人開始冒汗。",
+                {
+                  "mood": "guilty",
+                  "act": "sweat"
+                }
+              ],
+              [
+                "牛主人",
+                "好啦……牠頂過我。繩子是那時候買的，我想說牠會自己改。",
+                {
+                  "mood": "guilty",
+                  "act": "shrug"
+                }
+              ],
+              [
+                "排隊的人",
+                "牠沒有改。",
+                {
+                  "crowd": "laugh"
+                }
+              ]
+            ],
+            "cards": [
+              "confess"
+            ],
+            "confess": true
+          }
+        ],
+        "neighbor": {
+          "lines": [
+            [
+              "鄰居",
+              "我認得！這條繩子，掛在他帳棚門口當裝飾的。",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ]
+          ],
+          "cards": [
+            "decor"
+          ]
+        },
+        "elder": {
+          "lines": [
+            [
+              "老先生",
+              "原來他有繩子。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        "aaron": {
+          "lines": [
+            [
+              "亞倫",
+              "全新的。我幫你寫：「全新的。」",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        "ox": {
+          "lines": [
+            [
+              "",
+              "牛聞了聞，咬了一口。牠好像第一次看到繩子。",
+              {
+                "act": "bite"
+              }
+            ]
+          ]
+        },
+        "dead": {
+          "lines": [
+            [
+              "",
+              "太晚了。"
+            ]
+          ]
+        },
+        "rope": {
+          "lines": [
+            [
+              "",
+              "你把繩子拿給繩子看。隊伍裡有人開始收東西準備回家。",
+              {
+                "crowd": "leave"
+              }
+            ]
+          ]
+        }
+      },
+      "cloth": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "",
+                "他把布貼到自己衣服的洞上，剛剛好。"
+              ],
+              [
+                "牛主人",
+                "真巧。"
+              ],
+              [
+                "亞倫",
+                "先問問他，這頭牛平常怎麼樣。"
+              ]
+            ]
+          },
+          {
+            "after": "ask/owner",
+            "lines": [
+              [
+                "",
+                "他把布貼到自己衣服的洞上，剛剛好。",
+                {
+                  "act": "turnBack"
+                }
+              ],
+              [
+                "你",
+                "牠也頂過你？"
+              ],
+              [
+                "牛主人",
+                "……牠頂過我。三次。牠很喜歡我。",
+                {
+                  "crowd": "laugh",
+                  "mood": [
+                    "tired",
+                    "smug"
+                  ]
+                }
+              ]
+            ],
+            "cards": [
+              "confess"
+            ],
+            "confess": true
+          }
+        ],
+        "neighbor": {
+          "lines": [
+            [
+              "鄰居",
+              "這是他衣服上的布！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        "elder": {
+          "lines": [
+            [
+              "老先生",
+              "不是我的。我那塊被牠吃掉了。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        },
+        "aaron": {
+          "lines": [
+            [
+              "亞倫",
+              "濕濕的。你先拿著。",
+              {
+                "act": "flinch"
+              }
+            ]
+          ]
+        },
+        "ox": {
+          "lines": [
+            [
+              "",
+              "牛把頭轉開，假裝沒看過。",
+              {
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        "dead": {
+          "lines": [
+            [
+              "",
+              "牠看不到了。"
+            ]
+          ]
+        },
+        "rope": {
+          "lines": [
+            [
+              "",
+              "布和繩子放在一起。什麼事也沒發生。"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "follow": {
+    "gentle": {
+      "lines": [
+        [
+          "你",
+          "「最乖」是多乖？"
+        ],
+        [
+          "牛主人",
+          "牠從來沒有頂過同一頭牛兩次。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    "unaware": {
+      "lines": [
+        [
+          "你",
+          "你不知道什麼？"
+        ],
+        [
+          "牛主人",
+          "不知道牠會頂東西。我今天才發現牠有角。",
+          {
+            "mood": "guilty",
+            "act": "shrug"
+          }
+        ],
+        [
+          "",
+          "這頭牛他養了六年。",
+          {
+            "crowd": "whisper",
+            "on": "owner",
+            "act": "sweat"
+          }
+        ]
+      ]
+    },
+    "tied": {
+      "lines": [
+        [
+          "你",
+          "你都怎麼拴？"
+        ],
+        [
+          "牛主人",
+          "用繩子啊！你看，這麼新，我多愛惜。而且我還立了牌子，寫「此牛危險」。",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ]
+      ],
+      "cards": [
+        "sign"
+      ]
+    },
+    "gores": {
+      "lines": [
+        [
+          "鄰居",
+          "全營都知道！小孩玩遊戲，輸的人要去摸牠。",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "排隊的人",
+          "我輸過三次。",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    "uncle": {
+      "lines": [
+        [
+          "鄰居",
+          "他就在後面排隊。站著的那個。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    "told": {
+      "lines": [
+        [
+          "你",
+          "他怎麼說？"
+        ],
+        [
+          "老先生",
+          "他說：「那是牠在跟你打招呼。」",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    }
+  },
+  "tips": [
+    [
+      "card",
+      "claimGentle",
+      "先聽牛主人怎麼說？",
+      "owner"
+    ],
+    [
+      "card",
+      "uncle",
+      "鄰居還沒說話呢。",
+      "neighbor"
+    ],
+    [
+      "item",
+      "rope",
+      "那捆繩子，你摸過了嗎？",
+      "rope"
+    ],
+    [
+      "item",
+      "cloth",
+      "那頭牛的角，你摸過了嗎？我是不敢。",
+      "ox"
+    ],
+    [
+      "card",
+      "gored",
+      "隊伍裡有個人一直站著，你問過他嗎？",
+      "elder"
+    ],
+    [
+      "confess",
+      "owner",
+      "手上的東西，拿給牛主人看看？",
+      "owner"
+    ],
+    [
+      "",
+      "",
+      "都問完了，到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "hints": {
+    "initial": "先點人或東西，再選動作",
+    "second": "也聽聽別人怎麼說",
+    "more": "還沒問清楚，可以問亞倫"
+  },
+  "heard": [
+    "ask/owner",
+    "ask/neighbor"
+  ],
+  "questions": [
+    "這頭牛以前頂過人嗎？",
+    "主人早就知道嗎？",
+    "平常有拴嗎？"
+  ],
+  "doubts": [
+    [
+      "牠真的沒頂過人嗎？",
+      "隊伍裡有個人一直站著，去問問他。",
+      "elder"
+    ],
+    [
+      "主人真的不知道嗎？",
+      "繞到牛主人背後看看。",
+      "owner"
+    ],
+    [
+      "真的有拴嗎？",
+      "去摸摸那捆繩子。",
+      "rope"
+    ]
+  ],
+  "cards": {
+    "claimGentle": {
+      "from": "牛主人",
+      "text": "「從來沒頂過人！」",
+      "reads": {
+        "0": "gentle"
+      }
+    },
+    "claimUnaware": {
+      "from": "牛主人",
+      "text": "「我真的不知道。」",
+      "reads": {
+        "1": "unaware"
+      }
+    },
+    "claimTied": {
+      "from": "牛主人",
+      "text": "「我平常都有拴！」",
+      "reads": {
+        "2": "tied"
+      }
+    },
+    "sign": {
+      "from": "牛主人",
+      "text": "「我還立了牌子，寫『此牛危險』。」",
+      "reads": {
+        "0": "gores",
+        "1": "knew"
+      }
+    },
+    "confess": {
+      "from": "牛主人",
+      "text": "「牠頂過我。」",
+      "reads": {
+        "0": "gores",
+        "1": "knew"
+      }
+    },
+    "uncle": {
+      "from": "鄰居",
+      "text": "「上個月才頂過我叔叔！」",
+      "reads": {
+        "0": "gores"
+      }
+    },
+    "decor": {
+      "from": "鄰居",
+      "text": "「這條繩子，掛在他帳棚門口當裝飾的。」",
+      "reads": {
+        "2": "loose"
+      }
+    },
+    "gored": {
+      "from": "老先生",
+      "text": "「上個月被那頭牛頂了。」",
+      "reads": {
+        "0": "gores"
+      }
+    },
+    "told": {
+      "from": "老先生",
+      "text": "「我當天就去告訴牛主人了。」",
+      "reads": {
+        "1": "knew"
+      }
+    },
+    "patches": {
+      "from": "你",
+      "text": "牛主人的衣服補了三個洞，跟牛角一樣高",
+      "reads": {
+        "0": "gores",
+        "1": "knew"
+      }
+    },
+    "newRope": {
+      "from": "你",
+      "text": "繩子又硬又直，沒打過結",
+      "reads": {
+        "2": "loose"
+      }
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": "claimUnaware"
+      },
+      "again": [
+        [
+          "亞倫",
+          "「我真的不知道。」這句是牛說的？"
+        ],
+        [
+          "活牛",
+          "哞。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "told"
+      },
+      "again": [
+        [
+          "亞倫",
+          "告訴他什麼？這張沒有寫。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "claimTied",
+          "decor",
+          "newRope"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "我問的是牛，這張寫的是繩子。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": "claimGentle"
+      },
+      "again": [
+        [
+          "亞倫",
+          "「從來沒頂過人！」你是說主人嗎？"
+        ],
+        [
+          "牛主人",
+          "我也沒有啊。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "uncle",
+          "gored"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "被頂的人當然知道。主人呢？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "claimTied",
+          "decor",
+          "newRope"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "我問主人知不知道，這張寫的是繩子。"
+        ],
+        [
+          "牛主人",
+          "要拴我嗎？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "2": "claimUnaware"
+      },
+      "again": [
+        [
+          "亞倫",
+          "有沒有拴，他也不知道？"
+        ],
+        [
+          "牛主人",
+          "對！"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "2": "sign"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牌子拴不住牛。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "2": [
+          "claimGentle",
+          "confess",
+          "uncle",
+          "gored",
+          "told",
+          "patches"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張沒有寫到拴牛的事。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "gentle",
+        "1": "knew"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牠從來沒頂過人，主人卻早就知道牠會頂人？我寫不下去。"
+        ]
+      ]
+    }
+  ],
+  "correct": [
+    "gores",
+    "knew",
+    "loose"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "28": "出 21:28",
+        "33": "出 21:33–34",
+        "35": "出 21:35",
+        "36": "出 21:36"
+      }
+    ],
+    [
+      "who",
+      {
+        "owner": "牛主人",
+        "neighbor": "鄰居",
+        "both": "他們兩個",
+        "elder": "老先生",
+        "aaron": "亞倫",
+        "ox": "活牛",
+        "dead": "死牛"
+      }
+    ],
+    [
+      "act",
+      {
+        "pay": "賠",
+        "sell": "賣掉平分",
+        "tie": "拴起來",
+        "stone": "用石頭打死"
+      }
+    ],
+    [
+      "what",
+      {
+        "ox": "這頭活牛",
+        "other": "另一頭活牛",
+        "dead": "死牛",
+        "owner": "牛主人",
+        "neighbor": "鄰居"
+      }
+    ],
+    [
+      "keep",
+      {
+        "owner": "牛主人",
+        "neighbor": "鄰居",
+        "both": "他們兩個",
+        "elder": "老先生",
+        "aaron": "亞倫",
+        "ox": "活牛",
+        "dead": "死牛"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，{1}要{2}{3}，死牛歸{4}。",
+  "rules": [
+    {
+      "match": {
+        "law": "33"
+      },
+      "again": [
+        [
+          "",
+          "亞倫左右看了看。"
+        ],
+        [
+          "亞倫",
+          "這裡沒有井。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "28"
+      },
+      "again": [
+        [
+          "亞倫",
+          "那一條是牛頂死了人。這次死的是牛。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox"
+      },
+      "again": [
+        [
+          "亞倫",
+          "「活牛要……」牠連口袋都沒有。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牠已經盡力了。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron"
+      },
+      "again": [
+        [
+          "亞倫",
+          "我只是負責寫字的。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder"
+      },
+      "again": [
+        [
+          "老先生",
+          "我？我是被頂的那個！"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "stone",
+        "what": [
+          "owner",
+          "neighbor"
+        ]
+      },
+      "again": [
+        [
+          "",
+          "亞倫放下筆。",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "亞倫",
+          "這一案沒有人死，也沒有人該死。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "stone",
+        "what": "dead"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牠已經死了。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "stone"
+      },
+      "again": [
+        [
+          "亞倫",
+          "你引的那一條，沒有說要打死牛。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "tie",
+        "what": [
+          "owner",
+          "neighbor"
+        ]
+      },
+      "again": [
+        [
+          "",
+          "全場愣住。亞倫咳了一聲。",
+          {
+            "crowd": "hush",
+            "on": "all",
+            "mood": "shock",
+            "then": {
+              "on": "aaron",
+              "act": "cough"
+            }
+          }
+        ],
+        [
+          "$what",
+          "拴我？"
+        ],
+        [
+          "亞倫",
+          "再想一下？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "tie",
+        "what": "dead"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牠不會跑了。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "tie"
+      },
+      "again": [
+        [
+          "鄰居",
+          "早該拴了！可是我的牛呢？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "sell",
+        "what": [
+          "owner",
+          "neighbor"
+        ]
+      },
+      "again": [
+        [
+          "",
+          "全場倒退三步。",
+          {
+            "on": [
+              "neighbor",
+              "elder",
+              "aaron",
+              "ox"
+            ],
+            "act": "stepBack",
+            "mood": "shock",
+            "crowd": "stepBack"
+          }
+        ],
+        [
+          "亞倫",
+          "把人賣了是死罪。出 21:16。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "sell",
+        "what": "dead"
+      },
+      "again": [
+        [
+          "",
+          "你問有誰要買。沒有人舉手。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "sell",
+        "what": "other"
+      },
+      "again": [
+        [
+          "",
+          "另一頭牛抬起頭，一臉無辜。"
+        ],
+        [
+          "亞倫",
+          "撞的又不是牠。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "pay",
+        "what": "owner"
+      },
+      "again": [
+        [
+          "鄰居",
+          "我不要他，我要牛。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "pay",
+        "what": "neighbor"
+      },
+      "again": [
+        [
+          "鄰居",
+          "賠我？賠給誰？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "pay",
+        "what": "dead"
+      },
+      "again": [
+        [
+          "鄰居",
+          "死牛我已經有一頭了。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "pay",
+        "who": "neighbor"
+      },
+      "again": [
+        [
+          "鄰居",
+          "死的是我的牛，還要我賠？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "pay",
+        "who": "both"
+      },
+      "again": [
+        [
+          "亞倫",
+          "兩個人都賠，那賠給誰？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "keep": "ox"
+      },
+      "again": [
+        [
+          "",
+          "活牛退了一步。牠不想要。",
+          {
+            "on": "ox",
+            "act": "stepBack",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "keep": "dead"
+      },
+      "again": [
+        [
+          "亞倫",
+          "「死牛歸死牛。」聽起來很有道理，可是明天就臭了。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "keep": "aaron"
+      },
+      "again": [
+        [
+          "亞倫",
+          "我不要。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "keep": "elder"
+      },
+      "again": [
+        [
+          "老先生",
+          "可以嗎？"
+        ],
+        [
+          "鄰居",
+          "不可以。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "36",
+        "act": "sell"
+      },
+      "again": [
+        [
+          "亞倫",
+          "你引的那一條不是這樣寫的。要不要再唸一次？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "35",
+        "act": "pay"
+      },
+      "again": [
+        [
+          "亞倫",
+          "你引的那一條不是這樣寫的。要不要再唸一次？"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "35",
+        "who": [
+          "owner",
+          "neighbor"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "經文寫的是「他們」要賣。"
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "35",
+        "keep": [
+          "owner",
+          "neighbor"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這一條的最後一句，再唸一次？"
+        ]
+      ]
+    },
+    {
+      "when": "gentle",
+      "match": {
+        "0": "gentle",
+        "1": "unaware",
+        "2": "loose",
+        "law": "35"
+      },
+      "win": true
+    },
+    {
+      "when": "unaware",
+      "match": {
+        "0": "gores",
+        "1": "unaware",
+        "2": "loose",
+        "law": "35"
+      },
+      "win": true
+    },
+    {
+      "match": {
+        "law": "35"
+      },
+      "next": "sold"
+    },
+    {
+      "match": {
+        "law": "36"
+      },
+      "needs": {
+        "0": "gores",
+        "1": "knew",
+        "2": "loose"
+      }
+    },
+    {
+      "when": "known",
+      "match": {
+        "keep": "owner"
+      },
+      "win": true
+    },
+    {
+      "match": {
+        "keep": "neighbor"
+      },
+      "next": "tookBoth"
+    },
+    {
+      "match": null,
+      "next": "halfDead"
+    }
+  ],
+  "solutions": [
+    [
+      "36",
+      "owner",
+      "pay",
+      "ox",
+      "owner"
+    ],
+    [
+      "36",
+      "owner",
+      "pay",
+      "other",
+      "owner"
+    ]
+  ],
+  "next": {
+    "sold": {
+      "hint": "出 21:35 說的，是主人早就知道的情形嗎？再比一次。",
+      "news": "有人買下了「全營最乖的牛」。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "owner",
+              "to": "buyer",
+              "what": "ox",
+              "moods": {
+                "owner": "smug",
+                "buyer": "calm"
+              },
+              "turns": {
+                "buyer": "smug",
+                "owner": "calm"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "活牛賣掉了，錢一人一半，死牛也一人一半。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "walk",
+              "who": [
+                "owner"
+              ],
+              "moods": {
+                "owner": "smug"
+              },
+              "turns": {
+                "owner": "calm"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "牛主人走的時候，腳步很輕快。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "buyer",
+              "moods": {
+                "buyer": "tired"
+              },
+              "turns": {
+                "buyer": "angry"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "今天一早，買牛的人來排隊了。他站著。"
+            ],
+            [
+              "買牛的人",
+              "他賣我的時候說，牠最乖。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "owner",
+                "neighbor"
+              ],
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "angry"
+              },
+              "turns": {
+                "owner": "shock",
+                "neighbor": "cry"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "鄰居",
+              "他早就知道牠會頂！我的牛死了，為什麼我也要賠一半？",
+              {
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "tookBoth": {
+      "hint": "「死牛要歸自己」，這個「自己」，是賠牛的人，還是拿到牛的人？",
+      "news": "鄰居一邊曬牛皮一邊唱歌。牛主人沒有唱。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "owner",
+              "to": "neighbor",
+              "what": "other",
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "cry"
+              },
+              "turns": {
+                "neighbor": "calm",
+                "owner": "tired"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "鄰居牽走一頭活牛，又拖走了死牛。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "take",
+              "who": "neighbor",
+              "what": "dead",
+              "moods": {
+                "neighbor": "calm"
+              },
+              "turns": {
+                "neighbor": "smug"
+              }
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "owner",
+                "neighbor"
+              ],
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "angry"
+              },
+              "turns": {
+                "owner": "shock",
+                "neighbor": "smug"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "牛主人",
+              "我賠了他一頭活的，死的也給了他。他現在有兩頭，我呢？",
+              {
+                "crowd": "whisper"
+              }
+            ],
+            [
+              "鄰居",
+              "我覺得判得很好啊。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron",
+              "moods": {
+                "aaron": "tired"
+              },
+              "turns": {
+                "aaron": "shock"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "經文說「死牛要歸自己」。這個「自己」是誰？"
+            ]
+          ]
+        }
+      ]
+    },
+    "halfDead": {
+      "hint": "「死牛要歸自己」，這個「自己」，是賠牛的人，還是拿到牛的人？",
+      "news": "鄰居一邊曬牛皮一邊唱歌。牛主人沒有唱。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "owner",
+              "to": "neighbor",
+              "what": "other",
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "cry"
+              },
+              "turns": {
+                "neighbor": "calm",
+                "owner": "tired"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "鄰居牽走一頭活牛，又分到半頭死牛。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "split",
+              "who": [
+                "owner",
+                "neighbor"
+              ],
+              "what": "dead",
+              "moods": {
+                "aaron": "calm",
+                "owner": "shock",
+                "neighbor": "tired"
+              },
+              "turns": {
+                "aaron": "tired",
+                "owner": "guilty",
+                "neighbor": "shock"
+              }
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "owner",
+                "neighbor"
+              ],
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "angry"
+              },
+              "turns": {
+                "owner": "shock",
+                "neighbor": "smug"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "牛主人",
+              "我賠了他一整頭活的，死的還要分他一半？",
+              {
+                "crowd": "whisper"
+              }
+            ],
+            [
+              "鄰居",
+              "半頭也很重耶。"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron",
+              "moods": {
+                "aaron": "tired"
+              },
+              "turns": {
+                "aaron": "shock"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "經文說「死牛要歸自己」。這個「自己」是誰？"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "success": {
+    "slot": "what",
+    "news": "今天全營的繩子都賣完了。",
+    "variants": {
+      "ox": [
+        {
+          "steps": [
+            {
+              "do": "offer",
+              "from": "owner",
+              "to": "neighbor",
+              "what": "ox",
+              "moods": {
+                "owner": "smug",
+                "neighbor": "cry"
+              },
+              "turns": {
+                "owner": "guilty",
+                "neighbor": "shock"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "鄰居看著那兩隻角。"
+            ],
+            [
+              "鄰居",
+              "可以換一頭嗎？"
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "owner",
+              "to": "neighbor",
+              "what": "other",
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "cry"
+              },
+              "turns": {
+                "neighbor": "calm",
+                "owner": "tired"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "牛主人回去牽了另一頭來。",
+              {
+                "crowd": "cheer"
+              }
+            ]
+          ]
+        }
+      ],
+      "other": [
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "owner",
+              "to": "neighbor",
+              "what": "other",
+              "moods": {
+                "owner": "guilty",
+                "neighbor": "cry"
+              },
+              "turns": {
+                "neighbor": "calm",
+                "owner": "tired"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "牛主人從家裡牽來一頭活牛，交給鄰居。",
+              {
+                "crowd": "cheer"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "feed",
+            "who": "neighbor",
+            "what": "other",
+            "moods": {
+              "neighbor": "calm"
+            },
+            "turns": {
+              "neighbor": "smug"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "鄰居把手裡那把草餵給牠。"
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "take",
+            "who": "owner",
+            "what": "dead",
+            "moods": {
+              "owner": "calm"
+            },
+            "turns": {
+              "owner": "tired"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "牛主人拖著死牛走了三步，又回過頭。"
+          ],
+          [
+            "牛主人",
+            "繩子可以還我嗎？",
+            {
+              "late": true,
+              "act": "shrug",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wide",
+            "moods": {
+              "owner": "tired",
+              "neighbor": "calm"
+            },
+            "turns": {
+              "owner": "shock",
+              "neighbor": "smug"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "隊伍裡有幾個人忽然說要回家拴牛。",
+            {
+              "crowd": "leave"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "known",
+      "facts": [
+        "gores",
+        "knew",
+        "loose"
+      ],
+      "law": "36",
+      "decision": "牛主人賠一頭活牛，死牛歸牛主人。"
+    },
+    {
+      "label": "牠從來沒頂過人",
+      "truth": "gentle",
+      "facts": [
+        "gentle",
+        "unaware",
+        "loose"
+      ],
+      "law": "35",
+      "decision": "活牛賣掉，錢一人一半，死牛也一人一半。",
+      "solution": [
+        "35",
+        "both",
+        "sell",
+        "ox",
+        "both"
+      ],
+      "ending": {
+        "news": "兩個人拿著各自那一半的錢，一起去挑牛。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "give",
+                "from": "owner",
+                "to": "buyer",
+                "what": "ox",
+                "moods": {
+                  "owner": "smug",
+                  "buyer": "calm"
+                },
+                "turns": {
+                  "buyer": "smug",
+                  "owner": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "活牛賣掉了，錢一人一半。"
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "neighbor",
+                  "owner"
+                ],
+                "moods": {
+                  "neighbor": "shock",
+                  "owner": "calm"
+                },
+                "turns": {
+                  "neighbor": "cry",
+                  "owner": "shock"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "鄰居",
+                "牠以前真的沒有這樣過。"
+              ],
+              [
+                "牛主人",
+                "我也嚇了一跳。"
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "split",
+                "who": [
+                  "owner",
+                  "neighbor"
+                ],
+                "what": "dead",
+                "moods": {
+                  "aaron": "calm",
+                  "owner": "shock",
+                  "neighbor": "tired"
+                },
+                "turns": {
+                  "aaron": "tired",
+                  "owner": "guilty",
+                  "neighbor": "shock"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "死牛也一人一半。亞倫走過去，找中間在哪裡。"
+              ],
+              [
+                "亞倫",
+                "牠躺歪了。",
+                {
+                  "late": true,
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "主人不知道牠會頂",
+      "truth": "unaware",
+      "facts": [
+        "gores",
+        "unaware",
+        "loose"
+      ],
+      "law": "35",
+      "decision": "活牛賣掉，錢一人一半，死牛也一人一半。",
+      "solution": [
+        "35",
+        "both",
+        "sell",
+        "ox",
+        "both"
+      ],
+      "ending": {
+        "news": "全營開始互相通知，誰家的牛會頂人。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "give",
+                "from": "owner",
+                "to": "buyer",
+                "what": "ox",
+                "moods": {
+                  "owner": "smug",
+                  "buyer": "calm"
+                },
+                "turns": {
+                  "buyer": "smug",
+                  "owner": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "活牛賣掉了，錢一人一半。"
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "neighbor",
+                  "owner"
+                ],
+                "moods": {
+                  "neighbor": "angry",
+                  "owner": "shock"
+                },
+                "turns": {
+                  "neighbor": "shock",
+                  "owner": "guilty"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "牛主人",
+                "全營都知道牠會頂，怎麼沒有人告訴我？"
+              ],
+              [
+                "排隊的人",
+                "我們以為你知道。",
+                {
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "split",
+                "who": [
+                  "owner",
+                  "neighbor"
+                ],
+                "what": "dead",
+                "moods": {
+                  "aaron": "calm",
+                  "owner": "shock",
+                  "neighbor": "tired"
+                },
+                "turns": {
+                  "aaron": "tired",
+                  "owner": "guilty",
+                  "neighbor": "shock"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "死牛也一人一半。亞倫走過去，找中間在哪裡。"
+              ],
+              [
+                "亞倫",
+                "牠躺歪了。",
+                {
+                  "late": true,
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "火眼金睛",
+      "讓牛主人說實話",
+      "牛主人沒說實話"
+    ]
+  ],
+  "titles": [
+    "會跟牛說話的人",
+    "騙不倒的摩西",
+    "全營最敢判的人",
+    "隔天就想通的人",
+    "準時下班的審判官"
+  ],
+  "best": [
+    [
+      "unaware",
+      "牛主人",
+      "我今天才發現牠有角。"
+    ],
+    [
+      "gentle",
+      "牛主人",
+      "牠從來沒有頂過同一頭牛兩次。"
+    ],
+    [
+      "tied",
+      "牛主人",
+      "用繩子啊！你看，這麼新，我多愛惜。而且我還立了牌子，寫「此牛危險」。"
+    ],
+    [
+      "ask/ox",
+      "活牛",
+      "哞。"
+    ],
+    [
+      "",
+      "牛主人",
+      "牠們在玩。"
+    ]
+  ],
+  "counter": "ask/ox",
+  "counts": [
+    "問牛",
+    "亞倫聽不下去"
+  ],
+  "jokes": [
+    {
+      "match": {
+        "who": "ox",
+        "act": "stone",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "",
+          "活牛看看石頭，再看看自己的腳。",
+          {
+            "on": "ox",
+            "act": "stare"
+          }
+        ],
+        [
+          "活牛",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ],
+        [
+          "亞倫",
+          "牠問，要怎麼拿。",
+          {
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "stone",
+        "what": "neighbor"
+      },
+      "show": [
+        [
+          "",
+          "鄰居往後退了三步。",
+          {
+            "on": "neighbor",
+            "act": "stepBack",
+            "mood": "shock"
+          }
+        ],
+        [
+          "鄰居",
+          "牠上次沒用石頭，也很厲害。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "石頭先收起來。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "stone",
+        "what": "dead"
+      },
+      "show": [
+        [
+          "",
+          "活牛盯著死牛看。",
+          {
+            "on": "ox",
+            "act": "stare",
+            "crowd": "hush"
+          }
+        ],
+        [
+          "鄰居",
+          "牠還嫌不夠嗎？",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "牛主人",
+          "牠們在玩。",
+          {
+            "mood": "smug",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "stone",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "活牛",
+          "哞？",
+          {
+            "act": [
+              "moo",
+              "lookAway"
+            ]
+          }
+        ],
+        [
+          "亞倫",
+          "牠說牠下不了手。",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "tie",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "牠拴我？牠會打結嗎？",
+          {
+            "act": "shrug",
+            "mood": "smug"
+          }
+        ],
+        [
+          "",
+          "活牛咬住繩子，往後退了三步。",
+          {
+            "on": "ox",
+            "act": [
+              "bite",
+              "stepBack"
+            ]
+          }
+        ],
+        [
+          "亞倫",
+          "牠會。",
+          {
+            "mood": "shock",
+            "crowd": "stepBack"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "tie",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "",
+          "活牛看看繩子，又看看自己的腳。",
+          {
+            "on": "ox",
+            "act": "stare"
+          }
+        ],
+        [
+          "牛主人",
+          "牠最乖了，牠會自己拴。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "排隊的人",
+          "那你買繩子做什麼？",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "tie",
+        "what": "neighbor"
+      },
+      "show": [
+        [
+          "鄰居",
+          "我又不會撞人！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "活牛",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ],
+        [
+          "亞倫",
+          "牠說小心一點比較好。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "亞倫",
+          "活牛，你名下有什麼？",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "活牛",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ],
+        [
+          "亞倫",
+          "草，半把。不夠。",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "ox",
+        "act": "sell",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "牠要賣我？我養了牠這麼多年！",
+          {
+            "mood": "shock",
+            "act": "wobble"
+          }
+        ],
+        [
+          "",
+          "活牛把頭轉開。",
+          {
+            "on": "ox",
+            "act": "lookAway"
+          }
+        ],
+        [
+          "亞倫",
+          "牠不好意思出價。",
+          {
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead",
+        "act": "stone"
+      },
+      "show": [
+        [
+          "死牛",
+          "……",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "亞倫",
+          "我們等牠一下。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "排隊的人",
+          "還要等多久？",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead",
+        "act": "tie",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "死牛",
+          "……",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "鄰居",
+          "牠要是站得起來，我就不用來了。",
+          {
+            "mood": "cry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "這句有道理，我記下來。",
+          {
+            "act": "nod",
+            "crowd": "whisper"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "亞倫",
+          "牠要付多少？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "牠已經付很多了。",
+          {
+            "mood": "cry",
+            "crowd": "hush"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead",
+        "act": "sell",
+        "what": "dead"
+      },
+      "show": [
+        [
+          "亞倫",
+          "死牛賣掉死牛，錢跟誰分？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "死牛",
+          "……",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "亞倫",
+          "牠說牠再想想。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "dead",
+        "act": "tie",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "牠要來找我嗎？",
+          {
+            "mood": "shock",
+            "act": "flinch"
+          }
+        ],
+        [
+          "死牛",
+          "……",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "牛主人",
+          "我剛才好像聽到牠哞了一聲。",
+          {
+            "mood": "guilty",
+            "act": "sweat",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "tie",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我去？",
+          {
+            "mood": "shock",
+            "act": "stepBack"
+          }
+        ],
+        [
+          "老先生",
+          "不要站牠前面就好。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "老先生",
+          "也不要站旁邊。",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我身上只有一支筆。",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "筆也可以。",
+          {
+            "mood": "cry",
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "那誰來記？",
+          {
+            "mood": "shock",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "stone",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "",
+          "亞倫看著牛，牛也看著他。",
+          {
+            "on": "ox",
+            "act": "stare",
+            "crowd": "hush"
+          }
+        ],
+        [
+          "亞倫",
+          "我們談好了，各忙各的。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "tie",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "輕一點。",
+          {
+            "mood": "guilty",
+            "act": "flinch"
+          }
+        ],
+        [
+          "亞倫",
+          "我只會打一種結。",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "綁寫字板的那種。",
+          {
+            "mood": "calm",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "sell"
+      },
+      "show": [
+        [
+          "亞倫",
+          "有沒有人要買？",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "排隊的人",
+          "……",
+          {
+            "crowd": "hush"
+          }
+        ],
+        [
+          "亞倫",
+          "收攤。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder",
+        "act": "tie",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "老先生",
+          "我上次離牠這麼近，到現在還不能坐。",
+          {
+            "mood": "tired",
+            "act": "stepBack"
+          }
+        ],
+        [
+          "活牛",
+          "哞。",
+          {
+            "act": "moo",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder",
+        "act": "stone",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "老先生",
+          "石頭在地上，我彎不下去。",
+          {
+            "mood": "tired",
+            "act": "wobble"
+          }
+        ],
+        [
+          "亞倫",
+          "那您坐著丟？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "老先生",
+          "我不能坐！",
+          {
+            "mood": "angry",
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "老先生",
+          "我被牠頂，還要我賠？",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "您有什麼可以賠的？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "老先生",
+          "一塊坐墊。我用不到了。",
+          {
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder",
+        "act": "tie",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "老先生",
+          "這個我可以。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "牛主人",
+          "他怎麼走得這麼快！",
+          {
+            "mood": "shock",
+            "act": "stepBack",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "elder",
+        "act": "sell",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "老先生",
+          "牛一頭，很乖。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "牛主人",
+          "你看，他也說很乖！",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "老先生",
+          "不這樣說，賣得掉嗎？",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "tie",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "",
+          "牛主人把繩子往背後繞，轉了一圈。",
+          {
+            "on": "owner",
+            "act": "turnBack"
+          }
+        ],
+        [
+          "牛主人",
+          "打結的時候，誰幫我按一下？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "我來。",
+          {
+            "mood": "angry",
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "pay",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "好，我賠我。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "牛主人",
+          "我收到了。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "鄰居",
+          "那我的牛呢？",
+          {
+            "mood": "cry",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "neighbor",
+        "act": "pay",
+        "what": "neighbor"
+      },
+      "show": [
+        [
+          "鄰居",
+          "我賠我自己，那我還是沒有牛。",
+          {
+            "mood": "cry",
+            "act": "shrug"
+          }
+        ],
+        [
+          "牛主人",
+          "我覺得很公平。",
+          {
+            "mood": "smug",
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "neighbor",
+        "act": "tie",
+        "what": "neighbor"
+      },
+      "show": [
+        [
+          "鄰居",
+          "我拴好了。然後呢？",
+          {
+            "mood": "tired",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "然後你就不會亂跑。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "鄰居",
+          "我本來就站在這裡！",
+          {
+            "mood": "angry",
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "both",
+        "act": "tie",
+        "what": "ox"
+      },
+      "show": [
+        [
+          "牛主人",
+          "你去。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "鄰居",
+          "你去。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "活牛",
+          "哞。",
+          {
+            "act": "moo",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "tie",
+        "what": "other"
+      },
+      "show": [
+        [
+          "牛主人",
+          "那一頭什麼都沒做！",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "你的牛都是這樣開始的。",
+          {
+            "mood": "angry",
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "both",
+        "act": "sell",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "把我賣了，錢我分一半？",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "牛主人",
+          "那我可以賣多少？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "不多。",
+          {
+            "mood": "angry",
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "sell",
+        "what": "owner"
+      },
+      "show": [
+        [
+          "牛主人",
+          "誰要買我？我很乖。",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ],
+        [
+          "排隊的人",
+          "他也說他的牛很乖。",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "tie",
+        "what": "dead"
+      },
+      "show": [
+        [
+          "牛主人",
+          "現在拴，還來得及嗎？",
+          {
+            "mood": "guilty",
+            "act": "shrug"
+          }
+        ],
+        [
+          "鄰居",
+          "你說呢？",
+          {
+            "mood": "cry",
+            "crowd": "hush"
+          }
+        ]
+      ]
+    }
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "74d62627aa6b"
+}
