@@ -31,6 +31,7 @@ for c in google-chrome google-chrome-stable chromium chromium-browser; do
   [ -n "$chrome" ] || chrome="$(command -v "$c" || true)"
 done
 [ -n "$chrome" ] || [ ! -x '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' ] || chrome='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+[ -n "$chrome" ] || [ ! -x '/c/Program Files/Google/Chrome/Application/chrome.exe' ] || chrome='/c/Program Files/Google/Chrome/Application/chrome.exe'
 if [ -z "$chrome" ]; then
   echo '找不到 Chrome。裝一個，例如：npx --yes playwright install --with-deps chromium'
   echo '裝好後把執行檔位置寫進環境變數：export CHROME_PATH=$(find ~/.cache/ms-playwright -name chrome -type f | head -1)'
