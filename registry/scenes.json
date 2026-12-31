@@ -5,7 +5,7 @@
   "民數記/第33章": { "id": "stations", "title": "曠野四十二站", "ref": "民數記 33 章", "tone": "#cdb78f", "ink": "#fff6e2", "hold": 6000 },
   "全聖經/亞當到耶穌": { "id": "genealogy", "title": "從亞當到耶穌", "ref": "創世記到路加福音的家譜", "tone": "#0b1026", "ink": "#fff6e2", "ready": "html.sky-open, .ag-canvas .ag-scene", "hold": 8000, "files": ["sky/tent.webp"] },
   "摩西五經/律法地圖": { "id": "law", "title": "摩西五經的律法", "ref": "創世記到申命記", "tone": "#836f57", "ink": "#fff6e2", "hold": 6000 },
-  "摩西五經/曠野斷案人": { "id": "judge", "title": "曠野斷案人", "ref": "出埃及記 18–22 章", "tone": "#b98350", "ink": "#fff6e2", "ready": "canvas.ready", "hold": 9000, "files": ["models/people.glb"] },
+  "摩西五經/曠野斷案人": { "id": "judge", "title": "曠野斷案人", "ref": "出埃及記 18–22 章、利未記 19 章", "tone": "#b98350", "ink": "#fff6e2", "ready": "canvas.ready", "hold": 9000, "files": ["models/people.glb"] },
   "摩西五經/耶和華的節期": { "id": "feasts", "title": "耶和華的節期", "ref": "出埃及記到申命記", "tone": "#1a1713", "ink": "#fff6e2", "ready": "html.jf-ready", "hold": 9000 },
   "出埃及記/第25章": { "id": "tabernacle", "title": "照山上的樣式", "ref": "出埃及記 25–27 章", "tone": "#7c6b52", "ink": "#fff6e2", "ready": ".tour-stage:not(:has(.stage-poster:not(.gone)))", "hold": 9000, "files": ["models/tabernacle-main.glb"] },
   "利未記/第1章": { "id": "offerings", "title": "會幕前的一天", "ref": "利未記 1–9 章", "tone": "#3a2c1f", "ink": "#fff6e2", "ready": ".lb.ready", "hold": 9000, "files": ["film/intro/notes/poster.webp", "film/models/set.glb", "film/models/father.glb", "film/models/boy.glb", "film/models/props.glb"] },
