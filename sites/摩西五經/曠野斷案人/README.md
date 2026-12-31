@@ -11,6 +11,7 @@
 - `npm test` 檢查反應、線索、判決、存檔和真相分支。
 - `npm run dev` 開發，`npm run build` 驗證並建置，`npm run preview` 用 HTTP 開啟 dist。
 - `node scripts/check-case.mjs <案子 id>` 把下面走查、鏡頭、按鈕、結局、笑話、轉一圈、全景的檢查一次跑完，印一張「過／沒過」的表，圖和紀錄放在 `.scratch/check/<案子 id>/`。先 `npm run build`。
+- `node scripts/which-cases.mjs [改到的東西]` 看這次改了什麼，挑出該重跑檢查的案子，不用每次全部重跑。
 - `node scripts/joke.mjs <輸出> <網址> <寬x高> <案子 id>` 把每一種離譜判決都演一遍。
 - `node scripts/walk-case.mjs ox-gores-ox .walk-tmp` 逐步操作第一案並輸出各尺寸截圖；結束碼 0 表示沒有檢查問題，1 表示至少一項問題。
 - 可在命令後加尺寸清單、網址或 `--plan`；檢查結果會列出步數、問題數與逐項問題，截圖存到指定輸出資料夾。
