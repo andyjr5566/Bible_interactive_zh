@@ -2,7 +2,7 @@
 import type { PersonLook, ThingLook } from './contract'
 
 export const sizes:Partial<Record<ThingLook['model'],[number,number]>>={
-  sackHoles:[.57,.045],date:[.047,.031],
+  sackHoles:[.57,.045],husks:[.3,.02],date:[.047,.031],
   pillow:[.4,.29],shovel:[.19,.14],pot:[.42,.95],ears:[.58,.37],mat:[.62,.07],folded:[.4,.26],prints:[.38,.04],
   well:[1.08,1.06],table:[1,.81],groove:[.13,.05],bell:[.12,.25],
   purse:[.15,.28],tornRope:[.78,.13],stake:[.23,.83]
@@ -395,6 +395,7 @@ export function handmade(look:ThingLook){
   const root=new T.Group()
   switch(look.model){
     case 'sackHoles': sackHoles(root); break
+    case 'husks': husks(root); break
     case 'date': dryDate(root); break
     case 'pillow': pillow(root,look); break
     case 'shovel': shovel(root,!!look.heldBy); break
@@ -614,6 +615,15 @@ export function seatedRobe(look:PersonLook){
     foot.name=side<0?'foot_R':'foot_L'
   }
   return seat
+}
+
+// 麥袋底下留下的麥殼：袋子還在的時候被蓋住，拿走才看得到。
+function husks(root:T.Group){
+  for(let i=0;i<22;i++){
+    const angle=i*2.4,far=.05+.075*Math.sqrt(i)
+    const husk=lump(root,['#8a5a2b','#b9823f','#6f4520'][i%3],far*Math.cos(angle),.007,far*Math.sin(angle)*1.15,.017,.006,.036)
+    husk.rotation.y=i*1.9
+  }
 }
 
 function sackHoles(root:T.Group){

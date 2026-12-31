@@ -30,7 +30,7 @@ truths: [known, gentle, unaware]
 opening: "你就是摩西。今天第一案：一頭牛頂死了另一頭牛。"
 story:
 - 今天早上，鄰居的牛死了。
-- 鄰居說，是牛主人的牛把牠頂死的。
+- 鄰居說，是牛主人的牛用角頂死的。
 - 鄰居要他賠。該賠嗎？賠多少？
 - 摩西，你來審。
 intro:
@@ -72,12 +72,12 @@ account:
   events:
     - ["在吵什麼", "牛主人的牛頂死了鄰居的牛。鄰居要他賠，他說他不知道牛會頂。"]
     - ["以前", "這頭牛用角頂過牛主人自己三次。他買了繩子，卻從來沒有拴牠。"]
-    - ["上個月", "牠又頂傷了老先生。老先生當天就去告訴牛主人。"]
+    - ["上個月", 牠又頂傷了排隊的老先生。老先生當天就去告訴牛主人。]
     - ["今天早上", "牛還是沒有拴，衝過去把鄰居的牛頂死了。"]
     - ["誰說謊", "牛主人怕要賠，說牛沒頂過人、他不知道、平常都有拴，都是假的。"]
   point: "賠多少，就看主人是不是早就知道牛會頂。"
-lawAsk: "先看發生了什麼事，再看主人知不知道。"
-lawNote: "「觸」就是用角頂。"
+lawAsk: 先看牛會不會頂人，再看主人知不知道。
+lawNote: 經文裡的「觸」，就是用牛角頂撞。
 cast:
   - id: owner
     name: "牛主人"
@@ -237,12 +237,12 @@ scene:
         cards: [patches]
       - lines:
           - - ""
-            - "他笑得很用力。一轉身，衣服後面補了三個洞，高度跟牛角一樣。"
+            - 他笑得很僵。背後補了三個洞，高度跟牛角一樣，像被頂的。
             - mood: smug
               act: turnBack
       - lines:
           - - ""
-            - "他發現你在看，改成側著站。"
+            - 他發現你在看他的背，趕快轉成側身。
             - mood: guilty
     neighbor:
       - lines:
@@ -260,26 +260,26 @@ scene:
             - mood: tired
       - lines:
           - - ""
-            - "有人請他坐。他搖頭搖得很快。"
+            - 有人叫他坐下，他馬上搖頭，看起來不敢坐。
             - act: shake
     aaron:
       - lines:
-          - ["", "亞倫負責記錄。他寫了一個「牛」，又寫了一個「牛」，停下來等你。"]
+          - ["", 亞倫負責記證詞。他寫下兩個「牛」，停筆等你查案。]
     ox:
       - lines:
           - - ""
             - "很大一頭。牠也在看你。"
             - act: stare
-          - ["", "右邊的角上勾著一小塊布。"]
+          - ["", 右邊牛角勾著一小塊布，好像可以拿下來。]
       - after: item/cloth
         lines:
           - ["", "很大一頭。牠也在看你。角上的布已經在你手上了。"]
     dead:
       - lines:
-          - ["", "側面有兩個洞，跟活牛的兩隻角一樣寬。"]
+          - ["", 牛肚子上有兩個傷口，寬度跟活牛的牛角一樣。]
     rope:
       - lines:
-          - ["", "一捆繩子，捆得整整齊齊，牛主人兩手捧著。"]
+          - ["", 牛主人捧著一捆綁得整整齊齊的繩子，看起來很新。]
   ask:
     owner:
       - lines:
@@ -353,7 +353,7 @@ scene:
     aaron:
       - lines:
           - ["你", "你覺得呢？"]
-          - ["亞倫", "我覺得今天午飯還是嗎哪。"]
+          - ["亞倫", 午飯應該還是嗎哪。你先去問問當事人。]
         tips: true
       - lines: []
         tips: true
@@ -385,7 +385,7 @@ scene:
     ox:
       - lines:
           - - ""
-            - "牛舔了你一臉。你趁機從牠角上拿下那塊布，花色跟牛主人的衣服一樣。"
+            - 牛舔了你。你順手扯下角上的布，花色跟主人衣服一樣。
             - act: lick
               judge: shock
               wet: true
@@ -414,7 +414,7 @@ scene:
       - lines:
           - ["你", "這條繩子從來沒用過。"]
           - ["牛主人", "對啊，捨不得用。"]
-          - ["亞倫", "先問問他，這頭牛平常怎麼樣。"]
+          - ["亞倫", 先去問問他，看他怎麼說自己的牛。]
       - after: ask/owner
         lines:
           - ["你", "這條繩子從來沒用過。"]
@@ -445,7 +445,7 @@ scene:
       aaron:
         lines:
           - - "亞倫"
-            - "全新的。我幫你寫：「全新的。」"
+            - 全新的，我幫你記進證詞裡：「全新的。」
             - act: nod
       ox:
         lines:
@@ -463,7 +463,7 @@ scene:
       - lines:
           - ["", "他把布貼到自己衣服的洞上，剛剛好。"]
           - ["牛主人", "真巧。"]
-          - ["亞倫", "先問問他，這頭牛平常怎麼樣。"]
+          - ["亞倫", 先去問問他，看他怎麼說自己的牛。]
       - after: ask/owner
         lines:
           - - ""
@@ -490,7 +490,7 @@ scene:
       aaron:
         lines:
           - - "亞倫"
-            - "濕濕的。你先拿著。"
+            - 上面都是牛口水，你先留著當證物。
             - act: flinch
       ox:
         lines:
@@ -563,11 +563,11 @@ hints:
   second: "也聽聽別人怎麼說"
   more: "還沒問清楚，可以問亞倫"
 heard: ["ask/owner", "ask/neighbor"]
-questions: ["這頭牛以前頂過人嗎？", "主人早就知道嗎？", "平常有拴嗎？"]
+questions: ["這頭牛以前頂過人嗎？", 牛主人早就知道牠會頂嗎？, 主人平常有拴住牠嗎？]
 doubts:
   - ["牠真的沒頂過人嗎？", "隊伍裡有個人一直站著，去問問他。", elder]
-  - ["主人真的不知道嗎？", "繞到牛主人背後看看。", owner]
-  - ["真的有拴嗎？", "去摸摸那捆繩子。", rope]
+  - ["主人真的不知道嗎？", 仔細看牛主人，注意他的衣服背後。, owner]
+  - ["真的有拴嗎？", 去摸摸牛主人手上的繩子，看新不新。, rope]
 cards:
   claimGentle: {from: "牛主人", text: "「從來沒頂過人！」", reads: {0: gentle}}
   claimUnaware: {from: "牛主人", text: "「我真的不知道。」", reads: {1: unaware}}
@@ -584,26 +584,26 @@ checks:
   - match: {0: claimUnaware}
     again: [["亞倫", "「我真的不知道。」這句是牛說的？"], ["活牛", "哞。"]]
   - match: {0: told}
-    again: [["亞倫", "告訴他什麼？這張沒有寫。"]]
+    again: [["亞倫", 這張只說有告訴主人，沒說牛頂過人。]]
   - match: {0: [claimTied, decor, newRope]}
-    again: [["亞倫", "我問的是牛，這張寫的是繩子。"]]
+    again: [["亞倫", 第一題問牛有沒有頂過人，這張講的是繩子。]]
   - match: {1: claimGentle}
     again: [["亞倫", "「從來沒頂過人！」你是說主人嗎？"], ["牛主人", "我也沒有啊。"]]
   - match: {1: [uncle, gored]}
-    again: [["亞倫", "被頂的人當然知道。主人呢？"]]
+    again: [["亞倫", 被頂的人知道，我要找的是「主人」知道。]]
   - match: {1: [claimTied, decor, newRope]}
     again: [["亞倫", "我問主人知不知道，這張寫的是繩子。"], ["牛主人", "要拴我嗎？"]]
   - match: {2: claimUnaware}
     again: [["亞倫", "有沒有拴，他也不知道？"], ["牛主人", "對！"]]
   - match: {2: sign}
-    again: [["亞倫", "牌子拴不住牛。"]]
+    again: [["亞倫", 立牌子拴不住牛，要找繩子的證據。]]
   - match: {2: [claimGentle, confess, uncle, gored, told, patches]}
     again: [["亞倫", "這張沒有寫到拴牛的事。"]]
   - match:
       0: gentle
       1: knew
     again:
-      - ["亞倫", "牠從來沒頂過人，主人卻早就知道牠會頂人？我寫不下去。"]
+      - ["亞倫", 牛沒頂過人，主人卻早知道會頂？前後矛盾。]
 correct: [gores, knew, loose]
 slots:
   - - law
@@ -644,7 +644,7 @@ rules:
       law: "33"
     again:
       - ["", "亞倫左右看了看。"]
-      - ["亞倫", "這裡沒有井。"]
+      - ["亞倫", 那一條是掉進井裡，跟牛頂牛無關。]
   - match:
       law: "28"
     again:
@@ -702,7 +702,7 @@ rules:
   - match:
       act: tie
     again:
-      - ["鄰居", "早該拴了！可是我的牛呢？"]
+      - ["鄰居", 早該拴牠了！但我的損失怎麼賠？]
   - match:
       act: sell
       what: [owner, neighbor]
@@ -719,7 +719,7 @@ rules:
       what: other
     again:
       - ["", "另一頭牛抬起頭，一臉無辜。"]
-      - ["亞倫", "撞的又不是牠。"]
+      - ["亞倫", 頂死牛的不是牠，不能賣這一頭。]
   - match:
       act: pay
       what: owner
@@ -729,7 +729,7 @@ rules:
       act: pay
       what: neighbor
     again:
-      - ["鄰居", "賠我？賠給誰？"]
+      - ["鄰居", 叫我賠？那要賠給誰？]
   - match:
       act: pay
       what: dead
@@ -766,22 +766,22 @@ rules:
       law: "36"
       act: sell
     again:
-      - ["亞倫", "你引的那一條不是這樣寫的。要不要再唸一次？"]
+      - ["亞倫", 這條經文不是賣掉平分，再唸一次吧。]
   - match:
       law: "35"
       act: pay
     again:
-      - ["亞倫", "你引的那一條不是這樣寫的。要不要再唸一次？"]
+      - ["亞倫", 這條經文不是這樣賠的，再唸一次吧。]
   - match:
       law: "35"
       who: [owner, neighbor]
     again:
-      - ["亞倫", "經文寫的是「他們」要賣。"]
+      - ["亞倫", 經文說「他們」一起賣，看清楚是誰。]
   - match:
       law: "35"
       keep: [owner, neighbor]
     again:
-      - ["亞倫", "這一條的最後一句，再唸一次？"]
+      - ["亞倫", 再唸這條最後一句，死牛怎麼分？]
   - when: gentle
     match: {law: "35", 0: gentle, 1: unaware, 2: loose}
     win: true
@@ -820,7 +820,7 @@ next:
       - steps: [{do: night}]
       - steps: [{do: solo, who: buyer, moods: {buyer: tired}, turns: {buyer: angry}}]
         lines:
-          - ["", "今天一早，買牛的人來排隊了。他站著。"]
+          - ["", 今天一早，買牛的人來排隊了，也只能站著。]
           - ["買牛的人", "他賣我的時候說，牠最乖。"]
       - steps: [{do: pair, who: [owner, neighbor], moods: {owner: guilty, neighbor: angry}, turns: {owner: shock, neighbor: cry}}]
         lines:
@@ -876,7 +876,7 @@ success:
   scenes:
     - steps: [{do: feed, who: neighbor, what: other, moods: {neighbor: calm}, turns: {neighbor: smug}}]
       lines:
-        - ["", "鄰居把手裡那把草餵給牠。"]
+        - ["", 鄰居把早上那把草，餵給新賠來的活牛。]
     - steps: [{do: take, who: owner, what: dead, moods: {owner: calm}, turns: {owner: tired}}]
       lines:
         - ["", "牛主人拖著死牛走了三步，又回過頭。"]
@@ -885,7 +885,7 @@ success:
       lines:
         - ["", "隊伍裡有幾個人忽然說要回家拴牛。", {crowd: leave}]
 swaps:
-  - label: "跟今天一樣"
+  - label: 跟今天一樣，早知道牠會頂
     truth: known
     facts: [gores, knew, loose]
     law: "36"
@@ -1087,7 +1087,7 @@ jokes:
 - match: {who: owner, act: tie, what: other}
   show:
   - [牛主人, 那一頭什麼都沒做！, {mood: shock, act: shrug}]
-  - [鄰居, 你的牛都是這樣開始的。, {mood: angry, act: point, crowd: laugh}]
+  - [鄰居, 你每一頭牛，都是這樣放著不管的。, {mood: angry, act: point, crowd: laugh}]
 - match: {who: both, act: sell, what: owner}
   show:
   - [牛主人, 把我賣了，錢我分一半？, {mood: smug, act: nod}]

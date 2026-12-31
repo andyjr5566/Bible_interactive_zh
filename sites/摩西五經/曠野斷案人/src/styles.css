@@ -41,7 +41,7 @@ small {display:block;font-size:14px}
   opacity:1;
   transition:opacity .25s ease;
 }
-.saved-notice:empty {opacity:0}
+.saved-notice:empty {opacity:0;transition:none}
 .pending-title {font-family:Iansui,"Microsoft JhengHei",sans-serif}
 .story-paper>small {grid-column:1;font-size:14px}
 button,a {touch-action:manipulation;max-width:100%;overflow-wrap:anywhere}
@@ -88,7 +88,7 @@ p,h1,h2,h3 {margin:6px 0 12px}
 h2 {font-size:23px}
 h3 {font-size:19px;margin-top:18px}
 .dialogue {
-  font-size:18px;line-height:32px;max-height:128px;overflow:auto;cursor:pointer;
+  font-size:18px;line-height:32px;max-height:140px;overflow:auto;cursor:pointer;
   scrollbar-width:thin;
 }
 .dialogue p {margin:0}

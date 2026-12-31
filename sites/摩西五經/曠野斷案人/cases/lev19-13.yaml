@@ -9,12 +9,16 @@ follows: open-well
 tone: 輕鬆
 truths: [late, paid, double]
 opening: 第四案：挖井的工錢
-story: [營地邊上有一口新井，前天剛挖好。, 兩個人都說，井是他挖的。, 一個要工錢，一個說不欠。, 摩西，你來審。]
+story:
+- 挖井的人說，他幫井主挖了一口井。
+- 挖了一整天，工錢還沒拿到。
+- 井主說，井是他自己挖的，不用付錢。
+- 誰說的才對？摩西，你來審。
 intro:
 - [挖井的人, 我挖了一整天，工錢還沒拿到。, {mood: tired}]
 - [井主, 井是我一個人挖的。, {mood: smug}]
-- [挖井的人, ……那我的手怎麼了？, {act: stare}]
-- [排隊的人, 他上次跟我說明天，是上個月。, {crowd: laugh, mood: calm}]
+- [挖井的人, 那我的手怎麼會磨成這樣？, {act: stare}]
+- [排隊的人, 井主欠我的錢，也都說明天再還。, {crowd: laugh, mood: calm}]
 book: 出埃及記
 openingVerse:
   ref: 出 18:16
@@ -151,7 +155,7 @@ scene:
       after: item/shovel
     guest:
     - lines:
-      - ['', 他站著也能打瞌睡。, {act: doze, 'on': guest}]
+      - ['', 他昨晚住在井主家，現在站著也能打瞌睡。, {act: doze, 'on': guest}]
     aaron:
     - lines:
       - ['', 亞倫抱著紀錄板，眉頭皺得很緊。, {act: stare, 'on': aaron}]
@@ -160,8 +164,8 @@ scene:
       - ['', 木蓋把井口蓋得嚴嚴實實。, {'on': well}]
     pillow:
     - lines:
-      - ['', 中間凹著一個頭的印子。, {'on': pillow}]
-      - ['', 有一邊鼓鼓的。, {'on': pillow}]
+      - ['', 這是井主家的枕頭，中間凹著一個頭的印子。, {'on': pillow}]
+      - ['', 枕頭底下有一邊鼓鼓的。, {'on': pillow}]
     - lines:
       - ['', 剛才鼓起來的地方塌下去了。, {'on': pillow}]
       after: item/bag
@@ -175,34 +179,34 @@ scene:
       cards: [mind]
       after: ask/owner
     - lines:
-      - [井主, 我說「我先在心裡挖好了。」, {mood: guilty}]
-      - [井主, 真動手的是他。, {act: nod}]
+      - [井主, 我剛才說「在心裡挖好了」是騙人的。, {mood: guilty}]
+      - [井主, 真正動手挖的是他。, {act: nod}]
       cards: [mind]
       after: confess/owner
     worker:
     - lines:
       - [挖井的人, '我從{天亮挖到日落。|hours}', {mood: tired}]
       - [挖井的人, 挖完我就去要工錢。, {mood: calm, act: nod}]
-      - [挖井的人, '{他說明天再來拿。|tomorrow}', {act: shake}]
+      - [挖井的人, '{井主叫我明天再來拿。|tomorrow}', {act: shake}]
       cards: [dig, delay]
     - lines:
-      - [挖井的人, 家裡五個人，一塊餅切成五塊。, {mood: tired, crowd: hush, judge: calm}]
+      - [挖井的人, 沒拿到工錢，我們家五個人分一塊餅。, {mood: tired, crowd: hush, judge: calm}]
     - lines:
       - [挖井的人, 我想趕快回去煮晚飯。, {mood: calm}]
     guest:
     - lines:
-      - [客人, '他家的{枕頭很好|ring}，就是會響。', {mood: calm, act: yawn}]
+      - [客人, '井主家的{枕頭很好|ring}，就是會響。', {mood: calm, act: yawn}]
     - lines:
-      - [客人, 好不容易躺下，誰有力氣掀。, {mood: tired, act: doze}]
+      - [客人, 我好不容易躺下，哪有力氣掀枕頭。, {mood: tired, act: doze}]
     - lines:
-      - [客人, 原來我枕的是別人的晚飯。, {mood: shock}]
+      - [客人, 原來我枕的是別人買晚飯的錢。, {mood: shock}]
       after: confess/owner
     aaron:
     - lines:
-      - [亞倫, 工錢講好是一小袋銀子。, {mood: calm, act: nod}]
+      - [亞倫, 井主答應付的工錢，是一小袋銀子。, {mood: calm, act: nod}]
       tips: true
     - lines:
-      - [亞倫, 我看看還差什麼。, {act: stare}]
+      - [亞倫, 我看看還缺什麼線索。, {act: stare}]
       tips: true
     well:
     - lines:
@@ -211,13 +215,13 @@ scene:
       - [亞倫, 它剛才吞了一口水。, {act: stare}]
     - lines:
       - ['', 你再問一次。, {'on': well}]
-      - ['', 水面浮起一個泡，破了。, {'on': well}]
+      - ['', 井蓋底下「波」一聲，像有個泡破了。, {'on': well}]
       - [亞倫, 它只想說到這裡。, {act: shake, crowd: laugh}]
     pillow:
     - lines:
       - ['', 你輕輕壓一下。「叮。」, {'on': pillow}]
       - [客人, 半夜就是這個聲音！, {mood: shock, act: point}]
-      - [亞倫, 它比客人清醒。, {mood: tired, crowd: laugh}]
+      - [亞倫, 這枕頭比客人清醒。, {mood: tired, crowd: laugh}]
     - lines:
       - ['', 你又拍了兩下，一點聲音都沒有。, {'on': pillow}]
       - [客人, 它不響了，我反而睡不著。, {act: yawn}]
@@ -232,8 +236,8 @@ scene:
     - lines:
       - ['', 兩隻手纏著布條。, {mood: tired, 'on': worker}]
       - ['', 他鬆開布條，兩隻手都是水泡。, {mood: tired, 'on': worker}]
-      - [挖井的人, 這個給你看。, {act: nod}]
-      - [挖井的人, 柄上有我的手印。, {act: point}]
+      - [挖井的人, 這把鏟子給你看。, {act: nod}]
+      - [挖井的人, 握把上有我的手印。, {act: point}]
       cards: [wraps]
       item: shovel
       hide: [shovel]
@@ -249,7 +253,7 @@ scene:
     - lines:
       - ['', 你一伸手，他就把紀錄板抱緊。, {act: flinch, 'on': aaron}]
       - [亞倫, 字還沒乾。, {mood: angry}]
-      - [亞倫, 你碰了，明天就要重新問。, {act: shake}]
+      - [亞倫, 你把字弄糊了，明天就要重新問一遍。, {act: shake}]
     well:
     - lines:
       - ['', 你按了按木蓋，很涼，也沒晃動。, {'on': well}]
@@ -268,9 +272,9 @@ scene:
       owner:
       - lines:
         - [井主, 誰家的鏟子？, {act: shrug}]
-        - [井主, 會弄髒衣服。, {mood: guilty}]
+        - [井主, 拿開，會弄髒我的衣服。, {mood: guilty}]
       - lines:
-        - ['', 柄上的手印比他的手大一圈。, {act: stare, judge: shock, 'on': owner}]
+        - ['', 鏟柄上的手印比井主的手大一圈。, {act: stare, judge: shock, 'on': owner}]
         - [井主, ……我前天手比較大。, {act: sweat, crowd: laugh}]
         - [井主, 好啦，他有幫忙。, {mood: guilty}]
         - [井主, '可是{工錢我早就給了！|bread}', {mood: angry}]
@@ -282,14 +286,14 @@ scene:
         after: confess/owner
       worker:
       - lines:
-        - [挖井的人, 你看，握過的地方都磨亮了。, {act: point}]
+        - [挖井的人, 你看，我握過的地方都磨亮了。, {act: point}]
       guest:
       - lines:
         - [客人, 可以借我墊頭嗎？, {act: yawn}]
         - [挖井的人, 不行。, {mood: angry}]
       aaron:
       - lines:
-        - [亞倫, 這兩個手印，我先記下來。, {act: nod}]
+        - [亞倫, 鏟柄上有一雙大手印，我先記下來。, {act: nod}]
       well:
       - lines:
         - ['', 你把鏟子靠在井蓋邊。, {'on': well}]
@@ -304,31 +308,31 @@ scene:
         - [井主, 好眼熟的袋子。, {mood: guilty}]
         - [井主, 大概是我的。, {act: shrug}]
       - lines:
-        - ['', 你晃了晃錢袋。, {crowd: hush, judge: calm, 'on': owner}]
-        - [井主, ……我怕弄丟，先讓它睡我家。, {mood: guilty}]
-        - [亞倫, 睡了兩個晚上。, {act: stare, crowd: whisper}]
+        - ['', 你晃了晃錢袋，叮叮響，跟枕頭響的聲音一樣。, {crowd: hush, judge: calm, 'on': owner}]
+        - [井主, ……我怕錢弄丟，先讓它睡我家。, {mood: guilty}]
+        - [亞倫, 錢在你家睡了兩個晚上。, {act: stare, crowd: whisper}]
         cards: [admit]
         after: confess/owner
       worker:
       - lines:
         - ['', 他盯著錢袋，沒有伸手。, {act: stare, 'on': worker}]
-        - [挖井的人, 講好的就是這一袋。, {act: nod}]
+        - [挖井的人, 井主講好給我的，就是這一袋。, {act: nod}]
       guest:
       - lines:
         - [客人, 就是你！, {mood: shock, act: point}]
         - [客人, 害我整晚沒睡！, {mood: angry}]
       aaron:
       - lines:
-        - [亞倫, 我先記，還沒交出去。, {act: nod}]
+        - [亞倫, 我記下來：錢袋找到了，還沒交給挖井的人。, {act: nod}]
       well:
       - lines:
         - ['', 井裡「咕嚕」一聲。, {'on': well}]
         - [亞倫, 這次它吞得比較大聲。, {mood: shock}]
       pillow:
       - lines:
-        - ['', 放回去，叮。, {'on': pillow}]
-        - ['', 拿起來，不響。, {'on': pillow}]
-        - [亞倫, 查清楚了。, {act: nod}]
+        - ['', 你把錢袋放回枕頭底下，枕頭就會響。, {'on': pillow}]
+        - ['', 你把錢袋拿出來，枕頭就不響了。, {'on': pillow}]
+        - [亞倫, 原來響的是這袋銀子。, {act: nod}]
 follow:
   dawn:
   - lines:
@@ -336,7 +340,7 @@ follow:
     - [井主, 累得我晚上都睡不著。, {mood: tired}]
     - [亞倫, 你昨天說你睡得很好。, {act: stare, crowd: whisper}]
   - lines:
-    - [井主, 我那天根本沒下去。, {mood: guilty}]
+    - [井主, 前天我根本沒下去挖井。, {mood: guilty}]
     after: confess/owner
   hours:
   - lines:
@@ -347,13 +351,13 @@ follow:
   ring:
   - lines:
     - [客人, 整晚叮叮響。, {mood: tired}]
-    - [客人, 我以為有人在數羊。, {act: yawn}]
+    - [客人, 我還以為是羊脖子上的鈴鐺。, {act: yawn}]
     cards: [sound]
   bread:
   - lines:
-    - [井主, 我說「他吃了我一塊餅。那就是工錢。」, {mood: guilty}]
-    - [排隊的人, 那我昨天也領過工錢了！, {crowd: laugh, mood: calm}]
-    - [亞倫, 我也領了兩塊。, {act: shrug}]
+    - [井主, 他吃了我一塊餅。那就是工錢。, {mood: guilty}]
+    - [排隊的人, 他昨天也請我吃餅，那我也領過工錢了！, {crowd: laugh, mood: calm}]
+    - [亞倫, 那我領過兩次。, {act: shrug}]
     cards: [meal]
 cards:
   wraps: {text: 兩隻手纏著布條。, reads: {0: hired}, from: 你}
@@ -362,11 +366,11 @@ cards:
   print: {text: 鏟柄上的手印比井主的手大, reads: {0: hired}, from: 你}
   alone: {text: 「井是我一個人挖的。」, reads: {0: self}, from: 井主}
   mind: {text: 「我先在心裡挖好了。」, reads: {0: self}, from: 井主}
-  delay: {text: 「他說明天再來拿。」, reads: {1: owed}, from: 挖井的人}
+  delay: {text: 「井主叫我明天再來拿。」, reads: {1: owed}, from: 挖井的人}
   sound: {text: 「整晚叮叮響。」, reads: {1: owed}, from: 客人}
   silver: {text: 枕頭底下有一袋銀子。, reads: {1: owed}, from: 你}
   ringing: {text: 你拎起來一晃，叮叮響。, reads: {1: owed}, from: 你}
-  admit: {text: 「……我怕弄丟，先讓它睡我家。」, reads: {1: owed}, from: 井主}
+  admit: {text: 「……我怕錢弄丟，先讓它睡我家。」, reads: {1: owed}, from: 井主}
   claim: {text: 「工錢我早就給了！」, reads: {1: given}, from: 井主}
   meal: {text: 「他吃了我一塊餅。那就是工錢。」, reads: {1: given}, from: 井主}
 readings:
@@ -379,32 +383,32 @@ checks:
     0: [delay, sound, silver, ringing, admit, claim, meal]
   again:
   - [亞倫, 這張說的是工錢。, {act: point}]
-  - [亞倫, 井是誰挖的？, {act: stare}]
+  - [亞倫, 這一題問的是「井是誰挖的」。, {act: stare}]
 - match:
     1: [wraps, dig, soft, print, alone, mind]
   again:
-  - [亞倫, 挖了一整天，錢有沒有拿到？, {act: shake}]
+  - [亞倫, 這一題問的是「工錢給了沒有」。, {act: shake}]
 - match: {0: self, 1: given}
   again:
-  - [亞倫, 自己挖的井，工錢給了誰？, {act: stare}]
+  - [亞倫, 井主自己挖的井，那工錢給了誰？, {act: stare}]
   - [井主, ……給我自己。, {act: sweat}]
 - match: {0: self, 1: owed}
   again:
-  - [亞倫, 自己挖的井，欠誰工錢？, {act: stare}]
+  - [亞倫, 井主自己挖的井，那他欠誰工錢？, {act: stare}]
 - match: {0: hired, 1: given}
   again:
-  - [亞倫, 給過了？, {mood: shock}]
-  - [亞倫, 他說他拿到什麼？, {act: point}]
+  - [亞倫, 你說工錢給過了？, {mood: shock}]
+  - [亞倫, 那挖井的人怎麼說還沒拿到？, {act: point}]
 rules:
 - match: {law: lost}
   again:
   - [井主, 對，我是在幫他保管！, {mood: smug}]
-  - [亞倫, 那條說的是撿到的。, {act: shake}]
-  - [亞倫, 這袋沒有掉過。, {act: stare}]
+  - [亞倫, 那條經文說的是撿到失物。, {act: shake}]
+  - [亞倫, 這袋銀子不是撿來的。, {act: stare}]
 - match: {law: loan}
   again:
-  - [亞倫, 這條說的是借錢。, {act: point}]
-  - [挖井的人, 我沒借他錢。, {act: shake}]
+  - [亞倫, 這條經文說的是借錢的事。, {act: point}]
+  - [挖井的人, 我也沒向他借錢。, {act: shake}]
   - [挖井的人, 我來領工錢。, {mood: tired}]
 - match: {law: '13'}
   needs: {0: hired, 1: owed}
@@ -431,12 +435,12 @@ rules:
   - [亞倫, 誰請人挖井，誰就得付工錢。, {act: point}]
 - match: {who: aaron}
   again:
-  - [亞倫, 我只負責記。, {mood: shock}]
+  - [亞倫, 我只負責記錄案情。, {mood: shock}]
   - [亞倫, 請他挖井的是誰？, {act: point}]
 - match: {who: worker}
   again:
   - [挖井的人, 我自己付給自己？, {mood: tired}]
-  - [亞倫, 該付錢的是請你做工的人。, {act: nod}]
+  - [亞倫, 該付錢的是請他做工的人。, {act: nod}]
 - match: {law: '13', time: never}
   again:
   - [亞倫, 他還沒拿到工錢。, {act: shake}]
@@ -445,12 +449,12 @@ rules:
     law: '13'
     time: [later, morning]
   again:
-  - [亞倫, 等到那時候，工錢又要過夜了。, {act: shake}]
+  - [亞倫, 工錢不能過夜，不能等到那時候。, {act: shake}]
 - match:
     law: '11'
     time: [now, later, morning]
   again:
-  - [亞倫, 這次工錢已經給了。, {act: nod}]
+  - [亞倫, 這個假設裡，工錢已經給了。, {act: nod}]
   - [亞倫, 還要再給一次嗎？, {act: stare}]
 - match: {what: well}
   again:
@@ -503,7 +507,7 @@ jokes:
   show:
   - [挖井的人, 這怎麼搬？, {act: stare}]
   - [井主, 你先把水倒掉。, {act: shrug}]
-  - [排隊的人, 那個洞呢？, {crowd: laugh, mood: calm}]
+  - [排隊的人, 那個洞要怎麼搬？, {crowd: laugh, mood: calm}]
 - match: {who: owner, time: morning, what: well}
   show:
   - [亞倫, 明天早上它還是在原地。, {mood: calm}]
@@ -531,7 +535,7 @@ jokes:
 - match: {who: guest, time: now, what: bread}
   show:
   - [客人, 我昨晚才來這裡作客。, {mood: guilty}]
-  - [井主, 太好了，連我的客人都請客。, {mood: smug}]
+  - [井主, 太好了，換我的客人請客了。, {mood: smug}]
 - match: {who: guest, time: now, what: pillow}
   show:
   - [客人, 拿去吧。, {mood: cry}]
@@ -549,7 +553,7 @@ jokes:
   - [客人, 你幫我搬嗎？, {act: stare}]
 - match: {who: aaron, time: now, what: wage}
   show:
-  - [亞倫, 我才寫到一半，怎麼就輪到我了？, {mood: shock}]
+  - [亞倫, 我才寫到一半，怎麼就輪到我付錢了？, {mood: shock}]
   - [挖井的人, 你先寫完。, {mood: calm}]
   - [挖井的人, 我等你。, {act: stare}]
 - match: {who: aaron, time: morning, what: wage}
@@ -567,13 +571,13 @@ jokes:
   - [亞倫, 你有餅怎麼不早說？, {mood: shock}]
 - match: {who: aaron, time: now, what: pillow}
   show:
-  - [亞倫, 我都用摺起來的衣服墊。, {mood: guilty}]
+  - [亞倫, 我都用衣服摺起來當枕頭。, {mood: guilty}]
   - [客人, 衣服比較軟，換我試試。, {act: nod}]
 - match: {who: aaron, time: now, what: well}
   show:
   - [亞倫, 我連井蓋都搬不動。, {mood: tired}]
   - [井主, 那你先搬比較輕的。, {mood: smug}]
-  - [亞倫, 你說那個洞？, {mood: shock}]
+  - [亞倫, 井最輕的，就是那個洞吧？, {mood: shock}]
 - match: {who: aaron, time: later, what: well}
   show:
   - [亞倫, 下一口井，我也得來審嗎？, {mood: tired}]
@@ -591,7 +595,7 @@ jokes:
   show:
   - [挖井的人, 我本來就不用付給自己。, {act: shake}]
   - [井主, 太好了！, {mood: smug}]
-  - [井主, 那我也順便不用！, {crowd: cheer, mood: calm}]
+  - [井主, 那我也順便不用付了！, {crowd: cheer, mood: calm}]
 - match: {who: worker, time: now, what: bread}
   show:
   - [挖井的人, 我家要是有一盤餅，我就不來了。, {mood: tired}]
@@ -611,40 +615,40 @@ jokes:
 next:
   tomorrow:
     hint: 工錢不能留到早晨。再看什麼時候該給。
-    news: 井主家的「明天」已經住了三天。
+    news: 井主說「明天給」，已經說了三天。
     scenes:
     - steps: [{do: night}]
     - steps: [{do: solo, who: worker}]
       lines:
       - ['', 隔天，挖井的人又來了。, {mood: tired, 'on': worker}]
-      - ['', 你問他拿到了沒有。, {'on': worker}]
-      - [挖井的人, 他說明天。, {act: shake}]
+      - ['', 你問他，工錢拿到了沒有。, {'on': worker}]
+      - [挖井的人, 井主說，明天再給。, {act: shake}]
     - steps: [{do: pair, who: [aaron, worker]}]
       lines:
-      - [亞倫, 昨天說的明天，是今天。, {act: stare}]
+      - [亞倫, 昨天他說明天給，那就是今天。, {act: stare}]
       - [挖井的人, 我也這樣跟他說。, {mood: tired}]
-      - [挖井的人, 他說，對，明天。, {act: shrug, crowd: whisper}]
+      - [挖井的人, 他說：「對，明天給。」, {act: shrug, crowd: whisper}]
   bread:
     hint: 講好的是一袋銀子。再看該給他什麼。
-    news: 今天全營都有餅，沒有人有錢。
+    news: 今天井主用餅付工錢，大家拿餅卻買不到糧。
     scenes:
     - steps: [{do: night}]
     - steps: [{do: pair, who: [worker, seller]}]
       lines:
       - ['', 隔天，挖井的人拿餅去換糧。, {mood: tired, 'on': worker}]
       - [賣糧的人, 餅？, {mood: shock}]
-      - [賣糧的人, 我這裡也有一塊他給的。, {act: shake, crowd: whisper}]
-      - [挖井的人, 講好的是工錢。, {mood: tired}]
-happened: 兩個人都說井是他挖的
-lawAsk: 先看這是什麼錢，再看給了沒有。
+      - [賣糧的人, 井主也給過我一塊，餅不能換糧。, {act: shake, crowd: whisper}]
+      - [挖井的人, 他答應給我銀子，卻只給我餅。, {mood: tired}]
+happened: 挖井的人沒拿到工錢
+lawAsk: 先看這是哪一種錢，再看給了沒有。
 lawNote: 「工價」就是工錢。
 account:
   events:
   - [在吵什麼, 挖井的人說他挖了一天井，還沒拿到工錢。井主說井是他自己挖的。]
-  - [前天, 挖井的人從天亮挖到日落。井主叫他明天再來拿。]
-  - [這兩夜, 井主把工錢藏在枕頭底下。昨天夜裡，來作客的人睡在上面。]
-  - [今天, 井主怕丟臉，先說井是自己挖的，又說工錢給過了。]
-  point: 看工錢給了沒有，還是留在井主家過夜。
+  - [前天, 挖井的人從天亮挖到日落，井主卻叫他明天再來拿工錢。]
+  - [這兩夜, 井主把工錢藏在枕頭底下。昨天夜裡，來作客的人就睡在枕頭上。]
+  - [今天, 井主怕丟臉，先硬說井是自己挖的，被拆穿後又改口說工錢給過了。]
+  point: 工錢給了沒有，還是留在井主家過夜？
 items: {shovel: 鏟子, bag: 錢袋}
 questions: [這口井是誰挖的？, 工錢給了沒有？]
 doubts:
@@ -674,21 +678,21 @@ success:
   slot: what
   variants:
     wage: []
-  news: 全營的人今天都在還錢，最後發現是同一袋。
+  news: 大家拿同一袋銀子還錢，最後又回到井主手上。
   scenes:
   - steps: [{do: give, from: owner, to: worker, what: purse}]
     lines:
     - [挖井的人, 我可以回家了嗎？, {mood: tired}]
   - steps: [{do: give, from: worker, to: aunt, what: purse}]
     lines:
-    - [挖井的人, 欠你的麵。, {act: nod}]
+    - [挖井的人, 大嬸，上次欠你的麵錢，還你。, {act: nod}]
   - steps: [{do: give, from: aunt, to: owner, what: purse}]
     lines:
-    - [大嬸, 昨天的餅錢。, {mood: calm}]
-    - [井主, 它又回來了。, {mood: shock, crowd: laugh}]
+    - [大嬸, 井主，這是昨天跟你買餅的錢。, {mood: calm}]
+    - [井主, 我的錢袋又回來了。, {mood: shock, crowd: laugh}]
   - steps: [{do: wide}]
     lines:
-    - [亞倫, 今天不要讓它過夜。, {act: point}]
+    - [亞倫, 這次別再讓工錢留到過夜了。, {act: point}]
     - ['', 有人跑回家翻枕頭。, {crowd: leave, 'on': all}]
     - [排隊的人, 我的牛不見了！, {mood: shock, crowd: stepBack}]
 solutions:
@@ -711,14 +715,14 @@ swaps:
     - steps: [{do: solo, who: worker}]
       lines:
       - ['', 挖井的人摸摸腰帶，拿出一袋銀子。, {mood: shock, 'on': worker}]
-      - [挖井的人, ……我放得太好了。, {act: sweat, crowd: laugh}]
+      - [挖井的人, ……我藏得太好，自己都忘了。, {act: sweat, crowd: laugh}]
     - steps: [{do: pair, who: [owner, aaron]}]
       lines:
       - [井主, 你看！, {mood: smug}]
       - [井主, 我說我給了！, {act: point}]
-      - [亞倫, 這次他說的是真的，我記兩次。, {act: nod, crowd: cheer}]
+      - [亞倫, 這次他說的是真的，我記清楚了。, {act: nod, crowd: cheer}]
   link: lev19-11
-- label: 井主本來打算明天多給他一倍。
+- label: 井主還沒給，但打算明天多給一倍。
   truth: double
   law: '13'
   facts: [hired, owed]
@@ -743,13 +747,13 @@ counter: ask/pillow
 counts: [問枕頭, 亞倫聽不下去]
 confess: [owner]
 leader:
-- {id: worker, ok: true, quote: 講好的就是這一袋。, reply: 亞倫：「多一塊銀子，他也會還。」}
+- {id: worker, ok: true, quote: 井主講好給我的，就是這一袋。, reply: 亞倫：「多一塊銀子，他也會還。」}
 - {id: owner, ok: false, quote: 井是我一個人挖的。, reply: 亞倫：「他要是當首領，每一案都明天審。」}
-- {id: guest, ok: false, quote: 好不容易躺下，誰有力氣掀。, reply: 亞倫：「他很誠實。可是叫不醒。」}
+- {id: guest, ok: false, quote: 我好不容易躺下，哪有力氣掀枕頭。, reply: 亞倫：「他很誠實。可是叫不醒。」}
 best:
 - [show/owner/shovel, 井主, ……我前天手比較大。]
-- [show/owner/bag, 井主, ……我怕弄丟，先讓它睡我家。]
+- [show/owner/bag, 井主, ……我怕錢弄丟，先讓它睡我家。]
 - [ask/owner, 井主, 前天太熱，我先在心裡挖好了。]
-- [bread, 井主, 我說「他吃了我一塊餅。那就是工錢。」]
-- [ring, 客人, 我以為有人在數羊。]
-- [ask/guest, 客人, 好不容易躺下，誰有力氣掀。]
+- [bread, 井主, 他吃了我一塊餅。那就是工錢。]
+- [ring, 客人, 我還以為是羊脖子上的鈴鐺。]
+- [ask/guest, 客人, 我好不容易躺下，哪有力氣掀枕頭。]

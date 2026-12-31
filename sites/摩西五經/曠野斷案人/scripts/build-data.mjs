@@ -18,7 +18,7 @@ const files = readdirSync('cases').filter(file => file.endsWith('.yaml')).sort()
 const ids = new Set()
 // Keep the approved dialogue independent of the generated data.
 const dialogue = {
-  'ox-gores-ox':'d790a006d43e24139d2c9784b08778de63941fa7752021bc2bb0682226298e0a',
+  'ox-gores-ox':'be36f3acfc4d4d7d32e5f43c220542643b091a5e4482e6c2c41eb46b37ee1be2',
   'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
 }
 const lookFields = {
@@ -28,7 +28,7 @@ const lookFields = {
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles date'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date'
 }
 const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak'.split(' ')
 

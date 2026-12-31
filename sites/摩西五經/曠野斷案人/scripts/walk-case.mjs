@@ -92,7 +92,7 @@ function plan() {
     if (result.next && !next.has(result.next)) next.set(result.next, values)
   }
   const wrongLaw = c.rules.find(r=>r.again && r.match?.law && Object.keys(r.match).length===1)
-  if (wrongLaw) add('選錯律法', [['useLaw',wrongLaw.match.law]], '選錯律法', wrongLaw.again)
+  if (wrongLaw) add('選錯律法', [['useLaw',[wrongLaw.match.law].flat()[0]]], '選錯律法', wrongLaw.again)
   const originalLaw = c.solutions[0][0]
   add('判決', [['useLaw',originalLaw]])
   const replay = steps.slice(investigation).filter(step => !step.reply).flatMap(step => step.clicks)

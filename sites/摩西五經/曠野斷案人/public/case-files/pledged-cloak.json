@@ -1,0 +1,3688 @@
+{
+  "id": "pledged-cloak",
+  "status": "ready",
+  "level": 1,
+  "law": "ex22-26",
+  "title": "天黑以前的外衣",
+  "number": "第七案",
+  "follows": "lying-man",
+  "tone": "輕鬆",
+  "crowdName": "排隊的人",
+  "truths": [
+    "cloak",
+    "bowl",
+    "mill"
+  ],
+  "opening": "第七案：天黑以前的外衣",
+  "story": [
+    "三天前，有個人向債主借了一袋麥子。",
+    "今天太陽很大，營地熱得沒有風。",
+    "債主卻在大熱天，穿著兩件外衣來。",
+    "兩人爭這件外衣，摩西，你來審！"
+  ],
+  "intro": [
+    [
+      "借麥子的人",
+      "債主身上那件外衣是我的，快還我！",
+      {
+        "act": "flinch",
+        "mood": "tired"
+      }
+    ],
+    [
+      "債主",
+      "這件外衣是我花錢買來的。",
+      {
+        "mood": "smug"
+      }
+    ],
+    [
+      "亞倫",
+      "大熱天穿兩件外衣，你不熱嗎？",
+      {
+        "mood": "calm",
+        "act": "stare"
+      }
+    ],
+    [
+      "債主",
+      "不熱。",
+      {
+        "mood": "smug",
+        "act": "sweat",
+        "pause": 500,
+        "crowd": "laugh"
+      }
+    ]
+  ],
+  "book": "出埃及記",
+  "openingVerse": {
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "cloak": {
+      "book": "出埃及記",
+      "ref": "出 22:26–27",
+      "chapter": 22,
+      "verses": [
+        26,
+        27
+      ],
+      "use": "拿別人的衣服作抵押，那是他唯一可以蓋的",
+      "marks": [
+        "衣服作當頭",
+        "日落以先歸還他",
+        "只有這一件當蓋頭",
+        "他拿什麼睡覺呢"
+      ],
+      "text": "你即或拿鄰舍的衣服作當頭，必在日落以先歸還他；因他只有這一件當蓋頭，是他蓋身的衣服，若是沒有，他拿什麼睡覺呢？他哀求我，我就應允，因為我是有恩惠的。"
+    },
+    "bowl": {
+      "book": "申命記",
+      "ref": "申 24:10–11",
+      "chapter": 24,
+      "verses": [
+        10,
+        11
+      ],
+      "use": "收抵押的時候，要在門外等",
+      "marks": [
+        "不可進他家拿他的當頭",
+        "要站在外面",
+        "把當頭拿出來交給你"
+      ],
+      "text": "你借給鄰舍，不拘是什麼，不可進他家拿他的當頭。要站在外面，等那向你借貸的人把當頭拿出來交給你。"
+    },
+    "mill": {
+      "book": "申命記",
+      "ref": "申 24:6",
+      "chapter": 24,
+      "verses": [
+        6
+      ],
+      "use": "不可以拿磨麥子的石頭作抵押",
+      "marks": [
+        "全盤磨石或是上磨石",
+        "拿人的命作當頭"
+      ],
+      "text": "不可拿人的全盤磨石或是上磨石作當頭，因為這是拿人的命作當頭。"
+    },
+    "lost": {
+      "book": "申命記",
+      "ref": "申 22:3",
+      "chapter": 22,
+      "verses": [
+        3
+      ],
+      "use": "撿到別人遺失的東西",
+      "marks": [
+        "無論失落什麼",
+        "或是衣服",
+        "不可佯為不見"
+      ],
+      "text": "你的弟兄無論失落什麼，或是驢，或是衣服，你若遇見，都要這樣行，不可佯為不見。"
+    }
+  },
+  "cast": [
+    {
+      "id": "owner",
+      "name": "債主",
+      "spot": "right",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#4a6382",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "secondCloak"
+        ],
+        "cloak2": "#91432c"
+      },
+      "place": {
+        "wide": [
+          1.48,
+          0,
+          0.1
+        ],
+        "tall": [
+          1.15,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "borrower",
+      "name": "借麥子的人",
+      "spot": "left",
+      "mood": "tired",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#397778",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "none",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          -1.35,
+          0,
+          0.1
+        ],
+        "tall": [
+          -1.2,
+          0,
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "wearer",
+      "name": "借麥子的人",
+      "spot": "offstage",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#397778",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "none",
+        "brows": "thick",
+        "extras": [
+          "secondCloak"
+        ],
+        "cloak2": "#91432c"
+      }
+    },
+    {
+      "id": "watch",
+      "name": "守夜的人",
+      "spot": "queue",
+      "mood": "tired",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#63764a",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "none",
+        "brows": "thick",
+        "extras": [
+          "staff"
+        ]
+      },
+      "place": {
+        "wide": [
+          0,
+          0,
+          -2.35
+        ],
+        "tall": [
+          0,
+          0,
+          -2.55
+        ]
+      }
+    },
+    {
+      "id": "aaron",
+      "name": "亞倫",
+      "spot": "judge",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#4a6382",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      },
+      "place": {
+        "wide": [
+          -3.45,
+          0,
+          0.55,
+          0.46
+        ],
+        "tall": [
+          -2.4,
+          0,
+          1.35,
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "sack",
+      "name": "麥袋",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "sackHoles"
+      },
+      "place": {
+        "wide": [
+          -0.45,
+          0,
+          0.88
+        ],
+        "tall": [
+          -0.35,
+          0,
+          0.87
+        ]
+      }
+    },
+    {
+      "id": "husks",
+      "name": "麥殼",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "husks"
+      },
+      "place": {
+        "wide": [
+          -0.45,
+          0,
+          0.88
+        ],
+        "tall": [
+          -0.35,
+          0,
+          0.87
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "name": "乾棗",
+      "spot": "offstage",
+      "look": {
+        "kind": "thing",
+        "model": "date"
+      }
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.85,
+          1.05
+        ],
+        "tall": [
+          -1.18,
+          0.43,
+          2.95,
+          0.45
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    },
+    {
+      "id": "owner.secondCloak",
+      "name": "外衣",
+      "spot": "offstage",
+      "look": {
+        "kind": "thing",
+        "model": "secondCloak"
+      }
+    }
+  ],
+  "targets": {
+    "owner": "債主",
+    "borrower": "借麥子的人",
+    "watch": "守夜的人",
+    "aaron": "亞倫",
+    "owner.secondCloak": "外衣",
+    "sack": "麥袋"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "date": "乾棗",
+    "sack": "麥袋"
+  },
+  "scene": {
+    "look": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "他大熱天穿著兩件外衣，滿頭大汗。",
+              {
+                "on": "owner",
+                "frame": "whole",
+                "act": "sweat"
+              }
+            ],
+            [
+              "債主",
+              "我站得離雲比較近。",
+              {
+                "mood": "smug"
+              }
+            ],
+            [
+              "亞倫",
+              "天上連一朵雲都沒有。",
+              {
+                "act": "shake",
+                "crowd": "laugh"
+              }
+            ]
+          ],
+          "cards": [
+            "cloud"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "你打算等雲飄過來嗎？",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "債主",
+              "再等一下。",
+              {
+                "act": "sweat",
+                "mood": "guilty"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/owner",
+          "lines": [
+            [
+              "債主",
+              "穿兩件還硬撐，難怪我這麼熱。",
+              {
+                "act": "sweat",
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "borrower": [
+        {
+          "lines": [
+            [
+              "",
+              "他沒穿外衣，縮著肩膀。",
+              {
+                "on": "borrower",
+                "act": "flinch"
+              }
+            ],
+            [
+              "借麥子的人",
+              "昨晚太冷，我幾乎沒睡好。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "watch": [
+        {
+          "lines": [
+            [
+              "",
+              "他打了個大哈欠。",
+              {
+                "on": "watch",
+                "act": "yawn",
+                "mood": "tired"
+              }
+            ],
+            [
+              "",
+              "他站著就睡著了。",
+              {
+                "on": "watch",
+                "act": "doze"
+              }
+            ],
+            [
+              "守夜的人",
+              "我沒睡！",
+              {
+                "mood": "shock",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我一直在看太陽什麼時候下山。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ],
+      "owner.secondCloak": [
+        {
+          "lines": [
+            [
+              "",
+              "外面這件外衣太長，不像他的尺寸。",
+              {
+                "on": "owner.secondCloak",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "cards": [
+            "fit"
+          ]
+        },
+        {
+          "after": "item/date",
+          "lines": [
+            [
+              "",
+              "衣角的小袋子空了。",
+              {
+                "on": "owner.secondCloak"
+              }
+            ],
+            [
+              "",
+              "這件外衣對債主來說太長了。",
+              {
+                "on": "owner",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "cards": [
+            "fit"
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "lines": [
+            [
+              "",
+              "空麥袋扁扁地攤在地上。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "",
+              "粗布袋上被人剪了三個洞。",
+              {
+                "on": "sack",
+                "judge": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/sack",
+          "lines": [
+            [
+              "",
+              "你拿走麥袋，地上只剩幾粒麥殼。",
+              {
+                "on": "borrower",
+                "frame": "feet"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "ask": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "債主",
+              "這件是我{買的|buy}。",
+              {
+                "mood": "smug"
+              }
+            ]
+          ],
+          "cards": [
+            "bought"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "債主",
+              "我一點都不熱。",
+              {
+                "mood": "smug",
+                "act": "wobble"
+              }
+            ],
+            [
+              "亞倫",
+              "你都快熱暈了，先站穩再說。",
+              {
+                "act": "point",
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "債主",
+              "麥子是我借他的，一袋，滿滿的。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/owner",
+          "lines": [
+            [
+              "債主",
+              "我只是覺得這件外衣好看。",
+              {
+                "act": "lookAway",
+                "mood": "guilty"
+              }
+            ],
+            [
+              "債主",
+              "……是有一點熱。",
+              {
+                "act": "sweat",
+                "mood": "tired"
+              }
+            ],
+            [
+              "債主",
+              "麥子是我借他的，一袋，滿滿的。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "borrower": [
+        {
+          "lines": [
+            [
+              "借麥子的人",
+              "麥子我{還沒有還|debt}，這個是真的。",
+              {
+                "act": "nod"
+              }
+            ],
+            [
+              "借麥子的人",
+              "三天前，我把外衣押給他借麥子。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ],
+          "cards": [
+            "debtCard",
+            "pledged"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "借麥子的人",
+              "我這件外衣衣角縫著乾棗，留給女兒的。",
+              {
+                "mood": "calm",
+                "act": "point"
+              }
+            ]
+          ],
+          "cards": [
+            "fruit"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "借麥子的人",
+              "我只有那一件。{夜裡|sleep}全家都蓋它。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ],
+          "cards": [
+            "only",
+            "other"
+          ]
+        }
+      ],
+      "watch": [
+        {
+          "lines": [
+            [
+              "守夜的人",
+              "這三夜，我看見一個麥袋在{走路|walk}。",
+              {
+                "mood": "guilty",
+                "judge": "calm",
+                "crowd": "hush"
+              }
+            ]
+          ],
+          "cards": [
+            "walking"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "守夜的人",
+              "我叫它回去睡。它就回去了。",
+              {
+                "act": "nod"
+              }
+            ],
+            [
+              "亞倫",
+              "很聽話的麥袋。",
+              {
+                "mood": "calm",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "守夜的人",
+              "看見什麼，我就說什麼。我沒看清楚的，不說。",
+              {
+                "mood": "calm",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "太陽又低了一點，快天黑了。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "你想問經文說的{當頭|pledge}是什麼嗎？",
+              {
+                "act": "nod"
+              }
+            ]
+          ],
+          "tips": true
+        }
+      ],
+      "owner.secondCloak": [
+        {
+          "lines": [
+            [
+              "",
+              "你問外衣是誰的。",
+              {
+                "on": "owner.secondCloak"
+              }
+            ],
+            [
+              "債主",
+              "它說是我的。",
+              {
+                "act": "sweat",
+                "mood": "smug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "你又問了一次。",
+              {
+                "on": "owner",
+                "act": "sweat"
+              }
+            ],
+            [
+              "亞倫",
+              "它哭了。",
+              {
+                "mood": "calm",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/owner",
+          "lines": [
+            [
+              "債主",
+              "他把外衣押給我，我就穿上了。",
+              {
+                "mood": "guilty"
+              }
+            ]
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "lines": [
+            [
+              "",
+              "你問麥袋昨晚去了哪裡。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "",
+              "麥袋沒出聲。",
+              {
+                "on": "sack",
+                "judge": "calm"
+              }
+            ],
+            [
+              "守夜的人",
+              "它白天都裝作不會動。",
+              {
+                "act": "stepBack",
+                "mood": "shock",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/sack",
+          "lines": [
+            [
+              "守夜的人",
+              "你拿穩一點，別讓它跑了。",
+              {
+                "mood": "shock",
+                "act": "stepBack"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "touch": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "他的袖子被汗濕透了，可以擰出水。",
+              {
+                "on": "owner",
+                "frame": "waist"
+              }
+            ],
+            [
+              "債主",
+              "不要擰！我還要穿！",
+              {
+                "act": "flinch",
+                "mood": "shock"
+              }
+            ]
+          ]
+        }
+      ],
+      "borrower": [
+        {
+          "lines": [
+            [
+              "",
+              "他手臂上有一格一格的印子。",
+              {
+                "on": "borrower",
+                "frame": "waist"
+              }
+            ],
+            [
+              "",
+              "是睡在粗布上壓出來的。",
+              {
+                "on": "borrower"
+              }
+            ],
+            [
+              "借麥子的人",
+              "……沒外衣，蓋那個比較硬。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ],
+          "cards": [
+            "marks"
+          ]
+        }
+      ],
+      "watch": [
+        {
+          "lines": [
+            [
+              "",
+              "你拍了拍他的肩膀。",
+              {
+                "on": "watch",
+                "act": "flinch"
+              }
+            ],
+            [
+              "守夜的人",
+              "小聲一點！大家在睡覺！",
+              {
+                "mood": "shock"
+              }
+            ],
+            [
+              "亞倫",
+              "現在是中午。",
+              {
+                "act": "point",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "別擋住陽光，我在算還有多久天黑。",
+              {
+                "mood": "calm",
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ],
+      "owner.secondCloak": [
+        {
+          "lines": [
+            [
+              "",
+              "衣角縫著一個小袋子。",
+              {
+                "on": "owner.secondCloak"
+              }
+            ],
+            [
+              "",
+              "裡面有一顆乾棗。",
+              {
+                "on": "owner.secondCloak"
+              }
+            ],
+            [
+              "債主",
+              "……送的。買一件，送一顆。",
+              {
+                "mood": "guilty",
+                "crowd": "laugh"
+              }
+            ]
+          ],
+          "item": "date",
+          "cards": [
+            "pocket"
+          ]
+        },
+        {
+          "after": "item/date",
+          "lines": [
+            [
+              "",
+              "衣角的小袋子空了，乾棗你拿走了。",
+              {
+                "on": "owner.secondCloak"
+              }
+            ]
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "lines": [
+            [
+              "",
+              "一個大洞，兩個小洞。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "",
+              "剛好能伸出一個頭、兩隻手。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "",
+              "借麥子的人尷尬地低下頭。",
+              {
+                "on": "borrower",
+                "mood": "guilty"
+              }
+            ]
+          ],
+          "item": "sack",
+          "hide": [
+            "sack"
+          ],
+          "cards": [
+            "holes"
+          ]
+        },
+        {
+          "after": "item/sack",
+          "lines": [
+            [
+              "",
+              "你摸到幾粒麥殼。",
+              {
+                "on": "borrower",
+                "frame": "feet"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "show": {
+      "date": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "債主",
+                "一顆棗子。給我的嗎？",
+                {
+                  "mood": "smug"
+                }
+              ],
+              [
+                "亞倫",
+                "先問問債主這件外衣怎麼來的。",
+                {
+                  "act": "point"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "ask/owner",
+            "confess": true,
+            "cards": [
+              "daughter",
+              "admitted",
+              "many"
+            ],
+            "lines": [
+              [
+                "債主",
+                "……買衣服送的。",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "借麥子的人",
+                "那顆乾棗，是我縫著留給女兒的。",
+                {
+                  "act": "point",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "債主",
+                "……好啦，是他押給我的。",
+                {
+                  "act": "lookAway",
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "債主",
+                "可是他家裡還有{很多件|manyMore}！",
+                {
+                  "mood": "angry",
+                  "act": "sweat"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/owner",
+            "lines": [
+              [
+                "債主",
+                "是他押給我的，我不該說是買的。",
+                {
+                  "mood": "guilty"
+                }
+              ]
+            ]
+          }
+        ],
+        "borrower": [
+          {
+            "lines": [
+              [
+                "借麥子的人",
+                "先放你那裡。",
+                {
+                  "act": "nod"
+                }
+              ],
+              [
+                "借麥子的人",
+                "放我這裡，我會想吃。",
+                {
+                  "mood": "guilty"
+                }
+              ]
+            ]
+          }
+        ],
+        "watch": [
+          {
+            "lines": [
+              [
+                "守夜的人",
+                "我沒有吃。",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "亞倫",
+                "沒有人問你。",
+                {
+                  "act": "stare",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "壓得很扁。",
+                {
+                  "act": "stare"
+                }
+              ],
+              [
+                "亞倫",
+                "跟著衣服睡了好幾夜吧？",
+                {
+                  "mood": "calm"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner.secondCloak": [
+          {
+            "lines": [
+              [
+                "",
+                "乾棗剛好塞得進衣角的小袋子。",
+                {
+                  "on": "owner.secondCloak"
+                }
+              ]
+            ]
+          }
+        ],
+        "sack": [
+          {
+            "lines": [
+              [
+                "",
+                "麥袋裡只有麥殼，沒有縫小袋子。",
+                {
+                  "on": "borrower"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "sack": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "債主",
+                "空的？我借他的時候是滿的！",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "亞倫",
+                "先問問債主這件外衣怎麼來的。",
+                {
+                  "act": "point"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/owner",
+            "cards": [
+              "realized"
+            ],
+            "lines": [
+              [
+                "",
+                "你撐開麥袋，讓他看那三個洞。",
+                {
+                  "on": "owner",
+                  "act": "stare"
+                }
+              ],
+              [
+                "債主",
+                "……他這三夜，就穿這個睡？",
+                {
+                  "mood": "shock",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "債主",
+                "我根本沒看過他家有別件外衣。",
+                {
+                  "act": "lookAway",
+                  "mood": "guilty"
+                }
+              ]
+            ]
+          }
+        ],
+        "borrower": [
+          {
+            "lines": [
+              [
+                "借麥子的人",
+                "大洞伸頭，小洞伸手，晚上當被蓋。",
+                {
+                  "act": "point"
+                }
+              ],
+              [
+                "借麥子的人",
+                "女兒說，像一隻烏龜。",
+                {
+                  "mood": "calm"
+                }
+              ]
+            ]
+          }
+        ],
+        "watch": [
+          {
+            "lines": [
+              [
+                "守夜的人",
+                "半夜走路的麥袋就是它！",
+                {
+                  "act": "stepBack",
+                  "mood": "shock"
+                }
+              ],
+              [
+                "守夜的人",
+                "中間那個洞，就是它看我的地方！",
+                {
+                  "act": "point",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "這麼粗糙的袋子，光摸就覺得刺。",
+                {
+                  "act": "flinch"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner.secondCloak": [
+          {
+            "lines": [
+              [
+                "",
+                "外衣厚得多，麥袋一照就透光。",
+                {
+                  "on": "owner.secondCloak"
+                }
+              ]
+            ]
+          }
+        ],
+        "sack": [
+          {
+            "lines": [
+              [
+                "",
+                "你手裡就是那個麥袋。",
+                {
+                  "on": "borrower"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "follow": {
+    "buy": [
+      {
+        "lines": [
+          [
+            "債主",
+            "跟一個很急的人買的。很便宜。",
+            {
+              "mood": "smug"
+            }
+          ]
+        ],
+        "cards": [
+          "cheap"
+        ]
+      },
+      {
+        "after": "confess/owner",
+        "lines": [
+          [
+            "債主",
+            "我本來想這樣騙你。",
+            {
+              "mood": "guilty"
+            }
+          ],
+          [
+            "債主",
+            "「跟一個很急的人買的。很便宜。」",
+            {
+              "act": "lookAway"
+            }
+          ]
+        ],
+        "cards": [
+          "cheap"
+        ]
+      }
+    ],
+    "manyMore": [
+      {
+        "lines": [
+          [
+            "債主",
+            "我沒看過。可是一定有。",
+            {
+              "act": "lookAway",
+              "mood": "guilty"
+            }
+          ]
+        ],
+        "cards": [
+          "guess"
+        ]
+      },
+      {
+        "after": "confess/owner",
+        "lines": [
+          [
+            "債主",
+            "我當時是這麼想的。",
+            {
+              "mood": "guilty"
+            }
+          ],
+          [
+            "債主",
+            "「我沒看過。可是一定有。」",
+            {
+              "act": "lookAway"
+            }
+          ],
+          [
+            "債主",
+            "其實我亂猜的。",
+            {
+              "mood": "guilty"
+            }
+          ]
+        ],
+        "cards": [
+          "guess"
+        ]
+      }
+    ],
+    "debt": [
+      {
+        "lines": [
+          [
+            "借麥子的人",
+            "我借了一袋，還欠他一袋。",
+            {
+              "act": "nod"
+            }
+          ]
+        ]
+      }
+    ],
+    "sleep": [
+      {
+        "lines": [
+          [
+            "借麥子的人",
+            "這三夜沒外衣，我只好蓋別的東西。",
+            {
+              "mood": "tired"
+            }
+          ],
+          [
+            "",
+            "他看了一眼麥袋，沒再說話。",
+            {
+              "on": "borrower",
+              "act": "lookAway"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/sack",
+        "lines": [
+          [
+            "借麥子的人",
+            "這三夜沒外衣，我只好蓋別的東西。",
+            {
+              "mood": "tired"
+            }
+          ],
+          [
+            "",
+            "他看著你手裡的麥袋。",
+            {
+              "on": "borrower",
+              "act": "stare"
+            }
+          ]
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "lines": [
+          [
+            "守夜的人",
+            "它走到一半，停下來，拉了一下領口。",
+            {
+              "mood": "shock",
+              "act": "point"
+            }
+          ]
+        ]
+      }
+    ],
+    "pledge": [
+      {
+        "lines": [
+          [
+            "亞倫",
+            "當頭就是借東西時，先押給對方的東西。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "亞倫",
+            "原本要等東西還清了，才能拿回來。",
+            {
+              "mood": "calm"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "cards": {
+    "bought": {
+      "from": "債主",
+      "text": "「這件外衣是我花錢買來的。」",
+      "reads": {
+        "0": "purchase"
+      }
+    },
+    "cheap": {
+      "from": "債主",
+      "text": "「跟一個很急的人買的。很便宜。」",
+      "reads": {
+        "0": "purchase"
+      }
+    },
+    "pledged": {
+      "from": "借麥子的人",
+      "text": "「三天前，我把外衣押給他借麥子。」",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "fruit": {
+      "from": "借麥子的人",
+      "text": "「我這件外衣衣角縫著乾棗，留給女兒的。」",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "pocket": {
+      "from": "你",
+      "text": "小袋子裡有一顆乾棗",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "fit": {
+      "from": "你",
+      "text": "這件外衣不合他的身",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "daughter": {
+      "from": "借麥子的人",
+      "text": "「那顆乾棗，是我縫著留給女兒的。」",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "admitted": {
+      "from": "債主",
+      "text": "「……好啦，是他押給我的。」",
+      "reads": {
+        "0": "deposit"
+      }
+    },
+    "only": {
+      "from": "借麥子的人",
+      "text": "「我只有那一件。夜裡全家都蓋它。」",
+      "reads": {
+        "1": "single"
+      }
+    },
+    "marks": {
+      "from": "你",
+      "text": "手臂上有粗布壓出來的印子",
+      "reads": {
+        "1": "single"
+      }
+    },
+    "walking": {
+      "from": "守夜的人",
+      "text": "「這三夜，我看見一個麥袋在走路。」",
+      "reads": {
+        "1": "single"
+      }
+    },
+    "holes": {
+      "from": "你",
+      "text": "袋子上剪了頭和手的洞",
+      "reads": {
+        "1": "single"
+      }
+    },
+    "realized": {
+      "from": "債主",
+      "text": "「……他這三夜，就穿這個睡？」",
+      "reads": {
+        "1": "single"
+      }
+    },
+    "many": {
+      "from": "債主",
+      "text": "「可是他家裡還有很多件！」",
+      "reads": {
+        "1": "more"
+      }
+    },
+    "guess": {
+      "from": "債主",
+      "text": "「我沒看過。可是一定有。」",
+      "reads": {
+        "1": "more"
+      }
+    },
+    "other": {
+      "from": "你",
+      "text": "全家平常夜裡蓋這件外衣",
+      "reads": {
+        "1": "covered"
+      }
+    },
+    "debtCard": {
+      "from": "借麥子的人",
+      "text": "「麥子我還沒有還，這個是真的。」",
+      "reads": {}
+    },
+    "cloud": {
+      "from": "債主",
+      "text": "「我站得離雲比較近。」",
+      "reads": {}
+    }
+  },
+  "readings": {
+    "deposit": {
+      "slot": 0,
+      "text": "借麥子的人押給他的"
+    },
+    "purchase": {
+      "slot": 0,
+      "text": "債主自己買的"
+    },
+    "single": {
+      "slot": 1,
+      "text": "他只有那一件可以蓋"
+    },
+    "more": {
+      "slot": 1,
+      "text": "他家裡還有別件可以蓋"
+    },
+    "covered": {
+      "slot": 1,
+      "text": "他蓋自己的外衣"
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "1": "covered"
+      },
+      "when": "cloak",
+      "again": [
+        [
+          "亞倫",
+          "這三夜外衣都在債主身上，他怎麼蓋？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "debtCard",
+          "cloud"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張沒講外衣怎麼到債主手上的。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "debtCard",
+          "cloud"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "第二題問的是夜裡有別的可以蓋嗎。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "many",
+          "guess",
+          "only",
+          "marks",
+          "walking",
+          "holes",
+          "realized",
+          "other"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這講的是夜裡蓋什麼，不是外衣來源。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "fruit",
+          "pocket"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "一顆乾棗能當被子蓋嗎？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "bought",
+          "cheap",
+          "pledged",
+          "fit",
+          "admitted",
+          "daughter"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張說的是外衣怎麼來的。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "找找他夜裡還有什麼可以蓋的線索。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "purchase",
+        "1": "single"
+      },
+      "again": [
+        [
+          "亞倫",
+          "只有一件怎會賣掉？再核對第一題。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "deposit",
+        "1": "more"
+      },
+      "when": "cloak",
+      "again": [
+        [
+          "亞倫",
+          "真有別件，半夜幹嘛套麥袋走路？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "purchase",
+        "1": "more"
+      },
+      "again": [
+        [
+          "亞倫",
+          "第一題，誰說他把外衣賣了？",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "第二題，誰親眼看過他家有別件？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    }
+  ],
+  "happened": "借麥子的人想拿回外衣，債主說是買的。",
+  "lawAsk": "先查外衣怎麼來的，再查夜裡有別的蓋嗎。",
+  "lawNote": "「當頭」就是借東西時先押給對方的東西，還清了再拿回來。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "借麥子的人要拿回外衣，債主說那是他買的。"
+      ],
+      [
+        "三天前",
+        "借麥子的人借了一袋麥子，把唯一的外衣押給債主。"
+      ],
+      [
+        "這三夜",
+        "他沒有別的東西蓋，只好在空麥袋剪洞套著睡。"
+      ],
+      [
+        "今天",
+        "債主穿著那件外衣，硬說是買的，還說對方家裡有很多件。"
+      ]
+    ],
+    "point": "外衣是押的還是買的？他夜裡有沒有別的可以蓋？"
+  },
+  "questions": [
+    "外衣怎麼會在債主身上？",
+    "借麥子的人夜裡有別的可以蓋嗎？"
+  ],
+  "doubts": [
+    [
+      "外衣怎麼來的？",
+      "問問借麥子的人。",
+      "borrower"
+    ],
+    [
+      "夜裡有別的蓋嗎？",
+      "再問問借麥子的人。",
+      "borrower"
+    ]
+  ],
+  "hints": {
+    "initial": "先點人或東西，再選動作",
+    "second": "也聽聽別人怎麼說",
+    "more": "還沒問清楚，可以問亞倫"
+  },
+  "heard": [
+    "ask/owner",
+    "ask/borrower",
+    "ask/watch"
+  ],
+  "tips": [
+    [
+      "card",
+      "pledged",
+      "問問借麥子的人。",
+      "borrower"
+    ],
+    [
+      "card",
+      "only",
+      "再問問借麥子的人。",
+      "borrower"
+    ],
+    [
+      "card",
+      "walking",
+      "問問守夜的人。",
+      "watch"
+    ],
+    [
+      "card",
+      "bought",
+      "問問債主。",
+      "owner"
+    ],
+    [
+      "card",
+      "fit",
+      "看看外衣。",
+      "owner.secondCloak"
+    ],
+    [
+      "card",
+      "cloud",
+      "看看債主。",
+      "owner"
+    ],
+    [
+      "card",
+      "marks",
+      "摸摸借麥子的人。",
+      "borrower"
+    ],
+    [
+      "item",
+      "date",
+      "摸摸外衣。",
+      "owner.secondCloak"
+    ],
+    [
+      "item",
+      "sack",
+      "摸摸麥袋。",
+      "sack"
+    ],
+    [
+      "confess",
+      "owner",
+      "拿乾棗給債主看。",
+      "owner"
+    ],
+    [
+      "card",
+      "realized",
+      "拿麥袋給債主看。",
+      "owner"
+    ],
+    [
+      "card",
+      "cheap",
+      "追問債主買外衣的事。",
+      "owner"
+    ],
+    [
+      "card",
+      "guess",
+      "追問債主家裡有幾件外衣。",
+      "owner"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "correct": [
+    "deposit",
+    "single"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "cloak": "出 22:26–27",
+        "bowl": "申 24:10–11",
+        "mill": "申 24:6",
+        "lost": "申 22:3"
+      }
+    ],
+    [
+      "time",
+      {
+        "sunset": "天黑以前",
+        "paid": "還了麥子以後",
+        "cold": "天冷的時候",
+        "never": "不用",
+        "now": "現在就要"
+      }
+    ],
+    [
+      "what",
+      {
+        "cloak": "那件外衣",
+        "both": "兩件外衣",
+        "sleeve": "一隻袖子",
+        "cloud": "一朵雲",
+        "bowl": "那個銅碗",
+        "mill": "那塊磨石"
+      }
+    ],
+    [
+      "grain",
+      {
+        "owe": "還是要還",
+        "free": "不用還了",
+        "twice": "要還兩袋",
+        "sand": "換成一袋沙"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，債主{1}把{2}還給他，那袋麥子{3}。",
+  "rules": [
+    {
+      "match": {
+        "law": [
+          "bowl"
+        ]
+      },
+      "when": "cloak",
+      "again": [
+        [
+          "亞倫",
+          "這條說不能進屋拿，但外衣是他交的。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "重點是夜裡沒別的蓋，天黑了怎麼辦？",
+          {
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": [
+          "mill"
+        ]
+      },
+      "when": "cloak",
+      "again": [
+        [
+          "債主",
+          "這條講磨石，我又沒拿他家石頭。",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你身上什麼都有可能。",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "看看第一題，他押的是外衣不是磨石。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "lost"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這條講撿失物，但外衣是他自己押的。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "外衣沒弄丟，這三天都在債主身上。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "cloak"
+      },
+      "needs": {
+        "0": "deposit",
+        "1": "single"
+      }
+    },
+    {
+      "match": {
+        "law": "bowl"
+      },
+      "needs": {
+        "0": "deposit",
+        "1": "more"
+      }
+    },
+    {
+      "match": {
+        "law": "mill"
+      },
+      "needs": {
+        "0": "deposit",
+        "1": "covered"
+      }
+    },
+    {
+      "match": {
+        "law": "cloak",
+        "time": "sunset",
+        "what": "cloak",
+        "grain": "owe"
+      },
+      "when": "cloak",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "bowl",
+        "time": "paid",
+        "what": "bowl",
+        "grain": "owe"
+      },
+      "when": "bowl",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "mill",
+        "time": "now",
+        "what": "mill",
+        "grain": "owe"
+      },
+      "when": "mill",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "cloak",
+        "time": "paid",
+        "what": "cloak",
+        "grain": "owe"
+      },
+      "when": "cloak",
+      "next": "late"
+    },
+    {
+      "match": {
+        "law": "cloak",
+        "time": "sunset",
+        "what": "cloak",
+        "grain": "free"
+      },
+      "when": "cloak",
+      "next": "forgiven"
+    },
+    {
+      "match": {
+        "law": "cloak",
+        "time": [
+          "paid",
+          "cold",
+          "never",
+          "now"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "第二題說，他只有那件外衣可以蓋。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再看經文，要在什麼時候以前歸還？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "cloak",
+        "what": [
+          "both",
+          "sleeve",
+          "cloud",
+          "bowl",
+          "mill"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "物品選錯了，押給債主的是哪一件？",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "bowl",
+        "time": [
+          "sunset",
+          "cold",
+          "never",
+          "now"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "他有被子蓋，銅碗可以等還清再還。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "bowl",
+        "what": [
+          "cloak",
+          "both",
+          "sleeve",
+          "cloud",
+          "mill"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "物品選錯了，這次他自己押的是銅碗。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "mill",
+        "time": [
+          "sunset",
+          "paid",
+          "cold",
+          "never"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "磨石關乎一家吃飯，不能押，要馬上還。",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "mill",
+        "what": [
+          "cloak",
+          "both",
+          "sleeve",
+          "cloud",
+          "bowl"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "物品選錯了，這次他押的是磨石。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "grain": [
+          "free",
+          "twice",
+          "sand"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "借的一袋麥子，他到現在還沒還呢。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "經文有說免還、多還，或改還沙嗎？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    }
+  ],
+  "jokes": [
+    {
+      "match": {
+        "time": "sunset",
+        "what": "both",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "兩件都要脫？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "借麥子的人",
+          "那你要穿什麼回去？",
+          {
+            "mood": "shock",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "sunset",
+        "what": "sleeve",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "一隻袖子剛好蓋一隻手。",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "另一隻手呢？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "sunset",
+        "what": "cloud",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "哪一朵？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你先找一朵給我看。",
+          {
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "both",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "麥子還了，我連自己的也得脫？",
+          {
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "人家只押一件，哪要你賠兩件？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "sleeve",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "我還一整袋，只拿回一隻袖子？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "債主",
+          "那你要左邊還是右邊？",
+          {
+            "act": "shrug",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "cloud",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "我到哪裡去找一朵雲？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "守夜的人",
+          "我幫你看著，晚上有雲我叫你。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "both",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "等我冷了，再把兩件都脫掉？",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "亞倫",
+          "那你就更冷了。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "sleeve",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "我冷的時候，只有一隻手會冷嗎？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "你得先挑哪隻手要暖。",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloud",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "守夜的人",
+          "天冷了，雲還沒來怎麼辦？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "債主",
+          "那就等它來了再冷。",
+          {
+            "act": "shrug",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "both",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "兩件都不用還？",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "你連自己那件，也算成抵押的嗎？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "sleeve",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "一隻袖子也不用還！",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "借麥子的人",
+          "我是來要整件的。",
+          {
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "cloud",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "好，我把雲留著。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "你倒是指給我看啊。",
+          {
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "sunset",
+        "what": "cloak",
+        "grain": "twice"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "我當初只借了一袋啊！",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "債主",
+          "那另一袋算我借你的？",
+          {
+            "mood": "smug",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "sunset",
+        "what": "cloak",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "你還我一袋沙？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "借麥子的人",
+          "你家門口就有，我去裝。",
+          {
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "cloak",
+        "grain": "free"
+      },
+      "show": [
+        [
+          "亞倫",
+          "你說還了麥子，又說不用還。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "債主",
+          "那我到底要不要收？",
+          {
+            "mood": "shock",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "cloak",
+        "grain": "twice"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "我得先還兩袋才拿得到外衣？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "債主",
+          "那你要不要再借一袋？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "cloak",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "先還麥子，再換成沙？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你得準備兩個袋子。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloak",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "我穿兩件，還不冷。",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "借麥子的人",
+          "那我得等到明年了。",
+          {
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloak",
+        "grain": "free"
+      },
+      "show": [
+        [
+          "債主",
+          "麥子不用還？我現在急出一身汗！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "你剛才還說不熱。",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloak",
+        "grain": "twice"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "我等天冷，還得多還一袋？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "等一等，麥子就會變多嗎？",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloak",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "天冷了才還衣服？",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "借麥子的人",
+          "那我先去裝沙，沙多得很。",
+          {
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "cloak",
+        "grain": "owe"
+      },
+      "show": [
+        [
+          "債主",
+          "外衣歸我，麥子也得還？",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "外衣不還，麥子照收，你倒很會算。",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "cloak",
+        "grain": "free"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "那我的外衣呢？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "債主",
+          "你要不要再借一袋麥子？",
+          {
+            "mood": "guilty",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "cloak",
+        "grain": "twice"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "外衣拿不回來，還得多還一袋？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "亞倫",
+          "你再數一次，看他借了幾袋。",
+          {
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "cloak",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "我家門口就有一大堆沙！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "借麥子的人",
+          "好，那我就去你家門口裝。",
+          {
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "sunset",
+        "what": "both",
+        "grain": "free"
+      },
+      "show": [
+        [
+          "債主",
+          "麥子不用還，我還要脫兩件？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你今天出門穿了幾件？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "cold",
+        "what": "cloud",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "我給你一朵雲，你給我一袋沙？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "你們兩個先看看地上，再看看天上。",
+          {
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "paid",
+        "what": "sleeve",
+        "grain": "twice"
+      },
+      "show": [
+        [
+          "借麥子的人",
+          "兩袋麥子換一隻袖子？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "債主",
+          "你想要哪一隻？",
+          {
+            "mood": "guilty",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "time": "never",
+        "what": "both",
+        "grain": "sand"
+      },
+      "show": [
+        [
+          "債主",
+          "兩件都留著，還多一袋沙？",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "亞倫",
+          "你還要往哪個口袋塞？",
+          {
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    }
+  ],
+  "next": {
+    "late": {
+      "news": "今天有人站著睡著了，鋤頭還拿在手上。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "borrower"
+            }
+          ],
+          "lines": [
+            [
+              "借麥子的人",
+              "昨晚冷得我一夜沒睡。",
+              {
+                "mood": "tired"
+              }
+            ],
+            [
+              "借麥子的人",
+              "我今天做工，站著就睡著了。",
+              {
+                "act": "doze"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "owner",
+                "borrower"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "債主",
+              "我等了一整天，你賺了多少麥子？",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "借麥子的人",
+              "一粒也沒有。",
+              {
+                "act": "shake",
+                "crowd": "hush"
+              }
+            ],
+            [
+              "債主",
+              "你今晚還是沒得蓋。",
+              {
+                "mood": "guilty"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "第二題說他只有這一件外衣可以蓋。",
+              {
+                "act": "point"
+              }
+            ],
+            [
+              "亞倫",
+              "再看經文，日落以前要做什麼？",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "forgiven": {
+      "news": "今天全營沒人肯借麥子，都說剛好夠吃。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wide",
+              "who": [
+                "watch",
+                "aaron"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "排隊的人",
+              "我今天去借麥子，問了好幾家。",
+              {
+                "mood": "tired"
+              }
+            ],
+            [
+              "排隊的人",
+              "每一家都說剛好夠吃。",
+              {
+                "act": "shrug",
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "owner"
+            }
+          ],
+          "lines": [
+            [
+              "債主",
+              "我抱著麥袋坐在門口，一夜沒睡。",
+              {
+                "mood": "tired"
+              }
+            ],
+            [
+              "債主",
+              "借出去就拿不回來了啊！",
+              {
+                "mood": "shock"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "外衣只是先押著，麥子可還沒還清。",
+              {
+                "act": "point"
+              }
+            ],
+            [
+              "亞倫",
+              "經文要他還外衣，哪裡說免還麥子？",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "success": {
+    "slot": "what",
+    "variants": {
+      "cloak": []
+    },
+    "news": "今天天黑以前，全營都在還東西，路上很擠。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "pair",
+            "who": [
+              "owner",
+              "borrower"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "債主",
+            "外衣還你。",
+            {
+              "act": "nod",
+              "hide": [
+                "owner.secondCloak"
+              ]
+            }
+          ],
+          [
+            "債主",
+            "……好涼。",
+            {
+              "mood": "shock"
+            }
+          ],
+          [
+            "債主",
+            "好舒服。",
+            {
+              "mood": "calm",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "pair",
+            "who": [
+              "wearer",
+              "owner"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "借麥子的人",
+            "這顆乾棗，我分成兩半。",
+            {
+              "mood": "calm"
+            }
+          ],
+          [
+            "借麥子的人",
+            "一半給我女兒。一半給你。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "借麥子的人",
+            "麥子我會還。",
+            {
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "night"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "solo",
+            "who": "watch"
+          }
+        ],
+        "lines": [
+          [
+            "守夜的人",
+            "今晚沒有麥袋在走路了。",
+            {
+              "mood": "calm"
+            }
+          ],
+          [
+            "守夜的人",
+            "我有一點想它。",
+            {
+              "mood": "tired",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wide",
+            "who": [
+              "watch",
+              "wearer",
+              "owner",
+              "aaron"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "排隊的人",
+            "我也趕在天黑以前把東西還了！",
+            {
+              "act": "nod",
+              "crowd": "cheer"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "solutions": [
+    [
+      "cloak",
+      "sunset",
+      "cloak",
+      "owe"
+    ]
+  ],
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "cloak",
+      "facts": [
+        "deposit",
+        "single"
+      ],
+      "law": "cloak",
+      "decision": "天黑以前還外衣，麥子還是要還。"
+    },
+    {
+      "label": "他有被子蓋，自己拿出一個裝飾用的銅碗抵押。",
+      "truth": "bowl",
+      "facts": [
+        "deposit",
+        "more"
+      ],
+      "law": "bowl",
+      "link": "deut24-10",
+      "decision": "債主可以留著銅碗，等他還了麥子再還。",
+      "solution": [
+        "bowl",
+        "paid",
+        "bowl",
+        "owe"
+      ],
+      "ending": {
+        "news": "債主天天擦銅碗，亮到能照臉了。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "owner",
+                  "borrower"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "債主",
+                "我站帳棚外等你拿銅碗出來，不進去。",
+                {
+                  "act": "nod",
+                  "hide": [
+                    "owner.secondCloak"
+                  ]
+                }
+              ],
+              [
+                "借麥子的人",
+                "我家還有被子，今晚睡得著。",
+                {
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "borrower",
+                  "owner"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "借麥子的人",
+                "麥子還你了。我的碗怎麼這麼亮？",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "債主",
+                "我天天擦，擦到能照臉了。",
+                {
+                  "mood": "smug",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "他押的是家裡磨麥子維生的磨石。",
+      "truth": "mill",
+      "facts": [
+        "deposit",
+        "covered"
+      ],
+      "law": "mill",
+      "link": "deut24-06",
+      "decision": "磨石不能拿來抵押，現在就要還。",
+      "solution": [
+        "mill",
+        "now",
+        "mill",
+        "owe"
+      ],
+      "ending": {
+        "news": "今天有人扛著磨石來回跑，喊著再也不收石頭了。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "solo",
+                "who": "owner"
+              }
+            ],
+            "lines": [
+              [
+                "債主",
+                "這塊磨石好重！我扛來還你了。",
+                {
+                  "act": "wobble",
+                  "mood": "tired",
+                  "hide": [
+                    "owner.secondCloak"
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "owner",
+                  "borrower"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "債主",
+                "我拿它也沒用，我家沒有麥子。",
+                {
+                  "act": "sweat"
+                }
+              ],
+              [
+                "借麥子的人",
+                "麥子在我這裡。",
+                {
+                  "act": "nod",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "火眼金睛",
+      "債主承認外衣是押的",
+      "債主還沒承認外衣是押的"
+    ]
+  ],
+  "titles": [
+    "跟麥袋聊天的人",
+    "騙不過的眼睛",
+    "讓人站著睡著的人",
+    "再看一次太陽的人",
+    "趕在天黑以前的人"
+  ],
+  "counter": "ask/sack",
+  "counts": [
+    "問麥袋",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "owner"
+  ],
+  "leader": [
+    {
+      "id": "watch",
+      "ok": true,
+      "quote": "看見什麼，我就說什麼。我沒看清楚的，不說。",
+      "reply": "亞倫：「守夜的人連麥袋走路都照實說。」"
+    },
+    {
+      "id": "borrower",
+      "ok": true,
+      "quote": "麥子我還沒有還，這個是真的。",
+      "reply": "亞倫：「借麥子的人，不利的話也先說。」"
+    },
+    {
+      "id": "owner",
+      "ok": false,
+      "quote": "這件外衣是我花錢買來的。",
+      "reply": "亞倫：「債主看見好東西，就說是自己的。」"
+    }
+  ],
+  "best": [
+    [
+      "look/owner",
+      "債主",
+      "我站得離雲比較近。"
+    ],
+    [
+      "show/watch/sack",
+      "守夜的人",
+      "中間那個洞，就是它看我的地方！"
+    ],
+    [
+      "ask/watch",
+      "守夜的人",
+      "這三夜，我看見一個麥袋在走路。"
+    ],
+    [
+      "touch/owner.secondCloak",
+      "債主",
+      "……送的。買一件，送一顆。"
+    ],
+    [
+      "ask/sack",
+      "守夜的人",
+      "它白天都裝作不會動。"
+    ],
+    [
+      "ask/owner.secondCloak",
+      "亞倫",
+      "它哭了。"
+    ]
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "49137179a0bf"
+}

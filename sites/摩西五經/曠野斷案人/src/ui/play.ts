@@ -221,8 +221,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     dialogue.innerHTML = lines(c,s,visible)+(s.phase==='acting'?'':(
       (!playingLines && s.got.length?'<b class="got">'+icon('bag')+'<span>得到：'+s.got.join('、')+'</span></b>':'')+
       (remaining.length?'<p>還可以追問'+c.targets[s.target]+'：'+remaining.map(word=>words(s,word)).join('　')+'</p>':'')))
-    const line = parseFloat(getComputedStyle(dialogue).lineHeight)
-    dialogue.scrollTop = Math.round((dialogue.scrollHeight-dialogue.clientHeight)/line)*line
+    dialogue.scrollTop = dialogue.scrollHeight // 最新的一行一定要整行看得到
     guide.update(playingLines)
   }
   function position(){

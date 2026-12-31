@@ -11,14 +11,14 @@ truths: [never]
 opening: 最後一案：牛頂死了人
 story:
 - 今天早上，一頭牛頂死了一個年輕人。
-- 全營的人都來了。
-- 首領們不敢判，送到你面前。
-- 摩西，你來審。
+- 有人說，牛主人早就知道這頭牛會頂人。
+- 牛主人說，牠從來沒有頂過人。
+- 首領們不敢判。摩西，你來審。
 intro:
 - [排隊的人, 牛主人要償命！, {mood: angry, crowd: whisper}]
-- [首領, 大家都說早就有人告訴過她。, {mood: tired}]
+- [首領, 大家都說，早就有人告訴她牛會頂人。, {mood: tired}]
 - [首領, 人命的事，我們不敢判。, {act: shake}]
-- [婦人, 牠從來沒有這樣過。, {mood: cry}]
+- [婦人, 牠以前從來沒有頂過人。, {mood: cry}]
 book: 出埃及記
 openingVerse: {ref: 出 18:26, chapter: 18, verses: [26]}
 laws:
@@ -51,11 +51,11 @@ lawAsk: 先看死的是誰，再看主人知不知道。
 lawNote: 「觸」就是用角頂。
 account:
   events:
-  - [在吵什麼, 牛頂死了一個年輕人。全營的人說牛主人早就知道，要她償命。]
+  - [在吵什麼, 牛頂死了年輕人。全營說婦人早知道牛會頂人，要她償命。]
   - [這三年, 她每天拴牛。這頭牛從來沒有頂過人。]
   - [前幾天, 繩子舊了，她想換一條。可是全營都找不到新的。]
   - [今天早上, 牛受了驚，扯斷繩子，頂死了年輕人。]
-  - [誰說錯了, 老先生提醒過的是第一天那位牛主人，不是她。大家傳來傳去，傳成了她。]
+  - [誰說錯了, 老先生提醒的是第一天那位牛主人，不是這位婦人。大家傳錯人了。]
   point: 她有沒有罪，就看她是不是早就知道牛會頂人。
 cast:
 - id: woman
@@ -142,20 +142,20 @@ scene:
       - ['', 你看他，他就不喊了。, {act: lookAway, mood: guilty}]
     elder:
     - lines:
-      - ['', 他還是站著。, {mood: tired}]
+      - ['', 上次被牛頂過，他還是站著。, {mood: tired}]
     owner:
     - lines:
-      - ['', 他身後那頭牛，現在拴得好好的。, {mood: guilty}]
+      - ['', 第一天那頭牛，現在被他拴得好好的。, {mood: guilty}]
     aaron:
     - lines:
       - ['', 他把前兩天的紀錄都帶來了。, {mood: calm}]
     ox:
     - lines:
-      - ['', 牠低著頭，脖子上有一圈磨平的毛。]
+      - ['', 牠低著頭，脖子毛被繩子磨平了一圈。]
       - ['', 旁邊的木樁插得很深。]
     rope:
     - lines:
-      - ['', 舊了，磨得很薄。]
+      - ['', 繩子舊了，磨得很薄。]
       - ['', 上面打過好幾個結，都是斷了再接的。]
   ask:
     woman:
@@ -168,12 +168,12 @@ scene:
       - [婦人, "我每天晚上都{拴牠|tie}。", {mood: cry}]
     - lines:
       - ['', 你問她，有沒有人說過這頭牛危險。]
-      - [婦人, 沒有。沒有人來過。, {act: shake, mood: tired}]
+      - [婦人, 沒有，從來沒有人提醒過我。, {act: shake, mood: tired}]
     - lines:
       - ['', 她看著斷掉的繩子，沒有說話。, {mood: tired}]
     father:
     - lines:
-      - [父親, 他今天早上還幫我提水。, {crowd: hush, mood: cry}]
+      - [父親, 我兒子今天早上還幫我提水。, {crowd: hush, mood: cry}]
     - lines:
       - ['', 他沒有再說話。你也沒有再問。, {judge: tired, mood: tired}]
     messenger:
@@ -181,26 +181,26 @@ scene:
       lines:
       - [傳話的人, "早就有人{告訴過牛主人|told}！", {mood: angry, crowd: whisper}]
     - lines:
-      - ['', 你問他有沒有親眼看見。]
+      - ['', 你問他，有沒有親眼見過有人提醒她。]
       - [傳話的人, 沒有。我是聽來的。, {act: lookAway, mood: guilty}]
     - after: confess/messenger
       lines:
-      - [傳話的人, 我……傳錯了。, {mood: guilty}]
+      - [傳話的人, 我……沒查證，傳錯了人。, {mood: guilty}]
     elder:
     - cards: [pointed]
       lines:
-      - ['', 你問他是不是告訴過牛主人。]
+      - ['', 你問他，是不是曾提醒過「牛主人」。]
       - [老先生, "有。我告訴的是{他|him}。", {act: point, crowd: hush, mood: calm}]
-      - ['', 他指著第一案的牛主人。, {on: owner, mood: guilty}]
+      - ['', 他指著第一天的那位牛主人。, {on: owner, mood: guilty}]
     - lines:
-      - [老先生, 我只有被一頭牛頂過。是他那一頭。, {mood: tired}]
+      - [老先生, 我只被一頭牛頂過，就是他那頭。, {mood: tired}]
     owner:
     - cards: [me]
       lines:
-      - [牛主人, 他告訴的是我。, {mood: guilty, crowd: hush}]
+      - [牛主人, 老先生提醒的人，是我。, {mood: guilty, crowd: hush}]
     - cards: [dailyWitness]
       lines:
-      - [牛主人, 不是她。那時候我沒有拴，她每天都拴。, {mood: tired, judge: tired}]
+      - [牛主人, 不是提醒她。那時我沒拴牛，但她每天都拴。, {mood: tired, judge: tired}]
     aaron:
     - tips: true
       item: record
@@ -209,7 +209,7 @@ scene:
       - [亞倫, 你可以拿給他們看。, {mood: calm}]
     - tips: true
       lines:
-      - [亞倫, 我只念寫下來的。, {mood: calm}]
+      - [亞倫, 我只照紀錄念，不多猜也不亂改。, {mood: calm}]
     ox:
     - lines:
       - ['', 牠沒有出聲。]
@@ -244,7 +244,7 @@ scene:
     rope:
     - item: rope
       lines:
-      - ['', 斷口是毛的，是扯斷的，沒有刀割的痕跡。]
+      - ['', 斷口參差不齊，是硬生生扯斷，不是刀割。]
   show:
     rope:
       woman:
@@ -255,14 +255,14 @@ scene:
         - ['', 他看了很久，把繩子還給你。, {crowd: hush, mood: tired}]
       messenger:
         lines:
-        - [傳話的人, ……她有拴？, {mood: shock, crowd: hush}]
+        - [傳話的人, ……原來她有把牛拴好？, {mood: shock, crowd: hush}]
       elder:
         lines:
-        - [老先生, 他那條是新的，掛在門口。, {act: point}]
-        - [老先生, 這條是用過的。, {mood: calm}]
+        - [老先生, 第一天那位牛主人的繩子是新的，掛在門口。, {act: point}]
+        - [老先生, 婦人這條卻是用舊的。, {mood: calm}]
       owner:
         lines:
-        - [牛主人, 我那條，一個結都沒有。, {mood: guilty}]
+        - [牛主人, 我那條繩子是新的，一個結都沒有。, {mood: guilty}]
       aaron:
         lines:
         - ['', 他把結的數目寫下來。, {mood: calm}]
@@ -281,13 +281,13 @@ scene:
         confess: true
         lines:
         - ['', 上面寫著，老先生告訴的是第一案的牛主人。]
-        - [傳話的人, 我……傳錯了。, {mood: guilty, crowd: hush}]
+        - [傳話的人, 我……把兩個牛主人弄混，傳錯了。, {mood: guilty, crowd: hush}]
       - after: confess/messenger
         lines:
-        - [傳話的人, 我……傳錯了。, {mood: guilty}]
+        - [傳話的人, 我……弄錯是哪位牛主人了。, {mood: guilty}]
       woman:
         lines:
-        - [婦人, 上面沒有我。, {act: shake, mood: tired}]
+        - [婦人, 上面沒有寫到我。, {act: shake, mood: tired}]
       father:
         lines:
         - ['', 他聽亞倫念完，閉上了眼睛。, {crowd: hush, mood: tired}]
@@ -296,7 +296,7 @@ scene:
         - [老先生, 對，就是這樣。, {act: nod, mood: calm}]
       owner:
         lines:
-        - [牛主人, 上面寫的是我。, {mood: guilty}]
+        - [牛主人, 對，紀錄上寫的人是我，不是她。, {mood: guilty}]
       aaron:
         lines:
         - [亞倫, 一個字都沒有改。, {mood: calm}]
@@ -316,7 +316,7 @@ follow:
   told:
     cards: [rumor]
     lines:
-    - ['', 你問他是誰告訴的。]
+    - ['', 你問他，到底是聽誰說有人提醒過她。]
     - [傳話的人, ……大家都這樣說。, {mood: guilty, crowd: hush}]
   him:
     lines:
@@ -331,7 +331,7 @@ hints:
   second: 再看看地上的東西
   more: 還沒問清楚，可以問亞倫
 heard: [ask/messenger, ask/elder, ask/woman]
-questions: [這頭牛以前頂過人嗎？, 平常有拴嗎？]
+questions: [這頭牛以前頂過人嗎？, 婦人平常有把牛拴好嗎？]
 doubts:
 - [有人告訴過她嗎？是誰？, 再問問傳話的人。, messenger]
 - [再看看那條繩子。, 摸摸牛的脖子。, ox]
@@ -340,8 +340,8 @@ cards:
   warning: {from: 傳話的人, text: 「早就有人告訴過牛主人！」, reads: {0: known, 1: loose}}
   rumor: {from: 傳話的人, text: 「大家都這樣說。」, reads: {0: known}}
   pointed: {from: 老先生, text: 「我告訴的是他。」, reads: {0: never}}
-  me: {from: 牛主人, text: 「他告訴的是我。」, reads: {0: never}}
-  mistake: {from: 傳話的人, text: 「我……傳錯了。」, reads: {0: never}}
+  me: {from: 牛主人, text: 「老先生提醒的人，是我。」, reads: {0: never}}
+  mistake: {from: 傳話的人, text: 「我……沒查證，傳錯了人。」, reads: {0: never}}
   daily: {from: 婦人, text: 「我每天晚上都拴牠。」, reads: {1: tied}}
   repair: {from: 婦人, text: 「斷了我就再接。」, reads: {1: tied}}
   dailyWitness: {from: 牛主人, text: 「她每天都拴。」, reads: {1: tied}}
@@ -350,7 +350,7 @@ cards:
 checks:
 - match: {0: [daily, repair, dailyWitness, knots, neck], 1: [years, rumor, pointed, me, mistake]}
   again:
-  - [亞倫, 這句話說的是另一件事。, {mood: calm}]
+  - [亞倫, 這句話不能回答這一題，換別的試試。, {mood: calm}]
 - match: {0: known, 1: loose}
   again:
   - [亞倫, 有人告訴過她嗎？是誰？, {on: messenger, act: lookAway}]
@@ -375,19 +375,19 @@ rules:
   again:
   - [排隊的人, 償命！, {crowd: whisper}]
   - ['', 亞倫站起來。, {on: aaron, mood: tired}]
-  - [亞倫, 有誰親眼看見？, {crowd: hush, mood: calm, review: 0}]
+  - [亞倫, 誰親眼見過有人提醒她？, {crowd: hush, mood: calm, review: 0}]
   - ['', 沒有人說話。, {judge: tired}]
 - match: {law: '29', owner: [innocent, pay]}
   again:
-  - [亞倫, 這一條要有人先告訴過她。是誰？, {mood: calm, review: 0}]
+  - [亞倫, 這條律法要有人先提醒過她。是誰？, {mood: calm, review: 0}]
 - match: {law: '36', owner: [innocent, pay]}
   again:
-  - [亞倫, 死的是一個人。, {mood: calm}]
+  - [亞倫, 這條說的是死牛，今天死的是一個人。, {mood: calm}]
 - match: {ox: free}
   verse: {book: 創世記, ref: 創 9:5, chapter: 9, verses: [5], marks: [流你們血, 我必討他的罪], insert: 1}
   again:
   - ['', 父親看著那頭牛，沒有說話。, {on: father, mood: tired}]
-  - [亞倫, 請再想一想。, {mood: calm}]
+  - [亞倫, 牛頂死了人，不能就這樣放走牠。, {mood: calm}]
 - match: {ox: give}
   again:
   - ['', 父親搖頭。, {on: father, act: shake}]
@@ -412,11 +412,11 @@ success:
     lines:
     - ['', 傳話的人低著頭，第一個離開。]
 swaps:
-- label: 有人告訴過她，她卻沒有拴
+- label: 有人告訴過她牛會頂人，她卻沒有拴
   law: '29'
   link: ex21-29
   decision: 牛要打死，她也要償命。或照所罰的付贖命的價銀。
-- label: 死的是一頭牛，她也不知道牛會頂
+- label: 死的是一頭牛，她也不知道牛會頂人
   law: '35'
   link: ex21-35
   decision: 賣了活牛平分，死牛也平分。

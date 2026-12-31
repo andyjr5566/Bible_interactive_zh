@@ -315,7 +315,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
       actor.yaw=.85+.07*p
     })
   }else if(shot.do==='wide'){
-    const people=[...actors.values()].filter(a=>a.member.look.kind==='person'&&a.member.spot!=='offstage'&&a.member.id!=='judge')
+    const people=[...actors.values()].filter(a=>a.member.look.kind==='person'&&(a.member.spot!=='offstage'||shot.who?.includes(a.member.id))&&a.member.id!=='judge')
     const offstage=options.lines.filter(l=>l[2]?.offstage).map(l=>l[0])
     const lying=(shot.show??[]).filter(id=>{const {look}=get(id).member;return look.kind==='person'&&look.pose==='lie'})
     // 前面躺著一排人的時候，只有要說話的人站在後面，不然看不出誰躺著

@@ -11,9 +11,9 @@ truths: [hurt, fell, paid]
 opening: 第六案：躺著不起來的人
 story:
 - 四天前，兩個人搶著打水，吵了起來。
-- 今天，一個人站著，一個人躺著來。
-- 草蓆是四個人抬進來的。
-- 摩西，你來審。
+- 躺著的人說，他被打傷，再也起不來了。
+- 另一個人說，他根本沒動手。
+- 要不要賠？賠什麼？摩西，你來審。
 intro:
 - [躺著的人, 我這輩子都起不來了！, {mood: cry}]
 - [打人的, 我沒有碰到他！, {mood: angry}]
@@ -135,10 +135,10 @@ scene:
     - lines:
       - ['', 他躺得很直，兩手放在肚子上。, {'on': patient, frame: whole}]
       - [亞倫, 湯好了。, {mood: calm}]
-      - [躺著的人, 哪一碗？, {act: sitUp, mood: shock, crowd: hush}]
+      - [躺著的人, 哪一碗是我的？, {act: sitUp, mood: shock, crowd: hush}]
     - lines:
-      - ['', 他看看大家，慢慢躺回去。, {'on': patient, judge: calm}]
-      - [躺著的人, ……抽筋。, {mood: guilty, crowd: laugh}]
+      - ['', 他撐起半身，看看大家，又慢慢躺回去。, {'on': patient, judge: calm}]
+      - [躺著的人, ……我剛才是抽筋。, {mood: guilty, crowd: laugh}]
     - after: confess/patient
       lines:
       - [躺著的人, 我還是躺著舒服。, {mood: tired}]
@@ -153,7 +153,7 @@ scene:
     cook:
     - lines:
       - ['', 她兩隻手都包著布。, {'on': cook, frame: waist}]
-      - [煮湯的大娘, 補鍋燙的。, {mood: tired}]
+      - [煮湯的大娘, 補鍋子的時候燙到的。, {mood: tired}]
     aaron:
     - lines:
       - ['', 亞倫拿繩子量草蓆，量了兩次。, {'on': aaron, act: point}]
@@ -161,20 +161,20 @@ scene:
     - lines:
       - ['', 草蓆中間壓得很平。, {'on': mat}]
       - ['', 一串腳印從草蓆通到湯鍋。, {'on': trail}]
-      - ['', 每一步旁邊都有一個小圓洞。, {'on': trail}]
+      - ['', 每個腳印旁都有一個小圓洞。, {'on': trail}]
       cards: [tracks]
     - lines:
-      - [躺著的人, ……風很大。, {mood: guilty}]
+      - [躺著的人, ……那些腳印是風吹出來的。, {mood: guilty}]
       - [亞倫, 風有兩隻腳？, {act: stare, crowd: laugh}]
     - after: item/stick
       lines:
-      - ['', 草蓆上還留著一道長長的凹痕。, {'on': mat}]
+      - ['', 草蓆上還留著一道杖壓出來的凹痕。, {'on': mat}]
     - after: confess/patient
       lines:
-      - [躺著的人, 我走到鍋邊就停了。, {mood: guilty}]
+      - [躺著的人, 好啦，是我走過去喝湯的。, {mood: guilty}]
     pot:
     - lines:
-      - ['', 鍋底補過兩次，地上是乾的。, {'on': pot}]
+      - ['', 鍋底補過兩次，地上是乾的，沒有漏。, {'on': pot}]
   ask:
     patient:
     - lines:
@@ -182,7 +182,7 @@ scene:
       - [亞倫, '你剛才說這輩子都{起不來了|toes}？', {act: stare}]
       cards: [never]
     - lines:
-      - [躺著的人, 太陽換邊了。, {mood: tired}]
+      - [躺著的人, 太陽曬到我了。, {mood: tired}]
       - [躺著的人, 可以把我轉過去嗎？, {act: nod}]
       - [亞倫, 今天已經幫你轉了四次。, {mood: tired, crowd: whisper}]
     - lines:
@@ -203,20 +203,20 @@ scene:
       - [打人的, 現在我連他的腿都不敢看。, {act: lookAway}]
     cook:
     - lines:
-      - [煮湯的大娘, '前天夜裡少一碗，昨天夜裡也{少一碗|missing}。', {mood: tired}]
+      - [煮湯的大娘, '前天夜裡湯少一碗，昨天夜裡也{少一碗|missing}。', {mood: tired}]
       cards: [bowls]
     - lines:
-      - [煮湯的大娘, 補好了，還是少一碗。, {act: shake}]
-      - [亞倫, 漏得很準。, {act: nod, crowd: laugh}]
+      - [煮湯的大娘, 鍋補好了，湯還是少一碗。, {act: shake}]
+      - [亞倫, 每次都剛好漏一碗？, {act: nod, crowd: laugh}]
     - lines:
       - [煮湯的大娘, 沒看見的事，我不亂說。我只會數碗。, {mood: calm, act: nod}]
     aaron:
     - lines:
-      - [亞倫, 他躺了四天。, {act: point}]
-      - [亞倫, 草蓆沒有變長。, {mood: calm}]
+      - [亞倫, 他躺了四天，我每天都來量草蓆。, {act: point}]
+      - [亞倫, 草蓆沒有變長，他也沒有變短。, {mood: calm}]
       tips: true
     - lines:
-      - [亞倫, 再想想看。, {act: nod}]
+      - [亞倫, 別只用問的，多看看、摸摸人和東西。, {act: nod}]
       tips: true
     mat:
     - lines:
@@ -226,7 +226,7 @@ scene:
     - lines:
       - [躺著的人, 它平常不太說話。, {act: shrug}]
     - lines:
-      - [亞倫, 你要不要換一個會說話的？, {mood: tired}]
+      - [亞倫, 要不要換一個會說話的來問？, {mood: tired}]
     - after: confess/patient
       lines:
       - [亞倫, 這回讓草蓆自己說。, {act: point}]
@@ -244,7 +244,7 @@ scene:
     - lines:
       - ['', 你碰到他的小腿，腫了一大塊。, {'on': patient, frame: feet}]
       - [躺著的人, 痛！這個是真的！, {act: flinch, mood: cry}]
-      - [亞倫, 「這個」？, {act: stare, crowd: whisper}]
+      - [亞倫, 「這個」是真的？那別的呢？, {act: stare, crowd: whisper}]
       cards: [swollen]
     - after: confess/patient
       lines:
@@ -288,13 +288,13 @@ scene:
       owner:
       - lines:
         - [打人的, 好石頭。誰的？, {act: lookAway}]
-        - [亞倫, 先問問他那天發生了什麼事。, {act: point}]
+        - [亞倫, 先問問他那天怎麼了，再拿石頭來問。, {act: point}]
       - after: ask/owner
         confess: true
         cards: [admitted]
         lines:
         - ['', 他盯著石頭看了好久。, {'on': owner, act: stare}]
-        - [打人的, ……我只是想嚇他。石頭比我快。, {mood: guilty, crowd: hush}]
+        - [打人的, ……我只是想嚇他。石頭飛得比我想的快。, {mood: guilty, crowd: hush}]
         - [打人的, 是我丟的，打中了他的腿。, {act: nod, crowd: cheer}]
       - after: confess/owner
         lines:
@@ -310,33 +310,33 @@ scene:
       aaron:
       - lines:
         - ['', 亞倫掂了掂石頭。, {'on': aaron, act: shrug}]
-        - [亞倫, 比一句話重。, {mood: calm}]
+        - [亞倫, 這麼大一塊，打到一定很痛。, {mood: calm}]
       mat:
       - lines:
         - ['', 你把石頭壓在草蓆角上。, {'on': mat}]
         - ['', 那一角就不捲了。, {'on': mat}]
       pot:
       - lines:
-        - [煮湯的大娘, 不要丟進去！會少兩碗！, {mood: shock, crowd: laugh}]
+        - [煮湯的大娘, 不要丟進去！湯濺出來又要少兩碗！, {mood: shock, crowd: laugh}]
     stick:
       patient:
       - lines:
         - [躺著的人, 誰的？真漂亮。, {mood: smug}]
-        - [亞倫, 先問問他怎麼受的傷。, {act: point}]
+        - [亞倫, 先問問他是不是真起不來，再拿杖來問。, {act: point}]
       - after: ask/patient
         confess: true
         cards: [soup]
         lines:
         - ['', 他看看杖，又看看鍋子。, {'on': patient, judge: calm, mood: guilty}]
-        - [躺著的人, ……白天起不來。, {mood: guilty, crowd: hush}]
-        - [躺著的人, 夜裡，湯很香。, {act: lookAway, crowd: cheer}]
+        - [躺著的人, ……我白天起不來。, {mood: guilty, crowd: hush}]
+        - [躺著的人, 夜裡湯很香，我就起得來了。, {act: lookAway, crowd: cheer}]
       - after: confess/patient
         lines:
         - [躺著的人, 第三天夜裡，我就拄著杖去喝湯了。, {mood: guilty}]
         - [躺著的人, 昨晚又去了一次。, {act: nod}]
       owner:
       - lines:
-        - [打人的, 他有杖？那剛才怎麼還要人抬？, {mood: shock}]
+        - [打人的, 他有杖？那剛才怎麼還要人幫他翻身？, {mood: shock}]
       cook:
       - lines:
         - ['', 杖頭上沾了一點灰。, {'on': cook}]
@@ -346,7 +346,7 @@ scene:
       - lines:
         - ['', 亞倫把杖頭按在沙地上。, {'on': aaron, act: point}]
         - ['', 沙地上多了一個小圓洞。, {'on': trail}]
-        - [亞倫, 一樣大。, {act: nod}]
+        - [亞倫, 跟草蓆旁邊的小圓洞一樣大。, {act: nod}]
       mat:
       - lines:
         - ['', 杖跟草蓆上的凹痕一樣長。, {'on': mat}]
@@ -364,12 +364,12 @@ follow:
     cards: [hit]
   toes:
   - lines:
-    - [躺著的人, 我連腳趾都不敢想。, {mood: tired}]
+    - [躺著的人, 我連腳趾都不敢動。, {mood: tired}]
     cards: [toesCard]
   - after: confess/patient
     lines:
-    - [躺著的人, 我剛才說我連腳趾都不敢想。, {mood: guilty}]
-    - [躺著的人, 其實我連夜裡的湯都想好了。, {act: lookAway}]
+    - [躺著的人, 我剛才說我連腳趾都不敢動。, {mood: guilty}]
+    - [躺著的人, 其實我夜裡都走去喝湯。, {act: lookAway}]
     cards: [toesCard]
   fall:
   - lines:
@@ -382,11 +382,11 @@ follow:
     cards: [careless]
   talk:
   - lines:
-    - [打人的, 講得比較大聲。, {act: point}]
-    - ['', 他手比了一下，又趕快藏回去。, {'on': owner, act: flinch}]
+    - [打人的, 我們只是講話比較大聲。, {act: point}]
+    - ['', 他揮了揮手，又趕快藏回背後。, {'on': owner, act: flinch}]
   - after: item/stone
     lines:
-    - [打人的, 講得比較大聲。, {act: shrug}]
+    - [打人的, 我們只是講話比較大聲。, {act: shrug}]
   missing:
   - lines:
     - [煮湯的大娘, 一定是鍋漏了。, {mood: angry}]
@@ -394,15 +394,15 @@ follow:
 cards:
   hit: {from: 躺著的人, text: 「他撿了一塊石頭，打在我腿上。」, reads: {0: struck}}
   swollen: {from: 你, text: 小腿腫了一大塊, reads: {0: struck}}
-  admitted: {from: 打人的, text: 「……我只是想嚇他。石頭比我快。」, reads: {0: struck}}
+  admitted: {from: 打人的, text: 「……我只是想嚇他。石頭飛得比我想的快。」, reads: {0: struck}}
   denial: {from: 打人的, text: 「我沒有碰到他，他自己跌倒的。」, reads: {0: fallen}}
   careless: {from: 打人的, text: 「他走路本來就不看路。」, reads: {0: fallen}}
   tracks: {from: 你, text: 一串腳印從草蓆到湯鍋, reads: {1: walking}}
   hidden: {from: 你, text: 草蓆底下藏著一根杖, reads: {1: walking}}
-  soup: {from: 躺著的人, text: 「夜裡，湯很香。」, reads: {1: walking}}
+  soup: {from: 躺著的人, text: 「夜裡湯很香，我就起得來了。」, reads: {1: walking}}
   never: {from: 躺著的人, text: 「我這輩子都起不來了。」, reads: {1: stuck}}
-  toesCard: {from: 躺著的人, text: 「我連腳趾都不敢想。」, reads: {1: stuck}}
-  bowls: {from: 煮湯的大娘, text: 「前天夜裡少一碗，昨天夜裡也少一碗。」, reads: {}}
+  toesCard: {from: 躺著的人, text: 「我連腳趾都不敢動。」, reads: {1: stuck}}
+  bowls: {from: 煮湯的大娘, text: 「前天夜裡湯少一碗，昨天夜裡也少一碗。」, reads: {}}
 readings:
   struck: {slot: 0, text: 他被石頭打傷}
   fallen: {slot: 0, text: 他自己跌倒}
@@ -411,24 +411,24 @@ readings:
 checks:
 - match: {0: bowls}
   again:
-  - [亞倫, 少的湯是誰喝的？, {act: stare}]
-  - [亞倫, 先找找他怎麼走過去的。, {act: point}]
+  - [亞倫, 少的湯只表示夜裡有人走動。, {act: stare}]
+  - [亞倫, 這題問的是怎麼受傷的，查查打人的。, {act: point}]
 - match: {1: bowls}
   again:
-  - [亞倫, 少的湯是誰喝的？, {act: stare}]
-  - [亞倫, 先找找他怎麼走過去的。, {act: point}]
+  - [亞倫, 湯少了，還不能證明是他喝的。, {act: stare}]
+  - [亞倫, 看看草蓆和湯鍋之間，找他走過去的證據。, {act: point}]
 - match: {0: [tracks, hidden, soup, never, toesCard]}
   again:
   - [亞倫, 這張說的是他現在能不能走。, {act: nod}]
-  - [亞倫, 他當初怎麼受的傷？, {act: point}]
+  - [亞倫, 這一題問的是他怎麼受傷的。, {act: point}]
 - match: {1: [hit, swollen, admitted, denial, careless]}
   again:
   - [亞倫, 這張說的是他怎麼受傷的。, {act: nod}]
-  - [亞倫, 起不起得來，再找找看。, {act: point}]
+  - [亞倫, 這一題問的是他現在起不起得來。, {act: point}]
 - match: {0: fallen}
   again:
   - [亞倫, 自己跌倒？, {act: stare}]
-  - [亞倫, 那腿上腫的那一塊，是誰弄的？, {act: point}]
+  - [亞倫, 真是自己跌倒？再查查打人的有沒有藏東西。, {act: point}]
 - match: {1: stuck}
   again:
   - [躺著的人, 對！起不來！, {mood: smug, act: nod}]
@@ -446,8 +446,8 @@ account:
   point: 看他是不是被打傷的，還有他現在起不起得來。
 questions: [他是怎麼受傷的？, 他現在起得來嗎？]
 doubts:
-- [他怎麼傷了腿？, 問問打人的。, owner]
-- [他還能走路嗎？, 看看草蓆旁邊。, mat]
+- [他怎麼傷了腿？, 問問打人的，也留意他藏著的手。, owner]
+- [他還能走路嗎？, 看看草蓆旁邊，也摸摸草蓆底下。, mat]
 hints: {initial: 先點人或東西，再選動作, second: 也聽聽別人怎麼說, more: 還沒問清楚，可以問亞倫}
 heard: [ask/owner, ask/patient, ask/cook]
 tips:
@@ -474,7 +474,7 @@ rules:
 - match: {law: death}
   again:
   - [躺著的人, 我還在！我還在！, {mood: shock, act: sitUp}]
-  - [亞倫, 這一條說的是把人打死了。, {act: point}]
+  - [亞倫, 這一條說的是把人打死，他還活著。, {act: point}]
 - match: {law: equal}
   again:
   - [亞倫, 這一條說，傷多重，罰就多重。, {act: nod}]
@@ -499,20 +499,20 @@ rules:
   when: hurt
   again:
   - [躺著的人, 腿還痛著。, {mood: cry}]
-  - [亞倫, 經文還有後半句。, {act: point}]
+  - [亞倫, 你選的經文還有後半句。, {act: point}]
   - [亞倫, 再看看誰要把他的腿醫好。, {act: nod}]
 - match: {law: falsehood, act: [free, die, beat, lie, carry]}
   again:
-  - [亞倫, 第一題說他自己跌倒了。, {act: point}]
-  - [亞倫, 打人的沒動手，該換誰賠錢？, {act: stare}]
+  - [亞倫, 照你在第一題的答案，他是自己跌倒的。, {act: point}]
+  - [亞倫, 那該罰的是亂告狀的人；再確認第一題吧。, {act: stare}]
 - match: {act: [die, beat, lie, carry]}
   again:
   - [亞倫, 再看第二題，他能扶杖走路了。, {act: point}]
-  - [亞倫, 這時候打人的還要受罰嗎？, {act: stare}]
+  - [亞倫, 照經文寫的，打人的還要受罰嗎？, {act: stare}]
 - match: {what: [bed, soup, nothing, food, wage]}
   again:
   - [亞倫, 他耽誤了幾天的工，腿還痛著。, {act: point}]
-  - [亞倫, 再看經文最後兩件事。, {act: nod}]
+  - [亞倫, 再看經文最後，寫了要賠哪兩件事。, {act: nod}]
 jokes:
 - match: {act: free, what: soup}
   show:
@@ -531,7 +531,7 @@ jokes:
   show:
   - [打人的, 工錢給你了，收到了嗎？, {mood: guilty}]
   - [躺著的人, 收到了。, {mood: calm}]
-  - [打人的, 那你幫我跟亞倫說，兩清了。, {mood: guilty, crowd: laugh}]
+  - [打人的, 那能不能算兩清，免我一死？, {mood: guilty, crowd: laugh}]
 - match: {act: die, what: food}
   show:
   - [打人的, 這頓飯我先給你。, {mood: tired}]
@@ -544,11 +544,11 @@ jokes:
 - match: {act: die, what: bed}
   show:
   - [躺著的人, 這張新草蓆給誰睡？, {mood: shock}]
-  - [打人的, 你要是有舊的，先借我躺一下。, {mood: guilty, crowd: laugh}]
+  - [打人的, 你先留著吧，我很快就沒命了。, {mood: guilty, crowd: laugh}]
 - match: {act: die, what: nothing}
   show:
   - [亞倫, 你還有什麼話要說？, {mood: calm}]
-  - [打人的, 有。剛才那句可以重講嗎？, {mood: guilty, crowd: laugh}]
+  - [打人的, 有。剛才的判決可以重講一次嗎？, {mood: guilty, crowd: laugh}]
 - match: {act: beat, what: heal}
   show:
   - [打人的, 我幫你包腿，那誰幫我包？, {mood: tired}]
@@ -649,8 +649,8 @@ next:
       lines:
       - [亞倫, 今天誰去做工？, {act: stare, crowd: hush}]
   unpaid:
-  - hint: 腿還痛著，工也耽誤了。再看該賠他什麼。
-    news: 今天打水的地方，石頭少了很多。
+  - hint: 腿還痛著，這幾天也不能做工。再看該賠他什麼。
+    news: 今天打水的地方又有人吵架，手上都拿著石頭。
     scenes:
     - steps: [{do: night}]
     - steps: [{do: walk, who: [walker]}]
@@ -662,7 +662,7 @@ next:
       - [隔壁的人, 你插隊！, {mood: angry, act: point}]
       - [打水的人, 小心，我手上有石頭。, {mood: smug}]
       - [隔壁的人, 你敢丟？, {mood: shock}]
-      - [打水的人, 反正不用賠。, {act: shrug, crowd: stepBack}]
+      - [打水的人, 反正打傷人不用賠。, {act: shrug, crowd: stepBack}]
 success:
   slot: what
   variants: {heal: []}
@@ -670,22 +670,22 @@ success:
   scenes:
   - steps: [{do: give, from: owner, to: patient, what: purse, moods: {patient: calm, owner: calm}, turns: {patient: guilty}}]
     lines:
-    - [打人的, 四天的。, {mood: calm}]
-    - ['', 他數了數，退回兩天的工錢。, {'on': patient, act: nod}]
+    - [打人的, 這是四天的工錢。, {mood: calm}]
+    - ['', 躺著的人數了數，退回兩天的工錢。, {'on': patient, act: nod}]
     - [躺著的人, 第三天起，我就走得動了。, {mood: guilty, crowd: whisper}]
   - steps: [{do: walk, who: [owner, walker]}]
     lines:
     - ['', 打人的扶他起來，兩人一起走了。, {'on': owner}]
-    - ['', 杖點在沙上，越走越快。, {'on': walker}]
+    - ['', 躺著的人拄著杖，越走越快。, {'on': walker}]
     - [亞倫, 等一下，你的草蓆！, {offstage: true, mood: shock, crowd: laugh}]
   - steps: [{do: solo, who: cook}]
     lines:
     - [煮湯的大娘, 原來我的鍋沒有漏。, {mood: shock}]
-    - [煮湯的大娘, 我補了兩次。, {mood: tired, crowd: laugh}]
+    - [煮湯的大娘, 害我白補了兩次。, {mood: tired, crowd: laugh}]
   - steps: [{do: wide, who: [cook, aaron], show: [mat]}]
     lines:
     - ['', 草蓆沒有人要。, {'on': aaron, mood: tired}]
-    - [排隊的人, 天快黑了，我的外衣還在他那裡。, {act: wobble, mood: tired}]
+    - [排隊的人, 天快黑了，債主還拿著我的外衣！, {act: wobble, mood: tired}]
 solutions:
 - [injury, free, heal]
 swaps:
@@ -739,8 +739,8 @@ leader:
 - {id: owner, ok: false, quote: 我沒有碰到他，他自己跌倒的。, reply: 亞倫：「他一生氣，手比話快。」}
 - {id: patient, ok: false, quote: 他要養我一輩子。我喜歡吃軟一點的。, reply: 亞倫：「他想的是自己能多拿多少。」}
 best:
-- [show/owner/stone, 打人的, ……我只是想嚇他。石頭比我快。]
-- [show/patient/stick, 躺著的人, 夜裡，湯很香。]
+- [show/owner/stone, 打人的, ……我只是想嚇他。石頭飛得比我想的快。]
+- [show/patient/stick, 躺著的人, 夜裡湯很香，我就起得來了。]
 - [touch/mat, 躺著的人, 草蓆本來就有骨頭。]
 - [ask/mat, 躺著的人, 它說是。]
 - [look/owner, 打人的, ……手在休息。]

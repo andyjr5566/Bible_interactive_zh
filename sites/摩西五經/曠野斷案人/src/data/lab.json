@@ -9,7 +9,7 @@
       {
         "key": "unpaid",
         "index": 0,
-        "label": "今天打水的地方，"
+        "label": "今天打水的地方又"
       }
     ],
     "trials": [
@@ -72,7 +72,7 @@
       {
         "key": "five",
         "index": 0,
-        "label": "今天丟的牛，沒有"
+        "label": "大家都知道偷牛不"
       }
     ],
     "trials": [
@@ -95,7 +95,25 @@
       {
         "key": "oath",
         "index": 0,
-        "label": "昨天那個人沒有起"
+        "label": "昨天被告沒有起誓"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
+  "pledged-cloak": {
+    "endings": [
+      {
+        "key": "late",
+        "index": 0,
+        "label": "今天有人站著睡著"
+      },
+      {
+        "key": "forgiven",
+        "index": 0,
+        "label": "今天全營沒人肯借"
       }
     ],
     "trials": [
@@ -108,12 +126,12 @@
       {
         "key": "tomorrow",
         "index": 0,
-        "label": "井主家的「明天」"
+        "label": "井主說「明天給」"
       },
       {
         "key": "bread",
         "index": 0,
-        "label": "今天全營都有餅，"
+        "label": "今天井主用餅付工"
       }
     ],
     "trials": [
