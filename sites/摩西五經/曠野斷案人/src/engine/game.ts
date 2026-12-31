@@ -161,7 +161,7 @@ function base(c:Case, truth:string) {
     factSaid:null as Line[] | null, verdict:{} as MapOf<string>, slotOn:0,
     verdictSaid:null as Line[] | null, stuck:0, retrials:0, next:'', swap:0,
     completed:[] as string[], factFlags:[] as number[], flags:[] as string[],
-    dialogue:c.intro, got:[] as string[], words:[] as string[], jokePending:'', jokeSeen:[] as string[],
+    dialogue:c.intro, got:[] as string[], words:[] as string[], leads:{} as MapOf<string[]>, jokePending:'', jokeSeen:[] as string[],
     jokeShow:[] as Line[], jokeAfter:'', jokeCurrent:'', jokeAskIndex:0, jokeAfterIndex:0, lastWrong:'', wrongRun:0, sameIndex:0
   }
 }
@@ -216,6 +216,8 @@ function readState(c:Case,saved:string|null,strict:boolean):State|null {
         !['','facts','law','verdict'].includes(s.tab) || (s.tab && !['play','story'].includes(s.phase)) ||
         (s.target && !Object.hasOwn(c.targets,s.target)) || (s.next && !Object.hasOwn(c.next,s.next)) ||
         !c.slots[s.slotOn] || !c.correct[s.factOn] || (!c.swaps[s.swap] && !(c.tone==='莊重'&&s.swap===0&&!c.swaps.length))) return null
+    if (Array.isArray(s.leads) || !Object.entries(s.leads).every(([id,words])=>Object.hasOwn(c.targets,id) &&
+        strings(words) && words.every(word=>Object.hasOwn(c.follow,wordId(word))))) return null
     if (s.cards.some(id=>!Object.hasOwn(c.cards,id)) || new Set(s.cards).size!==s.cards.length || !strings(s.items) || !strings(s.asked) || !strings(s.hidden) || !strings(s.words) || !strings(s.got) || !strings(s.facts) || !strings(s.filed) || !strings(s.completed) || !Array.isArray(s.factFlags) || !s.factFlags.every(slot=>Number.isInteger(slot)&&slot>=0&&slot<c.questions.length) || !strings(s.flags) || s.flags.some(key=>!c.slots.some(([slot])=>slot===key))) return null
     for (const rows of [s.dialogue,s.factSaid,s.verdictSaid]) {
       if (rows===null && rows!==s.dialogue) continue
@@ -265,7 +267,7 @@ function validReferences(c:Case,s:State) {
       (s.verb && !has(c.verbs,s.verb)) || (s.choosing && (s.verb!=='show'||!s.target||s.tab)) ||
       s.asked.some(id=>!has(c.follow,id)) || s.confess.some(id=>!target(id)) ||
       s.hidden.some(id=>!c.cast.some(m=>m.id===id.split('.')[0]) && !has(c.items,id)) ||
-      s.words.some(word=>!has(c.follow,word.slice(1,-1).split('|').at(-1)!)) ||
+      s.words.some(word=>!has(c.follow,wordId(word))) ||
       s.completed.some(truth=>!c.swaps.some(swap=>swap.truth===truth && swap.ending))) return false
   if (!s.original && (s.facts.length!==c.correct.length || s.facts.some(id=>id && !s.cards.includes(id)) ||
       s.filed.some((id,i)=>c.cards[s.facts[i]]?.reads[i]!==id))) return false
@@ -362,13 +364,27 @@ export function act(c:Case,s:State,verb:string,target:string,item='') {
   if (item) s.shown = true
   const beat = selectBeat(s,options,countKey)
   s.words = beat.lines.flatMap(([,text]) => text.match(/{[^}]+}/g) ?? [])
+  s.leads[target] = [...new Set([...s.leads[target] ?? [],...s.words])]
   give(c,s,beat)
   const detail = c.items[item]
   const prefix = typeof detail==='object' && detail.show
   if (prefix && prefix.except!==target && matchesAfter(s,prefix)) s.dialogue.unshift(['',prefix.text])
   return beat
 }
+const wordId = (word:string) => word.slice(1,-1).split('|').at(-1)!
+// 聽過、還沒追問的亮字。台詞換掉以後仍留著，不然字卡會永遠拿不到。
+// 招認以後，舊話只留還有新回答或還有線索沒拿的。
+export function openLeads(c:Case,s:State,target=s.target) {
+  return (s.leads[target] ?? []).filter(word=>{
+    const id = wordId(word)
+    if (s.asked.includes(id)) return false
+    return !s.confess.includes(target) || beats(c.follow[id],s.truth).some(entry=>matchesAfter(s,entry) ||
+      entry.cards?.some(card=>!s.cards.includes(card)) || (!!entry.item && !s.items.includes(entry.item)))
+  })
+}
 export function follow(c:Case,s:State,id:string) {
+  const owner = Object.keys(s.leads).find(target=>s.leads[target].some(word=>wordId(word)===id))
+  if (owner) s.target = owner
   if (!s.asked.includes(id)) s.asked.push(id)
   return give(c,s,selectBeat(s,beats(c.follow[id],s.truth),'follow/'+id))
 }

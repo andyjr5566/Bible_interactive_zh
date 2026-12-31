@@ -1,7 +1,7 @@
 import { play as playEnding } from './ending'
 import { updateMusic } from '../music'
 import { createBackMenu } from '@shared/backMenu'
-import { itemName, recordTestimony, startTrial, returnToReport, act, follow, fresh, chooseLaw, fill, file, fillFact, decide, confirmJoke, cancelJoke, endJoke, ready, retry, clues, type Case, type State, type Cue } from '../engine/game'
+import { itemName, recordTestimony, startTrial, returnToReport, act, follow, fresh, chooseLaw, fill, file, fillFact, decide, confirmJoke, cancelJoke, endJoke, ready, retry, clues, openLeads, type Case, type State, type Cue } from '../engine/game'
 import type { Mood, Stage } from '../scene/contract'
 import { crowdSound, effect, murmur, startSound, toggleSound, soundOn } from '../sound'
 import { about, account, actor, button, folder, lines, options, result, words } from './pages'
@@ -204,7 +204,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function hint(){
     if (!Object.keys(s.times).length) return c.hints.initial
-    if (s.words.length && s.asked.length<2) return '金色的字可以點'
+    if ((s.words.length || openLeads(c,s).length) && s.asked.length<2) return '金色的字可以點'
     if (s.items.length && !s.shown) return '可以把東西拿給他們看'
     if (ready(c,s) && !s.filed.length) return '字卡夠了，去〈查明〉'
     if (s.filed.length) return '想到什麼，隨時再問'
@@ -217,11 +217,10 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     if (s.phase==='play') {
       for (const [who,text] of visible) recordTestimony(c,s,who,text.replace(/{([^|]+)\|[^}]+}/g,'$1'))
     }
-    const remaining = s.words.filter(word=>!s.asked.includes(word.split('|')[1].slice(0,-1)) &&
-      !s.dialogue.some(([,text])=>text.includes(word)))
+    const remaining = openLeads(c,s).filter(word=>!s.dialogue.some(([,text])=>text.includes(word)))
     dialogue.innerHTML = lines(c,s,visible)+(s.phase==='acting'?'':(
       (!playingLines && s.got.length?'<b class="got">'+icon('bag')+'<span>得到：'+s.got.join('、')+'</span></b>':'')+
-      (remaining.length?'<p>還可以追問：'+remaining.map(word=>words(s,word)).join('　')+'</p>':'')))
+      (remaining.length?'<p>還可以追問'+c.targets[s.target]+'：'+remaining.map(word=>words(s,word)).join('　')+'</p>':'')))
     const line = parseFloat(getComputedStyle(dialogue).lineHeight)
     dialogue.scrollTop = Math.round((dialogue.scrollHeight-dialogue.clientHeight)/line)*line
     guide.update(playingLines)
