@@ -504,13 +504,13 @@ it('B25 geometry, handoff, lid, seating and passage in both orientations',async(
       return seconds
     }
     play({do:'give',from:'person0',to:'person1',what:'purse'})
-    expect(play({do:'roll',who:'person0',what:'table',to:'well'})).toBeLessThanOrEqual(4)
+    expect(play({do:'roll',who:'person0',what:'table',to:'well'})).toBeLessThanOrEqual(5.5)
     expect(parts('cover')[0].visible).toBe(true)
     expect(parts('legs')[0].visible).toBe(false)
     expect(table.parent!.parent!.visible).toBe(false)
     const heads=parts('scarf').map(scarf=>scarf.parent!)
     const standing=heads.map(head=>bounds(head).max.y)
-    expect(play({do:'sit',who:['person1','person2']})).toBe(3)
+    expect(play({do:'sit',who:['person1','person2']})).toBeCloseTo(3.8)
     for(const i of [1,2]){
       expect(bounds(heads[i]).max.y).toBeLessThan(standing[i]*.7)
       const seat=actors.find(actor=>actor.getObjectById(heads[i].id))!.getObjectByName('seatedRobe')!

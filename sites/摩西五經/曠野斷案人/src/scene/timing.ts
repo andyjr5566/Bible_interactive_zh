@@ -1,18 +1,20 @@
 import type { EndingLine, Shot, ShotOptions } from './contract'
 
+// 一句話停多久（秒）：先看人、再讀字，一般讀者每秒約八個字。台詞、演出、開場都用這一個。
+export const reading=(text:string)=>Math.max(1.8,1+text.length*.12)
+
 export function duration(shot:Shot,lines:EndingLine[]) {
-  const motion = {give:2.1,offer:2.1,take:2.25,feed:2.1,split:1.65,walk:2.95,
-    roll:3.2,sit:2.5,pair:1.3,solo:1.3,wide:1.3,night:.9}[shot.do]
+  const motion = {give:2.8,offer:2.8,take:3,feed:2.7,split:2.2,walk:3.6,
+    roll:4.2,sit:2.8,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
   let end=0
   const cues=lines.map(line=>{
     const [,text,cue]=line
     const start=cue?.late?Math.max(end,motion):end
-    const length=shot.do==='walk'?Math.min(1,3/lines.length):Math.min(2.2,.55+text.length*.052)
-    end=shot.do==='roll'?Math.min(4,start+length):start+length
+    end=start+reading(text)
     return {start,end,line}
-  }).filter(cue=>cue.start<cue.end)
-  const action=shot.do==='roll'?motion:Math.max(motion,...cues.map(({start,line:[,,cue]})=>cue?.act==='oath'?start+3.5:cue?.act==='drape'?start+2.4:cue?.act==='drink'?start+2.15:cue?.act==='worn'?start+1.65:0))
-  return {action,cues,length:shot.do==='roll'?Math.min(4,Math.max(motion,end)+.5):shot.do==='night'?.9:Math.max(1.8,Math.max(action,end)+.5)}
+  })
+  const action=Math.max(motion,...cues.map(({start,line:[,,cue]})=>cue?.act==='oath'?start+3.5:cue?.act==='drape'?start+2.4:cue?.act==='drink'?start+2.15:cue?.act==='worn'?start+1.65:0))
+  return {action,cues,length:shot.do==='night'?Math.max(motion,end):Math.max(2.6,Math.max(action,end)+1)} // 做完、講完再留一秒才換下一格
 }
 
 export function timeline(shot:Shot,options:ShotOptions,callbacks:{

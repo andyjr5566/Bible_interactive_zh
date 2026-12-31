@@ -10,6 +10,6 @@ export async function tellStory(count:number,length:number,reveal:(n:number)=>vo
   if (!count) await wait(650)
   while (current() && count<length) {
     reveal(++count)
-    await wait(1600)
+    await wait(2300)
   }
 }

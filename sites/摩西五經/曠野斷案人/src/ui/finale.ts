@@ -4,6 +4,7 @@ import type { Entry,Run } from '../engine/journey'
 import type { CastMember,Stage,PersonLook,Step,EndingLine } from '../scene/contract'
 import { updateMusic } from '../music'
 import { murmur,soundOn,startSound,toggleSound } from '../sound'
+import { reading } from '../scene/timing'
 import { playShot } from './ending'
 import { button } from './pages'
 import { openPaper } from './paper'
@@ -132,7 +133,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
     const text=beat.speech![f.part]
     const speaker=n===4&&f.part===0?'judge':n===8||n===11?'':'jethro'
     say(text,speaker,speaker==='judge'?'摩西':speaker?'葉忒羅':'')
-    after(Math.max(n===4&&f.part===1?4000:2300,1000+text.length*105),done)
+    after(Math.max(n===4&&f.part===1?4000:2300,reading(text)*1000),done)
   }
   const menu=()=>{
     paused=true
@@ -190,7 +191,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
     after(beat.ms!,()=>{
       hush=false
       say(beat.line!,'aaron')
-      after(1600,done)
+      after(2400,done)
     })
   } else if (n===6) {
     if (person.reply.startsWith('亞倫')) {
@@ -199,7 +200,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
     } else shot({do:'solo',who:person.id},[[person.name,person.reply,{act:'nod'}]])
   } else if (n===9) {
     say(beat.line!,'aaron')
-    after(2600,done)
+    after(Math.max(2600,reading(beat.line!)*1000),done)
   } else if (n===10) {
     void stage.act('judge','drink')
     if (!final) after(2300,done)
@@ -208,7 +209,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
         shot({do:'walk',who:[leader.id]},[[leader.name,beat.line!,{late:true}]])
       } else {
         say(beat.line!,'aaron')
-        after(2200,done)
+        after(Math.max(2200,reading(beat.line!)*1000),done)
       }
     })
   } else {

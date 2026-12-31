@@ -8,6 +8,7 @@ import { about, account, actor, button, folder, lines, options, result, words } 
 import { storyPaper, tellStory } from './story'
 import { createGuide } from './guide'
 import { closePaper, openPaper, scroll } from './paper'
+import { reading } from '../scene/timing'
 import { crowdBeat, crowdSpeakerBeat, settleDestination, shouldDelayCrowd } from './crowdBeat'
 
 function icon(name:string) {
@@ -144,7 +145,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
         renderDialogue()
         const plain = text.replace(/{([^|]+)\|[^}]+}/g,'$1')
         if (member && plain!=='……' && cue.crowd!=='hush') murmur(c.cast.indexOf(member),plain,cue.act==='moo')
-        const duration = cue.pause ?? (plain==='……'?1600:Math.min(2200,Math.max(800,650+plain.length*52))+(s.jokeAfter?500:0))
+        const duration = cue.pause ?? (plain==='……'?1600:reading(plain)*1000+(s.jokeAfter?500:0))
         const queuedSpeaker = who===c.crowdName
         const delayedCrowd = shouldDelayCrowd(cue.crowd,queuedSpeaker,!!s.tab,camera!=='',s.phase==='acting') && (s.phase!=='acting' || index===dialogue.length-1)
         const reactionCamera = camera

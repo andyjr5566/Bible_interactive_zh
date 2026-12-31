@@ -41,7 +41,7 @@ async function run(size){
       if(!await js('window.__game.state?.phase==="acting"')) throw new Error(name+' save did not restore '+tab.consoleLog.slice(-3))
       let last, total=0, gap=0, count=0
       const fail=(key,info='')=>errors.push({name,key,info,frame:count})
-      for(;count<90;count++){
+      for(;count<150;count++){
         const p=await js(`(async()=>{
           const stage=window.__game.stage
           if(${count}>0){
@@ -87,8 +87,8 @@ async function run(size){
         }
         last=p
       }
-      if(total>16) fail('long',total)
-      if(last?.index!==scenes.length-1||count===90) fail('incomplete')
+      if(total>35) fail('long',total)
+      if(last?.index!==scenes.length-1||count===150) fail('incomplete')
       writeFileSync(join(dir,name+'.json'),JSON.stringify(samples))
       console.log(size,name,count,total.toFixed(2),errors.filter(e=>e.name===name).length)
     }
