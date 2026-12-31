@@ -17,6 +17,7 @@
 - `node scripts/check-case.mjs <案子 id>` 把下面走查、鏡頭、按鈕、結局、笑話、轉一圈、全景的檢查一次跑完，印一張「過／沒過」的表，圖和紀錄放在 `.scratch/check/<案子 id>/`。先 `npm run build`。
 - `python scripts/lines.py 列出｜放回 <律法編號>` 把一案的文字列成有編號的清單拿去改寫，改好再放回案子檔。
 - `node scripts/swap.mjs <網址> [寬x高]` 一案接一案玩，看換案後立體畫面有沒有跟著換、能不能轉。
+- `node scripts/live.mjs <放圖的資料夾>` 上線後用全新的瀏覽器打開正式站，走到第一案，看是不是立體畫面、有沒有抓不到的檔案。
 - `node scripts/which-cases.mjs [改到的東西]` 看這次改了什麼，挑出該重跑檢查的案子，不用每次全部重跑。
 - `node scripts/joke.mjs <輸出> <網址> <寬x高> <案子 id>` 把每一種離譜判決都演一遍。
 - `node scripts/walk-case.mjs ox-gores-ox .walk-tmp` 逐步操作第一案並輸出各尺寸截圖；結束碼 0 表示沒有檢查問題，1 表示至少一項問題。
