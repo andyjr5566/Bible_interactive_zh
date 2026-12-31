@@ -17,14 +17,16 @@ export interface PersonLook {
   body: 'slim' | 'round' | 'old' | 'child';
   pose?: 'sit' | 'huddle';
   robe: string; sash: string; skin: string;
-  hair: 'short' | 'curly' | 'bald' | 'wrap'; hairColor: string;
+  hair: 'short' | 'curly' | 'bald' | 'wrap' | 'scarf'; hairColor: string;
   beard: 'none' | 'short' | 'long' | 'mustache';
   brows: 'thin' | 'thick' | 'bushy';
   /** patches＝背後三個補丁、grass＝手裡一把草、board＝寫字板和蘆葦筆、staff＝杖 */
-  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen')[];
+  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket')[];
 }
-export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks'; heldBy?: string; under?: string; strap?: string }
+export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean }
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake'
+  knots?: number; legs?: boolean; cover?: boolean; bread?: boolean; from?: string; to?: string
+  heldBy?: string; under?: string; strap?: string }
 export type Look = PersonLook | AnimalLook | ThingLook;
 
 /** 站的位置：judge＝摩西的座位旁；left／right＝兩造；queue＝隊伍裡；offstage＝還沒出場 */
@@ -43,10 +45,12 @@ export type Shot = { moods?:Faces; turns?:Faces } & (
   | { do:'give'|'offer'; from:string; to:string; what:string }
   | { do:'take'|'feed'; who:string; what:string }
   | { do:'split'; who:Two; what:string }
-  | { do:'pair'; who:Two }
+  | { do:'pair'|'sit'; who:Two }
+  | { do:'roll'; who:string; what:string; to:string }
   | { do:'solo'; who:string }
   | { do:'walk'; who:string[]; carry?:string }
-  | { do:'wide'|'night' }
+  | { do:'wide'; leave?:string; show?:string[] }
+  | { do:'night' }
 )
 // game.ts uses Step[] for both a single shot and an empty joke sequence.
 export type Step = Shot

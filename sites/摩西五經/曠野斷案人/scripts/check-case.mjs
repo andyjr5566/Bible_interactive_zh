@@ -3,7 +3,7 @@
 // 先 npm run build，它看的是 dist/。圖和紀錄放在 .scratch/check/<案子 id>/，數字全過以後還要自己逐張看圖。
 // 有顯示卡時同時跑兩項，約六分鐘；沒有顯示卡時一項一項跑，會久很多。同時跑太多，畫面會變慢而誤報。
 import { spawn } from 'node:child_process'
-import { createReadStream, existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,7 +43,8 @@ const jobs = [
   ['鏡頭帶回來', 'camera', [url, id], t => !/沒帶回來 0 次/.test(t)],
   ...sizes.map(s => ['每顆按鈕 ' + s, 'press', [url, id, s], null]),
   ['每一種結局', 'ending', [join(out, 'ending'), url, id], null],
-  ['每一種笑話', 'joke', [join(out, 'joke'), url, '1440x900', id], null],
+  ...(JSON.parse(readFileSync(join(dist, 'case-files', id + '.json'), 'utf8')).jokes?.length ? // 莊重的案子沒有笑話
+    [['每一種笑話', 'joke', [join(out, 'joke'), url, '1440x900', id], null]] : []),
   ['每個人轉一圈', 'turn', [join(out, 'turn'), url, id], t => /中斷/.test(t) || !/錯誤 \[\]/.test(t)],
   ...['1440x900', '390x844'].map(s => ['全景和觀眾 ' + s, 'wide', [join(out, 'wide'), url, id, s], t => /中斷/.test(t) || !/錯誤 \[\]/.test(t)]),
 ]

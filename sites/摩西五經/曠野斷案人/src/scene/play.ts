@@ -1,7 +1,8 @@
 import * as T from 'three'
+import { lidHeight, tabletop } from './handmade'
 import { Actor, clamp, ease } from './actor'
 import { joint, vector } from './models'
-import { drape } from './props'
+import { drape, reach } from './props'
 import { timeline } from './timing'
 import type { Shot, ShotOptions, Probe } from './contract'
 
@@ -9,6 +10,9 @@ const mix=T.MathUtils.lerp
 const pi=Math.PI
 export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,options:ShotOptions,now:()=>number,tall=false){
   const subjects:Actor[]=[]
+  const covered=shot.do==='sit'?[...actors.values()].find(actor=>
+    actor.root.visible&&actor.member.look.kind==='thing'&&actor.member.look.model==='well'&&
+    actor.rig.getObjectByName('cover')?.visible):undefined
   const linked:string[][]=[]
   const get=(id:string)=>actors.get(id)!
   function stand(id:string,x:number,z=0,yaw=0){
@@ -27,6 +31,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     actor.halo.visible=false
     actor.root.position.set(10+Array.from(actors.values()).indexOf(actor)*3,0,-2)
     actor.rig.getObjectByName('endingBag')?.removeFromParent()
+    actor.rig.getObjectByName('endingBread')?.removeFromParent()
     actor.walk=actor.pull=actor.feed=actor.pant=actor.glance=actor.reach=actor.carrying=0
     actor.loads.clear()
     actor.halfOath=false
@@ -39,6 +44,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   moods(shot.moods)
   let span=4.8, height=2.65, level=1.06, center=0, tilt=.12
+  let aisle=0
   let move=(_p:number)=>{}
   let contact=()=>{}
   let transfer:{from:Actor;to:Actor}|undefined
@@ -51,7 +57,108 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     rope.quaternion.setFromUnitVectors(vector(0,1,0),nose.sub(hand).normalize())
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
-  if(shot.do==='give'||shot.do==='offer'){
+  const item='what' in shot?get(shot.what).member.look:undefined
+  if(shot.do==='give'&&item?.kind==='thing'&&item.model==='purse'){
+    const start=tall?-1.05:-1.58
+    const from=stand(shot.from,start,0,.65)
+    const to=stand(shot.to,.57,0,-.65)
+    const purse=stand(shot.what,0)
+    span=tall?3.65:4.8
+    height=2.5
+    linked.push([shot.from,shot.what],[shot.to,shot.what])
+    let passed=0
+    move=p=>{
+      const walk=clamp(p/.64)
+      passed=ease((p-.72)/.19)
+      from.root.position.x=mix(start,-.57,walk)
+      from.walk=stride(walk,3)
+      from.arm='L'
+      to.arm='R'
+      from.reach=ease(p/.45)*(1-passed)
+      to.reach=ease((p-.49)/.3)
+    }
+    contact=()=>{
+      const left=joint(from.rig,'hand_L').getWorldPosition(vector())
+      const right=joint(to.rig,'hand_R').getWorldPosition(vector())
+      const meeting=left.clone().lerp(right,.5)
+      const hold=ease((passed-.5)*2)
+      if(passed>0&&passed<1){
+        reach(from,'L',meeting,Math.sin(passed*pi))
+        reach(to,'R',meeting,Math.sin(passed*pi))
+      }
+      purse.root.position.lerpVectors(left,meeting,Math.min(1,passed*2)).lerp(right,hold)
+      purse.root.position.y-=.18
+    }
+  }else if(shot.do==='roll'){
+    const start=tall?-1.15:-1.65
+    const end=tall?.83:1.34
+    const who=stand(shot.who,start-.69,0,.94)
+    const table=stand(shot.what,start)
+    const well=stand(shot.to,end)
+    const board=joint(table.rig,'roundBoard')
+    const stones=table.rig.children.filter(part=>part!==board&&part.name!=='bread')
+    table.showExtra('bread',false)
+    well.showExtra('cover',false)
+    well.showExtra('legs',false) // 蓋井以前，牛已經拉上來了
+    span=tall?5.2:6.7
+    height=2.95
+    center=-.25
+    tilt=.34
+    move=p=>{
+      const lift=ease(p/.24)
+      const travel=ease((p-.24)/.52)
+      const lay=ease((p-.76)/.24)
+      const x=mix(start,end,travel)
+      board.position.x=x-start
+      board.position.y=mix(mix(tabletop,.98,lift),lidHeight,lay)
+      board.rotation.order='ZXY'
+      board.rotation.x=(lift-lay)*pi/2
+      const spin=-(x-start)/.9
+      board.rotation.z=spin*(1-lay)
+      board.rotation.y=-spin*lay
+      who.root.position.x=x-.69-.37*lay
+      who.walk=stride(travel,4)
+      who.arm='L'
+      who.reach=lift*(1-lay)
+      for(const stone of stones) stone.visible=lift<1
+      table.root.visible=p<1
+      well.showExtra('cover',p>=1)
+      joint(well.rig,'mud').visible=joint(table.rig,'mud').visible
+      joint(well.rig,'roundBoard').rotation.y=board.rotation.y
+    }
+    contact=()=>{
+      const edge=board.getWorldPosition(vector())
+      edge.x-=.78
+      edge.y+=.27
+      reach(who,'L',edge,who.reach)
+    }
+  }else if(shot.do==='sit'){
+    const gap=tall?.66:.84
+    const people=shot.who.map((id,i)=>stand(id,i?gap:-gap,tall&&i?-.32:0,i?-.19:.19))
+    span=tall?3.25:4.25
+    height=2.55
+    level=.88
+    tilt=.21
+    if(covered){
+      stand(covered.member.id,0,.68)
+      people.forEach(actor=>actor.root.position.z=-1.03)
+      const bread=[...actors.values()].find(actor=>actor.member.look.kind==='thing'&&actor.member.look.model==='table')?.rig.getObjectByName('bread')
+      if(bread){
+        const plate=bread.clone()
+        plate.name='endingBread'
+        plate.visible=true
+        plate.position.y=lidHeight-tabletop
+        covered.rig.add(plate)
+      }
+      tilt=.43
+      span=tall?3.85:4.65
+      height=4.3
+      level=.78
+    }
+    move=p=>{
+      for(const actor of people) actor.sit(ease(p/.28))
+    }
+  }else if(shot.do==='give'||shot.do==='offer'){
     // 直拿時畫面窄：人站近一點，牲口的臉要露在旁邊
     const [near,start,end,tail,rest,back,step]=tall?[1,-1.1,-.2,-2.05,-1.2,-1.15,.2]:[.68,-1.86,-.62,-2.52,-1.47,-1.62,.65]
     const from=stand(shot.from,start,0,.55)
@@ -88,7 +195,23 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     span=tall?3.4:5.55
     center=tall?.05:.08
     const drag=animal.member.look.kind==='animal'&&animal.member.look.dead
+    if(!drag){
+      span=tall?4.6:6.4
+      height=5.8
+      tilt=.46
+    }
     move=p=>{
+      if(!drag){
+        aisle=ease(p/.35)
+        const travel=ease((p-.16)/.84)
+        who.root.position.set(.27,0,-.58-3.55*travel)
+        animal.root.position.set(-.19,0,1.12-3.55*travel)
+        who.yaw=animal.yaw=pi-.12
+        who.walk=animal.walk=stride(travel,5)
+        who.arm='R'
+        who.reach=.38
+        return
+      }
       const walk=clamp(p/.76)
       const steps=walk*3
       const travel=(Math.floor(steps)+ease(steps%1))/3
@@ -146,7 +269,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     if(shot.do==='pair'){
       stand(shot.who[0],-.68,0,.34)
       stand(shot.who[1],.68,0,-.34)
-    }else stand(shot.who,0)
+    }else if(shot.do==='solo') stand(shot.who,0)
     const action=options.lines.flatMap(line=>[line[2]?.act].flat())
     if(action.includes('drape')&&shot.do==='pair'){
       const [left,right]=subjects
@@ -196,9 +319,28 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     const offstage=options.lines.filter(l=>l[2]?.offstage).map(l=>l[0])
     const front=people.filter(a=>!offstage.includes(a.member.name)&&(!offstage.length||options.lines.some(l=>l[0]===a.member.name)))
     front.forEach((actor,i)=>stand(actor.member.id,(i-(front.length-1)/2)*(tall?.84:1.36),tall&&i%2?-1:0,.14*(1-i)))
-    span=tall?Math.max(2.4,front.length*.84+.5):6.7
-    height=3.1
-    tilt=.24
+    if(shot.leave){
+      const leaving=get(shot.leave)
+      const others=front.filter(actor=>actor!==leaving)
+      others.forEach((actor,i)=>{
+        actor.root.position.set((i-2)*(tall?1.13:1.48),0,-1.4)
+        actor.yaw=0
+      })
+      if(shot.leave) move=p=>{
+        leaving.root.position.set(0,0,.4+1.6*p)
+        leaving.yaw=0
+        leaving.walk=stride(p,3)
+        leaving.head.rotation.x=.32
+      }
+      span=tall?6.6:9.2
+      height=5
+      tilt=.38
+    }else span=tall?Math.max(2.4,front.length*.84+.5):6.7
+    if(!shot.leave){height=3.1;tilt=.24}
+    for(const id of shot.show??[]){ // 全景裡要看見的東西，放在最前面
+      stand(id,0,front.length?1.5:.3).showExtra('legs',false)
+      tilt=.34
+    }
   }
   for(const actor of subjects){
     if(actor.member.look.kind==='animal'&&actor.member.look.dead){
@@ -227,7 +369,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     turns(){moods(shot.turns)}
   })
   play.advance(0)
-  return {...play,get status(){return play.status},subjects,linked,contact(){
+  return {...play,get status(){return play.status},get aisle(){return aisle},subjects,linked,contact(){
     contact()
     if(transfer){
       const progress=transfer.from.gesture==='drape'?transfer.from.progress(now()):1

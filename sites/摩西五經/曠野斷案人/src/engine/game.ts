@@ -9,6 +9,7 @@ export interface Cue {
   mood?: Mood | Mood[]
   act?: Gesture | Gesture[]
   pause?: number
+  review?: number
   judge?: Mood
   wet?: boolean
   offstage?: boolean
@@ -30,6 +31,8 @@ export interface JokeCommon { ask:string[]; after:string[]; repeat:string[]; tir
 export interface Scene { lines?: Line[], steps: Step[], light?: Light }
 type Ending = After & { news: string, scenes: Scene[], hint?:string }
 export interface Case {
+  tone?:string
+  calm?:string
   leader?:{id:string, ok:boolean, quote:string, reply:string}[]
   final?:boolean
   guide?: MapOf<string>
@@ -44,7 +47,8 @@ export interface Case {
   openingVerse: { text:string, ref:string }
   story: string[]
   intro: Line[]
-  laws: MapOf<{ref:string, text:string, marks:string[], use:string}>
+  book: string
+  laws: MapOf<{book?:string, ref:string, text:string, marks:string[], use:string}>
   happened: string
   account: { events: [when: string, what: string][], point: string }
   lawAsk: string
@@ -99,9 +103,12 @@ export function checkFacts(c:Case, facts:string[], truth=c.truths[0]) {
   if (!rule) return null
   return {again:rule.again ?? [],slots:missing.length?missing:Object.keys(rule.match??{}).map(Number)}
 }
+function calmResponse(c:Case):Line[]{
+  return [['亞倫',c.calm??'這一案，請再想一想。']]
+}
 function lawConflict(c:Case, law:string, facts:string[], truth:string) {
   const rule = c.rules.find(r => Object.keys(r.match ?? {}).length===1 && r.match?.law && match(r,{law},truth))
-  if (rule?.again) return {again:rule.again,flags:[c.slots[0][0]],factFlags:[]}
+  if (rule?.again) return {again:c.tone==='莊重'?calmResponse(c):rule.again,flags:[c.slots[0][0]],factFlags:[]}
   if (!rule?.needs) return
   const needs = rule.needs
   const wrong = Object.keys(needs).map(Number).filter(i=>facts[i]!==needs[i])
@@ -123,12 +130,13 @@ export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.tru
   if (conflict) return conflict
   const values:MapOf<unknown>={...facts,...verdict}
   const rule = c.rules.find(r => !r.needs && match(r, values, truth))
-  if (!rule) throw Error('判決缺少規則')
-  if (rule.again) {
+  if (!rule&&c.tone!=='莊重') throw Error('判決缺少規則')
+  if (!rule||rule.again) {
     const lawSolutions=[...c.solutions,...c.swaps.flatMap(s=>s.solution?[s.solution]:[])].filter(row=>row[0]===verdict.law)
     const index=lawSolutions.length?c.slots.findIndex(([key],i)=>!lawSolutions.some(row=>row[i]===verdict[key])):0
     const flags=index>=0?[c.slots[index][0]]:[c.slots[0][0]]
-    return {again:rule.again.map(([speaker,text,cue]):Line => {
+    if(!rule) return {again:calmResponse(c),flags,factFlags:[]}
+    return {again:rule.again!.map(([speaker,text,cue]):Line => {
     const key = speaker.slice(1)
     const names = c.slots.find(([slot]) => slot === key)?.[1]
     return [speaker.startsWith('$') ? names![verdict[key]] : speaker,text,cue]
@@ -137,6 +145,7 @@ export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.tru
   return rule.win ? {win:true,flags:[],factFlags:[]} : {next:rule.next,flags:[],factFlags:[]}
 }
 export function jokeFor(c:Case, verdict:MapOf<string>, facts:string[], truth=c.truths[0]) {
+  if(c.tone==='莊重') return undefined
   const result=judge(c,verdict,facts,truth)
   if (!result.again || result.factFlags.length || result.flags.includes(c.slots[0][0])) return undefined
   const values:MapOf<string>={...verdict}
@@ -198,7 +207,7 @@ export function restore(c:Case, saved:string|null):State {
     if (!c.truths.includes(s.truth) || !['story','play','acting','result'].includes(s.phase) ||
         !['','facts','law','verdict'].includes(s.tab) || (s.tab && !['play','story'].includes(s.phase)) ||
         (s.target && !Object.hasOwn(c.targets,s.target)) || (s.next && !Object.hasOwn(c.next,s.next)) ||
-        !c.slots[s.slotOn] || !c.correct[s.factOn] || !c.swaps[s.swap]) return initial
+        !c.slots[s.slotOn] || !c.correct[s.factOn] || (!c.swaps[s.swap] && !(c.tone==='莊重'&&s.swap===0&&!c.swaps.length))) return initial
     if (s.cards.some(id=>!Object.hasOwn(c.cards,id)) || new Set(s.cards).size!==s.cards.length || !strings(s.items) || !strings(s.asked) || !strings(s.hidden) || !strings(s.words) || !strings(s.got) || !strings(s.facts) || !strings(s.filed) || !strings(s.completed) || !Array.isArray(s.factFlags) || !s.factFlags.every(slot=>Number.isInteger(slot)&&slot>=0&&slot<c.questions.length) || !strings(s.flags) || s.flags.some(key=>!c.slots.some(([slot])=>slot===key))) return initial
     for (const rows of [s.dialogue,s.factSaid,s.verdictSaid]) {
       if (rows===null && rows!==s.dialogue) continue
@@ -273,7 +282,7 @@ function selectBeat(s:State,options:Beat[],key:string) {
 }
 
 export function recordTestimony(c:Case,s:State,who:string,text:string) {
-  if (!c.best.some(([,speaker,line])=>speaker===who && line===text)) return
+  if (c.tone==='莊重'||!c.best.some(([,speaker,line])=>speaker===who && line===text)) return
   const key = JSON.stringify([who,text])
   if (!s.testimony.includes(key)) s.testimony.push(key)
 }
@@ -332,7 +341,7 @@ export function file(c:Case,s:State) {
   s.factSaid = check?.again ?? null
   if (check) {
     s.factSaid=check.again
-    if (s.facts.length && s.facts.every(id=>id===s.facts[0]) && c.jokeCommon?.same.length) {
+    if (c.tone!=='莊重'&&s.facts.length && s.facts.every(id=>id===s.facts[0]) && c.jokeCommon?.same.length) {
       s.factSaid=[['亞倫',c.jokeCommon.same[s.sameIndex%c.jokeCommon.same.length]],...check.again]
       s.sameIndex++
     }
@@ -381,6 +390,11 @@ export function fill(c:Case,s:State,id:string) {
 const wrongKey=(c:Case,s:State) => JSON.stringify([s.truth,c.slots.map(([key])=>s.verdict[key])])
 export function decide(c:Case,s:State,allowJoke=false) {
   const result = judge(c,s.verdict,s.filed,s.truth)
+  if(c.tone==='莊重'&&allowJoke&&!result.factFlags.length){
+    s.jokePending='confirm'
+    s.verdictSaid=null
+    return
+  }
   if (result.again) {
     const joke=allowJoke?jokeFor(c,s.verdict,s.filed,s.truth):undefined
     const jokeKey=joke?JSON.stringify(joke.match):''
@@ -388,7 +402,7 @@ export function decide(c:Case,s:State,allowJoke=false) {
       s.jokePending=jokeKey; s.flags=[]; s.factFlags=[]; return
     }
     const verdictKey=wrongKey(c,s)
-    const common=c.jokeCommon
+    const common=c.tone==='莊重'?undefined:c.jokeCommon
     const again=[...result.again]
     if(common && verdictKey===s.lastWrong && common.repeat.length)
       again.unshift(['亞倫',common.repeat[Math.max(0,s.wrongRun-1)%common.repeat.length]])
@@ -410,6 +424,11 @@ export function decide(c:Case,s:State,allowJoke=false) {
   }
 }
 export function confirmJoke(c:Case,s:State) {
+  if(c.tone==='莊重'&&s.jokePending==='confirm'){
+    s.jokePending=''
+    decide(c,s)
+    return
+  }
   const joke=c.jokes?.find(entry=>JSON.stringify(entry.match)===s.jokePending)
   if (!joke || !c.jokeCommon) { s.jokePending=''; return }
   s.jokeSeen.push(s.jokePending)
@@ -520,8 +539,8 @@ export function score(c:Case,s:State) {
     marks[1] ? c.stamps[1][1] : `重審了${number(report.retrials)}次`,
     marks[2] ? c.stamps[2][1] : c.stamps[2][2] ?? c.stamps[2][1]
   ]
-  const title = c.titles[count >= 3 ? 0 : marks.every(Boolean) ? 1 : report.stuck >= 2 ? 2 : report.retrials ? 3 : 4]
-  const [,speaker,text] = c.best.find(([,who,line])=>
+  const title = c.titles?.[count >= 3 ? 0 : marks.every(Boolean) ? 1 : report.stuck >= 2 ? 2 : report.retrials ? 3 : 4]
+  const [,speaker,text] = (c.tone==='莊重'?[]:c.best).find(([,who,line])=>
     report.testimony.includes(JSON.stringify([who,line]))) ?? ['', '', '']
   return {count,marks,missing,title,speaker,text}
 }

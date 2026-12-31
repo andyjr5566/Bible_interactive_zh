@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { bake, ball, joint, model, sides, vector, type Models } from './models'
+import { seatedRobe, seatedShoulder, sizes, bucket, tether } from './handmade'
 import { prop, grip, reach } from './props'
 import type { CastMember, Gesture, Mood, Spot } from './contract'
 
@@ -102,6 +103,11 @@ export class Actor {
   wet=false
   private splash=new T.Group()
   private sitting=0
+  private seat?:T.Group
+  private standingHeight=0
+  private shoulderHeight=0
+  private bucket?:T.Group
+  private updateTether?:()=>void
   private bare=false
   private body?:T.Object3D
   private hem?:T.Object3D
@@ -176,6 +182,10 @@ export class Actor {
           this.legs.add(thigh,leg,foot)
         }
       }
+      if(look.extras?.includes('bucket')){
+        this.bucket=bucket()
+        this.rig.add(this.bucket)
+      }
       this.posture()
       if(id==='judge'){
         this.root.position.set(-2.23,.43,2.15)
@@ -238,6 +248,7 @@ export class Actor {
         }
       }
     } else if(look.kind==='animal'){
+      if(look.model==='ox'&&look.tethered) this.updateTether=tether(this.head,this.root)
       this.yaw=look.dead?-.91:.16
       if(look.model==='donkey'){
         this.yaw=look.dead?PI/2:.32
@@ -277,6 +288,13 @@ export class Actor {
     } else {
       this.hit.scale.set(.37,.24,.26)
       this.halo.scale.setScalar(.36)
+      const size=sizes[look.model]
+      if(size){
+        const [radius,height]=size
+        this.hit.scale.set(radius,height/2,radius)
+        this.hit.position.y=height/2
+        this.halo.scale.setScalar(radius+.06)
+      }
       if(look.model==='shoe'){
         this.hit.scale.set(.24,.12,.24)
         this.hit.position.y=.07
@@ -300,6 +318,11 @@ export class Actor {
       joint(bag,'openBag').visible=!visible
       for(const part of bag.children) if(part instanceof T.Mesh) part.visible=visible
     }
+    if(name==='mud') this.rig.traverse(part=>{if(part.name==='mud') part.visible=visible})
+    if(['legs','cover','bread'].includes(name)){
+      const extra=this.rig.getObjectByName(name)
+      if(extra) extra.visible=visible
+    }
     if(this.member.look.kind!=='person') return
     if(name==='bareFoot'&&this.feet){
       this.bare=visible
@@ -313,8 +336,17 @@ export class Actor {
     }
   }
 
-  sit(){
-    this.sitting=1
+  sit(amount=1){
+    const {look}=this.member
+    if(look.kind!=='person') return
+    if(!look.pose&&!this.seat){
+      this.seat=seatedRobe(look)
+      this.seat.scale.copy(this.rig.scale)
+      this.root.add(this.seat)
+      this.standingHeight=this.head.position.y
+      this.shoulderHeight=joint(this.rig,'upperArm_R').position.y
+    }
+    this.sitting=amount
     this.posture()
   }
   stand(progress:number){
@@ -324,6 +356,34 @@ export class Actor {
   }
 
   private posture(){
+    const {look}=this.member
+    if(this.seat&&look.kind==='person'){
+      const amount=this.sitting
+      const seated=amount>0
+      const scale=this.rig.scale.y
+      const headHeight=look.body==='old'?.51:look.body==='slim'?.66:.6
+      const shoulder=seatedShoulder(look)
+      this.baseY=(headHeight-this.standingHeight)*amount*scale
+      this.rig.position.y=this.baseY
+      this.seat.visible=seated
+      this.seat.scale.y=scale*mix(this.shoulderHeight/shoulder,1,amount)
+      this.seat.scale.z=this.rig.scale.z*mix(.55,1,amount)
+      if(this.body) this.body.visible=!seated&&!this.hem
+      if(this.hem) this.hem.visible=!seated
+      if(this.feet) this.feet.visible=!seated
+      // The standing robe is baked into the rig mesh for people without a separate hem.
+      if(!this.hem){
+        const robe=this.rig.children.find(child=>child instanceof T.Mesh)
+        if(robe) robe.visible=!seated
+      }
+      for(const side of sides){
+        const upper=joint(this.rig,'upperArm_'+side)
+        upper.position.y=mix(this.shoulderHeight,shoulder,amount)-this.baseY/scale
+      }
+      this.hit.position.y=mix(.96,.55,amount)*scale
+      this.hit.scale.y=mix(1.04,.58,amount)*scale
+      return
+    }
     if(!this.hem||!this.body) return
     const seated=this.sitting>0
     this.body.visible=!this.feet&&!seated
@@ -331,6 +391,12 @@ export class Actor {
     const shod=this.feet&&!this.bare
     this.hem.scale.y=(shod?.93:.85)-.18*this.sitting
     this.hem.position.y=(this.bare?.29:shod?.14:.2)+.24*this.sitting
+    if(this.member.look.kind==='person'&&this.member.look.hair==='scarf'&&!this.feet){
+      this.hem.visible=true
+      this.body.visible=false
+      this.hem.scale.y=1-.33*this.sitting
+      this.hem.position.y=.43*this.sitting
+    }
     if(this.feet){
       this.feet.visible=!seated
       joint(this.feet,'foot_L').visible=this.bare
@@ -483,6 +549,7 @@ export class Actor {
         joint(this.rig,'front_'+side).rotation.x=step*.34*s
         joint(this.rig,'back_'+side).rotation.x=-step*.34*s
       }
+      this.updateTether?.()
       return
     }
     const expression=expressions[this.mood]
@@ -600,6 +667,13 @@ export class Actor {
         fore.quaternion.slerp(raised.invert().multiply(bent),this.carrying)
       }
     }
+    if(this.seat&&this.sitting){
+      for(const side of sides){
+        const knee=joint(this.seat,'knee_'+side)
+        const target=knee.localToWorld(vector(0,.95,0))
+        reach(this,side,target,this.sitting)
+      }
+    }
     if(look.pose==='huddle'&&this.sitting){
       const tremble=night?.034*sin(local*23)*(.35+.65*Math.max(0,sin(local*1.4))**6):0
       this.rig.rotation.z+=tremble
@@ -632,12 +706,28 @@ export class Actor {
       }else if(name==='pen') item.rotation.z=-.05
       if(name==='cloak') item.scale.setScalar(.62)
     }
+    if(this.bucket) this.holdBucket()
     const sweat=joint(this.head,'sweat')
     const drop=clamp((t-this.sweatAt)/1.13)
     sweat.visible=drop<1
     sweat.position.y=.313-drop*drop*.76
     sweat.position.x=.235+drop*.09
     this.splash.visible=this.wet
+  }
+  private holdBucket(){
+    const bucket=this.bucket!
+    const sitting=this.sitting
+    const shoulder=joint(this.rig,'upperArm_R').position
+    // Move the pail out in front of the robe before bringing it to the lap.
+    const forward=T.MathUtils.smoothstep(sitting,0,.55)
+    const across=T.MathUtils.smoothstep(sitting,.45,1)
+    bucket.position.set(mix(shoulder.x-.14,0,across),shoulder.y-.71+.25*sitting,mix(.14,.365,forward))
+    const handle=joint(bucket,'bucketHandle')
+    handle.visible=sitting<.5
+    handle.rotation.y=Math.PI/2
+    const right=handle.visible?vector(0,.37,0):vector(-.15,.15,0)
+    reach(this,'R',bucket.localToWorld(right),1,vector(-1,-1,0))
+    if(sitting) reach(this,'L',bucket.localToWorld(vector(.15,.15,0)),sitting,vector(1,-1,0))
   }
   point(){
     const {look}=this.member
@@ -649,6 +739,10 @@ export class Actor {
   anchor(){
     const point=this.point()
     const look=this.member.look
+    if(look.kind==='thing'&&sizes[look.model]){
+      point.y+=this.hit.scale.y+.06
+      return point
+    }
     point.y+=look.kind==='thing'?look.model==='shoe'?.08:look.model==='sacks'?.52:.28:
       look.kind==='person'?look.body==='child'?.32:.43:look.model==='donkey'&&look.dead?.4:.68
     return point

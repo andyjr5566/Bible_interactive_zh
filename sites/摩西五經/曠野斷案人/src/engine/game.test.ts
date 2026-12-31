@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { expect, test } from 'vitest'
-import { restore, decide, fill, startTrial, clues, cases, fresh, act, file, fillFact, checkFacts, judge, beats, type Case } from './game'
+import { folder, result } from '../ui/pages'
+import { confirmJoke, restore, decide, fill, startTrial, clues, cases, fresh, act, file, fillFact, checkFacts, judge, beats, type Case } from './game'
 
 test('畫面用字都有字形', () => execFileSync(process.platform==='win32'?'python':'python3', ['scripts/build-fonts.py', '--check']))
 // 下面幾項用第一案的內容測；不看檔名排序，加新案子不會影響。
@@ -43,4 +44,36 @@ test('查明判決回傳正確錯格',()=>{
   for(const choice of c.solutions[0])fill(c,s,choice)
   s.filed=['gores','unaware','loose'];decide(c,s)
   expect(s.factFlags).toEqual([1]);expect(s.flags).toEqual([])
+})
+
+test('莊重模式省略選填資料，確認、重填、存檔和只讀經文',()=>{
+  const c:Case={...ox,tone:'莊重',swaps:[],next:{},titles:[],best:[],counts:[],counter:''}
+  const s=fresh(c)
+  s.phase='play'
+  s.tab='verdict'
+  s.cards=Object.keys(c.cards)
+  s.facts=cardsFor(c,c.correct)
+  s.filed=[...c.correct]
+  s.verdict=Object.fromEntries(c.slots.map(([key],i)=>[key,c.solutions[0][i]]))
+  const wrong=Object.keys(c.slots[1][1]).find(id=>!c.solutions.some(row=>row[1]===id))!
+  s.verdict[c.slots[1][0]]=wrong
+  c.rules=c.rules.filter(rule=>rule.needs||rule.again&&Object.keys(rule.match??{}).length===1)
+  c.rules.push({match:Object.fromEntries(c.slots.map(([key],i)=>[key,c.solutions[0][i]])),win:true})
+  decide(c,s,true)
+  expect(folder(c,s)).toContain('這樣判，你確定嗎？')
+  confirmJoke(c,s)
+  expect(s.verdictSaid).toEqual([['亞倫','這一案，請再想一想。']])
+  expect(s.tab).toBe('verdict')
+  c.calm=ox.opening
+  decide(c,s)
+  expect(s.verdictSaid).toEqual([['亞倫',ox.opening]])
+  expect(restore(c,JSON.stringify(s))).toEqual(s)
+  s.phase='result'
+  expect(result(c,s,2)).not.toMatch(/營地快報|如果當時|稱號|統計|離譜|連對/)
+  const {label,law,decision}=ox.swaps[1]
+  c.swaps=[{label,law,decision,truth:c.truths[0],facts:[]}]
+  const page=result(c,s)
+  expect(page).toContain(decision)
+  expect(page).toContain(c.laws[law].text)
+  expect(page).not.toContain('用這個情況再審一次')
 })

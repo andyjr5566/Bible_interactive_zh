@@ -56,6 +56,7 @@ test('第二案、跳過教學和假設重審都能指回錯誤的律法',()=>{
   for (const c of cases) {
     const s = fresh(c)
     s.phase='result'
+    if(c.tone==='莊重'&&!c.swaps[1]?.ending) continue
     s.swap=1
     startTrial(c,s)
     const wrong = Object.keys(c.laws).find(id=>id!==c.swaps[1].law)!
@@ -64,6 +65,7 @@ test('第二案、跳過教學和假設重審都能指回錯誤的律法',()=>{
     chooseLaw(c,s,c.swaps[1].law)
     expect(nextGuide(c,s,{},false)).toBeNull()
     s.phase='result'
+    if(c.tone==='莊重'&&!Object.keys(c.next).length) continue
     s.next=Object.keys(c.next)[0]
     expect(nextGuide(c,s,{},false)?.point).toBe('retry')
   }

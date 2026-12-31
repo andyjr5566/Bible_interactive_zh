@@ -24,6 +24,12 @@ export const createStage:CreateStage = canvas => {
   let division:ReturnType<typeof setTimeout>|undefined
   let finishDivision:()=>void=()=>{}
   let playback:ReturnType<typeof timeline>|undefined
+  // 隊伍裡不只一個人時往左排開，名牌才不會疊在一起
+  function apart(member:CastMember):[number,number] {
+    const [u,v]=positions[member.spot]
+    const line=cast.filter(m=>m.spot==='queue' && m.look?.kind==='person')
+    return [u-.14*Math.max(0,line.indexOf(member)),v]
+  }
   function draw() {
     const w = canvas.clientWidth, h = canvas.clientHeight
     const scale = Math.min(2,devicePixelRatio)
@@ -62,7 +68,7 @@ export const createStage:CreateStage = canvas => {
     for (const member of cast) {
       const {id,spot,look} = member
       if (!look || (roles ? !roles.includes(id) : spot==='offstage' || hidden.has(id) || (focus && focus!==id))) continue
-      const [u,v] = roles ? [(roles.indexOf(id)+1)/(roles.length+1),.45] : focus ? [.5,.4] : positions[spot]
+      const [u,v] = roles ? [(roles.indexOf(id)+1)/(roles.length+1),.45] : focus ? [.5,.4] : apart(member)
       const r = Math.max(12,Math.min(focus?65:38,width*.09,height*(focus?.17:.085)))
       const x = insets.left+width*(u+(roles?progress*.06:0)), y = insets.top+48+Math.max(0,height-65)*v
       points.set(id,{x,y,r})

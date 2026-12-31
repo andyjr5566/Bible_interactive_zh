@@ -15,7 +15,7 @@ for (const c of cases) {
     // 原案含旁白及所有結局分支，固定原有的 62 句上限。
     const quiet = lines.filter(([, ,cue])=>!cue?.act && !cue?.mood)
     expect(quiet.length,'沒有表情也沒有動作的台詞太多，最多一半').toBeLessThanOrEqual(first?62:lines.length/2)
-    expect(lines.filter(([, ,cue])=>cue?.crowd).length,'排隊的人反應太少，全部台詞加起來至少 10 句帶 crowd').toBeGreaterThanOrEqual(10)
+    if(c.tone!=='莊重') expect(lines.filter(([, ,cue])=>cue?.crowd).length,'排隊的人反應太少，全部台詞加起來至少 10 句帶 crowd').toBeGreaterThanOrEqual(10)
     expect(lines.filter(([, ,cue])=>cue?.judge).length,'至少兩句帶 judge，切到摩西的臉').toBeGreaterThanOrEqual(2)
     const moods = new Map(c.cast.map(m=>[m.id,m.mood]))
     for (const [who,,cue] of c.intro) {

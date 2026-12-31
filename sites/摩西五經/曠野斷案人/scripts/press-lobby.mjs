@@ -1,3 +1,4 @@
+import {selectLeaders,judgeLast} from './finale-tools.mjs'
 // 審案以外的每一頁（主畫面、審過的案子、試玩間、早上、日落、三天審完了）：看得到的按鈕都真的按一次，要 0 個問題。
 // 找出：按了沒反應、被別的東西蓋住、在畫面外、按了出錯、進不了案子。審案裡面的按鈕用 press.mjs。
 // node scripts/press-lobby.mjs <網址> [寬x高…]　一種尺寸同時開四個瀏覽器分著按。
@@ -26,7 +27,7 @@ async function crawl(size){
     await still()
   }
   const list=()=>js("[...(document.querySelector('dialog[open]')??document).querySelectorAll('button,summary,a[href]')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.disabled).map((b,n)=>({n,tag:b.tagName,a:b.dataset.action??'',id:b.dataset.id??'',text:(b.getAttribute('aria-label')||b.innerText).replace(/\\s+/g,' ').trim().slice(0,24),on:b.classList.contains('selected')}))")
-  const sig=()=>js("JSON.stringify([location.hash,document.querySelector('main')?.className,document.querySelector('main')?.innerHTML,document.querySelector('header')?.innerHTML,[...document.querySelectorAll('body>dialog,body>nav,body>div')].map(e=>e.innerHTML+e.className),window.__game?.state?.phase])")
+  const sig=()=>js("JSON.stringify([location.hash,document.querySelector('main')?.className,document.querySelector('main')?.innerHTML,document.querySelector('header')?.innerHTML,document.querySelector('aside')?.innerHTML,[...document.querySelectorAll('body>dialog,body>nav,body>div')].map(e=>e.innerHTML+e.className),window.__game?.state?.phase])")
   const key=()=>js("[document.querySelector('main').className,document.querySelector('main h2')?.innerText,!!document.querySelector('dialog[open]'),!!window.__game?.state,window.__game?.run?.day,[...new Set([...document.querySelectorAll('button')].filter(b=>b.getClientRects().length).map(b=>b.dataset.action))].sort().join()].join('|')")
   const find=b=>`[...(document.querySelector('dialog[open]')??document).querySelectorAll('button,summary,a[href]')].filter(b=>b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&!b.disabled)[${b.n}]`
   // 電腦忙的時候換頁會慢：先等到那一顆真的在那裡，按完等到畫面變了。
@@ -92,6 +93,9 @@ async function crawl(size){
       if(!await turned(before))bad.push(['葉忒羅',b.text,'按了沒反應'])
     }
   }
+  const waitButton=async selector=>{
+    if(!await wait('!!document.querySelector('+JSON.stringify(selector)+')')) throw Error(selector)
+  }
   const finale=async beat=>{
     await open({seed:'玩過了',path:[]})
     if(beat==='answer'){
@@ -106,13 +110,18 @@ async function crawl(size){
     else if(beat==='menu'){
       await jump(1)
       for(const action of ['menu','menuSound','closePaper','home'])await checkButton(action)
+    }else if(beat===10){
+      await jump(10)
+      await checkButton('skip')
+      await checkButton('listen')
+      await judgeLast(js,checkButton,waitButton)
+      await checkButton('next')
+      await waitButton('main[data-beat="11"]')
     }else if(beat!==6){await jump(beat);await checkButton('skip')}
     else{
       await jump(6)
-      for(const action of ['chooseLeader','skip','nextLeader','chooseLeader','skip'])await checkButton(action)
-      const selected=(await list()).find(b=>b.a==='removeLeader')
-      if(selected)await checkButton('removeLeader',selected.id)
-      for(const action of ['chooseLeader','skip','nextLeader','chooseLeader','skip','sendLeaders'])await checkButton(action)
+      await selectLeaders(js,checkButton,waitButton,true)
+      await checkButton('sendLeaders')
     }
   }
   try{

@@ -5,7 +5,7 @@ const product=(rows:string[][])=>rows.reduce<string[][]>((all,row)=>all.flatMap(
 const verdicts=(c:Case)=>product(c.slots.map(([,options])=>Object.keys(options))).map(values=>Object.fromEntries(c.slots.map(([key],i)=>[key,values[i]])))
 const factsFor=(c:Case)=>product(c.questions.map((_,slot)=>[...new Set(Object.entries(c.cards).map(([id,card])=>card.reads[String(slot)]?id:'').filter(Boolean))]))
 
-for(const c of cases.filter(entry=>entry.jokes?.length)) test(c.title+'：每種離譜判決都可被問到並完整演完',()=>{
+for(const c of cases.filter(entry=>entry.tone!=='莊重'&&entry.jokes?.length)) test(c.title+'：每種離譜判決都可被問到並完整演完',()=>{
   const found=new Map<number,{facts:string[],verdict:Record<string,string>}>()
   for(const facts of factsFor(c)) {
     const filed=facts.map((id,i)=>c.cards[id].reads[String(i)])
@@ -66,6 +66,7 @@ test('同一張錯卡與重複判決只加回話，不改查明結果',()=>{
 
 for(const c of cases) test(c.title+'：正判與隔天結局不會被笑話攔住',()=>{
   for(const [index,swap] of c.swaps.entries()) {
+    if(c.tone==='莊重' && !swap.ending) continue
     const solutions=index===0?c.solutions:[...(swap.solution?[swap.solution]:[])]
     for(const solution of solutions) {
       const verdict=Object.fromEntries(c.slots.map(([key],i)=>[key,solution[i]]))

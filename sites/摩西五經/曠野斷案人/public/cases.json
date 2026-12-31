@@ -1,5 +1,19 @@
 [
   {
+    "id": "ox-kills-man",
+    "law": "ex21-28",
+    "title": "牛頂死了人",
+    "number": "最後一案",
+    "tone": "莊重"
+  },
+  {
+    "id": "open-well",
+    "law": "ex21-33",
+    "title": "沒蓋好的井",
+    "number": "第三案",
+    "tone": "輕鬆"
+  },
+  {
     "id": "ox-gores-ox",
     "law": "ex21-35",
     "title": "牛頂死了牛",

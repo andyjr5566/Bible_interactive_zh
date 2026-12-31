@@ -1,11 +1,17 @@
-import {expect,test} from 'vitest'
+import {expect,test,vi} from 'vitest'
 import {readFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 import catalog from '../data/catalog.json'
-import {advance,finish,loadRun,position,preview,type Entry,type Run} from './journey'
+import {confirmJoke,decide,jump,restore as restoreCase,returnToReport,cases} from './game'
+import {start as startRun,beginCase,advance,finish,loadRun,position,preview,type Entry,type Run} from './journey'
 import {beats,candidates,enterFinale,move,needed} from './finale'
 
-const entries=catalog.filter(c=>c.status==='ready') as Entry[]
+const ready=catalog.filter(c=>c.status==='ready') as Entry[]
+const sample=ready.find(c=>c.leader)!.leader![0]
+const entries:Entry[]=['ox-gores-ox','second'].map((id,index)=>({
+  id,status:'ready',level:1,size:'normal',
+  leader:[0,1,2].map(i=>({...sample,id:'p'+i,name:id+i,ok:index===0&&i>0}))
+}))
 const report={marks:[true,true,true],rank:0,testimony:''}
 const restore=(run:Run,list=entries)=>{
   const saved=JSON.parse(JSON.stringify(run))
@@ -169,4 +175,95 @@ test('案子很多時，候選人最多八位，合適的四位，盡量來自�
   expect(people).toHaveLength(8)
   expect(needed(people)).toBe(4)
   for (const ok of [true,false]) expect(new Set(people.filter(p=>p.ok===ok).map(p=>p.id.slice(0,6))).size).toBe(4)
+})
+
+test.each(['直接判對','重整後回主畫面再接著審','判錯重審'])('真目錄三天走到日落和總成績，%s',async mode=>{
+  vi.stubGlobal('location',{hostname:'localhost'})
+  const {home,summary}=await import('../ui/lobby').finally(()=>vi.unstubAllGlobals())
+  let run=startRun('days',true)
+  const resume=()=>{
+    run=restore(JSON.parse(JSON.stringify(run)),ready)
+    if(run.state){
+      const restored=restoreCase(cases.find(c=>c.id===run.id)!,JSON.stringify(run.state))
+      expect(restored).toEqual(run.state)
+      run.state=restored
+    }
+  }
+  const step=(action:string,id='')=>{
+    move(run,ready,action,id)
+    resume()
+  }
+  for(let day=0;day<3;day++){
+    beginCase(run,ready,()=>0)
+    while(run.phase==='case'){
+      expect(run.id).not.toBe('ox-kills-man')
+      finish(run,report,ready,()=>0)
+      advance(run,ready)
+      resume()
+    }
+    expect(run.phase).toBe('sunset')
+    advance(run,ready)
+    resume()
+  }
+  expect(run.phase).toBe('finale')
+  const scores=structuredClone(run.reports)
+  expect(scores).toHaveLength(7)
+  step('skip')
+  step('answer','0')
+  step('skip')
+  step('pick')
+  const people=candidates(run,ready)
+  for(let i=0;i<people.length&&run.finale!.chosen.length<needed(people);i++){
+    step('chooseLeader')
+    step('skip')
+    step('nextLeader')
+  }
+  step('sendLeaders')
+  step('skip')
+  step('drink')
+  step('skip')
+  expect(run.finale).toMatchObject({beat:10,waiting:true})
+  step('listen')
+  expect(run).toMatchObject({lastCase:true,id:'ox-kills-man',phase:'case',counted:false})
+  const c=cases.find(c=>c.id===run.id)!
+  expect(c.title).toBe('牛頂死了人')
+  run.state=jump(c,'verdict')
+  const verdict=Object.fromEntries(c.slots.map(([key],i)=>[key,c.solutions[0][i]]))
+  if(mode==='判錯重審'){
+    run.state.verdict={...verdict,ox:'free'}
+    decide(c,run.state,true)
+    confirmJoke(c,run.state)
+    expect(run.state.verdictSaid).toBeTruthy()
+    expect(run.state.phase).toBe('play')
+    resume()
+  }
+  run.state!.verdict=verdict
+  decide(c,run.state!,true)
+  expect(run.state!.jokePending).toBe('confirm')
+  if(mode==='重整後回主畫面再接著審'){
+    resume()
+    const saved=JSON.stringify(run)
+    const fromHome=loadRun(JSON.parse(saved),'days',ready)!
+    expect(home(fromHome,null,false,true,false)).toContain('接著審・最後一案')
+    run=fromHome
+    resume()
+    expect(run.state!.jokePending).toBe('confirm')
+  }
+  confirmJoke(c,run.state!)
+  expect(run.state!.phase).toBe('acting')
+  resume()
+  returnToReport(run.state!)
+  finish(run,report,ready)
+  resume()
+  finish(run,report,ready)
+  advance(run,ready)
+  resume()
+  expect(run.finale!.beat).toBe(11)
+  expect(position(run).light).toBe('sunset')
+  step('skip')
+  expect(run.phase).toBe('total')
+  expect(run.reports).toEqual(scores)
+  expect(run.count).toBe(7)
+  expect(summary(run)).toContain('三天審完了')
+  expect(summary(run)).toContain('7 件拿到 7 枚')
 })

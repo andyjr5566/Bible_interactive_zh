@@ -3,7 +3,7 @@ import { active, cases, checkFacts, chooseLaw, file, fresh, fill } from './game'
 
 for (const c of cases) for (const truth of c.truths) {
   test(c.title+' '+truth+' 每種可寫下的結論選法與改法',()=>{
-    const swap = c.swaps.find(s=>s.truth===truth)!
+    const swap = c.tone==='莊重'&&truth===c.truths[0]?{law:c.solutions[0][0],facts:c.correct}:c.swaps.find(s=>s.truth===truth)!
     const cards = Object.keys(c.cards).filter(id=>active(c.cards[id] as {when?:string},truth))
     const rows = c.questions.reduce<string[][]>((rows,_,slot)=>{
       const choices = cards.filter(id=>c.cards[id].reads[slot])
@@ -64,3 +64,13 @@ for (const c of cases) for (const truth of c.truths) {
     expect(seen.size).toBeGreaterThan(0)
   })
 }
+
+test('井案的房頂律法取自申命記，其餘沿用出埃及記',()=>{
+  const c = cases.find(c=>c.law==='ex21-33')!
+  const roof = c.laws.roof
+  expect(roof.book).toBe('申命記')
+  expect(roof.text).toContain('房上的四圍安欄杆')
+  for (const mark of roof.marks) expect(roof.text).toContain(mark)
+  expect(c.laws['33'].book ?? c.book).toBe('出埃及記')
+  expect(c.laws['33'].text).toContain('敞著井口')
+})

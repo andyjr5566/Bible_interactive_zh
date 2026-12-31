@@ -96,7 +96,7 @@ function plan() {
   const originalLaw = c.solutions[0][0]
   add('判決', [['useLaw',originalLaw]])
   const replay = steps.slice(investigation).filter(step => !step.reply).flatMap(step => step.clicks)
-  const judge = values => [...fill(values, 'slot', 'fill'), ['judge']]
+  const judge = values => [...fill(values, 'slot', 'fill'), ['judge'], ...(c.tone==='莊重'?[['confirmJoke']]:[])] // 莊重的案子宣判前一定再問一次
   for (const [index, values] of again)
     if (values[0]===c.solutions[0][0]) {
       // 離譜判決先問「真的要這樣判？」，按〈我再想想〉回來；演出來的樣子由 joke.mjs 看。
@@ -131,7 +131,9 @@ function plan() {
   }
   const alternative = c.swaps.find(swap=>swap.ending)
   const wrong = alternative && [alternative.solution,...next.values()].find(choice=>game.judge(c,verdict(choice),alternative.facts).next)
-  if (alternative && wrong) {
+  // 假設裡的事實不一定有字卡可以填（例如第三案的「牛先被頂死」），沒有就不試這兩項
+  const fillable = alternative?.facts.every((reading,slot)=>cards.some(id=>c.cards[id].reads[String(slot)]===reading))
+  if (fillable && wrong) {
     const wrongCards=alternative.facts.map((reading,slot)=>cards.find(id=>c.cards[id].reads[String(slot)]===reading))
     add('判決全對查明錯', [['tab','facts'],...fill(wrongCards,'factSlot','fact'),['file'],['tab','verdict']])
     add('錯判演出', judge(wrong))
@@ -139,7 +141,7 @@ function plan() {
     add('重查事情經過', [['retry']], '重查事情經過')
     add('更正事情經過', [...fill(correctCards,'factSlot','fact'),['file'],['tab','verdict']])
   }
-  if(alternative){
+  if(fillable){
     const wrongCards=alternative.facts.map((reading,slot)=>cards.find(id=>c.cards[id].reads[String(slot)]===reading))
     const law = c.solutions[0][0]
     add('查明對不上', [['tab','facts'],...fill(wrongCards,'factSlot','fact'),['file'],['tab','law'],['useLaw',law]], '查明對不上', game.judge(c,{law},alternative.facts).again)
@@ -332,7 +334,7 @@ async function walk(size, url, launch, sleep) {
       if (label.startsWith('審過了 ') || label==='略過演出' || label==='結果關於') {
         const page = await t.evaluate("document.querySelector('main.result')?.innerText || ''")
         const required = label==='結果關於' ? ['關於這個遊戲'] : label.startsWith('審過了 ') ? ['審過了'] :
-          step.shot.endsWith('隔天') ? ['這一案沒判對','你判的：','隔天早上','重新審這一案'] : ['今天的成績單']
+          step.shot.endsWith('隔天') ? ['這一案沒判對','你判的：','隔天早上','重新審這一案'] : [c.tone==='莊重' ? '如果當時' : '今天的成績單']
         if (required.some(text=>!page.includes(text))) issues.push(label+' 結果頁缺字')
       }
       if (step.reply) {

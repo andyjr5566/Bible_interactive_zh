@@ -58,7 +58,9 @@ export function folder(c:Case,s:State) {
   const tabs = [['facts','查明'],['law','律法卷'],['verdict','判決']]
   const nav = '<nav>'+tabs.map(([id,label])=>button('tab',label,id,id===s.tab)).join('')+button('close',s.original?'不審了':'收起')+'</nav>'
   let content = '', footer = '', reply = ''
-  const back = s.factFlags.length ? button('goFacts','回去改〈查明〉','facts',true) : ''
+  const review = s.verdictSaid?.find(line=>line[2]?.review!==undefined)?.[2]?.review
+  const back = s.factFlags.length ? button('goFacts','回去改〈查明〉','facts',true) :
+    review===undefined ? '' : button('goFacts','回去看〈查明〉',String(review),true)
   // 同一個人接連說話，只在第一句掛名牌
   const say = (rows:State['dialogue']) => rows.reduce((html,[who,text],i)=>html+lines(c,s,[[i && rows[i-1][0]===who?'':who,text]]),'')
   const answer = (text:string) => text ? '<div class="reply" role="alert">'+text+'</div>' : ''
@@ -77,9 +79,9 @@ export function folder(c:Case,s:State) {
     content=''
   } else if (s.tab==='law') {
     content = '<div class="laws"><p>'+(s.filed.length?summary(c,s)+'<br>哪一條說的是這件事？'+c.lawAsk:c.lawNote)+'</p>'+
-      Object.entries(c.laws).map(([id,law])=>{
+      Object.entries(c.laws).filter(([id])=>Object.hasOwn(c.slots[0][1],id)).map(([id,law])=>{
         const text = law.marks.reduce((t,k)=>t.replace(k,'<mark>'+k+'</mark>'),law.text)
-        const fullRef = `${(c as Case & {book:string}).book} ${law.ref.replace(/^[^ ]+ /, '')}`
+        const fullRef = `${law.book ?? c.book} ${law.ref.replace(/^[^ ]+ /, '')}`
         const card = `<small>${fullRef}</small><b>${law.use}</b><span>${text}</span>`
         if (!s.filed.length) return `<article>${card}</article>`
         const selected = s.verdict[c.slots[0][0]]===id
@@ -96,6 +98,7 @@ export function folder(c:Case,s:State) {
         button('fill',label+(s.slotOn===0?'<small>'+c.laws[id].use+'</small>':''),id,s.verdict[c.slots[s.slotOn][0]]===id)).join('')+'</div>' 
     footer = s.jokePending ? '<div class="joke-choice">'+button('confirmJoke','就這樣判！','',true)+button('cancelJoke','我再想想')+'</div>' : button('judge','宣判','',true,c.slots.some(([key])=>!s.verdict[key]))
     reply = s.jokePending ? say([['亞倫','「'+c.verdictSentence.replace(/{(\d+)}/g,(_,i)=>c.slots[+i][1][s.verdict[c.slots[+i][0]]])+'」'],['亞倫',c.jokeCommon?.ask[s.jokeAskIndex%c.jokeCommon.ask.length]??'']]) : say(s.verdictSaid??[])
+    if(s.jokePending&&c.tone==='莊重') reply=say([['亞倫','這樣判，你確定嗎？']])
     if (law) content += '<p>'+law.text+'</p>'
     if (reply && !s.jokePending) reply += back
   }
@@ -133,7 +136,8 @@ export function lawLink(id:string) {
 }
 export function result(c:Case,s:State,stopped=0) {
   const actions = button('about','關於這個遊戲')+'<nav>'+button('home','回主畫面')+'</nav>'
-  const streak=stopped?'<p>連對停在 '+stopped+' 件。</p>':''
+  const solemn=c.tone==='莊重'
+  const streak=stopped&&!solemn?'<p>連對停在 '+stopped+' 件。</p>':''
   const wrong = endingFor(c,s)
   if (wrong) {
     const written = s.filed.some((id,i)=>id!==c.correct[i]) ? '<p>你寫的：'+factsText(c,s.filed)+'</p>' : ''
@@ -141,12 +145,24 @@ export function result(c:Case,s:State,stopped=0) {
       const [key,names] = c.slots[i]
       return names[s.verdict[key]]
     })
-    return `<div class="newsline"><h2 class="skin-banner">營地快報</h2><p>${wrong.news}</p></div>${streak}
+    return `${solemn?'':'<div class="newsline"><h2 class="skin-banner">營地快報</h2><p>'+wrong.news+'</p></div>'}${streak}
       <h3>這一案沒判對</h3>${written}<p>你判的：${verdict}</p>
       <h3>隔天早上</h3>${lines(c,s,wrong.scenes.at(-1)?.lines??[])}
       ${actions}`
   }
   const report = score(c,s)
+  const seals=c.stamps.map(([title],i)=>`<div class="skin-seal ${report.marks[i]?'earned '+['eye','law','squint'][i]:''}">${title}<small>${report.marks[i]?c.stamps[i][1]:report.missing[i]}</small></div>`).join('')
+  const selected=c.swaps[s.swap]
+  const link=lawLink(selected?.link??c.law)
+  if(solemn){
+    const law=selected&&c.laws[selected.law]
+    const choice=selected&&law?`<h3>如果當時……</h3>
+      <div class="tray">${c.swaps.map(({label},i)=>button('swap',label,String(i),s.swap===i)).join('')}</div>
+      <div class="ruling"><p>${selected.decision}</p><p>${law.text}（${law.ref}）</p></div>
+      ${selected.ending?button('trial','用這個情況再審一次'):''}
+      ${selected.ending&&s.completed.includes(selected.truth)?'<b>審過了</b>':''}`:''
+    return `<div class="stamps">${seals}</div>${choice}${report.title?'<p>'+report.title+'</p>':''}${link}${actions}`
+  }
   let jokes:{key:string,text:string}[]=[]
   try {
     const saved=JSON.parse(localStorage.getItem('wilderness-judge:jokes:'+c.id)??'[]')
@@ -154,12 +170,11 @@ export function result(c:Case,s:State,stopped=0) {
   } catch { jokes=[] }
   const recent=jokes.at(-1)?.text
   const jokeLine=`離譜判決：${jokes.length} 種（這一案藏了 ${c.jokes?.length??0} 種${jokes.length?'':'，亂拼看看'}）`
-  const {facts,law:id,decision,ending,truth} = c.swaps[s.swap]
+  const {facts,law:id,decision,ending,truth} = selected
   const law = c.laws[id]
   const changed = factsText(c,facts)
-  const link=lawLink(c.swaps[s.swap].link ?? c.law)
   return `<div class="newsline"><h2 class="skin-banner">營地快報</h2><p>${c.success.news}</p></div>${streak}
-    <div class="stamps">${c.stamps.map(([title],i)=>`<div class="skin-seal ${report.marks[i]?'earned '+['eye','law','squint'][i]:''}">${title}<small>${report.marks[i]?c.stamps[i][1]:report.missing[i]}</small></div>`).join('')}</div>
+    <div class="stamps">${seals}</div>
 
     <h3>如果當時……</h3>
     <div class="tray">${c.swaps.map(({label},i)=>button('swap',label,String(i),s.swap===i)).join('')}</div>

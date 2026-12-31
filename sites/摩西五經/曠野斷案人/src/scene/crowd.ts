@@ -237,7 +237,7 @@ export function createCrowd(scene:T.Scene){
       material.opacity+=T.MathUtils.clamp(opacity-material.opacity,-dt*5,dt*5)
       for(const mesh of meshes) mesh.visible=material.opacity>0
     },
-    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false){
+    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false,passage=0){
       pendingCast=false
       const expanded=configured&&!ending
       if(expanded){
@@ -260,7 +260,10 @@ export function createCrowd(scene:T.Scene){
       }
       const targets=positions.slice(0,remaining).map((point,i)=>{
         if(paths[i]) return route(paths[i],division)
-        if(!expanded&&ending&&i<count) return point.set(((i%7)-3)*1.12,0,i<7?-3.4:-4.6)
+        if(!expanded&&ending&&i<count) {
+          const x=(i%7)-3
+          return point.set(x*1.12+Math.sign(x||1)*passage*1.5,0,i<7?-3.4:-4.6)
+        }
         if(opening&&i>=36&&i<66){
           const row=Math.floor((i-36)%10/2)
           const column=Math.floor((i-36)/10)

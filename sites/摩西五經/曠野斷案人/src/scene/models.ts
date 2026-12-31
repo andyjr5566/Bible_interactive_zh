@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { handmade, dress, spots, wornNeck } from './handmade'
 import type { Look, PersonLook } from './contract'
 
 export const sides = ['L','R'] as const
@@ -182,7 +183,7 @@ export function person(models:Models,look:PersonLook) {
   }
   const extras=look.extras??[]
   const body=joint(root,'body_'+style)
-  const changeFeet=extras.includes('bareFoot')||!!look.pose
+  const changeFeet=extras.includes('bareFoot')||!!look.pose||look.hair==='scarf'
   const detail=(name:string)=>joint(models.details,name).clone()
   // Replace the sculpted soles while preserving the skin and the leather belt.
   body.traverse(part=>{
@@ -235,13 +236,14 @@ export function person(models:Models,look:PersonLook) {
       }
       root.add(feet)
     }
-    if(look.pose) root.add(detail('crossed'))
+    if(look.pose||look.hair==='scarf') root.add(detail('crossed'))
   }
   if(!extras.includes('bareFoot')&&!look.pose){
     for(const sign of [-1,1]){
       const shoe=detail('shoe')
       shoe.position.set(sign*({round:.42,old:.26,slim:.185}[style])*.45,0,.066)
-      body.add(shoe)
+      if(look.hair==='scarf') joint(root,'raised').add(shoe)
+      else body.add(shoe)
     }
   }
   const hand=joint(root,'hand_R')
@@ -253,15 +255,18 @@ export function person(models:Models,look:PersonLook) {
     knot.position.set(-.16,.59,style==='round'?.35:style==='old'?.27:.23)
     root.add(knot)
   }
-  bake(root,{skin:look.skin,robe:look.robe,sash:look.sash,hair:look.hairColor,brow:look.hairColor},
+  bake(root,{skin:look.skin,robe:look.robe,sash:look.sash,hair:look.hairColor,brow:look.hair==='scarf'?'#39251e':look.hairColor},
     name=>name==='reed'||name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
-      changeFeet&&name.startsWith('body_')||/^(head|upperArm_|forearm_|grass|brows_|lid_|pupil_|tear_|rim_|mouth_|sweat)/.test(name))
+      (changeFeet||extras.includes('mud'))&&name.startsWith('body_')||/^(head|upperArm_|forearm_|grass|brows_|lid_|pupil_|tear_|rim_|mouth_|sweat)/.test(name))
+  dress(root,look)
   return root
 }
 
 export function model(models:Models,look:Look) {
   if (look.kind==='person') return person(models,look)
   if (look.kind==='thing') {
+    const built=handmade(look)
+    if(built) return built
     const root=look.model==='shoe'?sandal():joint(look.model==='sacks'?models.details:models.props,look.model).clone()
     if(look.model==='shoe'){
       root.scale.setScalar(1.75)
@@ -325,6 +330,8 @@ export function model(models:Models,look:Look) {
     root.rotation.set(donkey?0:.025,0,-Math.PI/2)
   }
   bake(root,{coat:look.coat},name=>!look.dead && /^(head|ear_|tail|jaw|tongue|lid_|pupil_|hornCloth|front_|back_)/.test(name))
+  if(!donkey&&look.wornNeck) wornNeck(root,look.coat)
+  if(!donkey&&look.patch) spots(root)
   if (look.dead) root.position.y=donkey?.326:-new T.Box3().setFromObject(root,true).min.y-.045
   return root
 }

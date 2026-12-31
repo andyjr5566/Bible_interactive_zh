@@ -53,8 +53,9 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     stage.mood(id,mood)
   }
   function syncMusic(ending?:'win'|'lose') {
-    updateMusic({started:true,speaking:playingLines,folder:!!s.tab,hush,
-      acting:s.phase==='acting',result:s.phase==='result'},ending)
+    const solemn=c.tone==='莊重'
+    updateMusic({started:!solemn,speaking:playingLines,folder:!!s.tab,hush:solemn||hush,
+      acting:s.phase==='acting',result:s.phase==='result'&&!solemn},solemn?undefined:ending)
   }
   const guide = createGuide(c,s,stage,tools,signal)
   if (flow.teach && s.phase!=='story' && c.guide) guide.start()
@@ -100,7 +101,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     }
     const ids = cue.on==='all' ? people.map(m=>m.id) :
       [cue.on??target].flat().filter(Boolean)
-    if (cue.judge && !s.tab) {
+    if (cue.judge && (!s.tab || c.tone==='莊重')) {
       camera = 'judge'
       canvas.dataset.camera = 'judge'
       stage.focusJudge(cue.judge,cue.wet)
@@ -378,7 +379,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
   }
   function narrate(){
     const token=generation
-    if (!s.storyLines) {
+    if (!s.storyLines && c.tone!=='莊重') {
       void stage.crowd('whisper')
       crowdSound('whisper')
     }
@@ -452,6 +453,13 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
       return
     }
     if (action==='cancelJoke') { cancelJoke(s); render(); return }
+    if(action==='confirmJoke'&&c.tone==='莊重'){
+      confirmJoke(c,s)
+      render()
+      if(s.verdictSaid) void reply(s.verdictSaid,generation)
+      else void play()
+      return
+    }
     if (action==='confirmJoke') { stop(); skipped=false; moodsBefore=new Map(moods); confirmJoke(c,s); render(); void play(); return }
     if (action==='finishGuide' || (action==='guide' && guide.active && !guide.done)) {
       guide.finish()
@@ -498,6 +506,13 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
       }
       case 'folder': folderOpened=true; s.tab=s.tab?'':'facts'; break
       case 'goFacts':
+        if (id!=='facts') {
+          s.factOn=Number(id)
+          s.flags=[]
+          s.verdictSaid=null
+        }
+        s.tab='facts'
+        break
       case 'tab': s.tab=id; break
       case 'close': s.tab=''; break
       case 'factSlot': s.factOn=+id; break

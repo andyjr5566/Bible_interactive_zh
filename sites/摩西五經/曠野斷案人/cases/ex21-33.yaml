@@ -1,0 +1,800 @@
+id: open-well
+status: ready
+level: 1
+law: ex21-33
+title: 沒蓋好的井
+crowdName: 排隊的人
+number: 第三案
+follows: borrowed-donkey
+tone: 輕鬆
+truths: [night, gored, water]
+opening: 第三案：沒蓋好的井
+story:
+- 營地邊上，有一口新挖的井。
+- 井口伸出四隻牛腳，動也不動。
+- 井主說，他蓋得好好的。
+- 該誰賠？摩西，你來審。
+intro:
+- [大嬸, 我的牛掉進井裡死了！, {mood: angry, act: point}]
+- [井主, 井是我挖的，還好好的！, {mood: smug, act: nod}]
+- [大嬸, 我是問牛！, {mood: angry, act: stare, crowd: whisper}]
+book: 出埃及記
+openingVerse: {ref: '出 18:16', chapter: 18, verses: [16]}
+laws:
+  33:
+    ref: 出 21:33–34
+    use: 井口沒蓋，牛或驢掉進去死了
+    marks: [敞著井口, 挖井不遮蓋, 拿錢賠還, 死牲畜要歸自己]
+    chapter: 21
+    verses: [33, 34]
+  35:
+    ref: 出 21:35
+    use: 牛頂死別人的牛，主人不知道牠會頂
+    marks: [這人的牛若傷了那人的牛, 平分價值, 平分死牛]
+    chapter: 21
+    verses: [35]
+  36:
+    ref: 出 21:36
+    use: 牛頂死別人的牛，主人早知道卻沒拴
+    marks: [知道這牛素來是觸人的, 竟不把牛拴著, 以牛還牛]
+    chapter: 21
+    verses: [36]
+  roof:
+    book: 申命記
+    ref: 申 22:8
+    use: 建房子時，防止人從房頂掉下來
+    marks: [房上的四圍安欄杆, 從房上掉下來]
+    chapter: 22
+    verses: [8]
+happened: 大嬸的牛死在井裡
+account:
+  events:
+  - [在吵什麼, 大嬸的牛掉進井裡死了，她要井主賠。井主說他的井蓋得好好的。]
+  - [前兩天, 井主挖好井，做了圓蓋。客人來了沒有桌子，他把井蓋滾回去當飯桌。]
+  - [夜裡到早上, 大嬸的牛夜裡掉進井裡死了。早上驢主人路過也掉下去，那時牛已經冷了。]
+  - [怎麼知道, 飯桌底下沾著井邊的濕泥。沙地上的溝，是井蓋滾過去壓出來的。]
+  - [為什麼說謊, 井主怕要賠錢，先說井有蓋，後來又說牛是驢主人壓死的。]
+  point: 賠不賠，就看牛掉下去的時候，井口有沒有蓋。
+lawAsk: 先看牛是怎麼死的，再看賠的是錢還是牛。
+lawNote: 「本主人」就是掉進井裡的牲畜的主人。
+cast:
+- id: owner
+  name: 井主
+  spot: left
+  mood: smug
+  place: {wide: [-1.25, 0, 0.1], tall: [-1.27, 0, -0.1]}
+  look: {kind: person, body: round, robe: '#b97337', sash: '#783746', skin: '#bd8357', hair: curly, hairColor: '#48372c', beard: short, brows: bushy}
+- id: aunt
+  name: 大嬸
+  spot: right
+  mood: angry
+  place: {wide: [1.15, 0, 0.1], tall: [1.29, 0, 0.15]}
+  look: {kind: person, body: round, robe: '#8f415f', sash: '#dbc376', skin: '#bd8357', hair: scarf, hairColor: '#2f7078', beard: none, brows: thick}
+- id: donkeyOwner
+  name: 驢主人
+  spot: queue
+  mood: tired
+  place: {wide: [2.65, 0, -1.45], tall: [2.05, 0, -3.15]}
+  look: {kind: person, body: round, robe: '#786397', sash: '#dbc376', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: mustache, brows: bushy, extras: [bareFoot, mud]}
+- id: aaron
+  name: 亞倫
+  spot: judge
+  mood: tired
+  place: {wide: [-3.45, 0, 0.55, 0.46], tall: [-2.4, 0, 1.35, 0.46]}
+  look: {kind: person, body: slim, robe: '#4a6382', sash: '#f1c980', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: long, brows: thick, extras: [board]}
+- id: well
+  name: 井
+  spot: center
+  place: {wide: [0, 0, -2.3], tall: [0, 0, -2.45]}
+  look: {kind: thing, model: well, legs: true, cover: false}
+- id: table
+  name: 圓桌
+  spot: leftBack
+  evidence: true
+  place: {wide: [-2.5, 0, -1.55], tall: [-1.85, 0, -1.65]}
+  look: {kind: thing, model: table, bread: true}
+- id: groove
+  name: 溝
+  spot: center
+  place: {wide: [-1.25, 0, -1.925], tall: [-0.925, 0, -2.05]}
+  look: {kind: thing, model: groove, from: well, to: table}
+- id: bell
+  name: 牛鈴
+  spot: queue
+  evidence: true
+  look: {kind: thing, model: bell, heldBy: donkeyOwner}
+- id: purse
+  name: 錢袋
+  spot: offstage
+  look: {kind: thing, model: purse}
+- id: seller
+  name: 賣牛的人
+  spot: offstage
+  mood: calm
+  look: {kind: person, body: slim, robe: '#658341', sash: '#f1c980', skin: '#bd8357', hair: short, hairColor: '#48372c', beard: short, brows: thin}
+- id: oxOwner
+  name: 牛主人
+  spot: offstage
+  mood: smug
+  look: {kind: person, body: round, robe: '#a84630', sash: '#f1c980', skin: '#bd8357', hair: curly, hairColor: '#48372c', beard: short, brows: thick, extras: [patches]}
+- id: ox
+  name: 活牛
+  spot: offstage
+  look: {kind: animal, model: ox, coat: '#ac774a', patch: true}
+- id: judge
+  place: {wide: [-3.65, 0.43, 1.85, 1.05], tall: [-1.18, 0.43, 2.95, 0.45]}
+targets: {owner: 井主, aunt: 大嬸, donkeyOwner: 驢主人, aaron: 亞倫, well: 井, table: 圓桌}
+verbs: {look: 看, ask: 問, touch: 摸, show: 拿給他看}
+items: {mud: 濕泥, bell: 牛鈴}
+readings:
+  open: {slot: 0, text: 井口沒有蓋}
+  covered: {slot: 0, text: 井口蓋好了}
+  night: {slot: 1, text: 牛夜裡自己掉下去死了}
+  crushed: {slot: 1, text: 牛早上被驢主人壓死了}
+  gored: {slot: 1, text: 牛先被頂死才掉進井裡}
+scene:
+  look:
+    owner:
+    - lines:
+      - ['', 井主的衣角乾乾淨淨。, {mood: calm, act: nod}]
+    - lines:
+      - ['', 他的眼睛一直往井口飄。, {mood: guilty, act: lookAway}]
+    aunt:
+    - lines:
+      - ['', 大嬸眼睛紅紅的，一直盯著井口。, {mood: angry, act: stare}]
+    - lines:
+      - ['', 她的兩隻手一直抖。, {mood: tired, act: shake}]
+    donkeyOwner:
+    - lines:
+      - ['', 驢主人全身都是泥，只穿著一隻鞋。, {mood: tired, act: wobble, frame: whole}]
+    aaron:
+    - lines:
+      - ['', 他站得離井最遠，紀錄抱得很緊。, {mood: shock, act: flinch}]
+    well:
+    - lines:
+      - ['', 井口空空的，邊上都是濕泥。]
+      - ['', 四隻牛腳朝天。, {judge: shock}]
+      - ['', 你看到沙地上有一道又直又長的溝。]
+      - ['', 一路通到井主的帳棚。]
+      cards: [track]
+    table:
+    - lines:
+      - ['', 一張又厚又圓的木板，架在石頭上。]
+      - ['', 上面擺著餅。]
+  ask:
+    owner:
+    - lines:
+      - [井主, '井是我挖的，可是{我蓋得好好的。|coveredUp}', {mood: guilty, act: sweat}]
+      - [井主, '{一定是牠自己掀開的。|lift}', {mood: angry, act: point}]
+      - [井主, '{這張桌子我用很多年了。|years}', {mood: smug, act: nod}]
+      cards: [claim, lift, years]
+    - lines:
+      - [井主, 大家坐著審，先吃點餅。, {mood: calm, act: shrug, judge: calm, crowd: hush}]
+      - [排隊的人, 先審完再吃！, {crowd: laugh}]
+    - lines:
+      - [井主, 你別一直看那張桌子。, {mood: guilty, act: point}]
+    - after: confess/owner
+      lines:
+      - [井主, 好啦，蓋子被我拿去用了。, {mood: guilty, act: nod}]
+      - [井主, 我打算今天就蓋回去的。, {mood: tired, act: shake}]
+    aunt:
+    - lines:
+      - [大嬸, '{牛鈴昨天夜裡就停了。|silence}', {mood: cry, act: shake}]
+      cards: [silence]
+    - lines:
+      - [大嬸, '{一定是有人推牠！|push}', {mood: angry, act: point}]
+    donkeyOwner:
+    - lines:
+      - [驢主人, 我沒力氣編了。, {mood: tired, act: wobble}]
+      - [驢主人, '{我走著走著，地不見了。|fall}', {mood: calm, act: shrug}]
+      - [驢主人, 井底那頭牛，已經冷了。, {mood: tired, act: nod}]
+      - [驢主人, 我在井底撿到這個牛鈴。, {mood: calm, act: point}]
+      item: bell
+      hide: [bell]
+      cards: [fall, cold]
+    - after: item/bell
+      lines:
+      - [驢主人, 井底沒有別的了。我的鞋除外。, {mood: tired, act: shake, crowd: laugh}]
+    aaron:
+    - tips: true
+      lines:
+      - [亞倫, 我只負責記。, {mood: calm, act: nod}]
+      - [亞倫, '這裡離井{剛剛好|distance}。', {mood: tired, act: stare}]
+    - tips: true
+      lines:
+      - [亞倫, 我看看還差什麼。, {mood: calm, act: nod}]
+    well:
+    - lines:
+      - ['', 你對著井裡問：「誰掉進去了？」, {judge: calm}]
+      - [井, ……掉進去了……]
+      - [亞倫, 它說得對。, {mood: smug, act: nod}]
+    - lines:
+      - ['', 你對著井裡喊：「有人嗎？」, {judge: tired}]
+      - [井, ……有人嗎……]
+      - [亞倫, 它也想知道。, {mood: shock, act: stare, crowd: laugh}]
+    table:
+    - lines:
+      - ['', 你問桌子用了幾年。]
+      - [井主, 它說很多年。, {mood: smug, act: nod}]
+      - [亞倫, 我沒有聽見它說。, {mood: tired, act: shake}]
+    - lines:
+      - ['', 你敲敲桌面。]
+      - [井主, 它說請進。, {mood: guilty, act: sweat, crowd: laugh}]
+    - after: confess/owner
+      lines:
+      - [井主, 它不敢說話了。, {mood: tired, act: lookAway}]
+  touch:
+    owner:
+    - lines:
+      - ['', 你伸手，他把一塊餅放在你手上。, {mood: smug, act: nod}]
+      - [井主, 再拿一塊。, {mood: calm, act: point}]
+      - [亞倫, 我這裡已經有三塊了。, {mood: shock, act: flinch}]
+    - lines:
+      - [井主, 還要嗎？, {mood: smug, act: shrug}]
+    aunt:
+    - lines:
+      - [大嬸, 我的嗓子都啞了！, {mood: angry, act: shake, crowd: stepBack}]
+      - [亞倫, ……這樣叫啞了？, {mood: shock, act: flinch}]
+    donkeyOwner:
+    - lines:
+      - [驢主人, 別拍。這些泥是我現在唯一的衣服。, {mood: tired, act: flinch}]
+    aaron:
+    - lines:
+      - [亞倫, 你別把我推過去。, {mood: shock, act: flinch}]
+      - [亞倫, 我會站不穩。, {mood: tired, act: wobble}]
+    well:
+    - lines:
+      - ['', 井邊涼涼的，泥巴還很濕。]
+      - ['', 你碰到一隻牛腳，已經冰冰的。, {judge: tired}]
+    table:
+    - lines:
+      - ['', 你摸到桌子底下有一整片濕泥。, {judge: shock}]
+      item: mud
+      hide: [table.mud]
+      cards: [dirt]
+    - after: item/mud
+      lines:
+      - ['', 底下只剩木頭。]
+  show:
+    mud:
+      owner:
+      - lines:
+        - [井主, 泥巴嘛，曠野到處都有。, {mood: guilty, act: shrug}]
+        - [亞倫, 曠野到處都是沙。, {mood: calm, act: shake}]
+      - after: ask/owner
+        lines:
+        - [井主, ……客人來了，總不能用手端著盤子。, {mood: guilty, act: sweat, crowd: hush}]
+        - [亞倫, 所以你把井蓋拿來端盤子？, {mood: shock, act: stare}]
+        - [井主, 我打算今天就蓋回去的。, {mood: tired, act: nod}]
+        - [井主, 可是牛本來好好的！, {mood: angry, act: point}]
+        - [井主, '{牠是被驢主人壓死的。|crush}', {mood: angry, act: point}]
+        cards: [guest, blame]
+        confess: true
+      - after: confess/owner
+        lines:
+        - [井主, 我洗過了，真的。只洗了上面。, {mood: guilty, act: shrug}]
+      aunt:
+      - lines:
+        - [大嬸, 這跟我家的牛有什麼關係！, {mood: angry, act: point}]
+        - [亞倫, 請先拿遠一點。, {mood: shock, act: flinch}]
+      donkeyOwner:
+      - lines:
+        - [驢主人, 跟我身上一模一樣。, {mood: calm, act: nod}]
+        - [驢主人, 只是我身上不能放餅。, {mood: tired, act: shake, crowd: laugh}]
+      aaron:
+      - lines:
+        - [亞倫, 濕的，涼的，聞起來像井邊的土。, {mood: calm, act: stare}]
+        - [亞倫, 要不要去問問桌子？, {mood: smug, act: point}]
+      well:
+      - lines:
+        - ['', 你把濕泥放在井邊，顏色一模一樣。]
+      table:
+      - lines:
+        - ['', 剛才就是從這裡摸下來的。]
+    bell:
+      owner:
+      - lines:
+        - [井主, 好漂亮的鈴。要不要放在桌上？, {mood: smug, act: point}]
+      - after: confess/owner
+        lines:
+        - [亞倫, 先問問大嬸，牛鈴什麼時候停的。, {mood: calm, act: point}]
+      - after: [confess/owner, ask/aunt]
+        lines:
+        - [亞倫, 牛鈴昨天夜裡就停了，他今天早上才掉下去。, {mood: calm, act: point}]
+        - [井主, ……那我猜錯了。, {mood: guilty, act: flinch, crowd: hush}]
+      aunt:
+      - lines:
+        - [大嬸, 這是牠的鈴！, {mood: shock, act: point}]
+        - [大嬸, 昨天夜裡，最後一聲就在這附近。, {mood: cry, act: nod, crowd: hush}]
+        cards: [last]
+      donkeyOwner:
+      - lines:
+        - [驢主人, 我在底下摸到這個，就帶上來了。, {mood: calm, act: nod}]
+        - [驢主人, 我也找過另一隻鞋。, {mood: tired, act: shrug}]
+      aaron:
+      - lines:
+        - ['', 他搖了一下，全場的牛都抬頭。, {mood: shock, act: stare}]
+      well:
+      - lines:
+        - ['', 你搖了搖鈴。底下沒有動靜。]
+        - ['', 大嬸轉過頭去。, {'on': aunt, mood: cry, act: lookAway}]
+      table:
+      - lines:
+        - ['', 你把牛鈴放到圓桌上，叮一聲。]
+        - [井主, 別吵它，它只是張桌子。, {mood: guilty, act: flinch, crowd: whisper}]
+      - after: confess/owner
+        lines:
+        - [井主, 它不敢說話了。, {mood: tired, act: lookAway}]
+follow:
+  coveredUp:
+  - lines:
+    - [井主, 真的，我蓋得很平。, {mood: guilty, act: sweat}]
+  - after: confess/owner
+    lines:
+    - [井主, 我把蓋子拿走了。, {mood: tired, act: nod}]
+  lift:
+  - lines:
+    - [井主, 牠掀開，走進去，蓋子就不見了。, {mood: guilty, act: shrug}]
+    - [亞倫, 牠還順便幫你收東西？, {mood: shock, act: stare, crowd: laugh}]
+  - after: confess/owner
+    lines:
+    - [井主, 是我拿走的。, {mood: guilty, act: nod}]
+  years:
+  - lines:
+    - [井主, 前天、昨天、今天。, {mood: calm, act: nod}]
+    - [亞倫, 那是三天。, {mood: tired, act: cough}]
+  - after: confess/owner
+    lines:
+    - [井主, 前天、昨天、今天。, {mood: tired, act: nod}]
+  crush:
+    lines:
+    - [井主, 今天早上，他整個人摔在牠身上。, {mood: guilty, act: point}]
+    - [驢主人, 我摔下去的時候，牠沒有喊痛。, {mood: tired, act: shrug}]
+  silence:
+    lines:
+    - [大嬸, 我繞著營地找了牠一整夜。, {mood: cry, act: shake}]
+    - [大嬸, 喊到天亮，都沒有聲音。, {mood: tired, act: lookAway}]
+    - [大嬸, 我現在講話都快沒聲音了！, {mood: angry, act: point, crowd: hush}]
+  push:
+    lines:
+    - [大嬸, 我不認識他，可是他一定長得很可疑。, {mood: angry, act: stare}]
+    - [亞倫, 長得可疑，我不會寫。, {mood: tired, act: shake}]
+  fall:
+    lines:
+    - [驢主人, 我就一路往下找。, {mood: calm, act: shrug}]
+    - [驢主人, 底下軟軟的，我說對不起，牠沒有回答。, {mood: tired, act: nod}]
+    - [排隊的人, 你還跟牠道歉？, {crowd: laugh}]
+    - [驢主人, 牠已經冷了。, {mood: calm, act: nod}]
+    cards: [sorry]
+  distance:
+    lines:
+    - [亞倫, 我昨天站得比較近。, {mood: shock, act: flinch}]
+tips:
+- [item, mud, 你坐在他的桌子旁邊那麼久，摸過桌子底下嗎？, table]
+- [card, years, 先問問井主。, owner]
+- [confess, owner, 這塊泥，拿給桌子的主人看看。, owner]
+- [card, cold, 牛是什麼時候死的？驢主人摸過牠。, donkeyOwner]
+- [card, silence, 再問問大嬸。, aunt]
+- ['', '', 可以判了。, folder]
+hints:
+  initial: 先點人或東西，再選動作
+  second: 也聽聽別人怎麼說
+  more: 還沒問清楚，可以問亞倫
+heard: [ask/owner, ask/donkeyOwner, ask/aunt]
+questions: [井口有沒有蓋？, 牛是怎麼死的？]
+doubts:
+- [井口真的蓋好了嗎？, 去摸摸那張桌子。, table]
+- [牛是什麼時候死的？, 問問驢主人。, donkeyOwner]
+cards:
+  dirt: {from: 你, text: 你摸到桌子底下有一整片濕泥。, reads: {0: open}}
+  track: {from: 你, text: 你看到沙地上有一道又直又長的溝。, reads: {0: open}}
+  fall: {from: 驢主人, text: 「我走著走著，地不見了。」, reads: {0: open}}
+  claim: {from: 井主, text: 「我蓋得好好的。」, reads: {0: covered}}
+  lift: {from: 井主, text: 「一定是牠自己掀開的。」, reads: {0: covered}}
+  years: {from: 井主, text: 「這張桌子我用很多年了。」, reads: {0: covered}}
+  guest: {from: 井主, text: 「客人來了，總不能用手端著盤子。」, reads: {0: open}}
+  cold: {from: 驢主人, text: 「井底那頭牛，已經冷了。」, reads: {1: night}}
+  sorry: {from: 驢主人, text: 「底下軟軟的，我說對不起，牠沒有回答。」, reads: {1: night}}
+  silence: {from: 大嬸, text: 「牛鈴昨天夜裡就停了。」, reads: {1: night}}
+  last: {from: 大嬸, text: 「昨天夜裡，最後一聲就在這附近。」, reads: {1: night}}
+  blame: {from: 井主, text: 「牠是被驢主人壓死的。」, reads: {1: crushed}}
+checks:
+- match: {1: dirt}
+  again:
+  - [亞倫, 濕泥不會自己跳起來弄死牛。, {mood: shock, act: stare}]
+- match: {1: [track, fall, claim, lift, years, guest]}
+  again:
+  - [亞倫, 這張說的是井口，沒寫牛怎麼死的。, {mood: tired, act: shake}]
+- match: {0: [silence, last]}
+  again:
+  - [亞倫, 鈴鐺沒聲音，井口還是沒回答。, {mood: calm, act: shrug}]
+- match: {0: [cold, sorry]}
+  again:
+  - [亞倫, 牛冷了，也看不出有沒有蓋子。, {mood: calm, act: nod}]
+- match: {0: blame}
+  again:
+  - [亞倫, 這句說的是牛怎麼死的。井口呢？, {mood: tired, act: point}]
+- match: {0: covered, 1: night}
+  again:
+  - [亞倫, 蓋得好好的，牠是怎麼掉下去的？, {mood: shock, act: stare}]
+- match: {0: covered, 1: crushed}
+  again:
+  - [亞倫, 一頭牛、一個人，都穿過蓋子？, {mood: shock, act: flinch}]
+- match: {0: open, 1: crushed}
+  again:
+  - [亞倫, 驢主人摔下去的時候，牠已經冷了。, {mood: calm, act: shake}]
+correct: [open, night]
+slots:
+- [law, {'33': '出 21:33–34', '35': '出 21:35', '36': '出 21:36', roof: '申 22:8'}]
+- [who, {owner: 井主, aunt: 大嬸, donkeyOwner: 驢主人, aaron: 亞倫, table: 圓桌, oxOwner: 牛主人}]
+- [to, {aunt: 大嬸, owner: 井主, donkeyOwner: 驢主人, aaron: 亞倫, table: 圓桌}]
+- [what, {money: 錢, ox: 一頭活牛, well: 那口井, table: 圓桌, half: 半頭牛的錢}]
+- [keep, {owner: 井主, aunt: 大嬸, donkeyOwner: 驢主人, aaron: 亞倫, table: 圓桌, oxOwner: 牛主人, split: 兩家平分}]
+verdictSentence: 根據{0}，{1}賠{2}{3}，死牛歸{4}。
+rules:
+- match: {law: roof}
+  again:
+  - [亞倫, 這一條講房頂。, {mood: calm, act: point}]
+  - [亞倫, 牠是往下掉，可是沒有先上去。, {mood: tired, act: shake}]
+- match: {law: '33'}
+  needs: {0: open, 1: night}
+- match: {law: '35'}
+  needs: {0: open, 1: night}
+- when: night
+  match: {law: '36'}
+  again:
+  - [亞倫, 沒有人能把井拴起來。, {mood: tired, act: shrug}]
+- when: water
+  match: {law: '36'}
+  again:
+  - [亞倫, 沒有人能把井拴起來。, {mood: tired, act: shrug}]
+- match: {law: '36'}
+  needs: {1: gored}
+- when: gored
+  match: {law: '36', who: oxOwner, to: aunt, what: ox, keep: oxOwner}
+  win: true
+- match: {law: '36', who: [owner, aunt, donkeyOwner, aaron, table]}
+  again:
+  - [亞倫, 誰早就知道自己的牛會頂人？, {mood: calm, act: point}]
+- match: {law: '36', to: [owner, donkeyOwner, aaron, table]}
+  again:
+  - [亞倫, 被頂死的是誰的牛？, {mood: tired, act: shake}]
+- match: {law: '36', what: [money, half, well, table]}
+  again:
+  - [亞倫, 這一條要以牛還牛。, {mood: calm, act: point}]
+- match: {law: '36', keep: [owner, aunt, donkeyOwner, aaron, table, split]}
+  again:
+  - [亞倫, 牛主人賠了活牛，死牛就歸他。, {mood: calm, act: nod}]
+- when: night
+  match: {law: '35', who: owner, to: aunt, what: half, keep: split}
+  next: halves
+- match: {law: '35', who: [owner, aunt, donkeyOwner, aaron, table, oxOwner]}
+  again:
+  - [亞倫, 這裡只有一頭牛。另一頭是一口井。, {mood: shock, act: stare}]
+- match: {law: '33', who: owner, to: aunt, what: money, keep: owner}
+  win: true
+- when: night
+  match: {law: '33', who: donkeyOwner, to: aunt, what: money, keep: donkeyOwner}
+  next: falling
+- match: {law: '33', who: donkeyOwner}
+  again:
+  - [亞倫, 驢主人摔下去時，牛已經冷了。, {mood: tired, act: shake}]
+- match: {law: '33', who: aunt}
+  again:
+  - [大嬸, 我的牛死了，還要我賠？, {mood: angry, act: point}]
+- match: {law: '33', who: aaron}
+  again:
+  - [亞倫, 我只管寫紀錄。誰挖的井？, {mood: shock, act: flinch}]
+- match: {law: '33', who: table}
+  again:
+  - [亞倫, 圓桌怎麼挖井？, {mood: tired, act: stare}]
+- match: {law: '33', who: oxOwner}
+  again:
+  - [亞倫, 沒有人能把井拴起來。, {mood: tired, act: shrug}]
+- match: {law: '33', to: [owner, donkeyOwner, aaron, table]}
+  again:
+  - [亞倫, 誰家的牛掉進井裡了？, {mood: calm, act: point}]
+- match: {law: '33', what: ox}
+  again:
+  - [亞倫, 經文寫的是拿錢賠還。, {mood: calm, act: point}]
+- match: {law: '33', what: half}
+  again:
+  - [大嬸, 我掉的是一整頭牛！, {mood: angry, act: shake}]
+- match: {law: '33', what: [table, well]}
+  again:
+  - [亞倫, 大嬸拿這個去買牛，誰肯收？, {mood: tired, act: shrug}]
+- match: {law: '33', keep: [aunt, donkeyOwner, aaron, table, oxOwner, split]}
+  again:
+  - [亞倫, 他已經付了整頭牛的錢，死牛就歸他。, {mood: calm, act: nod}]
+solutions:
+- ['33', owner, aunt, money, owner]
+next:
+  halves:
+    hint: 牛掉進沒蓋好的井。再看牛是怎麼死的。
+    news: 營地裡今天有人問，半頭牛要賣給誰。
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: pair, who: [aunt, seller]}]
+      lines:
+      - ['', 隔天，大嬸拿著半頭牛的錢去買牛。]
+      - [賣牛的人, 你要前半頭，還是後半頭？, {mood: calm, act: shrug}]
+      - [大嬸, 我要會走路的那一半！, {mood: angry, act: point, crowd: laugh}]
+    - steps: [{do: solo, who: aaron}]
+      lines:
+      - [亞倫, 這裡只有一頭牛。另一頭是一口井。, {mood: tired, act: shake}]
+  falling:
+    hint: 再看牛是怎麼死的。驢主人摔下去時，牛已經冷了。
+    news: 井裡今天多了三個人，都說是走著走著，地不見了。
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: wide, show: [well]}]
+      lines:
+      - ['', 隔天，井還是沒有蓋。]
+      - ['', 隊伍少了三個人，亞倫也不見了。, {crowd: whisper, hide: [aaron]}]
+      - ['', 井裡傳來亞倫的聲音。]
+      - [亞倫, 有人嗎？, {offstage: true, mood: cry, crowd: hush}]
+    - steps: [{do: solo, who: donkeyOwner}]
+      lines:
+      - [驢主人, 我掉下去的時候，牠已經冷了。, {mood: tired, act: nod}]
+success:
+  slot: what
+  variants:
+    money: []
+  news: 全營的人今天都在找自己家的井蓋。
+  scenes:
+  - steps: [{do: give, from: owner, to: aunt, what: purse, moods: {owner: guilty, aunt: tired}, turns: {aunt: smug}}]
+    lines:
+    - ['', 大嬸數了一遍，把一塊還給他。]
+    - [大嬸, 你多給了。, {mood: calm, act: nod, crowd: hush}]
+    - [大嬸, 我的聲音回來了！, {mood: smug, act: point, crowd: stepBack}]
+  - steps: [{do: roll, who: owner, what: table, to: well}]
+    lines:
+    - ['', 牛拉上來以後，井主把圓桌滾回井口。]
+    - ['', 「咚」一聲，剛剛好。]
+    - [排隊的人, 喔——, {crowd: cheer, late: true}]
+  - steps: [{do: sit, who: [owner, aaron]}]
+    lines:
+    - ['', 井主在井蓋上擺好餅。]
+    - [井主, 一樣可以吃飯。, {mood: smug, act: nod}]
+    - [亞倫, 這次不要拿走。, {mood: tired, act: shake}]
+  - steps: [{do: wide}]
+    lines:
+    - ['', 有幾個人忽然跑回家蓋井。, {crowd: leave}]
+    - [排隊的人, 昨天幫他挖井的工錢，他還沒給我！, {crowd: whisper}]
+    - [井主, 你先吃一塊餅。, {mood: guilty, act: shrug}]
+swaps:
+- label: 跟今天一樣
+  truth: night
+  facts: [open, night]
+  law: '33'
+  decision: 井主賠大嬸錢，死牛歸井主。
+- label: 牛先被牛主人那頭牛頂死，才掉進井裡。牛主人早知道牠會頂牛，卻沒拴好。
+  truth: gored
+  link: ex21-35
+  facts: [open, gored]
+  law: '36'
+  decision: 牛主人賠大嬸一頭活牛，死牛歸牛主人。
+  solution: ['36', oxOwner, aunt, ox, oxOwner]
+  ending:
+    news: 有人建議把兩頭牛拴在同一根柱子上。
+    scenes:
+    - steps: [{do: pair, who: [oxOwner, aunt]}]
+      lines:
+      - [牛主人, 牠們在玩。, {mood: smug, act: shrug}]
+      - [大嬸, 牠在井底玩到不會動了？, {mood: angry, act: stare}]
+      - [牛主人, 我這次有拴。我忘了拴另外一頭。, {mood: guilty, act: sweat, crowd: laugh}]
+    - steps: [{do: give, from: oxOwner, to: aunt, what: ox}]
+      lines:
+      - [亞倫, 那牛先被頂死，就該算在牛主人頭上。, {offstage: true, mood: calm, act: nod}]
+- label: 井本來蓋好了，井主打完水，忘了蓋回去。
+  truth: water
+  facts: [open, night]
+  law: '33'
+  decision: 井主賠大嬸錢，死牛歸井主。
+  solution: ['33', owner, aunt, money, owner]
+  ending:
+    news: 今天每個人打完水，都回頭看了三次。
+    scenes:
+    - steps: [{do: pair, who: [owner, aunt]}]
+      lines:
+      - [井主, 我原本天天都有蓋。, {mood: cry, act: shake}]
+      - [井主, 我只忘了一次。, {mood: guilty, act: sweat}]
+      - [大嬸, 牠也只掉了一次。, {mood: angry, act: point, crowd: whisper}]
+    - steps: [{do: give, from: owner, to: aunt, what: purse}]
+      lines:
+      - [亞倫, 打完水沒有蓋回去，一樣要賠。, {offstage: true, mood: calm, act: nod}]
+stamps:
+- [明察秋毫, 線索全找到]
+- [按律公斷, 一次就判對]
+- [火眼金睛, 讓井主說出蓋子的去向, 井主還沒說出蓋子的去向]
+titles: [會跟井說話的人, 不吃餅的審判官, 摸桌子底下的人, 聽得懂回音的人, 站得離井最遠的人]
+best:
+- [ask/owner, 井主, 一定是牠自己掀開的。]
+- [years, 井主, 前天、昨天、今天。]
+- [push, 大嬸, 我不認識他，可是他一定長得很可疑。]
+- [fall, 驢主人, 底下軟軟的，我說對不起，牠沒有回答。]
+- [ask/table, 井主, 它說很多年。]
+- [show/owner/mud, 井主, ……客人來了，總不能用手端著盤子。]
+counter: ask/well
+counts: [問井, 亞倫聽不下去]
+confess: [owner]
+leader:
+- {id: aunt, ok: true, quote: 你多給了。, reply: 亞倫：「多一塊她也還。她開口，全營都聽得到。」}
+- {id: owner, ok: false, quote: 我蓋得好好的。, reply: 亞倫：「他很會請客。他蓋東西，我不放心。」}
+- {id: donkeyOwner, ok: false, quote: 我沒力氣編了。, reply: 亞倫：「有力氣的時候，他會編。」}
+jokes:
+- match: {who: owner, to: aunt, what: well, keep: aunt}
+  show:
+  - [井主, 井給你了，拿走吧。, {mood: smug}]
+  - [大嬸, 坑不能捲起來帶走！, {mood: angry}]
+  - [亞倫, 那牛先留在裡面嗎？, {act: stare}]
+- match: {who: owner, to: aunt, what: table, keep: aunt}
+  show:
+  - ['', 大嬸抱著桌子不知道放哪。, {'on': aunt, act: stare}]
+  - [大嬸, 我想要牛，現在多了桌子。, {mood: cry}]
+  - [井主, 那你要記得擦。, {mood: calm}]
+- match: {who: owner, to: owner, what: money, keep: owner}
+  show:
+  - ['', 井主把錢從左邊換到右邊。, {'on': owner, act: stare}]
+  - [井主, 太好了，我都沒少。, {mood: calm}]
+  - [亞倫, 那這份紀錄要收嗎？, {act: sweat}]
+- match: {who: owner, to: owner, what: ox, keep: owner}
+  show:
+  - ['', 井主對著自家帳棚點頭。, {'on': owner, act: stare}]
+  - [井主, 我欠自己一頭牛，慢慢還。, {mood: smug}]
+  - ['', 大嬸盯著他，捲起袖子。, {'on': aunt, act: stare}]
+- match: {who: owner, to: owner, what: well, keep: aunt}
+  show:
+  - [井主, 好，以後我每天看它。, {act: nod}]
+  - ['', 大嬸看著井裡的牛。, {'on': aunt, act: stare}]
+  - [大嬸, 那我的活牛去哪了？, {mood: angry}]
+- match: {who: owner, to: aaron, what: money, keep: aunt}
+  show:
+  - ['', 亞倫盯著錢袋不敢伸手。, {'on': aaron, act: stare}]
+  - [亞倫, 這是寫錯了吧？, {act: sweat}]
+  - [井主, 先看看你寫了什麼。, {mood: calm}]
+- match: {who: owner, to: aaron, what: ox, keep: aaron}
+  show:
+  - ['', 亞倫看著帳棚裡空空如也。, {'on': aaron, act: stare}]
+  - [亞倫, 我連驢都沒養過。, {act: wobble}]
+  - [驢主人, 牛比較安靜。, {mood: tired}]
+- match: {who: owner, to: donkeyOwner, what: money, keep: aunt}
+  show:
+  - ['', 驢主人接過錢袋發呆。, {'on': donkeyOwner, act: stare}]
+  - [驢主人, 我摔下去還賺到錢？, {mood: calm}]
+  - [大嬸, 那掉牛的算誰？, {mood: angry}]
+- match: {who: owner, to: donkeyOwner, what: table, keep: donkeyOwner}
+  show:
+  - ['', 驢主人看看桌子又看看牛。, {'on': donkeyOwner, act: stare}]
+  - [驢主人, 我可以拿來賣餅了。, {mood: calm}]
+  - [井主, 記得先找另一隻鞋。, {mood: calm}]
+- match: {who: owner, to: table, what: money, keep: owner}
+  show:
+  - ['', 亞倫把錢放到桌子上面。, {'on': aaron, act: stare}]
+  - ['', 圓桌沒有把手伸出來。, {crowd: whisper}]
+  - [亞倫, 它不數錢，算收到了嗎？, {act: stare}]
+- match: {who: owner, to: table, what: ox, keep: table}
+  show:
+  - ['', 亞倫把活牛牽到桌子旁邊。, {'on': aaron, act: stare}]
+  - [亞倫, 桌子，這是你的新鄰居。, {mood: calm}]
+  - [井主, 這樣餅要擺不下。, {act: sweat}]
+- match: {who: owner, to: aunt, what: money, keep: table}
+  show:
+  - ['', 大家看著圓桌不知道怎麼搬。, {crowd: whisper}]
+  - [井主, 那張桌子快撐不住。, {mood: shock}]
+  - [亞倫, 那要怎麼把牛搬上去？, {act: flinch}]
+- match: {who: owner, to: aunt, what: ox, keep: aaron}
+  show:
+  - ['', 亞倫看著死牛後退三步。, {'on': aaron, act: stepBack}]
+  - [亞倫, 我怕牠晚上來找我。, {mood: cry}]
+  - [驢主人, 牠已經冷了，不會動。, {mood: calm}]
+- match: {who: aunt, to: owner, what: money, keep: owner}
+  show:
+  - ['', 大嬸瞪大眼睛聲音更大。, {'on': aunt, act: stare}]
+  - [大嬸, 我丟了牛還要付錢？, {mood: angry}]
+  - [亞倫, 她的牛死了，還要給他錢？, {act: sweat}]
+- match: {who: aunt, to: owner, what: ox, keep: aunt}
+  show:
+  - [大嬸, 這牛給你，你賠我嗎？, {mood: angry}]
+  - [井主, 我只要會走路的。, {act: shrug}]
+  - ['', 大嬸開始挽袖子找繩子。, {'on': aunt, act: stare}]
+- match: {who: aunt, to: owner, what: well, keep: owner}
+  show:
+  - ['', 大嬸盯著地上的大洞發呆。, {'on': aunt, act: stare}]
+  - [大嬸, 我哪有井可以賠？, {mood: angry}]
+  - [井主, 你可以先挖一口。, {mood: calm}]
+- match: {who: aunt, to: aunt, what: ox, keep: aunt}
+  show:
+  - ['', 大嬸對著空氣大喊賠牛。, {'on': aunt, act: stare}]
+  - ['', 旁邊沒有人回答她。, {crowd: whisper}]
+  - [大嬸, 好，我自己答應了。, {act: nod}]
+- match: {who: aunt, to: donkeyOwner, what: table, keep: donkeyOwner}
+  show:
+  - [驢主人, 我沒力氣搬桌子。, {mood: tired}]
+  - [大嬸, 我也沒有桌子。, {act: shrug}]
+  - [井主, 這張我可以賣你們。, {mood: smug}]
+- match: {who: aunt, to: aaron, what: well, keep: aaron}
+  show:
+  - ['', 亞倫又往後退了三步。, {'on': aaron, act: stepBack}]
+  - [亞倫, 我離它遠一點就好。, {mood: cry}]
+  - [排隊的人, 哈哈哈！, {crowd: laugh}]
+- match: {who: aunt, to: table, what: money, keep: owner}
+  show:
+  - ['', 大嬸把錢放上桌面。, {'on': aunt, act: stare}]
+  - [大嬸, 我們兩清了！, {mood: angry}]
+  - ['', 井主把餅挪開。, {'on': owner, act: stare}]
+- match: {who: donkeyOwner, to: owner, what: money, keep: aunt}
+  show:
+  - ['', 驢主人翻出空空的口袋。, {'on': donkeyOwner, act: stare}]
+  - [驢主人, 我連鞋都少一隻。, {mood: tired}]
+  - [井主, 可以先欠著。, {mood: calm}]
+- match: {who: donkeyOwner, to: donkeyOwner, what: well, keep: donkeyOwner}
+  show:
+  - ['', 驢主人低頭看著地上的坑。, {'on': donkeyOwner, act: stare}]
+  - [驢主人, 我掉進我自己的井了。, {mood: calm}]
+  - [亞倫, 這樣好像省了一件事。, {act: nod}]
+- match: {who: donkeyOwner, to: aaron, what: ox, keep: aunt}
+  show:
+  - [驢主人, 上次的驢，我的事還沒煩完。, {mood: tired}]
+  - [亞倫, 你可以寫一張欠條。, {mood: calm}]
+  - [驢主人, 我沒力氣寫字。, {act: wobble}]
+- match: {who: donkeyOwner, to: aunt, what: well, keep: aunt}
+  show:
+  - ['', 大嬸盯著井口皺起眉。, {'on': aunt, act: stare}]
+  - [大嬸, 那我要喝裡面的水？, {mood: angry}]
+  - [驢主人, 裡面還有你的牛。, {mood: calm}]
+- match: {who: donkeyOwner, to: table, what: ox, keep: owner}
+  show:
+  - [驢主人, 桌子要牛做什麼？, {act: shake}]
+  - [亞倫, 判決沒有寫不需要。, {mood: calm}]
+  - [井主, 我可以幫忙餵。, {mood: smug}]
+- match: {who: aaron, to: aunt, what: money, keep: owner}
+  show:
+  - ['', 亞倫翻遍自己的布袋。, {'on': aaron, act: stare}]
+  - [亞倫, 我只是站在這裡寫字的。, {mood: shock}]
+  - [大嬸, 站太遠也要罰！, {mood: angry}]
+- match: {who: aaron, to: aunt, what: ox, keep: aunt}
+  show:
+  - ['', 亞倫數了數自己的錢。, {'on': aaron, act: stare}]
+  - [亞倫, 我的工錢只夠買牛尾巴。, {mood: cry}]
+  - [大嬸, 先給我牛尾巴也行。, {mood: angry}]
+- match: {who: aaron, to: owner, what: well, keep: table}
+  show:
+  - ['', 亞倫拿著鏟子。, {'on': aaron, act: stare}]
+  - [亞倫, 我站這裡挖，算不算？, {mood: shock}]
+  - [井主, 要挖深一點才裝得下。, {mood: calm}]
+- match: {who: aaron, to: donkeyOwner, what: money, keep: aaron}
+  show:
+  - [亞倫, 為什麼突然換我賠？, {mood: shock}]
+  - [驢主人, 因為你離最遠，最乾淨。, {mood: tired}]
+  - [排隊的人, 哈哈哈！, {crowd: laugh}]
+- match: {who: aaron, to: table, what: table, keep: owner}
+  show:
+  - ['', 亞倫盯著圓桌思考很久。, {'on': aaron, act: stare}]
+  - [亞倫, 拿圓桌賠給圓桌，它應該沒有意見。, {act: sweat}]
+  - [井主, 這張可是我天天用的。, {mood: smug}]
+- match: {who: table, to: aunt, what: money, keep: aunt}
+  show:
+  - ['', 大嬸對圓桌伸出雙手。, {'on': aunt, act: stare}]
+  - ['', 等了很久，沒有半個錢。, {crowd: whisper}]
+  - [亞倫, 它還沒拿出來。, {mood: calm}]
+- match: {who: table, to: aunt, what: ox, keep: owner}
+  show:
+  - ['', 亞倫拍拍圓桌的木板。, {'on': aaron, act: stare}]
+  - [亞倫, 裡面有藏一頭牛嗎？, {act: stare}]
+  - [井主, 沒有，只藏了幾塊餅。, {mood: guilty}]
+- match: {who: table, to: owner, what: money, keep: table}
+  show:
+  - ['', 井主看著自己的圓桌發愁。, {'on': owner, act: stare}]
+  - [井主, 它不給我錢怎麼辦？, {act: sweat}]
+  - [亞倫, 你可以不放盤子在上面。, {act: shrug}]
+- match: {who: table, to: donkeyOwner, what: ox, keep: donkeyOwner}
+  show:
+  - ['', 驢主人乾脆靠著桌子坐下。, {'on': donkeyOwner, act: stare}]
+  - [驢主人, 我們等它變出一頭牛。, {mood: calm}]
+  - [亞倫, 我明天再來看看。, {act: nod}]
+- match: {who: table, to: table, what: well, keep: owner}
+  show:
+  - [亞倫, 它沒有腳，怎麼收這口井？, {act: stare}]
+  - [井主, 我們把井搬過來就好。, {mood: calm}]
+  - [驢主人, 那你要先挖出來。, {mood: tired}]

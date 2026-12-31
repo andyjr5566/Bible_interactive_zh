@@ -3,6 +3,7 @@ import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract
 import { Actor, ease } from './actor'
 import { camp } from './camp'
 import { load, joint, vector, type Models } from './models'
+import { sizes } from './handmade'
 import { performanceFor, measure } from './play'
 import { drape } from './props'
 import { route, separate, smooth } from './waiting'
@@ -99,6 +100,22 @@ export const createStage:CreateStage=(canvas,{base})=>{
       else actor.root.position.copy(position)
       actor.yaw=custom?.[3]??initialYaw.get(actor)!
     }
+    for(const actor of actors.values()){
+      const look=actor.member.look
+      if(look.kind!=='thing'||look.model!=='groove'||!look.from||!look.to) continue
+      const from=actors.get(look.from)?.root.position
+      const to=actors.get(look.to)?.root.position
+      if(!from||!to) continue
+      const delta=vector().subVectors(to,from)
+      const length=Math.hypot(delta.x,delta.z)
+      if(!length) continue
+      actor.root.position.lerpVectors(from,to,.5)
+      actor.root.position.y=0
+      actor.root.rotation.y=Math.atan2(delta.x,delta.z)
+      actor.rig.scale.z=length
+      actor.hit.scale.z=length/2
+      actor.halo.scale.y=length/2
+    }
   }
   function fixedFrame(){
     const {left,right,top,bottom}=shotInsets??insets
@@ -134,7 +151,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const over=focus?.startsWith('over:')?actors.get(focus.slice(5)):undefined
     const selected=focus?actors.get(focus):undefined
     const selectedLook=selected?.member.look
-    const clue=selectedLook?.kind==='thing'&&['shoe','sacks'].includes(selectedLook.model)||
+    const clue=selectedLook?.kind==='thing'&&(['shoe','sacks'].includes(selectedLook.model)||!!sizes[selectedLook.model])||
       selectedLook?.kind==='animal'&&selectedLook.model==='donkey'
     const placed=[...actors.values()].some(a=>a.member.place?.[portrait?'tall':'wide'])
     const actor=crowdClose||compactViewport&&!placed&&!clue&&part==='face'
@@ -279,6 +296,13 @@ export const createStage:CreateStage=(canvas,{base})=>{
           target.copy(actor.point())
           direction.set(0,.18,1)
           size=look.model==='shoe'?.85:1.34
+          const dimensions=sizes[look.model]
+          if(dimensions){
+            size=dimensions[1]*1.75+.14
+            clueWidth=dimensions[0]*2.5
+            if(look.model==='well'||look.model==='groove') direction.y=.8
+            if(look.model==='groove') size=actor.rig.scale.z*1.15
+          }
           const animal=look.under&&actors.get(look.under)
           if(look.model==='shoe'&&animal){
             target.copy(actor.point())
@@ -535,7 +559,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     }
     const obstacles=crowd.configured?[...actors.values()].filter(a=>a.root.visible&&a.member.look.kind!=='thing')
       .map(a=>({position:a.root.position,radius:a.member.look.kind==='animal'?1.15:a.member.look.kind==='person'&&a.member.look.body==='child'?.38:.59})):[]
-    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report)
+    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report,playback?.aisle??0)
     landscape.seat.position.copy(judge.root.position)
     landscape.seat.position.y=0
     const progress=transfer?.from.progress(time)
@@ -572,6 +596,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
         actor.root.rotation.y=holder.yaw
       }else{
         actor.root.position.copy(hand.localToWorld(vector(.045,-.065,.08)))
+        if(look.model==='bell'||look.model==='purse') actor.root.position.y-=.12
         actor.root.rotation.y=holder.yaw*.45
       }
       actor.rig.rotation.x=presenting?0:.06
@@ -832,7 +857,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(focus==='crowd'||!actor?.root.visible||!actor.rig.visible) return {x:0,y:0,visible:false}
       const point=actor.anchor().project(camera)
       const mobile=width<700&&!focus
-      const drop=actor.member.look.kind==='thing'?(mobile?82:124):0
+      const drop=actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
       return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,
         visible:Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1}
     },

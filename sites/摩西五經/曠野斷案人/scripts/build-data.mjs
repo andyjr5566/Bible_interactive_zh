@@ -21,10 +21,39 @@ const dialogue = {
   'ox-gores-ox':'d790a006d43e24139d2c9784b08778de63941fa7752021bc2bb0682226298e0a',
   'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
 }
+const lookFields = {
+  person: 'kind body pose robe sash skin hair hairColor beard brows extras',
+  animal: 'kind model coat dead hornCloth patch wornNeck tethered',
+  thing: 'kind model knots legs cover bread from to heldBy under strap'
+}
+const models = {
+  animal: 'ox donkey',
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake'
+}
+const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket'.split(' ')
+
+function validateLook({id,look},file){
+  if(id==='judge'&&look===undefined) return
+  const where=file+' '+id+' look.'
+  const kind=look?.kind
+  assert(Object.hasOwn(lookFields,kind),where+'kind '+kind)
+  const keys=lookFields[kind].split(' ')
+  for(const key of Object.keys(look)) assert(keys.includes(key),where+key)
+  if(kind==='person'){
+    assert(look.extras===undefined||Array.isArray(look.extras),where+'extras')
+    for(const item of look.extras??[]) assert(extras.includes(item),where+'extras '+item)
+    return
+  }
+  assert(models[kind].split(' ').includes(look.model),where+'model '+look.model)
+  for(const key of ['wornNeck','tethered']){
+    if(key in look) assert(look.model==='ox'&&typeof look[key]==='boolean',where+key)
+  }
+}
+
 function validateEndings(data,file){
   const required = {
     give:['from','to','what'],offer:['from','to','what'],take:['who','what'],
-    feed:['who','what'],split:['who','what'],pair:['who'],solo:['who'],walk:['who'],wide:[],night:[]
+    feed:['who','what'],split:['who','what'],pair:['who'],sit:['who'],roll:['who','what','to'],solo:['who'],walk:['who'],wide:[],night:[]
   }
   const cast=new Map(data.cast.map(m=>[m.id,m]))
   const paths=[
@@ -43,15 +72,22 @@ function validateEndings(data,file){
       const kind=shot.do
       assert(Object.hasOwn(required,kind),where+' 不認得的套式 '+kind)
       for(const key of required[kind]) assert(shot[key],where+' '+kind+' 缺少 '+key)
-      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[])]
+      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['leave','show']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['pair','split','walk'].includes(kind)
+      const group=['pair','sit','split','walk'].includes(kind)
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
       assert(new Set(roles).size===roles.length&&roles.every(id=>cast.get(id)?.look.kind==='person'),where+' 人物')
       if(group) assert(kind==='walk'?roles.length>0:roles.length===2,where+' 人數')
-      if(shot.what) assert(cast.get(shot.what)?.look.kind==='animal',where+' 牲畜 '+shot.what)
+      const item=cast.get(shot.what)?.look
+      if(kind==='roll'){
+        assert(item?.model==='table'&&cast.get(shot.to)?.look.model==='well',where+' 圓桌和井')
+      }else if(shot.what){
+        assert(item?.kind==='animal'||kind==='give'&&item?.model==='purse',where+' 交付物 '+shot.what)
+      }
+      if(shot.show) assert(Array.isArray(shot.show)&&shot.show.every(id=>cast.get(id)?.look.kind==='thing'),where+' show 只能放東西')
+      if(shot.leave) assert(cast.get(shot.leave)?.look.kind==='person',where+' 離場人物')
       if(shot.carry) assert(cast.get(shot.carry)?.look.model==='sacks',where+' 糧袋')
       for(const faces of [shot.moods,shot.turns]){
         for(const [id,mood] of Object.entries(faces??{})){
@@ -76,9 +112,24 @@ function validateEndings(data,file){
 const cases = files.map(file => {
   const data = parse(read(join('cases', file)))
   data.size ??= 'normal'
+  const solemn=data.tone==='莊重'
+  if(solemn){
+    data.next??={}
+    data.swaps??=[]
+    data.titles??=[]
+    data.best??=[]
+    data.counts??=[]
+    data.counter??=''
+    assert(data.calm===undefined||typeof data.calm==='string'&&data.calm.trim(),file+' calm')
+  }
   assert(['ready','draft'].includes(data.status) && ['normal','short'].includes(data.size) &&
     [1,2].includes(data.level) && /^[a-z0-9-]+$/.test(data.id), file+' status / size / level / id')
   for (const member of data.cast) {
+    validateLook(member,file)
+    const look=member.look
+    if(look?.model==='groove'&&(look.from||look.to)){
+      assert(look.from!==look.to&&[look.from,look.to].every(id=>data.cast.some(m=>m.id===id&&m!==member)),file+' '+member.id+' from / to')
+    }
     if (!member.place) continue
     for (const [key, position] of Object.entries(member.place)) {
       assert(['wide','tall'].includes(key) && Array.isArray(position) &&
@@ -91,7 +142,7 @@ const cases = files.map(file => {
   }
   assert(Array.isArray(data.story) && data.story.length>=2 && data.story.length<=4 &&
     data.story.every(line=>typeof line==='string' && line.trim() && [...line].length<=24),file+' story')
-  data.jokeCommon = jokeCommon
+  if(!solemn) data.jokeCommon = jokeCommon
   assert(!ids.has(data.id) && laws.some(law => law.id === data.law), file)
   function validateCueFields(value) {
     if (Array.isArray(value)) return value.forEach(validateCueFields)
@@ -103,7 +154,7 @@ const cases = files.map(file => {
   validateCueFields(data)
   validateEndings(data,file)
   assert(data.final===undefined || typeof data.final==='boolean',file+' final')
-  if (data.status==='ready') assert(data.leader?.length,file+' 缺少 leader')
+  if (data.status==='ready' && !data.final) assert(data.leader?.length,file+' 缺少 leader')
   const seen=new Set()
   function spoken(value,member,quote) {
     if (!value || typeof value!=='object') return false
@@ -126,7 +177,7 @@ const cases = files.map(file => {
     const acts = new Set(['talk','point','nod','shake','shrug','flinch','wobble','stepBack','lookAway','stare','moo','cough','turnBack','bite','sweat'])
     const moods = new Set(['calm','shock','angry','smug','cry','guilty','tired'])
     const crowds = new Set(['laugh','hush','stepBack','cheer','whisper','leave'])
-    assert(data.jokes.length>=20, file+' 笑話少於 20 種')
+    assert(solemn||data.jokes.length>=20, file+' 笑話少於 20 種')
     for (const [index,joke] of data.jokes.entries()) {
       assert(Object.keys(joke.match).length && Object.entries(joke.match).every(([key,value])=>data.slots.some(([slot])=>slot===key)&&[value].flat().every(id=>Object.hasOwn(data.slots.find(([slot])=>slot===key)[1],id))), file+' 笑話 match '+index)
       assert(joke.show.length>=2 && joke.show.length<=3, file+' 笑話句數 '+index)
@@ -152,7 +203,7 @@ const cases = files.map(file => {
   const saved = IN_VAULT ? null : JSON.parse(read('src/data/cases.json')).find(c => c.id === data.id || (!c.law && c.id === data.law))
   function extract(verse, previous) {
     if (IN_VAULT) {
-      const lines = read(join(VAULT_ROOT, 'raw_scripture', data.book, '第'+verse.chapter+'章.txt')).split(/\r?\n/)
+      const lines = read(join(VAULT_ROOT, 'raw_scripture', verse.book ?? data.book, '第'+verse.chapter+'章.txt')).split(/\r?\n/)
       verse.text = verse.verses.map(n => {
         assert(lines[n-1], verse.ref)
         return lines[n-1]
@@ -164,6 +215,16 @@ const cases = files.map(file => {
     assert(verse.text && (verse.marks ?? []).every(word => verse.text.includes(word)), verse.ref)
   }
   extract(data.openingVerse, saved?.openingVerse)
+  for (const [index, rule] of data.rules.entries()) {
+    const verse = rule.verse
+    if (!verse) continue
+    extract(verse, saved?.rules[index]?.verse)
+    const start = verse.text.indexOf(verse.marks[0])
+    const end = verse.text.indexOf(verse.marks.at(-1),start)
+    assert(start>=0 && end>=start && rule.again[verse.insert],verse.ref)
+    const quote = verse.text.slice(start,end+verse.marks.at(-1).length)
+    rule.again.splice(verse.insert,0,['亞倫',quote+'（'+verse.ref+'）'])
+  }
   const uses = Object.values(data.laws).map(law => law.use)
   assert(new Set(uses).size === uses.length, file+' 律法用途重複')
   const solutions = [...data.solutions, ...data.swaps.flatMap(swap => swap.solution ? [swap.solution] : [])]
@@ -201,6 +262,7 @@ const cases = files.map(file => {
 })
 assert(cases.length)
 const journey = parse(read('journey.yaml'))
+for(const member of journey.home) validateLook(member,'journey.yaml')
 const first = cases.find(c=>c.id===journey.first && c.status==='ready')
 assert(first && journey.days.length===3)
 for (const day of journey.days) assert(day.waiting.length===day.lights.length && day.waiting.length>1)
@@ -230,7 +292,13 @@ journey.finale[1].choices.unshift(journey.finale[3].speech[0].split('因').at(-1
 assert(cases.filter(c=>c.status==='ready' && c.final).length<=1,'最後一案只能有一件')
 const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws,leader,cast,final})=>{
   assert(follows===undefined || (ids.has(follows) && follows!==id),id+' follows')
-  const ref = book+' '+Object.values(laws).map(v=>v.ref.replace(/^出 /,'')).join('、')
+  let previousBook
+  const ref = Object.values(laws).map(v=>{
+    const current = v.book ?? book
+    const prefix = current===previousBook ? '' : current+' '
+    previousBook = current
+    return prefix+v.ref.replace(/^[^ ]+ /,'')
+  }).join('、')
   const candidates=leader?.map(item=>{
     const {name,look}=cast.find(m=>m.id===item.id)
     return {...item, name,look}
@@ -239,7 +307,7 @@ const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps
 })
 const lab = Object.fromEntries(cases.map(({id,next,swaps})=>{
   const endings=Object.entries(next).flatMap(([key,value])=>[value].flat().map((ending,index)=>({
-    key,index,label:[...ending.news].slice(0,8).join('')
+    key,index,label:[...(ending.news??ending.scenes.at(-1)?.lines?.[0]?.[1]??key)].slice(0,8).join('')
   })))
   return [id,{endings,trials:swaps.flatMap((s,i)=>s.ending?[i]:[])}]
 }))

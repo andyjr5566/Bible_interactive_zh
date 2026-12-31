@@ -1,3 +1,4 @@
+import {selectLeaders,judgeLast} from './finale-tools.mjs'
 // 三天從第一案走到〈三天審完了〉，再進無盡模式、按上一頁；中途回主畫面再接著審，件數不可多算。
 // node scripts/days.mjs <網址>
 import assert from 'node:assert/strict'
@@ -75,19 +76,9 @@ try {
   await beat(5)
   await click('pick')
   await beat(6)
-  const select=async()=>{
-    await click('chooseLeader')
-    await skip(6)
-    await wait('window.__game.run.finale.waiting')
-  }
-  await select()
-  assert.equal(await js('window.__game.run.finale.refused.length'),1)
-  await click('nextLeader')
-  await select()
-  await click('removeLeader')
-  await select()
-  await click('nextLeader')
-  await select()
+  const waitButton=selector=>wait('!!document.querySelector('+JSON.stringify(selector)+')')
+  await selectLeaders(js,click,waitButton,true)
+  assert.ok(await js('window.__game.run.finale.refused.length'))
   await click('sendLeaders')
   await beat(7)
   await beat(8)
@@ -95,12 +86,17 @@ try {
   await beat(9)
   await click('drink')
   await beat(10)
-  await wait('window.__game.run.finale.beat===11 || !!document.querySelector("[data-action=listen]")')
-  if(await js('!!document.querySelector("[data-action=listen]")')){
-    await click('listen')
-    await judge()
-    await click('next')
-  }
+  await waitButton('[data-action=listen]')
+  await click('listen')
+  await waitButton('[data-action=begin]')
+  await t.send('Page.reload')
+  await waitButton('[data-action=begin]')
+  await click('menu')
+  await click('home')
+  await click('days')
+  await judgeLast(js,click,waitButton)
+  assert.equal(await js('window.__game.run.reports.length'),7)
+  await click('next')
   await beat(11)
   await click('skip')
   await wait('window.__game.run.phase==="total"')

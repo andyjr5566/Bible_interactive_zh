@@ -1,4 +1,26 @@
 {
+  "ox-kills-man": {
+    "endings": [],
+    "trials": []
+  },
+  "open-well": {
+    "endings": [
+      {
+        "key": "halves",
+        "index": 0,
+        "label": "營地裡今天有人問"
+      },
+      {
+        "key": "falling",
+        "index": 0,
+        "label": "井裡今天多了三個"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "ox-gores-ox": {
     "endings": [
       {

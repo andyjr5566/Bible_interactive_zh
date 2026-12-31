@@ -16,6 +16,8 @@ except ImportError:
 root = Path(__file__).resolve().parents[1]
 # 完整的芫荽字型和〈約書亞記第 24 章〉共用同一份。
 source = root.parents[1] / '約書亞記/第24章/src/assets/fonts/Iansui-Regular.ttf'
+if not source.exists():
+    source = root.parents[5] / 'sites/約書亞記/第24章/src/assets/fonts/Iansui-Regular.ttf'
 target = root / 'public/fonts/iansui.woff2'
 
 

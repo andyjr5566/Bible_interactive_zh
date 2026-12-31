@@ -1,3 +1,4 @@
+import {selectLeaders,judgeLast} from './finale-tools.mjs'
 // 拍主畫面、故事、早晚、試玩間、審過的案子每一頁：node scripts/view.mjs <輸出資料夾> <網址> [寬x高…]
 import {mkdirSync} from 'node:fs'
 const {launch,sleep,pool}=await import('../../../../tools/browser.mjs').catch(()=>import('../../../../../../tools/browser.mjs'))
@@ -25,6 +26,8 @@ await pool(sizes,4,async size=>{
     await wait(selector)
     await js("document.querySelector('.story-paper')?.click()")
     await sleep(name.startsWith('finale')?650:380)
+    // 案卷提醒時會左右搖半秒，搖完再量
+    for(let i=0;i<20&&await js("document.querySelector('.folder-button')?.getAnimations().some(a=>a.playState==='running')");i++)await sleep(50)
     const problems=await js(`[...document.querySelectorAll('button,main,header,p,small,b,section,nav')].filter(e=>{
       const r=e.getBoundingClientRect()
       if(!r.height||e.closest('.result-content')&&r.top>innerHeight)return false
@@ -83,20 +86,19 @@ await pool(sizes,4,async size=>{
           await shot('finale-6-reply',selector+' p')
           await click('skip')
           await wait('[data-action=nextLeader]')
-          for(let i=0;i<2;i++){
-            await click('nextLeader')
-            await wait('[data-action=chooseLeader]:enabled')
-            await click('chooseLeader')
-            await wait('[data-action=skip]')
-            await click('skip')
-            await wait('[data-action=nextLeader]')
-          }
+          await selectLeaders(js,click,wait)
           await shot('finale-6-ready','[data-action=sendLeaders]')
         }
       }
-      if([2,5,9].includes(beat)){
+      if([2,5,9,10].includes(beat)){
         await click('skip')
         await shot('finale-'+beat+'-choice','main[data-beat="'+beat+'"] button')
+      }
+      if(beat===10){
+        await click('listen')
+        await judgeLast(js,click,wait,()=>shot('last-confirm','[data-action=confirmJoke]'))
+        await click('next')
+        await wait('main[data-beat="11"]')
       }
     }
     await click('skip')
