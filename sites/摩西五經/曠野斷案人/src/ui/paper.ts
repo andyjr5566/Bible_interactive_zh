@@ -16,7 +16,9 @@ export function openPaper(content:string,signal:AbortSignal,closeLabel='收起')
   paper.addEventListener('close',remove,{once:true})
   signal.addEventListener('abort',remove,{once:true})
   paper.addEventListener('click',event=>{ if (event.target===paper) paper.close() })
+  paper.tabIndex = -1
   paper.showModal()
+  paper.focus() // 不然一打開，收起按鈕就套著一個黑框
   paper.querySelector('.result-content')!.scrollTop = 0
   return paper
 }

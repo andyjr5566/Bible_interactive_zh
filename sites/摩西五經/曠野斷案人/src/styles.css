@@ -146,6 +146,7 @@ aside section {flex:1;overflow:auto;padding:6px 2px;min-height:0}
 .result-actions {grid-row:3;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 14px}
 @media(max-width:380px) {.result-actions button {font-size:15px;padding-inline:14px}}
 .result-actions button {width:max-content;max-width:100%;box-shadow:0 2px 8px #3a292588}
+.paper:focus {outline:none}
 .paper {width:min(560px,100% - 2 * var(--margin));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:inherit;font:inherit;overflow:visible}
 .paper::backdrop {background:#2a1a1ca8}
 .paper .result-scroll {height:auto;max-height:calc(100dvh - 24px)}
