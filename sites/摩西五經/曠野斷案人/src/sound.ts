@@ -27,11 +27,11 @@ if (typeof document!=='undefined') document.addEventListener('visibilitychange',
   if (document.hidden) void context.suspend()
   else if (enabled) void context.resume()
 })
-export function toggleSound(started:boolean){
+export function toggleSound(started:boolean,testing=false){
   enabled = !enabled
   if (gain) gain.gain.setTargetAtTime(enabled ? .085 : 0,context!.currentTime,.005)
   if (started) startSound()
-  try { localStorage.setItem(key,enabled?'on':'off') } catch {}
+  if (!testing) try { localStorage.setItem(key,enabled?'on':'off') } catch {}
 }
 export function murmur(index:number,text:string,moo:boolean){
   if (!context || !enabled) return

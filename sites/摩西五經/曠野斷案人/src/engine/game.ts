@@ -169,71 +169,119 @@ export function fresh(c:Case, truth=c.truths[0]) {
   return {...base(c,truth), original:null as ReturnType<typeof base>|null}
 }
 export type State = ReturnType<typeof fresh>
-export function restore(c:Case, saved:string|null):State {
+export function restore(c:Case,saved:string|null):State
+export function restore(c:Case,saved:string|null,strict:true):State|null
+export function restore(c:Case,saved:string|null,strict=false):State|null {
+  const state=readState(c,saved,strict)
+  return state??(strict?null:fresh(c))
+}
+
+function readState(c:Case,saved:string|null,strict:boolean):State|null {
   const initial = fresh(c)
-  if (!saved) return initial
+  if (!saved) return null
   try {
     const raw = JSON.parse(saved)
-    if (!raw || typeof raw!=='object' || Array.isArray(raw)) return initial
+    if (!raw || typeof raw!=='object' || Array.isArray(raw)) return null
     if (typeof raw.confess==='boolean') raw.confess=raw.confess?[...c.confess]:[]
     delete raw.home
     if (raw.phase==='open') raw.phase='story'
+    if (strict && (!raw.phase || !raw.truth || !raw.cards || !raw.facts || !raw.verdict || !raw.dialogue)) return null
     const s:State = {...initial,...raw}
     for (const key of Object.keys(initial) as (keyof State)[]) {
       const value = s[key]
       if (initial[key] === null) continue
       if (typeof value !== typeof initial[key] || value===null ||
-          Array.isArray(value)!==Array.isArray(initial[key])) return initial
+          Array.isArray(value)!==Array.isArray(initial[key])) return null
     }
     if (s.original) {
-      const original = restore(c,JSON.stringify({...s.original,original:null}))
+      const original = readState(c,JSON.stringify({...s.original,original:null}),strict)
       const swap = c.swaps[s.swap]
-      if (original.phase!=='result' || original.next || original.truth!==c.truths[0] ||
-          !swap?.ending || swap.truth!==s.truth || !['acting','play'].includes(s.phase)) return initial
+      if (!original || original.phase!=='result' || original.next || original.truth!==c.truths[0] ||
+          !swap?.ending || swap.truth!==s.truth || !['acting','play'].includes(s.phase)) return null
       const {original:_,...report} = original
       s.original = report
+      if (strict && (s.facts.length!==swap.facts.length || s.filed.length!==swap.facts.length ||
+          swap.facts.some((id,i)=>s.facts[i]!==id || s.filed[i]!==id) ||
+          s.cards.some(id=>!Object.hasOwn(c.cards,id)) ||
+          s.phase==='play' && !['law','verdict'].includes(s.tab))) return null
       s.facts = [...swap.facts]
       s.filed = [...swap.facts]
       s.cards = trialCards(c)
       if (s.phase==='play' && !['law','verdict'].includes(s.tab)) s.tab='law'
     }
-    if (s.phase==='acting' && s.jokeAfter) {
-      s.phase='play'; s.tab='verdict'; s.jokePending=''; s.jokeShow=[]; s.jokeAfter=''
-      const result=judge(c,s.verdict,s.filed,s.truth)
-      s.flags=result.flags; s.factFlags=result.factFlags
-    }
+
     const strings = (value:unknown) => Array.isArray(value) && value.every(v=>typeof v==='string')
-    if (!strings(s.confess) || !strings(s.testimony)) return initial
+    if (!strings(s.confess) || !strings(s.testimony)) return null
     if (!c.truths.includes(s.truth) || !['story','play','acting','result'].includes(s.phase) ||
         !['','facts','law','verdict'].includes(s.tab) || (s.tab && !['play','story'].includes(s.phase)) ||
         (s.target && !Object.hasOwn(c.targets,s.target)) || (s.next && !Object.hasOwn(c.next,s.next)) ||
-        !c.slots[s.slotOn] || !c.correct[s.factOn] || (!c.swaps[s.swap] && !(c.tone==='莊重'&&s.swap===0&&!c.swaps.length))) return initial
-    if (s.cards.some(id=>!Object.hasOwn(c.cards,id)) || new Set(s.cards).size!==s.cards.length || !strings(s.items) || !strings(s.asked) || !strings(s.hidden) || !strings(s.words) || !strings(s.got) || !strings(s.facts) || !strings(s.filed) || !strings(s.completed) || !Array.isArray(s.factFlags) || !s.factFlags.every(slot=>Number.isInteger(slot)&&slot>=0&&slot<c.questions.length) || !strings(s.flags) || s.flags.some(key=>!c.slots.some(([slot])=>slot===key))) return initial
+        !c.slots[s.slotOn] || !c.correct[s.factOn] || (!c.swaps[s.swap] && !(c.tone==='莊重'&&s.swap===0&&!c.swaps.length))) return null
+    if (s.cards.some(id=>!Object.hasOwn(c.cards,id)) || new Set(s.cards).size!==s.cards.length || !strings(s.items) || !strings(s.asked) || !strings(s.hidden) || !strings(s.words) || !strings(s.got) || !strings(s.facts) || !strings(s.filed) || !strings(s.completed) || !Array.isArray(s.factFlags) || !s.factFlags.every(slot=>Number.isInteger(slot)&&slot>=0&&slot<c.questions.length) || !strings(s.flags) || s.flags.some(key=>!c.slots.some(([slot])=>slot===key))) return null
     for (const rows of [s.dialogue,s.factSaid,s.verdictSaid]) {
       if (rows===null && rows!==s.dialogue) continue
       if (!Array.isArray(rows) || !rows.every(row=>Array.isArray(row) && typeof row[0]==='string' &&
-          typeof row[1]==='string' && (!row[2] || typeof row[2]==='object'))) return initial
+          typeof row[1]==='string' && (!row[2] || typeof row[2]==='object'))) return null
     }
     if (!Number.isInteger(s.storyLines) || s.storyLines<0 || s.storyLines>c.story.length ||
         Object.entries(s.moods).some(([id,mood])=>!c.cast.some(m=>m.id===id) ||
-          !['calm','smug','guilty','angry','cry','shock','tired'].includes(mood))) return initial
-    if (s.original && s.next) return initial
+          !['calm','smug','guilty','angry','cry','shock','tired'].includes(mood))) return null
+    if (s.original && s.next) return null
+    if (strict && !validReferences(c,s)) return null
     s.cards = s.cards.filter(id=>Object.hasOwn(c.cards,id))
     s.items = s.items.filter(id=>Object.hasOwn(c.items,id))
     if (!s.original) s.facts = initial.facts.map((_,i)=>s.cards.includes(s.facts[i])?s.facts[i]:'')
     if (s.filed.length && (s.filed.length!==s.facts.length ||
-        s.filed.some((id,i)=>c.readings[id]?.slot!==i))) return initial
+        s.filed.some((id,i)=>c.readings[id]?.slot!==i))) return null
     for (const [key,options] of c.slots) {
       if (!Object.hasOwn(options,s.verdict[key])) delete s.verdict[key]
     }
+    if (s.phase==='acting' && s.jokeAfter) {
+      if (!s.filed.length || c.slots.some(([key])=>!s.verdict[key])) return null
+      endJoke(c,s,false)
+    }
     if (['acting','result'].includes(s.phase) && (!s.filed.length ||
-        c.slots.some(([key])=>!s.verdict[key]) || (!s.original && !s.next && !c.success.variants[s.verdict[c.success.slot]]))) return initial
-    if (s.tab==='verdict' && s.filed.length && !s.verdict[c.slots[0][0]]) return initial
-    if (s.original && s.phase==='acting' && !judge(c,s.verdict,s.filed,s.truth).win) return initial
+        c.slots.some(([key])=>!s.verdict[key]) || (!s.original && !s.next && !c.success.variants[s.verdict[c.success.slot]]))) return null
+    if (s.tab==='verdict' && s.filed.length && !s.verdict[c.slots[0][0]]) return null
+    if (s.original && s.phase==='acting' && !judge(c,s.verdict,s.filed,s.truth).win) return null
     s.completed = s.completed.filter(truth=>c.swaps.some(swap=>swap.truth===truth && swap.ending))
     return s
-  } catch { return initial }
+  } catch { return null }
 }
+
+function validReferences(c:Case,s:State) {
+  const integer=(n:number)=>Number.isSafeInteger(n) && n>=0
+  const has=(map:object,id:string)=>Object.hasOwn(map,id)
+  const target=(id:string)=>has(c.targets,id) && c.cast.some(member=>member.id===id)
+  if (s.target && !target(s.target) || s.phase==='story' && s.tab ||
+      s.choosing && !s.items.length || s.next && !['acting','result'].includes(s.phase)) return false
+  for(const lines of [s.dialogue,s.factSaid,s.verdictSaid]) {
+    if (lines?.some(([speaker,text])=>/[<>]/.test(speaker+text) ||
+        speaker && speaker!=='你' && speaker!==c.crowdName && !c.cast.some(m=>
+          m.name===speaker || c.targets[m.id]?.endsWith(speaker)))) return false
+  }
+  if (![s.factOn,s.slotOn,s.swap,s.stuck,s.retrials,s.jokeAskIndex,s.jokeAfterIndex,s.wrongRun,s.sameIndex].every(integer) ||
+      ![s.times,s.moods,s.verdict].every(value=>!Array.isArray(value)) ||
+      s.items.some(id=>!has(c.items,id)) || (s.item && !has(c.items,s.item)) ||
+      (s.verb && !has(c.verbs,s.verb)) || (s.choosing && (s.verb!=='show'||!s.target||s.tab)) ||
+      s.asked.some(id=>!has(c.follow,id)) || s.confess.some(id=>!target(id)) ||
+      s.hidden.some(id=>!c.cast.some(m=>m.id===id.split('.')[0]) && !has(c.items,id)) ||
+      s.words.some(word=>!has(c.follow,word.slice(1,-1).split('|').at(-1)!)) ||
+      s.completed.some(truth=>!c.swaps.some(swap=>swap.truth===truth && swap.ending))) return false
+  if (!s.original && (s.facts.length!==c.correct.length || s.facts.some(id=>id && !s.cards.includes(id)) ||
+      s.filed.some((id,i)=>c.cards[s.facts[i]]?.reads[i]!==id))) return false
+  if (Object.entries(s.verdict).some(([key,id])=>typeof id!=='string' ||
+      !c.slots.some(([slot,options])=>slot===key && has(options,id)))) return false
+  if (s.jokePending && (s.phase!=='play' || !s.filed.length ||
+      (s.jokePending==='confirm'?c.tone!=='莊重':!c.jokes?.some(j=>JSON.stringify(j.match)===s.jokePending)))) return false
+  if (s.jokeAfter && (!s.jokeShow.length || !c.jokes?.some(j=>JSON.stringify(j.match)===s.jokeCurrent))) return false
+  return Object.entries(s.times).every(([key,n])=>{
+    const [verb,id,item]=key.split('/')
+    if (!integer(n)) return false
+    if (verb==='follow') return has(c.follow,id)
+    return has(c.verbs,verb) && target(id) && (!item || has(c.items,item))
+  })
+}
+
 export function enough(c:Case,s:State) {
   return c.questions.every((_,slot)=>{
     const all=Object.keys(c.readings).filter(id=>c.readings[id].slot===slot)
@@ -444,9 +492,9 @@ export function cancelJoke(s:State) { s.jokePending='' }
 export function verdictText(c:Case,s:State) {
   return c.verdictSentence.replace(/{(\d+)}/g,(_,n)=>c.slots[+n][1][s.verdict[c.slots[+n][0]]])
 }
-export function endJoke(c:Case,s:State) {
+export function endJoke(c:Case,s:State,store=true) {
   const after=s.jokeAfter??''
-  try {
+  if (store) try {
     const key='wilderness-judge:jokes:'+c.id
     const old=JSON.parse(localStorage.getItem(key)??'[]')
     const records=Array.isArray(old)?old.filter(item=>item&&typeof item.key==='string'&&typeof item.text==='string'):[]

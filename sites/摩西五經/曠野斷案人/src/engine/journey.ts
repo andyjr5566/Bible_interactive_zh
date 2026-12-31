@@ -12,7 +12,7 @@ export type Run = {
   day:number, count:number, used:string[], id:string, previous:string, first:boolean,
   next:string, reports:Report[], state:State|null, version:string, lines:number,
   heard?:string[], finale?:Finale, lastCase?:boolean,
-  minor:number, streak:number, peak:number, stopped:number, counted:boolean
+  minor:number, streak:number, peak:number, stopped:number, counted:boolean, changed?:boolean
 }
 export const days = plans.days
 export function start(mode:Mode,first=false):Run {
@@ -43,6 +43,7 @@ export function beginCase(run:Run,entries:Entry[],random=Math.random) {
   run.next=''
   run.state=null
   run.version=''
+  delete run.changed
   run.counted=false
   run.stopped=0
   run.lines=0
@@ -102,11 +103,17 @@ export function loadRun(raw:unknown,mode:Mode,entries:Entry[]) {
       ![r.day,r.count,r.lines,r.peak,r.streak,r.stopped,r.minor].every(integer) ||
       typeof r.first!=='boolean' || typeof r.counted!=='boolean' || typeof r.version!=='string' ||
       ![r.id,r.next,r.previous].every(valid) || !Array.isArray(r.used) || !r.used.every(valid) ||
-      !Array.isArray(r.reports) || !r.reports.every(x=>x && typeof x.testimony==='string' && integer(x.rank) &&
+      !Array.isArray(r.reports) || !r.reports.every(x=>x && typeof x.testimony==='string' && !/[<>]/.test(x.testimony) && integer(x.rank) &&
         Array.isArray(x.marks) && x.marks.length===3 && x.marks.every(m=>typeof m==='boolean'))) return null
   if (mode==='days' && (r.day>2 || r.count!==r.reports.length || r.count>7)) return null
+  if (r.lastCase!==undefined && typeof r.lastCase!=='boolean' ||
+      r.changed!==undefined && typeof r.changed!=='boolean' ||
+      r.state!==null && (!r.state || typeof r.state!=='object' || Array.isArray(r.state)) ||
+      r.phase==='case' && r.counted && !r.lastCase && !r.reports.length ||
+      r.phase==='case' && !r.lastCase && entries.some(e=>e.id===r.id && e.final)) return null
   if (mode==='endless' && (r.count!==r.day*3+r.reports.length || !['case','sunset'].includes(r.phase))) return null
   const n=today(r).length
+  if (mode==='days' && r.count<days.slice(0,r.day).reduce((sum,d)=>sum+d.waiting.length-1,0)) return null
   if (n>length(r) || (r.phase==='morning' && n) || (r.phase==='case' && (!r.id || (!r.counted && n===length(r) && !r.lastCase))) ||
       (['sunset','finale','total'].includes(r.phase) && n!==length(r)) ||
       (['finale','total'].includes(r.phase) && r.day!==2)) return null
@@ -117,7 +124,7 @@ export function loadRun(raw:unknown,mode:Mode,entries:Entry[]) {
     enterFinale(r,entries,11)
     r.phase='total'
   }
-  if (r.phase==='finale'||r.lastCase) {
+  if (r.phase==='finale'||r.lastCase||r.phase==='total') {
     if (!r.finale) enterFinale(r,entries,1)
     if (!validFinale(r,entries)) return null
   }

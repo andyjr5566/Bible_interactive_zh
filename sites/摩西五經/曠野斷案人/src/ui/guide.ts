@@ -136,7 +136,7 @@ function place(hand:HTMLElement, target:HTMLElement|null, orbit:boolean, directi
   hand.querySelector('span')!.textContent = down?'往下':up?'往上':right?'往右':left?'往左':''
 }
 
-export function createGuide(c:Case,s:State,stage:Stage,tools:HTMLElement,signal:AbortSignal) {
+export function createGuide(c:Case,s:State,stage:Stage,tools:HTMLElement,signal:AbortSignal,testing=false) {
   const panel = document.createElement('div')
   panel.id = 'guide'
   panel.innerHTML = '<button class="aaron" aria-label="請亞倫提示" data-action="hint" data-id=""></button><div class="skin-plaque"><span aria-live="polite"></span></div>'
@@ -166,7 +166,7 @@ export function createGuide(c:Case,s:State,stage:Stage,tools:HTMLElement,signal:
     active = false
     done = false
     panel.remove()
-    try { localStorage.setItem(key,'1') } catch {}
+    if (!testing) try { localStorage.setItem(key,'1') } catch {}
   }
   function after(action:string) {
     if (!active) return

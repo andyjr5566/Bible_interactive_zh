@@ -55,7 +55,7 @@ function choices(run:Run,people:Leader[]) {
     (people.length>1?'<small>'+(f.index+1)+'／'+people.length+'</small>':'')+'</p><p>他說過：「'+person.quote+'」</p><nav>'+select+(people.length>1?button('nextLeader','下一位'):'')+'</nav></section>'
 }
 
-export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,change:(action:string,id?:string)=>void) {
+export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,change:(action:string,id?:string)=>void,note:()=>string,testing=false) {
   const main=document.querySelector('main')!
   const header=document.querySelector('header')!
   const controller=new AbortController()
@@ -138,7 +138,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
   const menu=()=>{
     paused=true
     music()
-    const paper=openPaper('<h2>選單</h2>'+button('home','回主畫面')+
+    const paper=openPaper('<h2>選單</h2><small>'+note()+'</small>'+button('home','回主畫面')+
       button('menuSound','聲音：'+(soundOn()?'開':'關')),signal,'繼續')
     paper.classList.add('trial-menu')
     paper.setAttribute('aria-label','選單')
@@ -157,7 +157,7 @@ export function showFinale(run:Run,entries:Entry[],stage:Stage,layout:()=>void,c
     const {action,id}=b.dataset
     if (action==='menu') menu()
     else if (action==='menuSound') {
-      toggleSound(true)
+      toggleSound(true,testing)
       b.textContent='聲音：'+(soundOn()?'開':'關')
       music()
     } else if (action==='skip'||main.contains(b)) {

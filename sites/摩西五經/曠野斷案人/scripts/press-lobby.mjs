@@ -1,4 +1,5 @@
 import {selectLeaders,judgeLast} from './finale-tools.mjs'
+import {readFileSync} from 'node:fs'
 // 審案以外的每一頁（主畫面、審過的案子、試玩間、早上、日落、三天審完了）：看得到的按鈕都真的按一次，要 0 個問題。
 // 找出：按了沒反應、被別的東西蓋住、在畫面外、按了出錯、進不了案子。審案裡面的按鈕用 press.mjs。
 // node scripts/press-lobby.mjs <網址> [寬x高…]　一種尺寸同時開四個瀏覽器分著按。
@@ -6,8 +7,11 @@ const {launch,sleep,pool,SLOW}=await import('../../../../tools/browser.mjs').cat
 const [url,...rest]=process.argv.slice(2)
 if(!url) throw new Error('node scripts/press-lobby.mjs <網址> [寬x高…]')
 const p='wilderness-judge:'
+const first=JSON.parse(readFileSync(new URL('../public/case-files/ox-gores-ox.json',import.meta.url),'utf8'))
 const seeds={
   第一次來:{},
+  審到一半:{[p+first.id]:{version:first.version,state:{phase:'play',truth:first.truths[0],
+    cards:[],facts:first.correct.map(()=>''),verdict:{},dialogue:first.intro,target:'owner',tab:''}}},
   玩過了:{[p+'record']:{unlocked:true,started:true,played:[['borrowed-donkey',[true,false,true]],['ox-gores-ox',[true,true,true]]]}}
 }
 async function crawl(size){
@@ -72,7 +76,7 @@ async function crawl(size){
     if(b.tag==='A')return
     if(!await turned(before)&&!b.on){bad.push([where,b.text,'按了沒反應']);return}
     await settle()
-    if(['jump','replay','startCase','tutorial'].includes(b.a)&&!await wait("!!window.__game?.state"))bad.push([where,b.text,'進不了案子'])
+    if(['jump','replay','resume','startCase','continueCase','tutorial'].includes(b.a)&&!await wait("!!window.__game?.state"))bad.push([where,b.text,'進不了案子'])
     const next=node.seed+await key()
     if(!await js('!!window.__game?.state||!!document.querySelector("main.finale")')&&!seen.has(next))jobs.push({node:{seed:node.seed,path:[...node.path,b]}})
   }

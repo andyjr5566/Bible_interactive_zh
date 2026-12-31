@@ -14,7 +14,10 @@ import { crowdBeat, crowdSpeakerBeat, settleDestination, shouldDelayCrowd } from
 function icon(name:string) {
   return `<i aria-hidden="true" class="skin-icon ${name}"></i>`
 }
-export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow:{home:()=>void,label:string,waiting?:number,next:string,advance:()=>void,stopped:()=>number,teach:boolean,light:()=>void,tutorial:()=>void,restart:()=>void}) {
+export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow:{
+  home:()=>void,label:string,waiting?:number,next:string,advance:()=>void,stopped:()=>number,
+  teach:boolean,light:()=>void,tutorial:()=>void,restart:()=>void,note:()=>string,testing:boolean,notice:string
+}) {
   const lifetime = new AbortController()
   const {signal} = lifetime
   const header = document.querySelector('header')!
@@ -58,7 +61,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     updateMusic({started:!solemn,speaking:playingLines,folder:!!s.tab,hush:solemn||hush,
       acting:s.phase==='acting',result:s.phase==='result'&&!solemn},solemn?undefined:ending)
   }
-  const guide = createGuide(c,s,stage,tools,signal)
+  const guide = createGuide(c,s,stage,tools,signal,flow.testing)
   if (flow.teach && s.phase!=='story' && c.guide) guide.start()
   let showingAbout = false
   let previousScroll = 0
@@ -308,7 +311,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     } else if (story) {
       names.innerHTML = people
         .map(m=>button('target',m.name,m.id,false,true)).join('')
-      main.innerHTML = storyPaper(c.story,s.storyLines)
+      main.innerHTML = storyPaper(c.story,s.storyLines,'begin','開始審',flow.notice?'<small>'+flow.notice+'</small>':'')
     } else if (!showingAbout && s.phase==='acting') {
       main.innerHTML = '<div class="conversation skin-hide"><div class="dialogue" aria-live="polite"></div></div>'+button('skip','略過演出')
     } else {
@@ -326,7 +329,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
   }
   function play(){
     ending = new AbortController()
-    return playEnding({c,s,stage,canvas,signal:ending.signal,focus,speak,moodsBefore,setMood,syncMusic,render,showTrial,
+    return playEnding({c,s,stage,canvas,signal:ending.signal,focus,speak,moodsBefore,setMood,syncMusic,render,showTrial,testing:flow.testing,
       clearDialogue:()=>{visible=[]; renderDialogue()},
       setPlayback:value=>{playback=value}, skipped:()=>skipped})
   }
@@ -389,7 +392,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
   function menuContent(confirm=false){
     return confirm
       ? '<p>查到的東西會清掉，從頭審。拿過的章不會不見。</p>'+button('restart','重新審')
-      : '<h2>選單</h2>'+button('confirmRestart','重新審這一案')+button('home','回主畫面')+
+      : '<h2>選單</h2><small>'+flow.note()+'</small>'+button('confirmRestart','重新審這一案')+button('home','回主畫面')+
         button('menuSound','聲音：'+(soundOn()?'開':'關'))
   }
   function openMenu(){
@@ -411,7 +414,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
       return
     }
     if (action==='menuSound') {
-      toggleSound(true)
+      toggleSound(true,flow.testing)
       syncMusic()
       document.querySelector('[data-action=menuSound]')!.textContent='聲音：'+(soundOn()?'開':'關')
       return
@@ -427,7 +430,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     }
     if (action==='home') {
       if (s.jokeAfter) {
-        endJoke(c,s)
+        endJoke(c,s,!flow.testing)
         for (const [id,mood] of moodsBefore) setMood(id,mood)
       }
       stop()
@@ -489,6 +492,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     visible = s.dialogue
     switch(action) {
       case 'begin':
+        flow.notice=''
         s.phase='play'
         if (!s.tab) void speak(s.dialogue)
         break

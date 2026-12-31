@@ -35,7 +35,9 @@ export function home(days:Run|null,endless:Run|null,unlocked:boolean,played:bool
 export function information() {
   return scroll(about()+button('tutorial','再看一次教學'),button('back','回去'))
 }
-export function historyPage(stamps:Map<string,boolean[]>) {
+export function historyPage(stamps:Map<string,boolean[]>,partial:typeof entries=[]) {
+  const pending=partial.length?'<h3 class="pending-title">審到一半</h3>'+partial.map(c=>
+    '<article><h3>'+c.title+'</h3><nav>'+button('resume','接著審',c.id)+'</nav></article>').join(''):''
   const rows=[...stamps].reverse().map(([id,marks])=>{
     const c=entries.find(c=>c.id===id)!
     const seals=c.stamps.map(([title,description],i)=>'<div class="skin-seal '+(marks[i]?['eye','law','squint'][i]:'')+
@@ -43,7 +45,7 @@ export function historyPage(stamps:Map<string,boolean[]>) {
     return '<article><h3>'+c.title+'</h3><small>'+c.ref+'</small><div class="stamps">'+seals+'</div><nav>'+
       button('replay','再審一次',id)+lawLink(c.law)+'</nav></article>'
   })
-  return scroll('<h2>審過的案子</h2>'+total(stamps)+rows.join(''),button('home','回主畫面'))
+  return scroll('<h2>審過的案子</h2>'+pending+total(stamps)+rows.join(''),button('home','回主畫面'))
 }
 export function labPage() {
   const jumps=names.flatMap((day,i)=>[button('visit',day+'早上',i+':morning'),button('visit',day+'日落',i+':sunset')])

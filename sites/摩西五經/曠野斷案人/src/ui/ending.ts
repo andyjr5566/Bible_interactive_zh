@@ -11,7 +11,8 @@ export function playShot(stage:Stage,steps:Step[],index:number,lines:ShotOptions
 }
 
 export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayback,skipped,speak,
-  moodsBefore,setMood,syncMusic,render,showTrial}:{
+  moodsBefore,setMood,syncMusic,render,showTrial,testing}:{
+  testing?:boolean
   c:Case, s:State, stage:Stage, canvas:HTMLCanvasElement, signal:AbortSignal,
   focus:(id:string)=>void, clearDialogue:()=>void, setPlayback:(value?:ReturnType<Stage['play']>)=>void,
   skipped:()=>boolean, speak:(lines:State['dialogue'])=>Promise<void>,
@@ -51,7 +52,7 @@ export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayb
   focus('')
   const trial = !!s.original
   if (joke) {
-    endJoke(c,s)
+    endJoke(c,s,!testing)
     for (const [id,mood] of moodsBefore) setMood(id,mood)
   }
   else {
