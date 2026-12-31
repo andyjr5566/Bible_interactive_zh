@@ -2,7 +2,7 @@ import catalog from '../data/catalog.json'
 import plans from '../data/journey.json'
 import { candidates,last } from '../engine/finale'
 import { position,today,type Run,type Report,type Entry } from '../engine/journey'
-import { button,total,about,lawLink } from './pages'
+import { button,about } from './pages'
 import { scroll } from './paper'
 import { soundOn } from '../sound'
 import { storyPaper } from './story'
@@ -29,24 +29,13 @@ export function home(days:Run|null,endless:Run|null,unlocked:boolean,played:bool
     (active?button('resetDays','從第一天重來'):'')+
     '<div>'+button('endless','無盡模式')+'<small>'+second+'</small></div></div>'+
     (expanded?'<div class="locked">葉忒羅還沒來，案子會多到審不完。'+button('unlock','我玩過了，直接開')+'</div>':'')+
-    '<nav>'+(played?button('cases','審過的案子'):'')+button('sound','聲音'+(soundOn()?'開':'關'))+
+    '<nav>'+(played?button('cases','審案簿'):'')+button('sound','聲音'+(soundOn()?'開':'關'))+
     button('about','關於這個遊戲')+(lab?button('lab','試玩間'):'')+'</nav>'
 }
 export function information() {
   return scroll(about()+button('tutorial','再看一次教學'),button('back','回去'))
 }
-export function historyPage(stamps:Map<string,boolean[]>,partial:typeof entries=[]) {
-  const pending=partial.length?'<h3 class="pending-title">審到一半</h3>'+partial.map(c=>
-    '<article><h3>'+c.title+'</h3><nav>'+button('resume','接著審',c.id)+'</nav></article>').join(''):''
-  const rows=[...stamps].reverse().map(([id,marks])=>{
-    const c=entries.find(c=>c.id===id)!
-    const seals=c.stamps.map(([title,description],i)=>'<div class="skin-seal '+(marks[i]?['eye','law','squint'][i]:'')+
-      '">'+title+'<small>'+description+'</small></div>').join('')
-    return '<article><h3>'+c.title+'</h3><small>'+c.ref+'</small><div class="stamps">'+seals+'</div><nav>'+
-      button('replay','再審一次',id)+lawLink(c.law)+'</nav></article>'
-  })
-  return scroll('<h2>審過的案子</h2>'+pending+total(stamps)+rows.join(''),button('home','回主畫面'))
-}
+export { historyPage } from './journal'
 export function labPage() {
   const jumps=names.flatMap((day,i)=>[button('visit',day+'早上',i+':morning'),button('visit',day+'日落',i+':sunset')])
   return scroll('<h2>試玩間</h2><div class="filters"><input aria-label="找案子" placeholder="找案子">'+

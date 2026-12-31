@@ -1,5 +1,5 @@
 import {selectLeaders,judgeLast} from './finale-tools.mjs'
-// 拍主畫面、故事、早晚、試玩間、審過的案子每一頁：node scripts/view.mjs <輸出資料夾> <網址> [寬x高…]
+// 拍主畫面、故事、早晚、試玩間、審案簿每一頁：node scripts/view.mjs <輸出資料夾> <網址> [寬x高…]
 import {mkdirSync} from 'node:fs'
 const {launch,sleep,pool}=await import('../../../../tools/browser.mjs').catch(()=>import('../../../../../../tools/browser.mjs'))
 const [out,url,...rest]=process.argv.slice(2)
@@ -29,6 +29,8 @@ await pool(sizes,4,async size=>{
     // 案卷提醒時會左右搖半秒，搖完再量
     for(let i=0;i<20&&await js("document.querySelector('.folder-button')?.getAnimations().some(a=>a.playState==='running')");i++)await sleep(50)
     const problems=await js(`[...document.querySelectorAll('button,main,header,p,small,b,section,nav')].filter(e=>{
+      if(e.matches('main.journal') && [...e.querySelectorAll('.result-content,article,.journal-counts,.stamps')].some(node=>node.scrollWidth>node.clientWidth+1))return true
+      if(e.matches('main.journal') && document.documentElement.scrollWidth>innerWidth+1)return true
       const r=e.getBoundingClientRect()
       if(!r.height||e.closest('.result-content')&&r.top>innerHeight)return false
       return e.matches('main.finale,main.finale section')&&e.scrollWidth>e.clientWidth+1||r.x<-.5||r.right>innerWidth+.5||!e.closest('.result-content')&&(r.top<-.5||r.bottom>innerHeight+.5)||parseFloat(getComputedStyle(e).fontSize)<14||e.tagName==='BUTTON'&&r.height<43.9
@@ -109,11 +111,22 @@ await pool(sizes,4,async size=>{
     await wait('[data-action=skip]')
     await click('skip')
     await shot('win','[data-action=account]')
-    await nav('case-borrowed-donkey')
-    await wait('[data-action=begin]')
-    await js("window.__game.load(JSON.stringify({phase:'result',cards:[],facts:[],filed:['borrowed','present'],verdict:{law:'15',who:'borrower',act:'free',to:'owner'}}))")
-    await nav('cases')
+    await js(`(()=>{
+      const p='wilderness-judge:'
+      localStorage.setItem(p+'record',JSON.stringify({played:[
+        ['ox-kills-man',[true,false,true]],['borrowed-donkey',[true,true,true]],['ox-gores-ox',[true,false,true]]
+      ]}))
+      localStorage.setItem(p+'titles:ox-gores-ox',JSON.stringify(['會跟牛說話的人','騙不倒的摩西']))
+      localStorage.setItem(p+'jokes:ox-gores-ox',JSON.stringify(['甲','乙','丙','丁'].map(key=>({key,text:'牛主人說了第 '+key+' 句話。'}))))
+    })()`)
+    await js("history.replaceState(null,'','#cases')")
+    await t.send('Page.reload')
     await shot('cases','[data-action=replay]')
+    await click('moreJokes','ox-gores-ox')
+    await click('journalAccount','ox-gores-ox')
+    await wait('.journal-account:not([hidden])')
+    await js("document.querySelector('.journal-account:not([hidden])').scrollIntoView({block:'start'})")
+    await shot('cases-account','.journal-account:not([hidden])')
     await nav('')
     await wait('[data-action=days]')
     await click('endless')

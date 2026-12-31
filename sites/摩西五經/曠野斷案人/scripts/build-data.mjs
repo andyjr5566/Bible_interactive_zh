@@ -290,7 +290,7 @@ for (const beat of journey.finale) {
 }
 journey.finale[1].choices.unshift(journey.finale[3].speech[0].split('因').at(-1))
 assert(cases.filter(c=>c.status==='ready' && c.final).length<=1,'最後一案只能有一件')
-const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws,leader,cast,final})=>{
+const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws,leader,cast,final,tone,titles,jokes})=>{
   assert(follows===undefined || (ids.has(follows) && follows!==id),id+' follows')
   let previousBook
   const ref = Object.values(laws).map(v=>{
@@ -303,7 +303,9 @@ const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps
     const {name,look}=cast.find(m=>m.id===item.id)
     return {...item, name,look}
   })
-  return {id,law,title,number,status,size,level,follows,stamps,ref,final,leader:candidates}
+  return {id,law,title,number,status,size,level,follows,stamps,ref,final,tone,
+    titleCount:tone==='莊重'?0:titles?.length??0,
+    titles:tone==='莊重'?[]:titles??[],jokeCount:tone==='莊重'?0:jokes?.length??0,leader:candidates}
 })
 const lab = Object.fromEntries(cases.map(({id,next,swaps})=>{
   const endings=Object.entries(next).flatMap(([key,value])=>[value].flat().map((ending,index)=>({

@@ -8,7 +8,7 @@ export function soundOn(){ return enabled }
 export function startSound(){
   if (!enabled || !window.AudioContext) return
   if (!context) {
-    context = new AudioContext()
+    context = new window.AudioContext()
     gain = context.createGain()
     gain.connect(context.destination)
     for (const name of ['whisper']) {
@@ -20,7 +20,7 @@ export function startSound(){
     }
   }
   gain.gain.setTargetAtTime(.085,context.currentTime,.005)
-  if (!document.hidden) void context.resume()
+  if (!document.hidden && context.state!=='running') void context.resume()
 }
 if (typeof document!=='undefined') document.addEventListener('visibilitychange',()=>{
   if (!context) return

@@ -14,7 +14,7 @@ import { crowdBeat, crowdSpeakerBeat, settleDestination, shouldDelayCrowd } from
 function icon(name:string) {
   return `<i aria-hidden="true" class="skin-icon ${name}"></i>`
 }
-export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow:{
+export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,flow:{
   home:()=>void,label:string,waiting?:number,next:string,advance:()=>void,stopped:()=>number,
   teach:boolean,light:()=>void,tutorial:()=>void,restart:()=>void,note:()=>string,testing:boolean,notice:string
 }) {
@@ -58,8 +58,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
   }
   function syncMusic(ending?:'win'|'lose') {
     const solemn=c.tone==='莊重'
-    updateMusic({started:!solemn,speaking:playingLines,folder:!!s.tab,hush:solemn||hush,
-      acting:s.phase==='acting',result:s.phase==='result'&&!solemn},solemn?undefined:ending)
+    updateMusic({started:true,solemn,speaking:playingLines,folder:!!s.tab,hush,
+      acting:s.phase==='acting',result:s.phase==='result'},solemn?undefined:ending)
   }
   const guide = createGuide(c,s,stage,tools,signal,flow.testing)
   if (flow.teach && s.phase!=='story' && c.guide) guide.start()
@@ -273,7 +273,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
   }
   function render(){
     syncMusic()
-    save()
+    const newTitle=save()
     const story = s.phase==='story'
     const playing = s.phase==='play'
     const portrait = matchMedia('(max-width:700px) and (orientation:portrait)').matches
@@ -317,7 +317,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
     } else {
       const actions=showingAbout ? button('back','回去','',true)
         : (s.next && c.next[s.next] ? button('retry','重新審這一案','',true) : button('next',flow.next))+button('account','案件始末')
-      main.innerHTML = scroll(showingAbout?about()+button('tutorial','再看一次教學'):result(c,s,flow.stopped()),actions)
+      main.innerHTML = scroll(showingAbout?about()+button('tutorial','再看一次教學'):result(c,s,flow.stopped(),newTitle),actions)
       if (main.querySelector('.earned') && !s.completed.length) effect('stamp')
     }
     guide.update(playingLines,showingAbout || story)

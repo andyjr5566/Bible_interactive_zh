@@ -1,6 +1,6 @@
 import { enterFinale,move } from './engine/finale'
 import { elder,finaleCast,showFinale } from './ui/finale'
-import { music, updateMusic } from './music'
+import { music, updateMusic, listenForSound } from './music'
 import './skin.css'
 import './styles.css'
 import plans from './data/journey.json'
@@ -10,7 +10,8 @@ import type { CastMember, CreateStage, Stage, Light } from './scene/contract'
 import { createStage as fallback } from './ui/fallbackStage'
 import { mount } from './ui/play'
 import { createBackMenu } from '@shared/backMenu'
-import { button } from './ui/pages'
+import { collectTitle } from './engine/collection'
+import { account,button } from './ui/pages'
 import { openPaper,closePaper,scroll } from './ui/paper'
 import { tellStory } from './ui/story'
 import { home,historyPage,information,interlude,summary,lab,labPage,labRows,entries,label,type LabData } from './ui/lobby'
@@ -18,6 +19,7 @@ import { startSound,toggleSound } from './sound'
 
 import { createStore, unfinished, caseRoute, recover, menuNote, changedMessage, saveCase, shouldNotify } from './engine/save'
 
+listenForSound(document)
 const store=createStore(()=>localStorage)
 const {read,write,clear}=store
 const note=()=>menuNote(testing,store.failed)
@@ -106,7 +108,7 @@ let resume=false
 let changed=false
 let pendingRoute:ReturnType<typeof caseRoute>|undefined
 const savedNotice=document.createElement('div')
-savedNotice.className='skin-hide saved-notice'
+savedNotice.className='saved-notice'
 savedNotice.setAttribute('aria-live','polite')
 document.body.append(savedNotice)
 let noticeTimer=0
@@ -185,11 +187,14 @@ function showCase(c:Loaded,s:State) {
   if (direct && !testing) history.replaceState({caseId:c.id,fromLab,resume:true},'')
   let previous=s.phase
   let began=s.phase!=='story'
+  let newTitle=false
   function saveStep() {
     save()
+    if (previous!=='result' && s.phase==='result') newTitle=collectTitle(c,s,testing,store)
     if (shouldNotify(previous,s.phase,began,testing,store.failed)) notifySaved()
     if (s.phase==='play') began=true
     previous=s.phase
+    return newTitle
   }
   const p=run && position(run)
   const teach=teaching || (!testing && (run?run.first && !run.count:!read('guide')))
@@ -199,7 +204,7 @@ function showCase(c:Loaded,s:State) {
   dispose=mount(c,s,scene,list,saveStep,{
     note,testing,notice:changed?changedMessage:'',
     home:()=>go(''),label:run?label(run):'',waiting:run?.mode==='days'?p?.waiting:undefined,
-    next:run?.lastCase?'繼續':run?today(run).length===length(run)?'太陽下山了':'下一件':fromLab?'回試玩間':'審過的案子',
+    next:run?.lastCase?'繼續':run?today(run).length===length(run)?'太陽下山了':'下一件':fromLab?'回試玩間':'審案簿',
     advance:next,tutorial,restart:()=>{if(run)resetCurrent(run)},stopped:()=>run?.mode==='endless'?run.stopped:0,teach,light:daylight
   })
 }
@@ -298,7 +303,6 @@ async function render() {
     scene.setAisle(false)
   }
   canvas.dataset.camera=''
-  updateMusic({started:false,speaking:false,folder:false,hush:false,acting:false,result:false})
   const hash=location.hash.slice(1)
   const entry=hash.startsWith('case-')?entries.find(c=>[c.id,c.law].includes(hash.slice(5))):undefined
   direct=entry?.id??''
@@ -307,6 +311,9 @@ async function render() {
   }
   if (check) Object.assign(window,{__game:{stage:scene,run,music,load,jumpFinale}})
   const id=direct || (run?.phase==='case'?run.id:'')
+  const playing=entry??(id?entries.find(c=>c.id===id):undefined)
+  updateMusic({started:hash!=='lab'||!lab,speaking:false,folder:false,hush:false,acting:false,
+    result:!id,solemn:playing?.tone==='莊重'})
   if (!id) {
     if (run?.phase==='finale') {
       const r=run
@@ -335,7 +342,7 @@ async function render() {
     if (signal.aborted) return
     daylight()
     if (run) showInterlude(run,signal)
-    else if (hash==='cases') page(historyPage(stamps,partialCases()))
+    else if (hash==='cases') page(historyPage(stamps,partialCases(),read,entries),'result lobby journal')
     else if (hash==='lab' && lab) {
       labData=(await import('./data/lab.json')).default
       if (signal.aborted) return
@@ -441,11 +448,34 @@ document.addEventListener('click',event=>{
   const b=(event.target as Element).closest<HTMLButtonElement>('button[data-action]')
   if (!b || !main.classList.contains('lobby')) return
   const {action,id=''}=b.dataset
+  if (action==='moreJokes') {
+    b.previousElementSibling!.removeAttribute('hidden')
+    b.remove()
+  }
+  if (action==='journalAccount') {
+    const sheet=b.closest('article')!.querySelector<HTMLElement>('.journal-account')!
+    if (sheet.innerHTML) {
+      sheet.hidden=!sheet.hidden
+      b.setAttribute('aria-expanded',String(!sheet.hidden))
+    } else {
+      b.disabled=true
+      void fetchCase(id).then(c=>{
+        if (!b.isConnected) return
+        sheet.innerHTML=account(c)
+        sheet.hidden=false
+        b.setAttribute('aria-expanded','true')
+      }).catch(()=>{b.textContent='再試一次'}).finally(()=>{b.disabled=false})
+    }
+  }
   if (action==='home') go('')
   if (action==='closePaper') closePaper()
   if (action==='back') showHome()
   if (action==='about') page(information())
-  if (action==='sound') {toggleSound(false);showHome()}
+  if (action==='sound') {
+    toggleSound(true)
+    updateMusic({started:true,speaking:false,folder:false,hush:false,acting:false,result:true})
+    showHome()
+  }
   if (action==='days' || action==='endless') {
     if (action==='endless' && testing && run?.phase==='total') {
       previewRun=start('endless')

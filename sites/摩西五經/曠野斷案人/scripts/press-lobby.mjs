@@ -1,6 +1,6 @@
 import {selectLeaders,judgeLast} from './finale-tools.mjs'
 import {readFileSync} from 'node:fs'
-// 審案以外的每一頁（主畫面、審過的案子、試玩間、早上、日落、三天審完了）：看得到的按鈕都真的按一次，要 0 個問題。
+// 審案以外的每一頁（主畫面、審案簿、試玩間、早上、日落、三天審完了）：看得到的按鈕都真的按一次，要 0 個問題。
 // 找出：按了沒反應、被別的東西蓋住、在畫面外、按了出錯、進不了案子。審案裡面的按鈕用 press.mjs。
 // node scripts/press-lobby.mjs <網址> [寬x高…]　一種尺寸同時開四個瀏覽器分著按。
 const {launch,sleep,pool,SLOW}=await import('../../../../tools/browser.mjs').catch(()=>import('../../../../../../tools/browser.mjs'))
@@ -12,7 +12,12 @@ const seeds={
   第一次來:{},
   審到一半:{[p+first.id]:{version:first.version,state:{phase:'play',truth:first.truths[0],
     cards:[],facts:first.correct.map(()=>''),verdict:{},dialogue:first.intro,target:'owner',tab:''}}},
-  玩過了:{[p+'record']:{unlocked:true,started:true,played:[['borrowed-donkey',[true,false,true]],['ox-gores-ox',[true,true,true]]]}}
+  玩過了:{
+    [p+'titles:'+first.id]:first.titles.slice(0,2),
+    [p+'jokes:'+first.id]:first.jokes.slice(0,4).map((joke,index)=>({
+      key:JSON.stringify(joke.match),text:'牛主人說了第 '+(index+1)+' 句話。'
+    })),
+    [p+'record']:{unlocked:true,started:true,played:[['ox-kills-man',[true,false,true]],['borrowed-donkey',[true,false,true]],['ox-gores-ox',[true,true,true]]]}}
 }
 async function crawl(size){
   const [width,height]=size.split('x').map(Number)
@@ -62,7 +67,7 @@ async function crawl(size){
     const here=node.seed+await key();if(seen.has(here))return
     seen.add(here)
     for(const b of await list()){
-      if(['jump','visit','replay','filter'].includes(b.a)||b.tag==='A'){ // 一樣的按鈕按過一次就好
+      if(['jump','visit','replay','filter','journalAccount','moreJokes'].includes(b.a)||b.tag==='A'){ // 一樣的按鈕按過一次就好
         const k=node.seed+b.a+b.id+b.text;if(done.has(k))continue;done.add(k)
       }
       jobs.push({node,b})
@@ -76,7 +81,7 @@ async function crawl(size){
     if(b.tag==='A')return
     if(!await turned(before)&&!b.on){bad.push([where,b.text,'按了沒反應']);return}
     await settle()
-    if(['jump','replay','resume','startCase','continueCase','tutorial'].includes(b.a)&&!await wait("!!window.__game?.state"))bad.push([where,b.text,'進不了案子'])
+    if(['jump','replay','resume','startCase','continueCase','tutorial'].includes(b.a)&&!await wait("!!window.__game?.state||!!document.querySelector('[data-action=continueCase]')"))bad.push([where,b.text,'進不了案子'])
     const next=node.seed+await key()
     if(!await js('!!window.__game?.state||!!document.querySelector("main.finale")')&&!seen.has(next))jobs.push({node:{seed:node.seed,path:[...node.path,b]}})
   }

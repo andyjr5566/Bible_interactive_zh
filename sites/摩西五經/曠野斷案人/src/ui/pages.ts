@@ -129,12 +129,12 @@ export function account(c:Case) {
 export function total(stamps:Map<string,boolean[]>) {
   const n = [...stamps.values()].flat().filter(Boolean).length
   const title = n<3?'剛坐下來的人':n<6?'聽得出謊話的人':'百姓願意排隊等的人'
-  return `<p class="total-stamps">你一共有 ${n} 枚章。<b>${title}</b></p>`
+  return `<p class="total-stamps"><b>${title}</b></p>`
 }
 export function lawLink(id:string) {
   return '<a class="skin-quiet" target="_blank" rel="noopener" aria-label="讀這一條律法，另開網頁" href="../律法地圖/#/law/'+id+'">讀這一條律法 ↗</a>'
 }
-export function result(c:Case,s:State,stopped=0) {
+export function result(c:Case,s:State,stopped=0,newTitle=false) {
   const actions = button('about','關於這個遊戲')+'<nav>'+button('home','回主畫面')+'</nav>'
   const solemn=c.tone==='莊重'
   const streak=stopped&&!solemn?'<p>連對停在 '+stopped+' 件。</p>':''
@@ -182,7 +182,7 @@ export function result(c:Case,s:State,stopped=0) {
     ${ending?button('trial','用這個情況再審一次'):''}
     ${ending && s.completed.includes(truth)?'<b>審過了</b><p>'+ending.news+'</p>':''}
     <h3>今天的成績單</h3>
-    <p>稱號：<b>${report.title}</b><br>${report.text?'最離譜的證詞：'+report.speaker+'「'+report.text.replace(/「/g,'『').replace(/」/g,'』')+'」<br>':''}
+    <p>稱號：<b>${report.title}</b>${newTitle?' <small>收進審案簿</small>':''}<br>${report.text?'最離譜的證詞：'+report.speaker+'「'+report.text.replace(/「/g,'『').replace(/」/g,'』')+'」<br>':''}
     ${c.counts[0]}：${report.count} 次<br>${c.counts[1]}：${s.stuck} 次<br>${jokeLine}${recent?'<small>最近一句：'+recent+'</small>':''}</p>
     ${link} ${actions}`
 }

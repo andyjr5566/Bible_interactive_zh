@@ -461,7 +461,10 @@ export const createStage:CreateStage=(canvas,{base})=>{
       const visible=moved&&!close ? ahead>radius||lateral>radius :
         foreground?false:compact?['left','right','leftBack'].includes(other.member.spot):
         !close||subject||ahead>radius&&(ahead>=depth-.2||lateral>radius+ahead*.24)
-      other.rig.visible=visible&&!crowdClose
+      // 鏡頭飛過去的半路上會從人或牛旁邊擦過，太近的先收起來，畫面才不會突然塞滿一張臉
+      const brushing=p<1&&!!actor&&!subject&&other.member.look.kind!=='thing'&&
+        ahead<destination.position.distanceTo(target)*(other.member.look.kind==='animal'?.92:.72)
+      other.rig.visible=visible&&!crowdClose&&!brushing
       if(alone) other.rig.visible=other.member.id==='judge'||other.member.id==='aaron'
       if(transfer) other.rig.visible=other===transfer.from||other===transfer.to
       if(over){
