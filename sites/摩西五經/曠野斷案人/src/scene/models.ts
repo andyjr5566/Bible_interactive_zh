@@ -48,7 +48,13 @@ export async function load(base:string) {
   const loader = new GLTFLoader()
   const [people,ox,props,details] = await Promise.all(['people','ox','props','case2'].map(async name=>{
     const url = new URL('models/'+name+'.glb',new URL(base,document.baseURI))
-    const gltf = await loader.loadAsync(url.href)
+    // 手機網路常斷一下：模型沒抓到先再試兩次，還不行才讓主程式換成簡易畫面
+    const get = (tries:number):ReturnType<typeof loader.loadAsync> => loader.loadAsync(url.href).catch(async error=>{
+      if (!tries) throw error
+      await new Promise(done=>setTimeout(done,800))
+      return get(tries-1)
+    })
+    const gltf = await get(2)
     gltf.scene.traverse(o=>{o.name=o.name.replace(/_?\d{3}$/,'')})
     return gltf.scene
   }))

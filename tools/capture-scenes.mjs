@@ -68,6 +68,12 @@ const nazirite = (from, seconds, clip) => ({
   seconds, warm: 4, ...(clip ? { clip } : {}), before: `nazirite.at(${from})`,
   at: () => `if(window.__shot!==${from}){window.__shot=${from};nazirite.at(${from});nazirite.player.play()}`,
 });
+// 曠野斷案人：擺好某一案的人，鏡頭看著某一個，慢慢繞
+const judge = (id, seconds, { look = null, part = 'face', act = '', light = 'dawn', waiting = 12, turn = 0.6, clip } = {}) => ({
+  seconds, warm: 60, ...(clip ? { clip } : {}),
+  before: `(async()=>{const s=__game.stage;${id ? `await s.setCast((await (await fetch('case-files/${id}.json')).json()).cast);` : ''}s.setLight('${light}');s.setWaiting(${waiting});s.setInsets({left:0,right:0,top:0,bottom:0,whole:true});s.focus(${JSON.stringify(look)},'${part}')})()`,
+  at: u => `${act && u === 0 ? `void __game.stage.act('${look}','${act}');` : ''}__game.stage.orbit(${turn},0)`,
+});
 // 只留一塊畫面，其他的字和按鈕都藏起來
 const onlyShow = selector => `body *{visibility:hidden!important}${selector}{visibility:visible!important}`;
 
@@ -218,6 +224,16 @@ const SCENES = {
     stillCss: '.jud-panel,.jud-strip,.jud-top,.jud-zoom,.jud-marks{visibility:hidden!important}.jud-panel *,.jud-strip *,.jud-top *,.jud-zoom *,.jud-marks *{visibility:hidden!important}',
     still: '0',
     shots: [{ ...judges('deborah/10', 3.4, 0.5, 20), clip: [150, 25, 980, 613] }, judges('gideon', 3.8, 0.3), judges('samson/8', 3, 0.5), { ...judges('benjamin', 3.4, 0.7), clip: [150, 40, 980, 613] }],
+  },
+  judge: {
+    key: '摩西五經/曠野斷案人',
+    query: '?check',
+    ready: "!!document.querySelector('canvas.ready')&&!!window.__game",
+    settle: 2500,
+    css: 'body>:not(canvas),body>:not(canvas) *{visibility:hidden!important}',
+    still: '0',
+    crf: 30,
+    shots: [judge('', 3.2), judge('ox-gores-ox', 3.2, { look: 'ox', act: 'moo' }), judge('stolen-ox', 3, { look: 'ox', part: 'whole' }), judge('ox-kills-man', 3.4, { light: 'sunset', waiting: 60 })],
   },
   garments: {
     key: '摩西五經/祭司聖衣',

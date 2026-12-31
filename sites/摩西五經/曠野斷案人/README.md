@@ -2,6 +2,10 @@
 
 玩家扮演摩西，從證詞和證物整理案情，讀律法卷再宣判。每一案的故事、人物對話、笑話、營地快報和隔天的發展都是虛構。經文取自聖經研讀知識庫的 `raw_scripture`，每一案用到的經節寫在 `cases/` 的案子檔。替身場景由本站用 Canvas 畫色塊和圓形，咕噥聲由 Web Audio 即時合成。立體場景在 `src/scene/`，模型由 `art/` 的 Blender 腳本產生。
 
+正式站：<https://andyjr5566.github.io/Bible_interactive_zh/摩西五經/曠野斷案人/>。新案子怎麼上線，看 [skill](.claude/skills/wilderness-judge-case/SKILL.md) 的〈上線〉。
+
+打包到 claude.ai 的試玩版只給自己看：公開連結的訪客讀不到 `.glb` 模型（403），會看到替身場景。要給別人玩，給正式站的網址。
+
 ## 執行
 
 在本站目錄執行。Windows 用 PowerShell。新電腦（Linux、macOS）先跑 `bash scripts/setup.sh`，它會裝套件並抓經文和註釋。
