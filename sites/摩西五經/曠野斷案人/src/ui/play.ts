@@ -241,7 +241,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
         const height = label.offsetHeight
         const x = Math.max(width/2+8,Math.min(innerWidth-width/2-8,anchor.x))
         const y = Math.max(header.offsetHeight+height+8,Math.min(innerHeight-8,anchor.y))
-        const candidates = [[0,0],[-width*.2,0],[width*.2,0],[0,-height*.5],[width*.4,0],[-width*.4,0],[0,-height],[width*.7,0],[-width*.7,0],[width*.7,-height],[-width*.7,-height]]
+        const candidates = [[0,0],[-width*.2,0],[width*.2,0],[0,-height*.5],[width*.4,0],[-width*.4,0],[0,-height-4],[width*.7,0],[-width*.7,0],[width*.7,-height-4],[-width*.7,-height-4]]
         let point = candidates.map(([dx,dy])=>({x:Math.max(width/2+8,Math.min(innerWidth-width/2-8,x+dx)),y:Math.max(header.offsetHeight+height+8,Math.min(innerHeight-6,y+dy))}))
           .find(p=>placed.every(other=>Math.abs(other.x-p.x)>=(other.width+width)/2+2 || Math.abs(other.y-p.y)>=(other.height+height)/2+2))
         point ??= {x,y}

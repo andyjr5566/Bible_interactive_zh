@@ -317,8 +317,13 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }else if(shot.do==='wide'){
     const people=[...actors.values()].filter(a=>a.member.look.kind==='person'&&a.member.spot!=='offstage'&&a.member.id!=='judge')
     const offstage=options.lines.filter(l=>l[2]?.offstage).map(l=>l[0])
-    const front=people.filter(a=>!offstage.includes(a.member.name)&&(!offstage.length||options.lines.some(l=>l[0]===a.member.name)))
-    front.forEach((actor,i)=>stand(actor.member.id,(i-(front.length-1)/2)*(tall?.84:1.36),tall&&i%2?-1:0,.14*(1-i)))
+    const lying=(shot.show??[]).filter(id=>{const {look}=get(id).member;return look.kind==='person'&&look.pose==='lie'})
+    // 前面躺著一排人的時候，只有要說話的人站在後面，不然看不出誰躺著
+    const front=people.filter(a=>shot.who?shot.who.includes(a.member.id):lying.length?options.lines.some(l=>l[0]===a.member.name||(l[2] as {on?:string}|undefined)?.on===a.member.id):!offstage.includes(a.member.name)&&(!offstage.length||options.lines.some(l=>l[0]===a.member.name)))
+    const gap=tall?1.04:1.5
+    // 站著的人放在兩張草蓆中間的後面，頭才不會和躺著的人疊在一起
+    if(lying.length) front.forEach((actor,i)=>stand(actor.member.id,(i-(front.length-1)/2+(front.length%2===lying.length%2?.5:0))*gap,-1.1))
+    else front.forEach((actor,i)=>stand(actor.member.id,(i-(front.length-1)/2)*(tall?.84:1.36),tall&&i%2?-1:0,.14*(1-i)))
     if(shot.leave){
       const leaving=get(shot.leave)
       const others=front.filter(actor=>actor!==leaving)
@@ -335,9 +340,14 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
       span=tall?6.6:9.2
       height=5
       tilt=.38
-    }else span=tall?Math.max(2.4,front.length*.84+.5):6.7
+    }else span=tall?Math.max(2.4,front.length*.84+.5,lying.length*gap+.2):6.7
     if(!shot.leave){height=3.1;tilt=.24}
-    for(const id of shot.show??[]){ // 全景裡要看見的東西，放在最前面
+    const row=(i:number)=>(i-(lying.length-1)/2)*gap
+    lying.forEach((id,i)=>stand(id,row(i),.9).sit())
+    const mats=(shot.show??[]).filter(id=>lying.length&&get(id).member.look.kind==='thing'&&(get(id).member.look as {model:string}).model==='mat')
+    mats.forEach((id,i)=>stand(id,row(i),.9))
+    if(lying.length) tilt=.5
+    for(const id of (shot.show??[]).filter(id=>!lying.includes(id)&&!mats.includes(id))){ // 全景裡要看見的東西，放在最前面
       stand(id,0,front.length?1.5:.3).showExtra('legs',false)
       tilt=.34
     }

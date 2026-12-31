@@ -153,10 +153,10 @@ export const createStage:CreateStage = canvas => {
     talkEnd(id){talking.delete(id); draw()},
     show(id,visible){if (visible) hidden.delete(id); else hidden.add(id); draw()},
     play([shot],options){
-      roles='from' in shot?[shot.from,shot.what,shot.to]:'who' in shot?[shot.who].flat():[]
+      roles='from' in shot?[shot.from,shot.what,shot.to]:'who' in shot?[shot.who??[]].flat():[]
       if ('what' in shot && !roles.includes(shot.what)) roles.push(shot.what)
       if (shot.do==='split') roles.push('aaron')
-      if (shot.do==='wide') roles=cast.filter(m=>m.look.kind==='person'&&m.spot!=='offstage').map(m=>m.id)
+      if (shot.do==='wide') roles=shot.who??cast.filter(m=>m.look.kind==='person'&&m.spot!=='offstage').map(m=>m.id)
       const play=timeline(shot,options,{
         move(p){progress=p;draw()},
         speak([name]){talking.add(cast.find(m=>m.name===name)?.id??'')},

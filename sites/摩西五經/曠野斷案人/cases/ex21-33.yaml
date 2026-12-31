@@ -560,7 +560,7 @@ success:
   - steps: [{do: wide}]
     lines:
     - ['', 有幾個人忽然跑回家蓋井。, {crowd: leave}]
-    - [排隊的人, 昨天幫他挖井的工錢，他還沒給我！, {crowd: whisper}]
+    - [排隊的人, 前天幫他挖井的工錢，他還沒給我！, {crowd: whisper}]
     - [井主, 你先吃一塊餅。, {mood: guilty, act: shrug}]
 swaps:
 - label: 跟今天一樣

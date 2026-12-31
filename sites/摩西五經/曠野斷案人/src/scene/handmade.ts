@@ -2,6 +2,8 @@
 import type { PersonLook, ThingLook } from './contract'
 
 export const sizes:Partial<Record<ThingLook['model'],[number,number]>>={
+  sackHoles:[.57,.045],date:[.047,.031],
+  pillow:[.4,.29],shovel:[.19,.14],pot:[.42,.95],ears:[.58,.37],mat:[.62,.07],folded:[.4,.26],prints:[.38,.04],
   well:[1.08,1.06],table:[1,.81],groove:[.13,.05],bell:[.12,.25],
   purse:[.15,.28],tornRope:[.78,.13],stake:[.23,.83]
 }
@@ -152,9 +154,263 @@ function groove(root:T.Group){
   surface.computeVertexNormals()
   root.add(new T.Mesh(surface,new T.MeshLambertMaterial({vertexColors:true})))
 }
+function block(parent:T.Object3D,color:string,x:number,y:number,z:number,w:number,h:number,d:number){
+  return shape(parent,new T.BoxGeometry(w,h,d),color,x,y,z)
+}
+
+function pillow(root:T.Group,look:ThingLook){
+  if(look.purse){
+    const bag=handmade({kind:'thing',model:'purse'})!
+    bag.name='purse'
+    bag.scale.setScalar(.72)
+    bag.rotation.x=PI/2
+    bag.position.set(.18,.105,.13)
+    root.add(bag)
+  }
+  const cushion=new T.SphereGeometry(1,20,12)
+  const points=cushion.attributes.position
+  for(let i=0;i<points.count;i++){
+    const x=points.getX(i),y=points.getY(i),z=points.getZ(i)
+    const dent=Math.exp(-4*(x*x+z*z))
+    points.setXYZ(i,.36*x,.132*y-.075*dent*Math.max(0,y),.244*z)
+  }
+  cushion.computeVertexNormals()
+  shape(root,cushion,'#d6a569',0,.13,0)
+  const seam=ring(root,'#946340',.13,.36,.008)
+  seam.scale.y=.678
+  for(let i=0;i<7;i++){
+    const straw=tube(root,i%2?'#f8d578':'#d6a33e',-.31,.13+.009*i,.125,.003,.007,.18,5)
+    straw.rotation.set(.6,0,1.18+.14*i)
+  }
+}
+
+const PI=Math.PI
+function shovel(root:T.Group,held:boolean){
+  const tool=group(root,'shaft')
+  tube(tool,'#94522c',0,.16,0,.031,.033,1.16)
+  for(const y of [0,.39]){
+    tube(tool,'#e4b474',0,y,0,.036,.037,.14)
+    for(let i=0;i<4;i++){
+      const mark=ring(tool,'#f6d19a',y-.048+i*.029,.036,.0025)
+      mark.rotation.z=.12
+    }
+  }
+  tube(tool,'#563d33',0,-.415,0,.045,.065,.14)
+  const blade=new T.Shape()
+  blade.moveTo(-.13,0)
+  blade.lineTo(.13,0)
+  blade.lineTo(.14,-.24)
+  blade.lineTo(0,-.35)
+  blade.lineTo(-.14,-.24)
+  blade.closePath()
+  shape(tool,new T.ExtrudeGeometry(blade,{depth:.025,bevelEnabled:false}),'#76625a',0,-.46,-.012)
+  for(const s of [-1,1]) block(tool,'#a99984',s*.12,-.58,.018,.027,.237,.032)
+  if(!held){
+    tool.rotation.x=-PI/2
+    tool.position.set(0,.046,-.035)
+  }
+}
+
+function pot(root:T.Group){
+  for(let i=0;i<3;i++){
+    const a=i*2*PI/3
+    lump(root,'#917663',.24*Math.sin(a),.118,.24*Math.cos(a),.19,.14,.17)
+  }
+  tube(root,'#5e4031',0,.385,0,.38,.27,.32,24)
+  tube(root,'#734835',0,.542,0,.387,.379,.035,24)
+  tube(root,'#c78b54',0,.561,0,.355,.355,.008,24)
+  ring(root,'#422d24',.563,.375,.023)
+  for(let i=0;i<39;i++){
+    const r=.31*Math.sqrt(i/39),a=i*2.4
+    const bean=lump(root,['#8b4224','#a5532e','#edbc79'][i%3],r*Math.sin(a),.568,r*Math.cos(a),.032,.014,.019)
+    bean.rotation.y=a
+  }
+  for(let i=0;i<3;i++){
+    const vapor=group(root,'steam')
+    vapor.position.set((i-1)*.15,.59,.06*Math.sin(i))
+    const path=new T.CatmullRomCurve3([0,1,2,3,4].map(j=>new T.Vector3(.043*Math.sin(j*1.7+i),j*.087,0)))
+    const mesh=new T.Mesh(new T.TubeGeometry(path,16,.017,6),new T.MeshBasicMaterial({
+      color:'#fff7e8',transparent:true,opacity:.16,depthWrite:false
+    }))
+    vapor.add(mesh)
+  }
+}
+
+function clothEar(parent:T.Object3D,side:number){
+  const ear=group(parent,'clothEar')
+  const fabric='#d7aa77'
+  tube(ear,fabric,0,.22,0,.193,.154,.44,12)
+  const lining=shape(ear,new T.SphereGeometry(1,12,10),fabric,0,.61,0)
+  lining.scale.set(.19,.52,.16)
+  lump(ear,'#ae6851',0,.69,.105,.114,.36,.062)
+  ring(ear,'#704333',.087,.164,.021)
+  for(let i=0;i<10;i++){
+    const y=.32+i*.073
+    const radius=Math.sqrt(1-((y-.61)/.52)**2)
+    for(const s of [-1,1]){
+      const stitch=block(ear,'#573d32',s*.143*radius,y,.098*radius,.051,.018,.028)
+      stitch.rotation.set(0,-s*.68,s*.44)
+    }
+  }
+  ear.rotation.z=-side*.06
+  return ear
+}
+
+function mat(root:T.Group){
+  block(root,'#bf8b46',0,.017,0,1.16,.034,2.44)
+  for(let i=-11;i<=11;i++){
+    block(root,i%3?'#e2ba72':'#d2a25d',i*.05,.034,0,.048,.007,2.44)
+  }
+  for(const s of [-1,1]){
+    for(let i=0;i<4;i++){
+      block(root,i%2?'#764626':'#f6d58d',s*(.46+i*.031),.04,0,.026,.009,2.44)
+    }
+    for(let i=-11;i<=11;i++){
+      block(root,'#ddaa61',i*.05,.021,s*1.25,.031,.014,.09)
+    }
+    for(let i=-19;i<=19;i++){
+      block(root,'#80512e',s*.51,.046,i*.062,.072,.006,.029).rotation.y=s*.34
+    }
+  }
+}
+
+function folded(root:T.Group,color:string){
+  const hem='#56342c'
+  for(let i=0;i<3;i++){
+    const y=.045+i*.076
+    const cloth=shape(root,new T.SphereGeometry(1,16,8),color,0,y,0)
+    const points=cloth.geometry.attributes.position
+    for(let j=0;j<points.count;j++){
+      const squash=(v:number)=>Math.sign(v)*Math.abs(v)**.42
+      points.setXYZ(j,.38*squash(points.getX(j)),.054*squash(points.getY(j)),.24*squash(points.getZ(j)))
+    }
+    cloth.geometry.computeVertexNormals()
+    block(root,hem,0,y,.239,.63,.025,.009)
+  }
+  block(root,hem,0,.238,.18,.69,.012,.063)
+  block(root,'#dcad6a',0,.245,.18,.68,.004,.012)
+}
+
+export function prints(root:T.Object3D,length:number){
+  if(root.userData.length===length) return
+  root.userData.length=length
+  const materials=new Set<T.Material>()
+  for(const child of [...root.children]){
+    if(child instanceof T.Mesh){
+      child.geometry.dispose()
+      materials.add(child.material)
+    }
+    root.remove(child)
+  }
+  for(const material of materials) material.dispose()
+  const material=new T.MeshBasicMaterial({color:'#ae774d',polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})
+  const hole=material.clone()
+  hole.color.set('#845536')
+  const count=Math.max(1,Math.round(length/.39))
+  const scale=Math.min(1,length/count/.31)
+  const mark=(x:number,z:number,w:number,d:number,angle=0)=>{
+    const mesh=new T.Mesh(new T.CircleGeometry(1,12),w===d?hole:material)
+    mesh.rotation.set(-PI/2,0,angle)
+    mesh.position.set(x,.002,z)
+    mesh.scale.set(w*scale,d*scale,1)
+    root.add(mesh)
+  }
+  for(let i=0;i<count;i++){
+    const s=i%2?1:-1
+    const z=length*((i+.5)/count-.5)
+    mark(s*.086,z-.065*scale,.048,.066,-s*.12)
+    mark(s*.1,z+.035*scale,.061,.081,-s*.12)
+    for(let j=0;j<5;j++) mark(s*(.063+j*.022),z+(.127-.006*j)*scale,.014-j*.001,.018)
+    mark(.31,z,.04,.04)
+  }
+}
+
+export function bedding(look:PersonLook,rig:T.Object3D){
+  const legs=new T.Group()
+  legs.name='restingLegs'
+  const torso=group(rig,'restingTorso')
+  const width=look.body==='round'?.38:look.body==='old'?.29:.24
+  const hip=.66
+  const shoulder=rig.getObjectByName('upperArm_R')!.position.y
+  const body=tube(torso,look.robe,0,(hip+shoulder)/2,0,width*.9,width,shoulder-hip+.14,16)
+  body.scale.z=.69
+  const belt=ring(torso,look.sash,hip+.07,width*.99,.022)
+  belt.scale.y=.69
+  const skirt=tube(legs,look.robe,0,.2,.323,width*.86,width,.72,16)
+  skirt.rotation.x=-PI/2
+  skirt.scale.z=.51
+  const border=ring(legs,look.sash,.2,width*.86,.016)
+  border.rotation.x=0
+  border.position.z=.674
+  border.scale.y=.51
+  for(const s of [-1,1]){
+    lump(legs,look.robe,s*.12,.18,.58,.143,.142,.282)
+    lump(legs,look.skin,s*.12,.152,.83,.084,.086,.145)
+    const foot=lump(legs,look.skin,s*.12,.239,.92,.084,.168,.086)
+    foot.rotation.x=.19
+  }
+  const cushion=lump(legs,'#d5a36c',0,.14,-.66,.39,.149,.32)
+  cushion.name='headrest'
+  return {torso,legs,hip,cushion}
+}
+
+export function wraps(hand:T.Object3D){
+  const wrap=group(hand,'handWraps')
+  for(let i=0;i<5;i++){
+    const band=tube(wrap,i%2?'#e1c497':'#f3dfbb',0,-.008-i*.027,0,.09,.09,.034,12)
+    band.rotation.z=.12*Math.sin(i)
+  }
+  lump(wrap,'#f0dcb7',0,-.06,0,.087,.095,.087)
+}
+
+export function disguise(root:T.Object3D,look:import('./contract').AnimalLook){
+  const head=root.getObjectByName('head')!
+  if(look.fakeEars){
+    const ears=group(head,'fakeEars')
+    for(const s of [-1,1]){
+      const ear=clothEar(ears,s)
+      ear.position.set(s*.36,.29,.344)
+      ear.scale.x=1.17
+    }
+  }
+  if(look.sandals){
+    for(const leg of ['front_L','front_R','back_L','back_R']){
+      const shoe=group(root.getObjectByName(leg)!,leg==='front_L'?'sandal':'hoofSandal')
+      shoe.position.set(0,-.548,.024)
+      for(const [y,color] of [[.009,'#573024'],[.023,'#c37a40']] as const){
+        const sole=tube(shoe,color,0,y,0,.153,.153,.018,16)
+        sole.scale.z=1.38
+      }
+      for(const s of [-1,1]){
+        const strap=shape(shoe,new T.TorusGeometry(.128,.025,6,16,PI),'#864024',0,.045,s*.062)
+        strap.rotation.y=s*.44
+        strap.scale.y=.84
+      }
+      lump(shoe,'#e6a34f',0,.139,0,.045,.025,.04)
+    }
+  }
+}
+
 export function handmade(look:ThingLook){
   const root=new T.Group()
   switch(look.model){
+    case 'sackHoles': sackHoles(root); break
+    case 'date': dryDate(root); break
+    case 'pillow': pillow(root,look); break
+    case 'shovel': shovel(root,!!look.heldBy); break
+    case 'pot': pot(root); break
+    case 'ears':
+      for(const side of [-1,1]){
+        const ear=clothEar(root,side)
+        ear.scale.setScalar(.65)
+        ear.rotation.x=PI/2
+        ear.position.set(side*.23,.129,-.33)
+      }
+      rope(root,[new T.Vector3(-.23,.07,-.31),new T.Vector3(0,.024,-.53),new T.Vector3(.23,.07,-.31)],cord,.017)
+      break
+    case 'mat': mat(root); break
+    case 'folded': folded(root,look.color??'#ac5137'); break
+    case 'prints': prints(root,1); break
     case 'well': well(root,look); break
     case 'table': table(root,look); break
     case 'groove': groove(root); break
@@ -358,4 +614,188 @@ export function seatedRobe(look:PersonLook){
     foot.name=side<0?'foot_R':'foot_L'
   }
   return seat
+}
+
+function sackHoles(root:T.Group){
+  const outline=new T.Shape()
+  const edge=[[-.51,-.66],[-.24,-.64],[.12,-.67],[.52,-.65],[.54,-.52],
+    [.5,-.14],[.56,.14],[.53,.55],[.48,.66],[.21,.64],[-.17,.68],
+    [-.49,.65],[-.55,.48],[-.52,.12],[-.56,-.21],[-.54,-.56]]
+  outline.moveTo(edge[0][0],edge[0][1])
+  for(const [x,y] of edge.slice(1)) outline.lineTo(x,y)
+  outline.closePath()
+  const cuts=[[-.39,.16,.092,.115],[0,.422,.178,.158],[.39,.16,.092,.115]]
+  for(const [x,y,w,h] of cuts){
+    const hole=new T.Path()
+    for(let i=0;i<40;i++){
+      const angle=i*PI/20
+      const radius=1+.036*Math.sin(7*angle)+.025*Math.cos(13*angle)
+      const u=x+w*radius*Math.cos(angle),v=y+h*radius*Math.sin(angle)
+      if(i===0) hole.moveTo(u,v)
+      else hole.lineTo(u,v)
+    }
+    hole.closePath()
+    outline.holes.push(hole)
+  }
+  // The dark lower layer shows through the three openings in the upper cloth.
+  const backing=shape(root,new T.ShapeGeometry(new T.Shape(outline.getPoints())),'#382316',0,.009,0)
+  backing.rotation.x=-PI/2
+  const cloth=shape(root,new T.ExtrudeGeometry(outline,{depth:.021,bevelEnabled:false}),'#d2a66a',0,.01,0)
+  cloth.rotation.x=-PI/2
+  const weave=new Uint8Array(64*64*4)
+  for(let y=0;y<64;y++) for(let x=0;x<64;x++){
+    const warp=(x>>2)%2===(y>>2)%2
+    const thread=warp?x%4:y%4
+    const shade=[148,235,255,202][thread]-14*Math.sin(x*7+y*13)
+    weave.set([shade,shade,shade,255],(y*64+x)*4)
+  }
+  const map=new T.DataTexture(weave,64,64)
+  map.wrapS=map.wrapT=T.RepeatWrapping
+  map.repeat.set(6,6)
+  map.magFilter=T.LinearFilter
+  map.minFilter=T.LinearMipmapLinearFilter
+  map.generateMipmaps=map.needsUpdate=true
+  cloth.material.map=map
+  cloth.geometry.addEventListener('dispose',()=>map.dispose())
+  const seam=(path:T.Path,color:string,width:number)=>{
+    const points=path.getPoints().map(p=>new T.Vector3(p.x,.032,-p.y))
+    const line=new T.CatmullRomCurve3(points.slice(0,-1),true)
+    shape(root,new T.TubeGeometry(line,128,width,6,true),color,0,0,0)
+    return line
+  }
+  const border=seam(outline,'#89532d',.012)
+  for(const hole of outline.holes) seam(hole,'#b17b48',.008)
+  for(let i=0;i<104;i++){
+    const point=border.getPointAt(i/104)
+    const tangent=border.getTangentAt(i/104)
+    const stitch=lump(root,'#f3d69b',point.x,.043,point.z,.017,.004,.004)
+    stitch.rotation.y=-Math.atan2(tangent.z,tangent.x)+.36
+  }
+}
+
+function dryDate(root:T.Group){
+  const skin=new T.SphereGeometry(1,96,64)
+  skin.rotateZ(PI/2)
+  const points=skin.attributes.position
+  const colors=[]
+  for(let i=0;i<points.count;i++){
+    const x=points.getX(i),y=points.getY(i),z=points.getZ(i)
+    const angle=Math.atan2(y,z)
+    const crease=angle*11+1.9*Math.sin(6*x+3*angle)+.8*Math.sin(13*x-5*angle)
+    const dent=Math.pow(.5+.5*Math.cos(crease),5)
+    const radius=1-.16*dent+.04*Math.sin(19*x+7*angle)-.14*x*x
+    points.setXYZ(i,.046*x,.014*y*radius,.026*z*radius*(1-.12*x))
+    colors.push(...new T.Color('#a44725').multiplyScalar(.56+.39*y-.39*dent+.16*Math.sin(crease)).toArray())
+  }
+  skin.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  skin.computeVertexNormals()
+  const fruit=shape(root,skin,'#ffffff',0,.014,0)
+  fruit.material.vertexColors=true
+  lump(root,'#543121',-.044,.014,0,.005,.006,.007)
+}
+
+// 穿在自己衣服外面的一件外衣：照身體的外形量出一層，前面敞開，露出裡面那件；袖子跟著手臂動。
+export function secondCloak(rig:T.Object3D,look:PersonLook){
+  const cloak=group(rig,'secondCloak')
+  const color=look.cloak2??'#91432c'
+  const trim=new T.Color(color).lerp(new T.Color('#efb468'),.48).getStyle()
+  rig.updateWorldMatrix(true,true)
+  const body:T.Object3D[]=[]
+  rig.traverse(part=>{
+    if(!(part instanceof T.Mesh)) return
+    for(let at:T.Object3D|null=part;at&&at!==rig;at=at.parent) if(/^(head|upperArm_|secondCloak)/.test(at.name)) return
+    body.push(part)
+  })
+  const shoulder=rig.getObjectByName('upperArm_R')!.position.y
+  const sash=new T.Color(look.sash)
+  const hem=.05,top=shoulder+.1,rows=22,columns=44
+  // 量身體：從外面往中軸看，碰到的地方就是衣服要包住的地方。
+  const measured=Array.from({length:rows+1},(_,row)=>Array.from({length:columns},(_,col)=>{
+    const angle=2*PI*col/columns,y=hem+(top-hem)*row/rows
+    const from=new T.Vector3(2*Math.sin(angle),y,2*Math.cos(angle)),to=new T.Vector3(0,y,0)
+    rig.localToWorld(from);rig.localToWorld(to)
+    const hit=new T.Raycaster(from,to.sub(from).normalize()).intersectObjects(body,false).find(at=>{
+      const paint=((at.object as T.Mesh).geometry.attributes.color) // 腰帶的結不算，免得外衣跟著鼓起來
+      return !paint||Math.hypot(paint.getX(at.face!.a)-sash.r,paint.getY(at.face!.a)-sash.g,paint.getZ(at.face!.a)-sash.b)>.02
+    })
+    if(!hit) return 0
+    const at=rig.worldToLocal(hit.point.clone())
+    return Math.hypot(at.x,at.z)
+  }))
+  const radius=(angle:number,t:number)=>{
+    const row=t*rows,col=((angle/(2*PI)*columns)%columns+columns)%columns
+    let far=0
+    for(const r of [Math.floor(row),Math.ceil(row)]) for(let c=-1;c<=2;c++){
+      const value=measured[T.MathUtils.clamp(r,0,rows)][(Math.floor(col)+c+columns)%columns]
+      far=Math.max(far,value)
+    }
+    return Math.max(far,.15)+.042+.012*Math.cos(9*angle)*(1-t)
+  }
+  // 敞開的寬度：下襬寬、腰部窄、領口再寬一點。
+  const opening=(t:number)=>.44-.12*Math.sin(PI*Math.min(1,t*1.15))
+  const point=(u:number,t:number,out=0)=>{
+    const angle=T.MathUtils.lerp(opening(t),2*PI-opening(t),u)
+    const r=radius(angle,t)+out
+    return new T.Vector3(r*Math.sin(angle),hem+(top-hem)*t,r*Math.cos(angle))
+  }
+  const vertices:number[]=[],indices:number[]=[]
+  for(let row=0;row<=rows;row++) for(let col=0;col<=columns;col++){
+    vertices.push(...point(col/columns,row/rows).toArray())
+    const i=row*(columns+1)+col
+    if(row&&col) indices.push(i-columns-2,i,i-columns-1,i-columns-2,i-1,i)
+  }
+  const fabric=new T.BufferGeometry()
+  fabric.setIndex(indices)
+  fabric.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  fabric.computeVertexNormals()
+  shape(cloak,fabric,color,0,0,0).material.side=T.DoubleSide
+  const line=(from:number,to:number,at:(v:number)=>T.Vector3,size:number)=>
+    rope(cloak,Array.from({length:89},(_,i)=>at(from+(to-from)*i/88)),trim,size)
+  for(const u of [0,1]) line(0,1,t=>point(u,t,.004),.016)
+  for(const t of [.012,.055]) line(0,1,u=>point(u,t,.004),.01)
+  line(0,1,u=>point(u,1,.002),.014)
+  // 袖子：照原來的袖子放大一點，換成外衣的顏色。
+  const sleeves:T.Object3D[]=[]
+  const robe=new T.Color(look.robe)
+  for(const side of ['L','R']){
+    const arm=rig.getObjectByName('upperArm_'+side)!
+    const own=arm.children.find((part):part is T.Mesh=>part instanceof T.Mesh)
+    if(!own) continue
+    const flat=own.geometry.index?own.geometry.toNonIndexed():own.geometry.clone()
+    const place=flat.attributes.position,normal=flat.attributes.normal,paint=flat.attributes.color
+    // 同一點的幾個面用同一個方向放大，縫才不會裂開。
+    const key=(i:number)=>[place.getX(i),place.getY(i),place.getZ(i)].map(v=>v.toFixed(3)).join()
+    const outward=new Map<string,T.Vector3>()
+    for(let i=0;i<place.count;i++){
+      const sum=outward.get(key(i))??new T.Vector3()
+      outward.set(key(i),sum.add(new T.Vector3().fromBufferAttribute(normal,i)))
+    }
+    const kept:number[]=[]
+    for(let i=0;i<place.count;i+=3){
+      if(Math.hypot(paint.getX(i)-robe.r,paint.getY(i)-robe.g,paint.getZ(i)-robe.b)>.02) continue
+      for(let j=i;j<i+3;j++) kept.push(...new T.Vector3().fromBufferAttribute(place,j).addScaledVector(outward.get(key(j))!.clone().normalize(),.032).toArray())
+    }
+    const sleeve=new T.BufferGeometry()
+    sleeve.setAttribute('position',new T.Float32BufferAttribute(kept,3))
+    sleeve.computeVertexNormals()
+    const mesh=shape(arm,sleeve,color,0,0,0)
+    mesh.material.side=T.DoubleSide
+    mesh.name='outerSleeve'
+    sleeves.push(mesh)
+  }
+  const pocket=group(cloak,'pocket')
+  const u=.9,low=.2
+  pocket.position.copy(point(u,low,-.012))
+  pocket.rotation.y=Math.atan2(pocket.position.x,pocket.position.z)
+  const patch=new T.Shape()
+  patch.moveTo(-.075,.08)
+  patch.lineTo(-.075,-.045)
+  patch.quadraticCurveTo(0,-.11,.075,-.045)
+  patch.lineTo(.075,.08)
+  patch.closePath()
+  shape(pocket,new T.ExtrudeGeometry(patch,{depth:.035,bevelEnabled:false}),color,0,0,.007)
+  const stitches=patch.getPoints().map(p=>new T.Vector3(p.x,p.y,.045))
+  rope(pocket,stitches,trim,.007)
+  lump(pocket,trim,0,.06,.046,.072,.013,.009)
+  return {cloak,sleeves,shoulder}
 }

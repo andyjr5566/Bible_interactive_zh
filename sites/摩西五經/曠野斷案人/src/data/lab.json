@@ -1,4 +1,22 @@
 {
+  "lying-man": {
+    "endings": [
+      {
+        "key": "forever",
+        "index": 0,
+        "label": "今天全營的人都起"
+      },
+      {
+        "key": "unpaid",
+        "index": 0,
+        "label": "今天打水的地方，"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "ox-kills-man": {
     "endings": [],
     "trials": []
@@ -44,6 +62,24 @@
       2
     ]
   },
+  "stolen-ox": {
+    "endings": [
+      {
+        "key": "one",
+        "index": 0,
+        "label": "今天營地多了九頭"
+      },
+      {
+        "key": "five",
+        "index": 0,
+        "label": "今天丟的牛，沒有"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "borrowed-donkey": {
     "endings": [
       {
@@ -60,6 +96,24 @@
         "key": "oath",
         "index": 0,
         "label": "昨天那個人沒有起"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
+  "dig-wage": {
+    "endings": [
+      {
+        "key": "tomorrow",
+        "index": 0,
+        "label": "井主家的「明天」"
+      },
+      {
+        "key": "bread",
+        "index": 0,
+        "label": "今天全營都有餅，"
       }
     ],
     "trials": [

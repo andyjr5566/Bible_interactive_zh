@@ -1,0 +1,3926 @@
+{
+  "id": "stolen-ox",
+  "status": "ready",
+  "level": 1,
+  "law": "ex22-04",
+  "title": "牛不見了",
+  "crowdName": "排隊的人",
+  "number": "第五案",
+  "follows": "dig-wage",
+  "tone": "輕鬆",
+  "truths": [
+    "stolen",
+    "found",
+    "sold"
+  ],
+  "opening": "第五案：牛不見了",
+  "story": [
+    "昨天夜裡，營地丟了一頭牛。",
+    "養牛的人找到一鍋湯。",
+    "鍋子的主人說，他只有一頭驢。",
+    "摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "養牛的人",
+      "他把我的牛煮了！",
+      {
+        "mood": "cry"
+      }
+    ],
+    [
+      "牽驢的人",
+      "湯裡是豆子。",
+      {
+        "mood": "calm"
+      }
+    ],
+    [
+      "牽驢的人",
+      "我只有一頭驢。",
+      {
+        "act": "nod"
+      }
+    ],
+    [
+      "驢？",
+      "哞。",
+      {
+        "mood": "calm",
+        "act": "moo",
+        "crowd": "hush"
+      }
+    ],
+    [
+      "牽驢的人",
+      "牠感冒了。",
+      {
+        "mood": "guilty",
+        "crowd": "laugh"
+      }
+    ]
+  ],
+  "book": "出埃及記",
+  "openingVerse": {
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "1": {
+      "book": "出埃及記",
+      "ref": "出 22:1",
+      "chapter": 22,
+      "verses": [
+        1
+      ],
+      "use": "偷了別人的牛，已經宰了或賣了",
+      "marks": [
+        "偷牛或羊",
+        "宰了",
+        "是賣了",
+        "以五牛賠一牛"
+      ],
+      "text": "人若偷牛或羊，無論是宰了，是賣了，他就要以五牛賠一牛，四羊賠一羊。"
+    },
+    "4": {
+      "book": "出埃及記",
+      "ref": "出 22:4",
+      "chapter": 22,
+      "verses": [
+        4
+      ],
+      "use": "偷了別人的牛，牛還活著，在他手上",
+      "marks": [
+        "他所偷的",
+        "仍在他手下存活",
+        "加倍賠還"
+      ],
+      "text": "若他所偷的，或牛，或驢，或羊，仍在他手下存活，他就要加倍賠還。"
+    },
+    "36": {
+      "book": "出埃及記",
+      "ref": "出 21:36",
+      "chapter": 21,
+      "verses": [
+        36
+      ],
+      "use": "牛頂死了別人的牛",
+      "marks": [
+        "這牛素來是觸人的",
+        "以牛還牛"
+      ],
+      "text": "人若知道這牛素來是觸人的，主人竟不把牛拴著，他必要以牛還牛，死牛要歸自己。"
+    },
+    "lost": {
+      "book": "申命記",
+      "ref": "申 22:1–3",
+      "chapter": 22,
+      "verses": [
+        1,
+        2,
+        3
+      ],
+      "use": "牛自己走丟，被人收留",
+      "marks": [
+        "失迷了路",
+        "牽到你家去",
+        "等你弟兄來尋找就還給他"
+      ],
+      "text": "你若看見弟兄的牛或羊失迷了路，不可佯為不見，總要把他牽回來交給你的弟兄。你弟兄若離你遠，或是你不認識他，就要牽到你家去，留在你那裡，等你弟兄來尋找就還給他。你的弟兄無論失落什麼，或是驢，或是衣服，你若遇見，都要這樣行，不可佯為不見。"
+    }
+  },
+  "cast": [
+    {
+      "id": "owner",
+      "name": "養牛的人",
+      "spot": "left",
+      "mood": "cry",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#ab633e",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "short",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          -1.3,
+          0,
+          0.1
+        ],
+        "tall": [
+          -1.24,
+          0,
+          0.13
+        ]
+      }
+    },
+    {
+      "id": "driver",
+      "name": "牽驢的人",
+      "spot": "right",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#6b5182",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          1.46,
+          0,
+          0.1
+        ],
+        "tall": [
+          1.13,
+          0,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "seller",
+      "name": "賣鞋的大娘",
+      "spot": "queue",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#985345",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "scarf",
+        "hairColor": "#397778",
+        "beard": "none",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          -2.72,
+          0,
+          -1.55
+        ],
+        "tall": [
+          -1.79,
+          0,
+          -3.2
+        ]
+      }
+    },
+    {
+      "id": "aaron",
+      "name": "亞倫",
+      "spot": "judge",
+      "mood": "tired",
+      "place": {
+        "wide": [
+          -3.45,
+          0,
+          0.55,
+          0.46
+        ],
+        "tall": [
+          -2.4,
+          0,
+          1.35,
+          0.46
+        ]
+      },
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#4a6382",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "ox",
+      "name": "驢？",
+      "spot": "center",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#ac774a",
+        "patch": true,
+        "fakeEars": true,
+        "sandals": true
+      },
+      "place": {
+        "wide": [
+          0,
+          0,
+          -2.35,
+          0
+        ],
+        "tall": [
+          0,
+          0,
+          -2.55,
+          0
+        ]
+      }
+    },
+    {
+      "id": "pot",
+      "name": "鍋",
+      "spot": "rightBack",
+      "look": {
+        "kind": "thing",
+        "model": "pot"
+      },
+      "place": {
+        "wide": [
+          2.72,
+          0,
+          -1.38
+        ],
+        "tall": [
+          1.92,
+          0,
+          -3.1
+        ]
+      }
+    },
+    {
+      "id": "rope",
+      "name": "繩子",
+      "spot": "left",
+      "look": {
+        "kind": "thing",
+        "model": "rope",
+        "heldBy": "owner",
+        "knots": 3
+      }
+    },
+    {
+      "id": "returned",
+      "name": "原來那一頭",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#ac774a",
+        "patch": true,
+        "sandals": true
+      }
+    },
+    {
+      "id": "other",
+      "name": "第二頭牛",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#704631"
+      }
+    },
+    {
+      "id": "first",
+      "name": "第一頭驢？",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#8f543a",
+        "fakeEars": true
+      }
+    },
+    {
+      "id": "second",
+      "name": "第二頭驢？",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "ox",
+        "coat": "#b18165",
+        "fakeEars": true
+      }
+    },
+    {
+      "id": "thief",
+      "name": "另一個偷牛的人",
+      "spot": "offstage",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#63764a",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "thick",
+        "extras": []
+      }
+    },
+    {
+      "id": "neighbor",
+      "name": "隔壁的人",
+      "spot": "offstage",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#a8703c",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick"
+      }
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.85,
+          1.05
+        ],
+        "tall": [
+          -1.18,
+          0.43,
+          2.95,
+          0.45
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    }
+  ],
+  "targets": {
+    "owner": "養牛的人",
+    "driver": "牽驢的人",
+    "seller": "賣鞋的大娘",
+    "aaron": "亞倫",
+    "ox": "驢？",
+    "pot": "鍋"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "scene": {
+    "look": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "他一直盯著鍋子，沒往旁邊看過。",
+              {
+                "act": "stare",
+                "on": "owner"
+              }
+            ]
+          ]
+        }
+      ],
+      "driver": [
+        {
+          "lines": [
+            [
+              "",
+              "他一聽見「哞」，就清清喉嚨。",
+              {
+                "act": "cough",
+                "on": "driver"
+              }
+            ]
+          ]
+        }
+      ],
+      "seller": [
+        {
+          "lines": [
+            [
+              "",
+              "大娘低著頭，像在數腳。",
+              {
+                "act": "stare",
+                "on": "seller"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "",
+              "紀錄上寫了「驢」，又塗掉。",
+              {
+                "on": "aaron"
+              }
+            ],
+            [
+              "",
+              "他想了想，又寫了一個「驢？」。",
+              {
+                "act": "stare",
+                "on": "aaron"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他在「驢？」旁邊畫了一對角。",
+              {
+                "act": "nod",
+                "on": "aaron"
+              }
+            ]
+          ],
+          "after": "item/ears"
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "",
+              "兩隻耳朵縫得一長一短。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "身上有一大塊白斑。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "四隻腳都穿著鞋。",
+              {
+                "frame": "whole",
+                "on": "ox"
+              }
+            ]
+          ],
+          "cards": [
+            "spot"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "兩隻角都露出來了。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "身上有一大塊白斑。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "四隻腳都穿著鞋。",
+              {
+                "frame": "whole",
+                "on": "ox"
+              }
+            ]
+          ],
+          "cards": [
+            "spot"
+          ],
+          "after": "item/ears"
+        },
+        {
+          "lines": [
+            [
+              "",
+              "牠露出一對角，左前腳光著。",
+              {
+                "frame": "whole",
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "身上有一大塊白斑。",
+              {
+                "on": "ox"
+              }
+            ]
+          ],
+          "cards": [
+            "spot"
+          ],
+          "after": "item/shoe"
+        }
+      ],
+      "pot": [
+        {
+          "lines": [
+            [
+              "",
+              "一鍋豆子，沒有一塊肉。",
+              {
+                "judge": "calm",
+                "on": "pot"
+              }
+            ]
+          ],
+          "cards": [
+            "beans"
+          ]
+        }
+      ]
+    },
+    "ask": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "養牛的人",
+              "他把我的牛煮了！",
+              {
+                "mood": "cry"
+              }
+            ],
+            [
+              "養牛的人",
+              "{我的繩子是解開的。|knots}",
+              {
+                "act": "point"
+              }
+            ],
+            [
+              "養牛的人",
+              "牛不會自己解繩子。",
+              {
+                "mood": "angry"
+              }
+            ]
+          ],
+          "cards": [
+            "ropeCut",
+            "soup"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "養牛的人",
+              "牠身上有一大塊白斑，像潑到牛奶。",
+              {
+                "mood": "tired"
+              }
+            ],
+            [
+              "",
+              "你看看旁邊的「驢？」。",
+              {
+                "judge": "shock",
+                "on": "ox"
+              }
+            ],
+            [
+              "養牛的人",
+              "還有，牠會{嘆氣|sigh}。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "養牛的人",
+              "你聞，這就是牛的味道！",
+              {
+                "mood": "cry"
+              }
+            ],
+            [
+              "亞倫",
+              "我聞到的是豆子。",
+              {
+                "act": "stare",
+                "crowd": "whisper"
+              }
+            ]
+          ],
+          "cards": [
+            "smell"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "養牛的人",
+              "我只想知道牠在哪裡。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "driver": [
+        {
+          "lines": [
+            [
+              "牽驢的人",
+              "我沒有牛，我只有一頭{驢|fat}。",
+              {
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牽驢的人",
+              "牠{叫起來有點怪|cold}。",
+              {
+                "mood": "guilty"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牽驢的人",
+              "我說「我開門，牠就進來了。」",
+              {
+                "mood": "guilty"
+              }
+            ],
+            [
+              "牽驢的人",
+              "我教牠學驢叫，教了一夜。",
+              {
+                "mood": "tired"
+              }
+            ],
+            [
+              "牽驢的人",
+              "牠不肯。",
+              {
+                "act": "shake"
+              }
+            ]
+          ],
+          "cards": [
+            "door"
+          ],
+          "after": "confess/driver"
+        }
+      ],
+      "seller": [
+        {
+          "lines": [
+            [
+              "賣鞋的大娘",
+              "昨天夜裡他來敲門，買了{四隻|feet}，一樣大。",
+              {
+                "act": "point"
+              }
+            ]
+          ],
+          "cards": [
+            "four"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "賣鞋的大娘",
+              "他說他腳腫。",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "賣鞋的大娘",
+              "四隻都腫。",
+              {
+                "act": "shake",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "賣鞋的大娘",
+              "半夜敲門，我也照平常的價錢算。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我不確定那個字怎麼寫。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "這次我看清楚了。",
+              {
+                "act": "nod"
+              }
+            ]
+          ],
+          "after": "item/ears",
+          "tips": true
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "",
+              "你問：「你是驢嗎？」",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "驢？",
+              "哞。",
+              {
+                "act": "moo"
+              }
+            ],
+            [
+              "牽驢的人",
+              "牠說是。",
+              {
+                "mood": "smug"
+              }
+            ],
+            [
+              "亞倫",
+              "紀錄上寫「驢，有咳嗽」。",
+              {
+                "act": "nod",
+                "crowd": "whisper"
+              }
+            ]
+          ],
+          "cards": [
+            "moo"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢？",
+              "哞——",
+              {
+                "act": "moo",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "牠今天只會這一句。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢？",
+              "哞。",
+              {
+                "act": "moo"
+              }
+            ],
+            [
+              "亞倫",
+              "我聽見了。",
+              {
+                "act": "nod"
+              }
+            ]
+          ],
+          "cards": [
+            "moo"
+          ],
+          "after": "item/ears"
+        }
+      ],
+      "pot": [
+        {
+          "lines": [
+            [
+              "",
+              "你問：「裡面是什麼？」",
+              {
+                "on": "pot"
+              }
+            ],
+            [
+              "",
+              "咕嘟。",
+              {
+                "on": "pot"
+              }
+            ],
+            [
+              "養牛的人",
+              "你聽！",
+              {
+                "mood": "shock"
+              }
+            ],
+            [
+              "養牛的人",
+              "牠在嘆氣！",
+              {
+                "mood": "cry"
+              }
+            ],
+            [
+              "亞倫",
+              "浮上來兩顆豆子。",
+              {
+                "act": "stare",
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "咕嘟咕嘟。",
+              {
+                "on": "pot"
+              }
+            ],
+            [
+              "排隊的人",
+              "快盛起來，要爛了！",
+              {
+                "crowd": "laugh",
+                "mood": "calm"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "touch": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "你拍拍他的肩膀。",
+              {
+                "act": "flinch",
+                "on": "owner"
+              }
+            ],
+            [
+              "養牛的人",
+              "我沒事。",
+              {
+                "mood": "cry"
+              }
+            ],
+            [
+              "養牛的人",
+              "你快去看看那鍋湯。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ],
+      "driver": [
+        {
+          "lines": [
+            [
+              "",
+              "你碰了碰他的袖子。",
+              {
+                "act": "flinch",
+                "on": "driver"
+              }
+            ],
+            [
+              "牽驢的人",
+              "我沒偷吃。",
+              {
+                "mood": "guilty"
+              }
+            ],
+            [
+              "亞倫",
+              "誰問你吃了沒有？",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ],
+      "seller": [
+        {
+          "lines": [
+            [
+              "",
+              "你碰到她指尖的硬繭。",
+              {
+                "act": "stare",
+                "on": "seller"
+              }
+            ],
+            [
+              "賣鞋的大娘",
+              "縫鞋縫了幾十年，早就不痛了。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "",
+              "他把紀錄板往後縮。",
+              {
+                "act": "flinch",
+                "on": "aaron"
+              }
+            ],
+            [
+              "亞倫",
+              "別碰，這個問號我寫了三次。",
+              {
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "ox": [
+        {
+          "lines": [
+            [
+              "",
+              "你碰了一下牠的耳朵。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "整對耳朵掉在你手上。",
+              {
+                "crowd": "hush",
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "耳朵底下是一對牛角。",
+              {
+                "judge": "shock",
+                "on": "ox"
+              }
+            ],
+            [
+              "牽驢的人",
+              "……風太大了。",
+              {
+                "act": "sweat"
+              }
+            ]
+          ],
+          "cards": [
+            "horns"
+          ],
+          "item": "ears",
+          "hide": [
+            "ox.fakeEars"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "你抬起牠的腳，脫下一隻新鞋。",
+              {
+                "frame": "feet",
+                "on": "ox"
+              }
+            ],
+            [
+              "",
+              "鞋底是新的。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "賣鞋的大娘",
+              "那是我昨天夜裡縫的！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ]
+          ],
+          "cards": [
+            "newShoe"
+          ],
+          "item": "shoe",
+          "hide": [
+            "ox.sandal"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "牠把臉靠在你手上。",
+              {
+                "on": "ox"
+              }
+            ],
+            [
+              "養牛的人",
+              "……牠怎麼跟我的牛一樣？",
+              {
+                "mood": "shock"
+              }
+            ]
+          ]
+        }
+      ],
+      "pot": [
+        {
+          "lines": [
+            [
+              "",
+              "好燙。",
+              {
+                "on": "pot"
+              }
+            ],
+            [
+              "",
+              "鍋邊黏著一圈豆子皮。",
+              {
+                "on": "pot"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "show": {
+      "ears": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "",
+                "他看看耳朵，又看看「驢？」。",
+                {
+                  "act": "stare",
+                  "on": "owner"
+                }
+              ],
+              [
+                "",
+                "他又看了一眼耳朵。",
+                {
+                  "mood": "shock",
+                  "on": "owner"
+                }
+              ],
+              [
+                "養牛的人",
+                "……那塊白斑！",
+                {
+                  "act": "point"
+                }
+              ],
+              [
+                "養牛的人",
+                "是我的牛！",
+                {
+                  "mood": "cry",
+                  "crowd": "cheer"
+                }
+              ]
+            ],
+            "cards": [
+              "recognize"
+            ]
+          }
+        ],
+        "driver": [
+          {
+            "lines": [
+              [
+                "牽驢的人",
+                "誰的帽子？",
+                {
+                  "act": "shrug"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牽驢的人",
+                "……好啦，是牛。",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "牽驢的人",
+                "可是牠自己走來的！",
+                {
+                  "act": "sweat"
+                }
+              ],
+              [
+                "亞倫",
+                "耳朵也是牠自己戴的？",
+                {
+                  "act": "stare"
+                }
+              ],
+              [
+                "牽驢的人",
+                "牠怕冷。",
+                {
+                  "mood": "guilty",
+                  "crowd": "laugh"
+                }
+              ]
+            ],
+            "cards": [
+              "walk"
+            ],
+            "after": "ask/driver",
+            "confess": true
+          },
+          {
+            "lines": [
+              [
+                "牽驢的人",
+                "我教牠學驢叫，教了一夜。",
+                {
+                  "mood": "tired"
+                }
+              ],
+              [
+                "牽驢的人",
+                "牠不肯。",
+                {
+                  "act": "shake"
+                }
+              ]
+            ],
+            "after": "confess/driver"
+          }
+        ],
+        "seller": [
+          {
+            "lines": [
+              [
+                "賣鞋的大娘",
+                "這針腳，一定不是我縫的。",
+                {
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "",
+                "他把「驢」字劃掉，寫上「牛」。",
+                {
+                  "act": "nod",
+                  "on": "aaron"
+                }
+              ],
+              [
+                "",
+                "他又看一眼，用力再寫一次。",
+                {
+                  "act": "stare",
+                  "on": "aaron"
+                }
+              ]
+            ]
+          }
+        ],
+        "ox": [
+          {
+            "lines": [
+              [
+                "",
+                "牠一口咬住。",
+                {
+                  "act": "bite",
+                  "on": "ox"
+                }
+              ],
+              [
+                "牽驢的人",
+                "別咬！",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "牽驢的人",
+                "我縫了一整夜！",
+                {
+                  "mood": "cry",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "pot": [
+          {
+            "lines": [
+              [
+                "",
+                "咕嘟。",
+                {
+                  "on": "pot"
+                }
+              ],
+              [
+                "養牛的人",
+                "小心，別掉進去！",
+                {
+                  "mood": "shock"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "shoe": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "養牛的人",
+                "牠平常連洗腳都不肯！",
+                {
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "driver": [
+          {
+            "lines": [
+              [
+                "牽驢的人",
+                "好大的腳。",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "牽驢的人",
+                "是誰的？",
+                {
+                  "act": "shrug"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "走丟的牛，出門前還先穿鞋？",
+                {
+                  "act": "stare",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "牽驢的人",
+                "……腳印太大了，我怕被看見。",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "牽驢的人",
+                "是我昨晚偷偷牽走的。",
+                {
+                  "act": "sweat",
+                  "crowd": "cheer"
+                }
+              ]
+            ],
+            "cards": [
+              "tracks"
+            ],
+            "after": "confess/driver"
+          }
+        ],
+        "seller": [
+          {
+            "lines": [
+              [
+                "賣鞋的大娘",
+                "鞋底是雙層的。",
+                {
+                  "act": "point"
+                }
+              ],
+              [
+                "賣鞋的大娘",
+                "不退。",
+                {
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "我兩隻腳都放得進去。",
+                {
+                  "mood": "shock"
+                }
+              ]
+            ]
+          }
+        ],
+        "ox": [
+          {
+            "lines": [
+              [
+                "",
+                "牠把腳往後縮。",
+                {
+                  "act": "flinch",
+                  "on": "ox"
+                }
+              ]
+            ]
+          }
+        ],
+        "pot": [
+          {
+            "lines": [
+              [
+                "賣鞋的大娘",
+                "拿開！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ],
+              [
+                "賣鞋的大娘",
+                "那是新的！",
+                {
+                  "mood": "shock"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "follow": {
+    "knots": [
+      {
+        "lines": [
+          [
+            "養牛的人",
+            "我打了三個結。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "養牛的人",
+            "牠連一個都不會。",
+            {
+              "act": "shake"
+            }
+          ]
+        ]
+      }
+    ],
+    "sigh": [
+      {
+        "lines": [
+          [
+            "養牛的人",
+            "牠不開心的時候會嘆氣。",
+            {
+              "mood": "tired"
+            }
+          ]
+        ]
+      }
+    ],
+    "fat": [
+      {
+        "lines": [
+          [
+            "牽驢的人",
+            "牠是比較胖。",
+            {
+              "act": "shrug"
+            }
+          ]
+        ]
+      },
+      {
+        "lines": [
+          [
+            "牽驢的人",
+            "我那時候只好說牠胖。",
+            {
+              "mood": "guilty"
+            }
+          ]
+        ],
+        "after": "confess/driver"
+      }
+    ],
+    "cold": [
+      {
+        "lines": [
+          [
+            "牽驢的人",
+            "牠感冒了，尾音比較長。",
+            {
+              "mood": "guilty"
+            }
+          ]
+        ]
+      },
+      {
+        "lines": [
+          [
+            "牽驢的人",
+            "我還想叫牠小聲一點。",
+            {
+              "mood": "tired"
+            }
+          ]
+        ],
+        "after": "confess/driver"
+      }
+    ],
+    "feet": [
+      {
+        "lines": [
+          [
+            "賣鞋的大娘",
+            "我問他家裡幾個人，他說一個。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "亞倫",
+            "一個人，四隻腳。",
+            {
+              "act": "stare"
+            }
+          ],
+          [
+            "亞倫",
+            "我先記下來。",
+            {
+              "act": "nod",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "cards": {
+    "ropeCut": {
+      "text": "「我的繩子是解開的。」",
+      "reads": {
+        "0": "stolen"
+      },
+      "from": "養牛的人"
+    },
+    "four": {
+      "text": "「昨天夜裡他來敲門，買了四隻，一樣大。」",
+      "reads": {
+        "0": "stolen"
+      },
+      "from": "賣鞋的大娘"
+    },
+    "newShoe": {
+      "text": "腳上脫下來一隻新鞋",
+      "reads": {
+        "0": "stolen"
+      },
+      "from": "你"
+    },
+    "tracks": {
+      "text": "「……腳印太大了，我怕被看見。」",
+      "reads": {
+        "0": "stolen"
+      },
+      "from": "牽驢的人"
+    },
+    "walk": {
+      "text": "「可是牠自己走來的！」",
+      "reads": {
+        "0": "lost"
+      },
+      "from": "牽驢的人"
+    },
+    "door": {
+      "text": "「我開門，牠就進來了。」",
+      "reads": {
+        "0": "lost"
+      },
+      "from": "牽驢的人"
+    },
+    "moo": {
+      "text": "「哞。」",
+      "reads": {
+        "1": "alive"
+      },
+      "from": "驢？"
+    },
+    "horns": {
+      "text": "耳朵底下是一對牛角",
+      "reads": {
+        "1": "alive"
+      },
+      "from": "你"
+    },
+    "spot": {
+      "text": "身上有一大塊白斑。",
+      "reads": {
+        "1": "alive"
+      },
+      "from": "你"
+    },
+    "beans": {
+      "text": "鍋裡只有豆子",
+      "reads": {
+        "1": "alive"
+      },
+      "from": "你"
+    },
+    "recognize": {
+      "text": "「是我的牛！」",
+      "reads": {
+        "1": "alive"
+      },
+      "from": "養牛的人"
+    },
+    "soup": {
+      "text": "「他把我的牛煮了！」",
+      "reads": {
+        "1": "cooked"
+      },
+      "from": "養牛的人"
+    },
+    "smell": {
+      "text": "「你聞，這就是牛的味道！」",
+      "reads": {
+        "1": "cooked"
+      },
+      "from": "養牛的人"
+    }
+  },
+  "readings": {
+    "stolen": {
+      "slot": 0,
+      "text": "他夜裡把牛偷偷牽走"
+    },
+    "lost": {
+      "slot": 0,
+      "text": "牛自己走到他那裡"
+    },
+    "alive": {
+      "slot": 1,
+      "text": "牛還活著，在他手上"
+    },
+    "cooked": {
+      "slot": 1,
+      "text": "牛已經被他煮了"
+    },
+    "sold": {
+      "slot": 1,
+      "text": "牛已經被他賣掉了"
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": [
+          "soup",
+          "smell",
+          "horns",
+          "spot",
+          "recognize"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張說的是牛現在怎麼了。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "牠是怎麼來的？",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "beans"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "豆子會滾，不會半夜出門牽牛。",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "moo"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "「哞」沒說牠是怎麼來的。",
+          {
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "ropeCut",
+          "walk",
+          "door",
+          "tracks"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張只說牠怎麼來的。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "牠現在還活著嗎？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "four",
+          "newShoe"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "買了四隻鞋，聽不出牠是活是死。",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "lost",
+        "1": "alive"
+      },
+      "again": [
+        [
+          "亞倫",
+          "牛自己走來，出門前還先穿鞋？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "stolen",
+        "1": "cooked"
+      },
+      "again": [
+        [
+          "亞倫",
+          "要是煮了，旁邊叫「哞」的是誰？",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "lost",
+        "1": "cooked"
+      },
+      "again": [
+        [
+          "亞倫",
+          "你說牠自己走來，又說牠進鍋了。",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "亞倫",
+          "牠自己跳下去的？",
+          {
+            "mood": "tired"
+          }
+        ]
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "match": {
+        "law": "36"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這一條要有兩頭牛。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "哪一頭頂死了另一頭？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "4"
+      },
+      "needs": {
+        "0": "stolen",
+        "1": "alive"
+      }
+    },
+    {
+      "match": {
+        "law": "1"
+      },
+      "needs": {
+        "0": "stolen",
+        "1": "sold"
+      }
+    },
+    {
+      "match": {
+        "law": "lost"
+      },
+      "needs": {
+        "0": "lost",
+        "1": "alive"
+      }
+    },
+    {
+      "match": {
+        "law": "4",
+        "who": "driver",
+        "to": "owner",
+        "what": "two"
+      },
+      "when": "stolen",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "lost",
+        "who": "driver",
+        "to": "owner",
+        "what": "one"
+      },
+      "when": "found",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "1",
+        "who": "driver",
+        "to": "owner",
+        "what": "five"
+      },
+      "when": "sold",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "4",
+        "who": "driver",
+        "to": "owner",
+        "what": "one"
+      },
+      "when": "stolen",
+      "next": "one"
+    },
+    {
+      "match": {
+        "law": "4",
+        "who": "driver",
+        "to": "owner",
+        "what": "five"
+      },
+      "when": "stolen",
+      "next": "five"
+    },
+    {
+      "match": {
+        "who": "owner"
+      },
+      "again": [
+        [
+          "養牛的人",
+          "我丟了一頭牛，還要我賠？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "亞倫",
+          "誰把牛牽走的？",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller"
+      },
+      "again": [
+        [
+          "賣鞋的大娘",
+          "我只賣鞋！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "再看看牛是誰牽走的。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron"
+      },
+      "again": [
+        [
+          "亞倫",
+          "我負責記錄，誰牽走了牛？",
+          {
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "to": "driver"
+      },
+      "again": [
+        [
+          "亞倫",
+          "他要賠給自己？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "亞倫",
+          "誰丟了牛？",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "to": "seller"
+      },
+      "again": [
+        [
+          "賣鞋的大娘",
+          "我沒丟牛。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "看看是誰來討牛。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "to": "ox"
+      },
+      "again": [
+        [
+          "亞倫",
+          "誰丟了牛？",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "該把牛還給誰？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "what": "soup"
+      },
+      "again": [
+        [
+          "養牛的人",
+          "我來找牛，給我湯做什麼？",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "what": "shoes"
+      },
+      "again": [
+        [
+          "賣鞋的大娘",
+          "他要的是牛。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "再看看該給他幾頭。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "1",
+        "what": [
+          "one",
+          "two"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "賣掉一頭，要賠五頭。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "lost",
+        "what": [
+          "two",
+          "five"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "他幫忙收留走失的牛。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "還原來那一頭就好。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    }
+  ],
+  "jokes": [
+    {
+      "match": {
+        "who": "driver",
+        "to": "ox",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "牠不缺鞋。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "牽驢的人",
+          "那我再給牠四隻？",
+          {
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "你要先找四隻腳。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "owner",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我只負責寫字。",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "那鍋湯還是人家的！",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "養牛的人",
+          "你先喝給我看。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "owner",
+        "what": "two"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我半夜賣鞋，還沒多收錢！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "養牛的人",
+          "那妳有幾頭？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "我只有兩隻腳！",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "driver",
+        "what": "two"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我丟了一頭，還要倒貼一頭？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "那我可以挑大一點的嗎？",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "ox",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "牠吃草的，哪會喝湯！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "你看，牠連聞都不想聞。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "seller",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我自己縫的，再還我幹嘛？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "那妳順便把錢退我吧。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "想都別想！",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "ox",
+        "what": "five"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我得牽五頭去給牠？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "牠會自己數嗎？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "驢？",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "driver",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我還得煮湯給他喝？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "豆子記得泡軟一點。",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "你自己泡！",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "seller",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我又沒穿，我也沒買！",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "要賠就賠雙層底的喔。",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "driver",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我的鞋給他穿，太窄了啦。",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "窄的我也能幫你撐寬。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "那另外兩隻呢？",
+          {
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "seller",
+        "what": "five"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "五頭都站門口，我怎麼做生意？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "牽驢的人",
+          "妳先把門打開。",
+          {
+            "mood": "guilty"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "門往外開！",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "driver",
+        "what": "two"
+      },
+      "show": [
+        [
+          "牽驢的人",
+          "我把兩頭牽回自己家？",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "養牛的人",
+          "那我來做什麼？",
+          {
+            "mood": "cry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "owner",
+        "what": "one"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我自己賠給自己？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "那你先去找一頭。",
+          {
+            "act": "nod"
+          }
+        ],
+        [
+          "養牛的人",
+          "我就是來找的啊！",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "seller",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我煮一鍋湯給自己喝？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "牽驢的人",
+          "妳一個人喝得完嗎？",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "喝得完。",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "seller",
+        "what": "one"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我牽去給妳，妳要拴在哪裡？",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "拴你家。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "ox",
+        "what": "one"
+      },
+      "show": [
+        [
+          "牽驢的人",
+          "把牠還給牠自己？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "那誰替牠拉繩子？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "驢？",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "driver",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "牽驢的人",
+          "我自己煮，自己喝。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "養牛的人",
+          "那我呢？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "你要不要也來一碗？",
+          {
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "driver",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我連自己腳上的都快穿破了！",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "那我等你換新的。",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "ox",
+        "what": "two"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我連一頭都養不起。",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你問牠願不願意少收一頭。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "驢？",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "owner",
+        "what": "one"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我只是幫人量腳的！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "那你量過幾隻？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "四隻，怎麼了？",
+          {
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "seller",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "湯又不是我煮的！",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "那你去問問他怎麼煮。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "driver",
+        "what": "one"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我剛寫完「驢？」。",
+          {
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "還得親自牽去他家？",
+          {
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "driver",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我賣給你四隻，還得賠你四隻？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "那我下次還來找妳。",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "ox",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我回家還得學怎麼縫鞋？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "我可以教你。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "養牛的人",
+          "我連自己的都不會穿！",
+          {
+            "mood": "tired"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "owner",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我來找牛，你請我喝湯？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "趁熱喝。",
+          {
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "聞起來好像真的不錯。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "ox",
+        "what": "two"
+      },
+      "show": [
+        [
+          "亞倫",
+          "你要牽兩頭去給牠？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "牽驢的人",
+          "牠家有那麼大嗎？",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "驢？",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "seller",
+        "what": "five"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我哪來那麼多？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "養牛的人",
+          "我連一頭都丟了！",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "五頭要穿鞋，我得縫二十隻。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "owner",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我低頭數了兩次。",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "亞倫",
+          "全身加起來也才兩隻。",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "還差兩隻，要不要現做？",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "owner",
+        "what": "shoes"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "我昨天賣他，今天再送你？",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "養牛的人",
+          "妳要不要先量我的腳？",
+          {
+            "act": "shrug"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "我一看就知道你沒錢。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "driver",
+        "to": "seller",
+        "what": "one"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "牠擋住我擺攤了。",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "牽驢的人",
+          "牠很乖，只會站在門口喘。",
+          {
+            "mood": "guilty"
+          }
+        ],
+        [
+          "賣鞋的大娘",
+          "那你站門口，牠進來。",
+          {
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "to": "driver",
+        "what": "five"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我寫錯字也要賠五頭？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "牽驢的人",
+          "你再寫錯一次好不好？",
+          {
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "to": "driver",
+        "what": "one"
+      },
+      "show": [
+        [
+          "養牛的人",
+          "我還要牽去他家？",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "牽驢的人",
+          "我在家等你。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "養牛的人",
+          "你給我站住！",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "seller",
+        "to": "ox",
+        "what": "soup"
+      },
+      "show": [
+        [
+          "賣鞋的大娘",
+          "那鍋湯又不是我熬的！",
+          {
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "牠要怎麼把鍋子帶回家？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "驢？",
+          "哞。",
+          {
+            "act": "moo"
+          }
+        ]
+      ]
+    }
+  ],
+  "next": {
+    "one": {
+      "hint": "再看看「加倍」要還幾頭。",
+      "news": "今天營地多了九頭驢，每一頭都會哞。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "neighbor",
+              "to": "aaron",
+              "what": "first"
+            }
+          ],
+          "lines": [
+            [
+              "隔壁的人",
+              "這是我的驢。",
+              {
+                "mood": "smug"
+              }
+            ],
+            [
+              "",
+              "哞。",
+              {
+                "act": "moo",
+                "crowd": "hush",
+                "on": "first"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "give",
+              "from": "thief",
+              "to": "aaron",
+              "what": "second"
+            }
+          ],
+          "lines": [
+            [
+              "另一個偷牛的人",
+              "這也是驢。",
+              {
+                "mood": "smug"
+              }
+            ],
+            [
+              "",
+              "哞。",
+              {
+                "act": "moo",
+                "on": "second"
+              }
+            ],
+            [
+              "亞倫",
+              "今天怎麼全都感冒了？",
+              {
+                "act": "stare",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "thief"
+            }
+          ],
+          "lines": [
+            [
+              "另一個偷牛的人",
+              "被抓到，還回去就好了嘛。",
+              {
+                "act": "shrug",
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "five": {
+      "hint": "再看牛還活不活著。宰了或賣了才賠五頭。",
+      "news": "今天丟的牛，沒有一頭回得了家。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wide",
+              "show": [
+                "pot"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "隔天，又有人丟了牛。",
+              {
+                "on": "pot"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "thief"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "偷牛的人守在鍋旁。",
+              {
+                "mood": "smug",
+                "on": "thief"
+              }
+            ],
+            [
+              "另一個偷牛的人",
+              "活著賠五頭，煮了也賠五頭。",
+              {
+                "act": "shrug"
+              }
+            ],
+            [
+              "另一個偷牛的人",
+              "那我就先煮了。",
+              {
+                "act": "nod",
+                "crowd": "hush"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "亞倫低頭看紀錄。",
+              {
+                "mood": "tired",
+                "on": "aaron"
+              }
+            ],
+            [
+              "亞倫",
+              "宰了、賣了，才是五頭。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "happened": "養牛的人昨晚丟了一頭牛",
+  "lawAsk": "先看牛是怎麼來的，再看牛還在不在。",
+  "lawNote": "「在他手下存活」就是還活著，還在他那裡。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "養牛的人丟了一頭牛。他說，牽驢的人把牛偷去煮了。"
+      ],
+      [
+        "昨天夜裡",
+        "牽驢的人解開繩子，偷走牛，買鞋給牛穿，不讓人看見牛的腳印。"
+      ],
+      [
+        "今天早上",
+        "他用布做了一對耳朵，讓牛看起來像驢。鍋裡煮的是豆子。"
+      ],
+      [
+        "現在",
+        "他先說沒有牛，又說牛是自己走來的。"
+      ]
+    ],
+    "point": "看牛是不是他偷的，現在還活不活著。"
+  },
+  "items": {
+    "ears": "假耳朵",
+    "shoe": "一隻大鞋"
+  },
+  "questions": [
+    "牛怎麼會在他那裡？",
+    "那頭牛現在怎麼了？"
+  ],
+  "doubts": [
+    [
+      "昨晚發生了什麼事？",
+      "問問賣鞋的大娘。",
+      "seller"
+    ],
+    [
+      "牛真的被煮了嗎？",
+      "看看鍋裡。",
+      "pot"
+    ]
+  ],
+  "hints": {
+    "initial": "先點人或東西，再選動作",
+    "second": "也聽聽別人怎麼說",
+    "more": "還沒問清楚，可以問亞倫"
+  },
+  "heard": [
+    "ask/owner",
+    "ask/driver",
+    "ask/seller"
+  ],
+  "tips": [
+    [
+      "card",
+      "ropeCut",
+      "先問問養牛的人。",
+      "owner"
+    ],
+    [
+      "card",
+      "four",
+      "問問賣鞋的大娘。",
+      "seller"
+    ],
+    [
+      "card",
+      "spot",
+      "看看「驢？」。",
+      "ox"
+    ],
+    [
+      "card",
+      "beans",
+      "看看鍋裡。",
+      "pot"
+    ],
+    [
+      "card",
+      "moo",
+      "問問「驢？」。",
+      "ox"
+    ],
+    [
+      "item",
+      "ears",
+      "摸摸「驢？」。",
+      "ox"
+    ],
+    [
+      "confess",
+      "driver",
+      "先問牽驢的人，再拿假耳朵給他看。",
+      "driver"
+    ],
+    [
+      "card",
+      "door",
+      "再問問牽驢的人。",
+      "driver"
+    ],
+    [
+      "item",
+      "shoe",
+      "再摸一次「驢？」。",
+      "ox"
+    ],
+    [
+      "card",
+      "tracks",
+      "拿鞋給牽驢的人看。",
+      "driver"
+    ],
+    [
+      "card",
+      "recognize",
+      "拿假耳朵給養牛的人看。",
+      "owner"
+    ],
+    [
+      "card",
+      "smell",
+      "再問問養牛的人。",
+      "owner"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "correct": [
+    "stolen",
+    "alive"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "1": "出 22:1",
+        "4": "出 22:4",
+        "36": "出 21:36",
+        "lost": "申 22:1–3"
+      }
+    ],
+    [
+      "who",
+      {
+        "driver": "牽驢的人",
+        "owner": "養牛的人",
+        "seller": "賣鞋的大娘",
+        "aaron": "亞倫"
+      }
+    ],
+    [
+      "to",
+      {
+        "owner": "養牛的人",
+        "driver": "牽驢的人",
+        "seller": "賣鞋的大娘",
+        "ox": "那頭「驢？」"
+      }
+    ],
+    [
+      "what",
+      {
+        "two": "兩頭牛（原來那一頭，再加一頭）",
+        "one": "一頭牛（原來那一頭）",
+        "five": "五頭牛",
+        "shoes": "四隻鞋",
+        "soup": "一鍋豆子湯"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，{1}要賠給{2}{3}。",
+  "success": {
+    "slot": "what",
+    "variants": {
+      "two": []
+    },
+    "news": "今天全營的驢都被叫出來，哞一聲給大家聽。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "give",
+            "from": "driver",
+            "to": "owner",
+            "what": "returned"
+          }
+        ],
+        "lines": [
+          [
+            "養牛的人",
+            "終於找到你了！",
+            {
+              "mood": "cry",
+              "crowd": "cheer"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "give",
+            "from": "driver",
+            "to": "owner",
+            "what": "other"
+          }
+        ],
+        "lines": [
+          [
+            "牽驢的人",
+            "這是第二頭。",
+            {
+              "mood": "guilty"
+            }
+          ],
+          [
+            "養牛的人",
+            "鞋可以留著嗎？",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "養牛的人",
+            "牠好像很喜歡。",
+            {
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "pair",
+            "who": [
+              "seller",
+              "driver"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "賣鞋的大娘",
+            "四隻鞋，不退。",
+            {
+              "act": "shake"
+            }
+          ],
+          [
+            "牽驢的人",
+            "……那耳朵呢？",
+            {
+              "mood": "guilty"
+            }
+          ],
+          [
+            "賣鞋的大娘",
+            "那不是我縫的。",
+            {
+              "act": "stare",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wide"
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "有人跑回家數驢。",
+            {
+              "crowd": "leave",
+              "on": "all"
+            }
+          ],
+          [
+            "排隊的人",
+            "讓一讓！",
+            {
+              "mood": "shock",
+              "crowd": "stepBack"
+            }
+          ],
+          [
+            "排隊的人",
+            "有人被打得站不起來了！",
+            {
+              "mood": "shock"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "solutions": [
+    [
+      "4",
+      "driver",
+      "owner",
+      "two"
+    ]
+  ],
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "stolen",
+      "law": "4",
+      "facts": [
+        "stolen",
+        "alive"
+      ],
+      "decision": "還原來那一頭，再賠一頭牛。"
+    },
+    {
+      "label": "牛自己走來，他收在家裡，等主人來找。",
+      "truth": "found",
+      "law": "lost",
+      "facts": [
+        "lost",
+        "alive"
+      ],
+      "solution": [
+        "lost",
+        "driver",
+        "owner",
+        "one"
+      ],
+      "decision": "還原來那一頭就好，不用多賠。",
+      "ending": {
+        "news": "有人替鄰居顧了一夜走失的牛，兩人一起喝完一鍋湯。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "give",
+                "from": "driver",
+                "to": "owner",
+                "what": "returned"
+              }
+            ],
+            "lines": [
+              [
+                "養牛的人",
+                "謝謝你幫我顧了一夜。",
+                {
+                  "act": "nod",
+                  "crowd": "cheer"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "driver",
+                  "owner"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "牽驢的人",
+                "來都來了，喝碗湯。",
+                {
+                  "mood": "calm"
+                }
+              ],
+              [
+                "養牛的人",
+                "……這次我聞出來了，是豆子。",
+                {
+                  "act": "nod",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "牛已經被他賣掉了。",
+      "truth": "sold",
+      "law": "1",
+      "facts": [
+        "stolen",
+        "sold"
+      ],
+      "solution": [
+        "1",
+        "driver",
+        "owner",
+        "five"
+      ],
+      "decision": "牽驢的人要賠五頭牛。",
+      "ending": {
+        "news": "牽驢的人湊齊了五頭牛，還是沒湊回原來的那一塊白斑。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "driver",
+                  "owner"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "養牛的人一頭一頭看過去。",
+                {
+                  "mood": "tired",
+                  "on": "owner"
+                }
+              ],
+              [
+                "養牛的人",
+                "還差一頭。",
+                {
+                  "mood": "cry"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "give",
+                "from": "driver",
+                "to": "owner",
+                "what": "other"
+              }
+            ],
+            "lines": [
+              [
+                "牽驢的人",
+                "這是第五頭。",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "養牛的人",
+                "都很好。",
+                {
+                  "act": "nod"
+                }
+              ],
+              [
+                "養牛的人",
+                "可是都不是牠。",
+                {
+                  "mood": "cry",
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "link": "ex22-01"
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "火眼金睛",
+      "讓牽驢的人承認牠是牛",
+      "牽驢的人還沒承認牠是牛"
+    ]
+  ],
+  "titles": [
+    "跟鍋子說話的人",
+    "騙不過的眼睛",
+    "差一頭就對的人",
+    "回頭再數一次的人",
+    "哞一聲就懂的人"
+  ],
+  "counter": "ask/pot",
+  "counts": [
+    "問鍋子",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "driver"
+  ],
+  "leader": [
+    {
+      "id": "seller",
+      "ok": true,
+      "quote": "半夜敲門，我也照平常的價錢算。",
+      "reply": "亞倫：「她記得每一隻鞋，也不多收錢。」"
+    },
+    {
+      "id": "driver",
+      "ok": false,
+      "quote": "我沒有牛，我只有一頭驢。",
+      "reply": "亞倫：「他說這句話的時候，驢在旁邊哞。」"
+    },
+    {
+      "id": "owner",
+      "ok": false,
+      "quote": "他把我的牛煮了！",
+      "reply": "亞倫：「他先看鍋子，沒有先看旁邊。」"
+    }
+  ],
+  "best": [
+    [
+      "fat",
+      "牽驢的人",
+      "牠是比較胖。"
+    ],
+    [
+      "intro",
+      "牽驢的人",
+      "牠感冒了。"
+    ],
+    [
+      "feet",
+      "賣鞋的大娘",
+      "我問他家裡幾個人，他說一個。"
+    ],
+    [
+      "ask/owner",
+      "養牛的人",
+      "你聞，這就是牛的味道！"
+    ],
+    [
+      "show/driver/shoe",
+      "亞倫",
+      "走丟的牛，出門前還先穿鞋？"
+    ],
+    [
+      "show/driver/ears",
+      "牽驢的人",
+      "牠怕冷。"
+    ]
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "81ffe31b3472"
+}

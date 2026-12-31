@@ -664,3 +664,231 @@ it('B29 磨痕只改毛色，舊人物和牛維持原樣',async()=>{
   expect(extras).toContain('bucket')
   expect(snapshot({...father,look:person})).toEqual(snapshot({...father,look:{...person,extras:[]}}))
 })
+
+it('B32 props and their switches',async()=>{
+  const models=await load('/')
+  for(const model of ['pillow','shovel','pot','ears','mat','folded','prints'] as const){
+    const actor=new Actor(models,{id:model,name:model,spot:'center',look:{kind:'thing',model,purse:model==='pillow'}},0)
+    actor.update(0)
+    const box=new T.Box3().setFromObject(actor.rig,true)
+    const size=box.getSize(new T.Vector3())
+    expect(size.toArray().every(Number.isFinite),model).toBe(true)
+    expect(size.x).toBeGreaterThan(.22)
+    expect(size.y).toBeLessThan(1.1)
+    expect(size.z).toBeLessThan(2.6)
+    expect(box.min.y,model).toBeGreaterThan(-.025)
+    if(model==='mat') expect(size.z).toBeGreaterThan(2)
+    if(model==='prints') expect(box.max.y).toBeLessThan(.005)
+    if(model==='pot'){
+      const steam=joint(actor.rig,'steam')
+      const before=steam.rotation.z
+      actor.update(.75)
+      expect(steam.rotation.z).not.toBe(before)
+    }
+    if(model==='pillow'){
+      const bag=joint(actor.rig,'purse')
+      expect(bag.visible).toBe(true)
+      actor.showExtra('purse',false)
+      expect(bag.visible).toBe(false)
+    }
+  }
+  const cow=new Actor(models,{id:'cow',name:'cow',spot:'center',
+    look:{kind:'animal',model:'ox',coat:'#875631',fakeEars:true,sandals:true}},0)
+  const ears=joint(cow.rig,'fakeEars')
+  expect(new T.Box3().setFromObject(ears,true).max.y).toBeGreaterThan(2.3)
+  cow.showExtra('fakeEars',false)
+  expect(ears.visible).toBe(false)
+  for(const walk of [0,.5,1.5]){
+    cow.walk=walk
+    cow.update(walk)
+    for(const name of ['front_L','front_R','back_L','back_R']){
+      const leg=joint(cow.rig,name)
+      const shoe=joint(leg,name==='front_L'?'sandal':'hoofSandal')
+      expect(shoe.parent).toBe(leg)
+      const box=new T.Box3().setFromObject(shoe,true)
+      expect(box.min.y).toBeGreaterThan(-.03)
+      expect(box.min.y).toBeLessThan(.15)
+    }
+  }
+  cow.showExtra('sandal',false)
+  expect(joint(cow.rig,'sandal').visible).toBe(false)
+  expect(cow.rig.getObjectsByProperty('name','hoofSandal').filter(o=>o.visible)).toHaveLength(3)
+})
+
+it('B32 expressions, rest and waking up',async()=>{
+  const models=await load('/')
+  for(const body of ['slim','round','old','child'] as const){
+    const look={kind:'person',body,hair:'short',robe:'#94633b',sash:'#e8ab4b',skin:'#ba8457',
+      hairColor:'#386567',beard:'none',brows:'thin',extras:['handWraps']} as const
+    const actor=new Actor(models,{id:'rest',name:body,spot:'left',look:{...look,extras:['handWraps'],pose:'lie'}},0)
+    const face=()=>actor.head.localToWorld(new T.Vector3(0,.22,.23))
+    actor.update(0)
+    const rest=face()
+    expect(rest.y).toBeLessThan(.86)
+    expect(actor.anchor().y).toBeGreaterThan(rest.y)
+    expect(actor.hit.worldToLocal(rest.clone()).length()).toBeLessThan(1)
+    for(const gesture of ['talk','flinch','cough','shake','nod','sitUp','yawn','doze'] as const){
+      void actor.act(gesture,0)
+      for(let i=0;i<=24;i++){
+        actor.update(i/10)
+        actor.root.updateMatrixWorld()
+        actor.root.traverseVisible(o=>expect(o.matrixWorld.elements.every(Number.isFinite)).toBe(true))
+        if(gesture==='sitUp'&&i===9) expect(face().y).toBeGreaterThan(rest.y+.12)
+      }
+      actor.endTalk()
+      expect(face().distanceTo(rest)).toBeLessThan(.04)
+    }
+    actor.stand(1)
+    actor.update(0)
+    expect(face().y).toBeGreaterThan(rest.y+.35)
+    expect(joint(actor.root,'restingLegs').visible).toBe(false)
+    for(const side of ['L','R']){
+      const wraps=joint(joint(actor.rig,'hand_'+side),'handWraps')
+      expect(new T.Box3().setFromObject(wraps,true).getSize(new T.Vector3()).length()).toBeGreaterThan(.13)
+    }
+    void actor.act('doze',0)
+    actor.update(1.5)
+    expect(actor.head.rotation.x).toBeGreaterThan(.6)
+    actor.update(1.8)
+    expect(actor.head.rotation.x).toBeLessThan(.3)
+    void actor.act('yawn',0)
+    actor.update(.8)
+    const hand=joint(actor.rig,'hand_R')
+    const palm=actor.head.worldToLocal(hand.localToWorld(new T.Vector3(0,-.066,0)))
+    expect(palm.z).toBeGreaterThan(.39)
+    expect(palm.distanceTo(new T.Vector3(0,.06,.3))).toBeLessThan(.25)
+    for(let i=0;i<=32;i++){
+      actor.update(i*.05)
+      const center=actor.head.worldToLocal(hand.localToWorld(new T.Vector3(0,-.066,0)))
+      if(Math.abs(center.x)<.2&&center.y>-.12) expect(center.z,body+' '+i).toBeGreaterThan(.34)
+    }
+    actor.update(1.6)
+    expect(actor.gesture).toBe('idle')
+  }
+})
+
+it('B32 framing, picking, linked prints, held shovel and ending',async()=>{
+  const look={kind:'person',body:'slim',hair:'short',robe:'#94633b',sash:'#e8ab4b',skin:'#ba8457',
+    hairColor:'#386567',beard:'none',brows:'thin'} as const
+  const members:CastMember[]=[
+    {id:'rest',name:'rest',spot:'left',look:{...look,pose:'lie'}},
+    {id:'mat',name:'mat',spot:'left',look:{kind:'thing',model:'mat'}},
+    {id:'worker',name:'worker',spot:'right',look:{...look,extras:['handWraps']}},
+    {id:'tool',name:'tool',spot:'right',look:{kind:'thing',model:'shovel',heldBy:'worker'}},
+    {id:'track',name:'track',spot:'center',look:{kind:'thing',model:'prints',from:'mat',to:'worker'}}
+  ]
+  for(const [clientWidth,clientHeight] of [[390,844],[1440,900]]){
+    const stage=createStage({clientWidth,clientHeight} as HTMLCanvasElement,{base:'/'})
+    await stage.setCast(members)
+    tick(100)
+    const {advance,manual}=windowMock.__scene
+    manual(true)
+    stage.focus('rest')
+    advance(1)
+    const body=()=>stage.probe!().bodies.find(b=>b.id==='rest')!
+    expect(body().visible).toBe(true)
+    expect(body().angle).toBeLessThan(35)
+    expect(stage.anchor('rest').visible).toBe(true)
+    expect(stage.pick(body().head[0],body().head[1])).toBe('rest')
+    const before=body().head[1]
+    void stage.act('rest','sitUp')
+    advance(.8)
+    expect(body().visible).toBe(true)
+    expect(stage.anchor('rest').visible).toBe(true)
+    advance(1.6)
+    expect(body().head[1]).toBeCloseTo(before,0)
+    stage.focus('tool')
+    advance(1)
+    const shaft=joint(world,'shaft')
+    const hand=world.getObjectsByProperty('name','handWraps').find(o=>o.parent!.name==='hand_R')!.parent!
+    expect(shaft.getWorldPosition(new T.Vector3()).distanceTo(hand.localToWorld(new T.Vector3(0,-.067,0)))).toBeLessThan(.001)
+    expect(stage.anchor('tool').visible).toBe(true)
+    stage.focus('track')
+    advance(1)
+    expect(stage.anchor('track').visible).toBe(true)
+    stage.play([{do:'walk',who:['rest','worker']}],{index:0,lines:[],say(){},react(){}})
+    advance(.3)
+    expect(joint(world,'restingLegs').visible).toBe(false)
+    expect(body().visible).toBe(true)
+    stage.dispose()
+  }
+})
+
+
+it('B34 sack cuts expose the backing and the date has a ridged skin',()=>{
+  const sack=handmade({kind:'thing',model:'sackHoles'})!
+  sack.updateMatrixWorld()
+  const top=(x:number,z:number)=>new T.Raycaster(new T.Vector3(x,1,z),new T.Vector3(0,-1,0))
+    .intersectObject(sack,true)[0].point.y
+  for(const [x,z] of [[0,-.42],[-.39,-.16],[.39,-.16]]) expect(top(x,z)).toBeCloseTo(.009,3)
+  for(const x of [-.23,0,.23]) expect(top(x,-.16)).toBeGreaterThan(.03)
+  const fruit=handmade({kind:'thing',model:'date'})!.children[0] as T.Mesh
+  const skin=fruit.geometry.attributes.position
+  const heights=Array.from({length:97},(_,i)=>skin.getY(32*97+i))
+  expect(Math.max(...heights)-Math.min(...heights)).toBeGreaterThan(.02)
+  expect(fruit.geometry.attributes.color.count).toBe(skin.count)
+})
+
+const b34Look={kind:'person',body:'slim',hair:'short',robe:'#94633b',sash:'#e8ab4b',skin:'#ba8457',
+  hairColor:'#386567',beard:'none',brows:'thin',extras:['secondCloak']} as const
+
+it('B34 outer garment covers the body and sleeves and can be removed on every body',async()=>{
+  const models=await load('/')
+  for(const body of ['slim','round','old','child'] as const){
+    const actor=new Actor(models,{id:'man',name:'man',spot:'left',look:{...b34Look,body,extras:['secondCloak']}},0)
+    actor.update(0)
+    actor.root.updateMatrixWorld()
+    const cloak=actor.secondCloak!
+    expect(joint(cloak,'pocket').position.x).toBeLessThan(0)
+    const bounds=new T.Box3().setFromObject(cloak)
+    const skirt=cloak.children[0] as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>
+    expect(skirt.material.color.getHexString()).toBe('91432c')
+    const sleeves=()=>['L','R'].map(side=>joint(actor.rig,'upperArm_'+side).getObjectByName('outerSleeve')!)
+    for(const sleeve of sleeves()) expect(((sleeve as T.Mesh).geometry.attributes.position.count)).toBeGreaterThan(30)
+    for(const [x,z] of [[.8,.6],[1,0],[0,-1],[-1,0]]){
+      const outside=actor.rig.localToWorld(new T.Vector3(x,.35,z))
+      const center=actor.rig.localToWorld(new T.Vector3(0,.35,0))
+      const ray=new T.Raycaster(outside,center.sub(outside).normalize())
+      expect(ray.intersectObject(cloak,true).length).toBeGreaterThan(0)
+    }
+    expect(bounds.min.y).toBeGreaterThan(0)
+    expect(bounds.max.y).toBeGreaterThan(1.05*actor.rig.scale.y)
+    actor.showExtra('secondCloak',false)
+    actor.update(1)
+    expect(sleeves().some(sleeve=>sleeve.visible)).toBe(false)
+    expect(cloak.visible).toBe(false)
+    actor.showExtra('secondCloak',true)
+    expect(cloak.visible).toBe(true)
+  }
+})
+
+it('B34 focus and pick the cloak separately, then hide it',async()=>{
+  for(const [clientWidth,clientHeight] of [[390,844],[1440,900]]){
+    const stage=createStage({clientWidth,clientHeight} as HTMLCanvasElement,{base:'/'})
+    await stage.setCast([{id:'man',name:'man',spot:'left',look:{...b34Look,extras:['secondCloak'],cloak2:'#315333'}},
+      {id:'man.secondCloak',name:'cloak',spot:'offstage',look:{kind:'thing',model:'secondCloak'}},
+      {id:'sack',name:'sack',spot:'right',look:{kind:'thing',model:'sackHoles'}},
+      {id:'fruit',name:'fruit',spot:'center',look:{kind:'thing',model:'date'}}])
+    tick(100)
+    const {advance,manual}=windowMock.__scene
+    manual(true)
+    for(const id of ['fruit','sack','man.secondCloak']){
+      stage.focus(id)
+      advance(1)
+      const anchor=stage.anchor(id)
+      expect(anchor.visible,id).toBe(true)
+      expect(stage.pick(clientWidth/2,clientHeight/2),id).toBe(id)
+      if(id==='man.secondCloak'){
+        const outer=joint(world,'secondCloak').children[0] as T.Mesh<T.BufferGeometry,T.MeshLambertMaterial>
+        expect(outer.material.color.getHexString()).toBe('315333')
+        const pocket=joint(world,'pocket').getWorldPosition(new T.Vector3()).project(camera)
+        expect(stage.pick((1+pocket.x)*clientWidth/2,(1-pocket.y)*clientHeight/2)).toBe(id)
+      }
+    }
+    stage.show('man.secondCloak',false)
+    advance(.1)
+    expect(stage.anchor('man.secondCloak').visible).toBe(false)
+    expect(stage.pick(clientWidth/2,clientHeight/2)).toBe('man')
+    stage.dispose()
+  }
+})

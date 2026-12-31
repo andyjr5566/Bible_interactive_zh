@@ -130,11 +130,11 @@ function plan() {
     if (!win) add('重審', [['retry']])
   }
   const alternative = c.swaps.find(swap=>swap.ending)
-  const wrong = alternative && [alternative.solution,...next.values()].find(choice=>game.judge(c,verdict(choice),alternative.facts).next)
-  // 假設裡的事實不一定有字卡可以填（例如第三案的「牛先被頂死」），沒有就不試這兩項
-  const fillable = alternative?.facts.every((reading,slot)=>cards.some(id=>c.cards[id].reads[String(slot)]===reading))
+  // 假設裡的事實不一定有字卡可以填（例如第三案的「牛先被頂死」），填了也可能當場被擋回（第四、五案），這兩種都不試
+  const wrongCards = alternative?.facts.map((reading,slot)=>cards.find(id=>c.cards[id].reads[String(slot)]===reading)) ?? []
+  const fillable = !!alternative && wrongCards.every(Boolean) && !game.checkFacts(c,wrongCards)
+  const wrong = fillable && [alternative.solution,...next.values()].find(choice=>game.judge(c,verdict(choice),alternative.facts).next)
   if (fillable && wrong) {
-    const wrongCards=alternative.facts.map((reading,slot)=>cards.find(id=>c.cards[id].reads[String(slot)]===reading))
     add('判決全對查明錯', [['tab','facts'],...fill(wrongCards,'factSlot','fact'),['file'],['tab','verdict']])
     add('錯判演出', judge(wrong))
     add('錯寫結果', [['skip']], '錯寫結果')
@@ -142,7 +142,6 @@ function plan() {
     add('更正事情經過', [...fill(correctCards,'factSlot','fact'),['file'],['tab','verdict']])
   }
   if(fillable){
-    const wrongCards=alternative.facts.map((reading,slot)=>cards.find(id=>c.cards[id].reads[String(slot)]===reading))
     const law = c.solutions[0][0]
     add('查明對不上', [['tab','facts'],...fill(wrongCards,'factSlot','fact'),['file'],['tab','law'],['useLaw',law]], '查明對不上', game.judge(c,{law},alternative.facts).again)
     add('回去改查明', [['goFacts','facts']], '回去改查明')

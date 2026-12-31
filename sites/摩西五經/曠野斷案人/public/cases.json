@@ -1,5 +1,12 @@
 [
   {
+    "id": "lying-man",
+    "law": "ex21-18",
+    "title": "躺著不起來的人",
+    "number": "第六案",
+    "tone": "輕鬆"
+  },
+  {
     "id": "ox-kills-man",
     "law": "ex21-28",
     "title": "牛頂死了人",
@@ -21,10 +28,24 @@
     "tone": "輕鬆"
   },
   {
+    "id": "stolen-ox",
+    "law": "ex22-04",
+    "title": "牛不見了",
+    "number": "第五案",
+    "tone": "輕鬆"
+  },
+  {
     "id": "borrowed-donkey",
     "law": "ex22-14",
     "title": "借來的驢死了",
     "number": "第二案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "dig-wage",
+    "law": "lev19-13",
+    "title": "挖井的工錢",
+    "number": "第四案",
     "tone": "輕鬆"
   }
 ]

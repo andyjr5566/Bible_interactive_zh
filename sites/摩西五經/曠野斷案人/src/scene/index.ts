@@ -3,7 +3,7 @@ import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract
 import { Actor, ease } from './actor'
 import { camp } from './camp'
 import { load, joint, vector, type Models } from './models'
-import { sizes } from './handmade'
+import { sizes, prints } from './handmade'
 import { performanceFor, measure } from './play'
 import { drape } from './props'
 import { route, separate, smooth } from './waiting'
@@ -69,6 +69,11 @@ export const createStage:CreateStage=(canvas,{base})=>{
     landscape=camp(scene)
     landscape.light('dawn')
   })
+  function cloakOwner(id:string|null){
+    if(!id?.endsWith('.secondCloak')) return
+    const actor=actors.get(id.slice(0,-'.secondCloak'.length))
+    if(actor?.secondCloak) return actor
+  }
   function move(id:string|null,reset=id!==focus){
     if(reset){
       resetYaw=yaw
@@ -102,7 +107,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     }
     for(const actor of actors.values()){
       const look=actor.member.look
-      if(look.kind!=='thing'||look.model!=='groove'||!look.from||!look.to) continue
+      if(look.kind!=='thing'||!['groove','prints'].includes(look.model)||!look.from||!look.to) continue
       const from=actors.get(look.from)?.root.position
       const to=actors.get(look.to)?.root.position
       if(!from||!to) continue
@@ -112,7 +117,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
       actor.root.position.lerpVectors(from,to,.5)
       actor.root.position.y=0
       actor.root.rotation.y=Math.atan2(delta.x,delta.z)
-      actor.rig.scale.z=length
+      if(look.model==='prints') prints(actor.rig,length)
+      else actor.rig.scale.z=length
       actor.hit.scale.z=length/2
       actor.halo.scale.y=length/2
     }
@@ -149,12 +155,13 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const compactViewport=narrow&&!insets.whole
     const crowdClose=focus==='crowd'
     const over=focus?.startsWith('over:')?actors.get(focus.slice(5)):undefined
-    const selected=focus?actors.get(focus):undefined
+    const wearer=cloakOwner(focus)
+    const selected=wearer??(focus?actors.get(focus):undefined)
     const selectedLook=selected?.member.look
-    const clue=selectedLook?.kind==='thing'&&(['shoe','sacks'].includes(selectedLook.model)||!!sizes[selectedLook.model])||
+    const clue=!!wearer||selectedLook?.kind==='thing'&&(['shoe','sacks'].includes(selectedLook.model)||!!sizes[selectedLook.model])||
       selectedLook?.kind==='animal'&&selectedLook.model==='donkey'
     const placed=[...actors.values()].some(a=>a.member.place?.[portrait?'tall':'wide'])
-    const actor=crowdClose||compactViewport&&!placed&&!clue&&part==='face'
+    const actor=crowdClose||compactViewport&&!placed&&!clue&&!selected?.lying&&part==='face'
       ?undefined:turning??selected
     const close=crowdClose?undefined:actor
     const holder=actor?.member.look.kind==='thing'?actors.get(actor.member.look.heldBy??''):undefined
@@ -300,6 +307,11 @@ export const createStage:CreateStage=(canvas,{base})=>{
           if(dimensions){
             size=dimensions[1]*1.75+.14
             clueWidth=dimensions[0]*2.5
+            if(look.model==='sackHoles'||look.model==='date'){
+              direction.set(0,look.model==='sackHoles'?2.6:1.15,1).applyAxisAngle(vector(0,1,0),actor.root.rotation.y)
+              size=look.model==='sackHoles'?1.62:.098
+              clueWidth=dimensions[0]*2.65
+            }
             if(look.model==='well'||look.model==='groove') direction.y=.8
             if(look.model==='groove') size=actor.rig.scale.z*1.15
           }
@@ -325,6 +337,43 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(height<=500&&clue&&look.kind==='thing'&&look.model==='sacks'){
         size=1.04
         clueWidth=1.34
+      }
+      if(actor.lying){
+        const full=part==='whole'
+        target.copy(full?actor.hit.getWorldPosition(vector()):actor.point())
+        if(part==='feet'||part==='waist'){
+          target.copy(actor.root.localToWorld(vector(0,.25,part==='feet'?.88:.12).multiply(actor.rig.scale)))
+        }
+        const slope=T.MathUtils.lerp(.32,1.3,-actor.rig.rotation.x/1.49)
+        direction.set(0,full?1.65:slope,1).applyAxisAngle(vector(0,1,0),actor.yaw)
+        size=full?2.65:1.24
+        clueWidth=full?1.55:.94
+        framingTurn=1
+        center=.5
+      }
+      if(look.kind==='thing'&&['mat','prints','shovel','pot','ears','pillow','folded'].includes(look.model)){
+        target.copy(actor.point())
+        const flat=look.model==='mat'||look.model==='prints'||look.model==='shovel'&&!holder
+        direction.set(0,flat?2.1:look.model==='pot'?.96:.65,1).applyAxisAngle(vector(0,1,0),actor.root.rotation.y)
+        size=flat?actor.hit.scale.z*2.4:look.model==='shovel'?1.95:1.25
+        clueWidth=actor.hit.scale.x*2.5
+        framingTurn=1
+        center=.5
+      }
+      if(look.kind==='animal'&&look.fakeEars&&actor.rig.getObjectByName('fakeEars')?.visible){
+        target.y+=.34
+        size=3.1
+        clueWidth=2.1
+      }
+      if(actor===wearer&&actor.secondCloak){
+        const box=new T.Box3().setFromObject(actor.secondCloak)
+        box.getCenter(target)
+        const extent=box.getSize(vector())
+        size=extent.y*1.25
+        clueWidth=extent.x*1.4
+        direction.set(0,.12,1).applyAxisAngle(vector(0,1,0),actor.root.rotation.y)
+        center=.5
+        framingTurn=1
       }
       const aspect=clueWidth||(clue&&look.kind==='animal'&&look.dead?2.82:clue&&look.kind==='thing'&&look.model==='sacks'?1.54:size*.73)
       distance=Math.max(size*height/h,aspect*height/w)/.728
@@ -475,7 +524,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
       }
       if(sight&&other!==close&&other!==holder) other.watch(sight)
-      other.halo.visible=other.rig.visible&&!actor&&highlighted.has(other.member.id)
+      const cloakTarget=other.secondCloak?.visible&&highlighted.has(other.member.id+'.secondCloak')
+      other.halo.visible=other.rig.visible&&!actor&&(highlighted.has(other.member.id)||!!cloakTarget)
     }
     for(const other of actors.values()){
       const look=other.member.look
@@ -487,7 +537,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       }
       if(look.kind==='person'){
         for(const part of other.root.children){
-          if(['feet','crossed','stones'].includes(part.name)) part.traverse(o=>o.layers.set(other.rig.visible?0:1))
+          if(['feet','crossed','stones','restingLegs'].includes(part.name)) part.traverse(o=>o.layers.set(other.rig.visible?0:1))
         }
       }
     }
@@ -498,7 +548,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     playback?.advance(dt)
     const judge=actors.get('judge')!
     const crowd=landscape.crowd
-    const selected=focus?actors.get(focus):undefined
+    const selected=cloakOwner(focus)??(focus?actors.get(focus):undefined)
     if(division){
       const seconds=Math.min(8,time-division.start)
       lift=smooth(seconds/8)
@@ -591,6 +641,13 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(!holder) continue
       const hand=joint(holder.rig,'hand_R')
       const presenting=actor.member.id===focus&&look.model==='rope'
+      if(look.model==='shovel'){
+        actor.root.position.copy(hand.localToWorld(vector(0,-.067,0)))
+        actor.root.rotation.set(.19,holder.yaw,.21,'YXZ')
+        actor.rig.scale.setScalar(holder.rig.scale.y)
+        actor.root.visible=holder.root.visible&&actor.enabled
+        continue
+      }
       if(presenting){
         holder.presentRope()
         const left=joint(holder.rig,'hand_L').getWorldPosition(vector())
@@ -665,7 +722,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
         clear()
         const occupied=new Map<Spot,number>()
         const override=cast.find(member=>member.id==='judge')
-        const members=cast.filter(member=>member.id!=='judge')
+        const members=cast.filter(member=>member.id!=='judge'&&
+          !(member.look.kind==='thing'&&member.look.model==='secondCloak'))
         for(const [i,entry] of [...members,{...judge,place:override?.place}].entries()){
           const member={...entry}
           if(member.id==='jethro'||member.name==='葉忒羅'){
@@ -853,12 +911,28 @@ export const createStage:CreateStage=(canvas,{base})=>{
       const intersections=ray.intersectObjects(hits.map(actor=>actor.hit),false)
       const hit=intersections.find(entry=>hits.some(actor=>actor.hit===entry.object&&
         actor.member.look.kind==='thing'&&actor.member.look.model==='shoe'))??intersections[0]
-      return hits.find(actor=>actor.hit===hit?.object)?.member.id??null
+      const owner=hits.find(actor=>actor.hit===hit?.object)
+      let selected=owner?.member.id??null
+      let distance=hit?.distance??Infinity
+      for(const actor of hits){
+        if(!actor.secondCloak?.visible) continue
+        const id=actor.member.id+'.secondCloak'
+        if(highlighted.size&&!highlighted.has(id)&&focus!==id) continue
+        const garment=ray.intersectObject(actor.secondCloak,true)[0]
+        if(garment&&(actor===owner||garment.distance<distance)){
+          selected=id
+          distance=garment.distance
+        }
+      }
+      return selected
     },
     anchor(id){
-      const actor=actors.get(id)
+      const owner=cloakOwner(id)
+      const actor=owner??actors.get(id)
+      if(owner&&!owner.secondCloak?.visible) return {x:0,y:0,visible:false}
       if(focus==='crowd'||!actor?.root.visible||!actor.rig.visible) return {x:0,y:0,visible:false}
-      const point=actor.anchor().project(camera)
+      const point=owner?new T.Box3().setFromObject(owner.secondCloak!).getCenter(vector()):actor.anchor()
+      point.project(camera)
       const mobile=width<700&&!focus
       const drop=actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
       return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,

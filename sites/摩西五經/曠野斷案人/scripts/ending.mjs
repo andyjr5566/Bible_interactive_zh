@@ -78,7 +78,8 @@ async function run(size){
             if(distance<(linked?.58:.85)*(a.radius+b.radius)) fail('overlap',[a.id,b.id,distance])
           }
         }
-        const actor=p.speaker&&c.cast.find(m=>m.name===p.speaker)
+        const looks=c.cast.filter(m=>p.speaker&&m.name===p.speaker) // 同一個人可以有兩個樣子
+        const actor=looks.find(m=>p.bodies.some(b=>b.id===m.id))??looks[0]
         if(actor){
           const body=p.bodies.find(b=>b.id===actor.id)
           if(!body?.visible||body.head[1]>=p.box[1]) fail('outside',body?.head)

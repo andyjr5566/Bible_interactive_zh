@@ -22,15 +22,15 @@ const dialogue = {
   'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
 }
 const lookFields = {
-  person: 'kind body pose robe sash skin hair hairColor beard brows extras',
-  animal: 'kind model coat dead hornCloth patch wornNeck tethered',
-  thing: 'kind model knots legs cover bread from to heldBy under strap'
+  person: 'kind body pose robe sash skin hair hairColor beard brows extras cloak2',
+  animal: 'kind model coat dead hornCloth patch wornNeck tethered fakeEars sandals',
+  thing: 'kind model knots legs cover bread from to heldBy under strap purse color'
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles date'
 }
-const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket'.split(' ')
+const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak'.split(' ')
 
 function validateLook({id,look},file){
   if(id==='judge'&&look===undefined) return
@@ -40,12 +40,16 @@ function validateLook({id,look},file){
   const keys=lookFields[kind].split(' ')
   for(const key of Object.keys(look)) assert(keys.includes(key),where+key)
   if(kind==='person'){
+    if('cloak2' in look) assert(typeof look.cloak2==='string',where+'cloak2')
+    assert(look.pose===undefined||['sit','huddle','lie'].includes(look.pose),where+'pose')
     assert(look.extras===undefined||Array.isArray(look.extras),where+'extras')
     for(const item of look.extras??[]) assert(extras.includes(item),where+'extras '+item)
     return
   }
   assert(models[kind].split(' ').includes(look.model),where+'model '+look.model)
-  for(const key of ['wornNeck','tethered']){
+  if('purse' in look) assert(look.model==='pillow'&&typeof look.purse==='boolean',where+'purse')
+  if('color' in look) assert(look.model==='folded'&&typeof look.color==='string',where+'color')
+  for(const key of ['wornNeck','tethered','fakeEars','sandals']){
     if(key in look) assert(look.model==='ox'&&typeof look[key]==='boolean',where+key)
   }
 }
@@ -72,21 +76,21 @@ function validateEndings(data,file){
       const kind=shot.do
       assert(Object.hasOwn(required,kind),where+' 不認得的套式 '+kind)
       for(const key of required[kind]) assert(shot[key],where+' '+kind+' 缺少 '+key)
-      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['leave','show']:[])]
+      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['pair','sit','split','walk'].includes(kind)
+      const group=['pair','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
       assert(new Set(roles).size===roles.length&&roles.every(id=>cast.get(id)?.look.kind==='person'),where+' 人物')
-      if(group) assert(kind==='walk'?roles.length>0:roles.length===2,where+' 人數')
+      if(group) assert(kind==='walk'||kind==='wide'?roles.length>0:roles.length===2,where+' 人數')
       const item=cast.get(shot.what)?.look
       if(kind==='roll'){
         assert(item?.model==='table'&&cast.get(shot.to)?.look.model==='well',where+' 圓桌和井')
       }else if(shot.what){
         assert(item?.kind==='animal'||kind==='give'&&item?.model==='purse',where+' 交付物 '+shot.what)
       }
-      if(shot.show) assert(Array.isArray(shot.show)&&shot.show.every(id=>cast.get(id)?.look.kind==='thing'),where+' show 只能放東西')
+      if(shot.show) assert(Array.isArray(shot.show)&&shot.show.every(id=>cast.get(id)?.look.kind==='thing'||cast.get(id)?.look.pose==='lie'),where+' show 只能放東西或躺著的人')
       if(shot.leave) assert(cast.get(shot.leave)?.look.kind==='person',where+' 離場人物')
       if(shot.carry) assert(cast.get(shot.carry)?.look.model==='sacks',where+' 糧袋')
       for(const faces of [shot.moods,shot.turns]){
@@ -98,8 +102,8 @@ function validateEndings(data,file){
       for(const [name,text,cue] of scene.lines??[]){
         assert(typeof name==='string'&&typeof text==='string'&&text.trim(),where+' 台詞')
         if(name&&name!==data.crowdName&&!cue?.offstage){
-          const id=data.cast.find(m=>m.name===name)?.id
-          assert(id&&(kind==='wide'||roles.includes(id)||kind==='split'&&id==='aaron'),where+' 說話的人不在場 '+name)
+          const ids=data.cast.filter(m=>m.name===name).map(m=>m.id) // 同一個人可以有兩個樣子（躺著、拄杖）
+          assert(ids.length&&(kind==='wide'||ids.some(id=>roles.includes(id)||kind==='split'&&id==='aaron')),where+' 說話的人不在場 '+name)
         }
         if(cue?.late!==undefined) assert(typeof cue.late==='boolean',where+' late')
       }
@@ -127,7 +131,7 @@ const cases = files.map(file => {
   for (const member of data.cast) {
     validateLook(member,file)
     const look=member.look
-    if(look?.model==='groove'&&(look.from||look.to)){
+    if(['groove','prints'].includes(look?.model)&&(look.from||look.to)){
       assert(look.from!==look.to&&[look.from,look.to].every(id=>data.cast.some(m=>m.id===id&&m!==member)),file+' '+member.id+' from / to')
     }
     if (!member.place) continue
@@ -139,6 +143,14 @@ const cases = files.map(file => {
       // The canvas fallback also needs the default appearance and spot.
       Object.assign(member, JSON.parse(read('src/scene/judge.json')))
     }
+  }
+  // Save validation requires each target in the cast. The scene renders this
+  // entry on the wearer, so it never needs an independent position.
+  for(const id of Object.keys(data.targets)){
+    if(!id.endsWith('.secondCloak')) continue
+    const wearer=data.cast.find(member=>member.id===id.slice(0,-'.secondCloak'.length))
+    assert(wearer?.look?.extras?.includes('secondCloak')&&!data.cast.some(member=>member.id===id),file+' '+id)
+    data.cast.push({id,name:data.targets[id],spot:'offstage',look:{kind:'thing',model:'secondCloak'}})
   }
   assert(Array.isArray(data.story) && data.story.length>=2 && data.story.length<=4 &&
     data.story.every(line=>typeof line==='string' && line.trim() && [...line].length<=24),file+' story')
@@ -174,7 +186,7 @@ const cases = files.map(file => {
   if (data.jokes) {
     const actors = new Set(data.cast.map(member=>member.name).concat(Object.values(data.targets).map(name=>name.split('裡的').at(-1)),[data.crowdName,'']))
     const on = new Set(data.cast.map(member=>member.id).concat(['all']))
-    const acts = new Set(['talk','point','nod','shake','shrug','flinch','wobble','stepBack','lookAway','stare','moo','cough','turnBack','bite','sweat'])
+    const acts = new Set(['talk','point','nod','shake','shrug','flinch','wobble','stepBack','lookAway','stare','moo','cough','turnBack','bite','sweat','sitUp','yawn','doze'])
     const moods = new Set(['calm','shock','angry','smug','cry','guilty','tired'])
     const crowds = new Set(['laugh','hush','stepBack','cheer','whisper','leave'])
     assert(solemn||data.jokes.length>=20, file+' 笑話少於 20 種')

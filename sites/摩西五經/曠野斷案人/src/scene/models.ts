@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { handmade, dress, spots, wornNeck } from './handmade'
+import { handmade, dress, spots, wornNeck, wraps, disguise } from './handmade'
 import type { Look, PersonLook } from './contract'
 
 export const sides = ['L','R'] as const
@@ -238,11 +238,11 @@ export function person(models:Models,look:PersonLook) {
     }
     if(look.pose||look.hair==='scarf') root.add(detail('crossed'))
   }
-  if(!extras.includes('bareFoot')&&!look.pose){
+  if(!extras.includes('bareFoot')&&(!look.pose||look.pose==='lie')){
     for(const sign of [-1,1]){
       const shoe=detail('shoe')
       shoe.position.set(sign*({round:.42,old:.26,slim:.185}[style])*.45,0,.066)
-      if(look.hair==='scarf') joint(root,'raised').add(shoe)
+      if(look.hair==='scarf'||look.pose==='lie') joint(root,'raised').add(shoe)
       else body.add(shoe)
     }
   }
@@ -258,6 +258,7 @@ export function person(models:Models,look:PersonLook) {
   bake(root,{skin:look.skin,robe:look.robe,sash:look.sash,hair:look.hairColor,brow:look.hair==='scarf'?'#39251e':look.hairColor},
     name=>name==='reed'||name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
       (changeFeet||extras.includes('mud'))&&name.startsWith('body_')||/^(head|upperArm_|forearm_|grass|brows_|lid_|pupil_|tear_|rim_|mouth_|sweat)/.test(name))
+  if(extras.includes('handWraps')) for(const side of sides) wraps(joint(root,'hand_'+side))
   dress(root,look)
   return root
 }
@@ -332,6 +333,7 @@ export function model(models:Models,look:Look) {
   bake(root,{coat:look.coat},name=>!look.dead && /^(head|ear_|tail|jaw|tongue|lid_|pupil_|hornCloth|front_|back_)/.test(name))
   if(!donkey&&look.wornNeck) wornNeck(root,look.coat)
   if(!donkey&&look.patch) spots(root)
+  if(!donkey&&(look.fakeEars||look.sandals)) disguise(root,look)
   if (look.dead) root.position.y=donkey?.326:-new T.Box3().setFromObject(root,true).min.y-.045
   return root
 }

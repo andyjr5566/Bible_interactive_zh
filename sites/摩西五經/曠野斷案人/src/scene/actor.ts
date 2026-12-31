@@ -1,6 +1,6 @@
 import * as T from 'three'
 import { bake, ball, joint, model, sides, vector, type Models } from './models'
-import { seatedRobe, seatedShoulder, sizes, bucket, tether } from './handmade'
+import { secondCloak, seatedRobe, seatedShoulder, sizes, bucket, tether, bedding } from './handmade'
 import { prop, grip, reach } from './props'
 import type { CastMember, Gesture, Mood, Spot } from './contract'
 
@@ -20,7 +20,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -103,12 +103,16 @@ export class Actor {
   wet=false
   private splash=new T.Group()
   private sitting=0
+  private bed?:ReturnType<typeof bedding>
+  get lying(){return !!this.bed&&this.sitting>0}
   private seat?:T.Group
   private standingHeight=0
   private shoulderHeight=0
   private bucket?:T.Group
   private updateTether?:()=>void
   private bare=false
+  private outerFit?:ReturnType<typeof secondCloak>
+  get secondCloak(){return this.outerFit?.cloak}
   private body?:T.Object3D
   private hem?:T.Object3D
   private feet?:T.Object3D
@@ -139,6 +143,9 @@ export class Actor {
         this.hit.position.y=.64
         this.halo.scale.setScalar(.54)
       }
+      if(look.extras?.includes('secondCloak')){
+        this.outerFit=secondCloak(this.rig,look)
+      }
       this.rightShoulder=joint(this.rig,'upperArm_R').position.x
       this.body=joint(this.rig,'body_'+(look.body==='child'?'slim':look.body))
       this.hem=joint(this.rig,'raised')
@@ -159,6 +166,12 @@ export class Actor {
         this.wobbleLeg=leg
       }
       this.sitting=look.pose?1:0
+      if(look.pose==='lie'){
+        this.bed=bedding(look,this.rig)
+        this.root.add(this.bed.legs)
+        this.bed.legs.scale.copy(this.rig.scale)
+        this.yaw=0
+      }
       for(const name of ['cup','pen','cloak'] as const){
         if(look.extras?.includes(name)) this.prop(name)
       }
@@ -261,6 +274,10 @@ export class Actor {
         this.hit.position.y=.81
         this.halo.scale.set(.66,1,1)
       }
+      if(look.fakeEars&&!look.dead){
+        this.hit.scale.y=1.28
+        this.hit.position.y=1.24
+      }
       if(look.dead){
         this.rig.updateWorldMatrix(true,true)
         const worldBox=new T.Box3().setFromObject(this.rig)
@@ -295,6 +312,20 @@ export class Actor {
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
       }
+      if(look.model==='mat'||look.model==='prints'||look.model==='shovel'||look.model==='ears'){
+        const depth=look.model==='mat'?1.27:look.model==='shovel'?.79:.55
+        this.hit.scale.z=depth
+        this.halo.scale.y=depth+.08
+        if(look.model==='shovel'&&look.heldBy){
+          this.hit.scale.set(.2,.8,.18)
+          this.hit.position.y=0
+        }
+      }
+      if(look.model==='sackHoles'||look.model==='date'){
+        this.hit.scale.z=look.model==='sackHoles'?.69:.028
+        this.halo.scale.y=this.hit.scale.z+.06
+        if(look.model==='date') this.halo.position.y=.004
+      }
       if(look.model==='shoe'){
         this.hit.scale.set(.24,.12,.24)
         this.hit.position.y=.07
@@ -319,10 +350,12 @@ export class Actor {
       for(const part of bag.children) if(part instanceof T.Mesh) part.visible=visible
     }
     if(name==='mud') this.rig.traverse(part=>{if(part.name==='mud') part.visible=visible})
-    if(['legs','cover','bread'].includes(name)){
+    if(['legs','cover','bread','purse','fakeEars','sandal'].includes(name)){
       const extra=this.rig.getObjectByName(name)
       if(extra) extra.visible=visible
     }
+    if(name==='secondCloak'&&this.secondCloak) this.secondCloak.visible=visible
+    if(name==='handWraps') this.rig.traverse(part=>{if(part.name===name) part.visible=visible})
     if(this.member.look.kind!=='person') return
     if(name==='bareFoot'&&this.feet){
       this.bare=visible
@@ -404,6 +437,22 @@ export class Actor {
       joint(this.feet,'foot_R').position.z=this.bare?.065:.215
       joint(this.feet,'foot_R').position.x=this.bare?-.106:-.19
       joint(this.feet,'shodLeft').position.set(.19,0,.215)
+    }
+    if(this.bed){
+      this.bed.legs.visible=this.bed.torso.visible=seated
+      this.hem.visible=!seated&&!this.body.visible
+      if(this.legs) this.legs.visible=false
+      this.rig.rotation.x=0
+      this.head.position.z=look.kind==='person'&&look.body==='old'?.21:0
+      this.rig.position.z=0
+      this.hit.scale.z=.5*this.rig.scale.z
+      this.hit.position.z=0
+      this.hit.position.y=.96*this.rig.scale.y
+      this.hit.scale.y=1.04*this.rig.scale.y
+      this.halo.scale.y=this.halo.scale.x
+      this.baseY=0
+      this.rig.position.y=0
+      return
     }
     if(this.legs){
       this.legs.visible=seated
@@ -508,12 +557,22 @@ export class Actor {
   update(t:number,night=false){
     const {look}=this.member
     const g=this.gesture
+    if(this.shoulderRest){
+      joint(this.rig,'upperArm_R').position.copy(this.shoulderRest)
+      this.shoulderRest=undefined
+    }
     const p=clamp((t-this.start)/(duration[g]??.84))
     const pulse=sin(p*PI)
     const local=t+this.phase
     if(p>=1) this.stop()
     this.halo.material.opacity=.82+.18*sin(t*3)
-    if(look.kind==='thing'||(look.kind==='animal'&&look.dead)) return
+    if(look.kind==='thing'){
+      if(look.model==='pot') this.rig.children.forEach((part,i)=>{
+        if(part.name==='steam') part.rotation.z=.12*sin(t*1.6+i)
+      })
+      return
+    }
+    if(look.kind==='animal'&&look.dead) return
     const turn=g==='turnBack'?ease(p*4.4)*ease((1-p)*4.4):0
     this.turn=turn
     this.root.rotation.y=this.yaw+(PI+.35)*turn
@@ -565,11 +624,14 @@ export class Actor {
     this.head.rotation.set((look.body==='old'?.18:0)+nod-.2*flinch+.21*cough-back*.16,
       shake+.04*breath+value(6)*.48+this.glance,-value(6))
     const blink=g==='stare'?0:Math.max(0,sin(local*1.35))**110
-    const mouth=this.talking||cough||this.pant?'open':expression[5]
+    const yawn=g==='yawn'?T.MathUtils.smoothstep(p,0,.33)*(1-T.MathUtils.smoothstep(p,.65,1)):0
+    const doze=g==='doze'?T.MathUtils.smoothstep(p,0,.76)*(1-T.MathUtils.smoothstep(p,.76,.87)):0
+    this.head.rotation.x+=.66*doze-.31*yawn
+    const mouth=this.talking||cough||this.pant||yawn?'open':expression[5]
     for(const child of this.head.children) {
       if(child.name.startsWith('mouth_')) child.visible=child.name==='mouth_'+mouth
     }
-    joint(this.head,'mouth_open').scale.y=.42+speech*.86+cough+this.pant*(.6+.35*breath)
+    joint(this.head,'mouth_open').scale.y=.42+speech*.86+cough+1.15*yawn+this.pant*(.6+.35*breath)
     for(const side of sides){
       const s=side==='L'?1:-1
       const brow=joint(this.head,'brows_'+look.brows+'_'+side)
@@ -579,7 +641,7 @@ export class Actor {
       if(look.body==='child'){
         brow.position.z=.193-.32*(brow.position.y-.373)
       }
-      joint(this.head,'lid_'+side).rotation.x=-value(2)-(ask?.51:0)+blink*1.9
+      joint(this.head,'lid_'+side).rotation.x=-value(2)-(ask?.51:0)+blink*1.9+1.65*(doze+yawn)
       const pupil=joint(this.head,'pupil_'+side)
       const gaze=value(3)+.019*Math.max(0,sin(local*.78))**7
       pupil.position.set(gaze,value(4),.054-3*gaze*gaze)
@@ -706,7 +768,17 @@ export class Actor {
       }else if(name==='pen') item.rotation.z=-.05
       if(name==='cloak') item.scale.setScalar(.62)
     }
+    if(this.lying){
+      const up=g==='sitUp'?ease(p*5)*(1-T.MathUtils.smoothstep(p,.51,1)):0
+      this.recline(up,flinch,cough)
+    }
+    if(yawn) this.coverMouth(yawn)
     if(this.bucket) this.holdBucket()
+    if(this.outerFit){
+      const {cloak,sleeves,shoulder}=this.outerFit
+      cloak.scale.y=joint(this.rig,'upperArm_L').position.y/shoulder
+      for(const sleeve of sleeves) sleeve.visible=cloak.visible
+    }
     const sweat=joint(this.head,'sweat')
     const drop=clamp((t-this.sweatAt)/1.13)
     sweat.visible=drop<1
@@ -714,6 +786,49 @@ export class Actor {
     sweat.position.x=.235+drop*.09
     this.splash.visible=this.wet
   }
+  private recline(up:number,flinch:number,cough:number){
+    const {hip,legs,cushion}=this.bed!
+    const scale=this.rig.scale.y
+    const tilt=(1-up)*(1.49-.09*flinch-.06*cough)
+    this.rig.rotation.x=-tilt
+    this.rig.position.y=scale*(.29+.02*(1-up)-hip*Math.cos(tilt))
+    this.rig.position.z=scale*hip*Math.sin(tilt)
+    if(this.member.look.kind==='person'&&this.member.look.body==='old'){
+      this.head.position.z=.065+.145*up
+      this.head.rotation.x-=.18*(1-up)
+    }
+    this.head.rotation.x+=.55*(1-up)
+    cushion.position.z=-this.head.position.y+hip
+    cushion.position.y=this.head.scale.y>1?.09:.15
+    legs.position.y=.045
+    this.hit.scale.set(.57*scale,(.53+.24*up)*scale,(1.28-.49*up)*scale)
+    this.hit.position.set(0,(.43+.29*up)*scale,.26*up*scale)
+    this.halo.scale.y=this.hit.scale.z+.12
+  }
+
+  private shoulderRest?:T.Vector3
+  private coverMouth(weight:number){
+    const upper=joint(this.rig,'upperArm_R')
+    const fore=joint(this.rig,'forearm_R')
+    const target=this.head.localToWorld(vector(-.035,.045,.405))
+    const point=upper.parent!.worldToLocal(target).sub(upper.position)
+    this.shoulderRest=upper.position.clone()
+    const lean=Math.max(0,point.length()-.45)*weight
+    const shift=point.clone().normalize().multiplyScalar(lean)
+    upper.position.add(shift)
+    point.sub(shift)
+    const length=Math.min(.45,point.length())
+    const direction=point.normalize()
+    const bend=vector(-1,-.55,.3).projectOnPlane(direction).normalize()
+    const elbow=direction.clone().multiplyScalar(length/2)
+    elbow.addScaledVector(bend,Math.sqrt(.225**2-length**2/4))
+    const down=vector(0,-1,0)
+    const raise=new T.Quaternion().setFromUnitVectors(down,elbow.clone().normalize())
+    const fold=new T.Quaternion().setFromUnitVectors(down,direction.multiplyScalar(length).sub(elbow).normalize())
+    upper.quaternion.slerp(raise,weight)
+    fore.quaternion.slerp(raise.invert().multiply(fold),weight)
+  }
+
   private holdBucket(){
     const bucket=this.bucket!
     const sitting=this.sitting
@@ -739,8 +854,16 @@ export class Actor {
   anchor(){
     const point=this.point()
     const look=this.member.look
+    if(this.lying){
+      point.y+=.38*this.rig.scale.y
+      return point
+    }
+    if(look.kind==='animal'&&look.fakeEars&&this.rig.getObjectByName('fakeEars')?.visible){
+      point.y+=1.4
+      return point
+    }
     if(look.kind==='thing'&&sizes[look.model]){
-      point.y+=this.hit.scale.y+.06
+      point.y+=this.hit.scale.y+(look.model==='date'?.006:.06)
       return point
     }
     point.y+=look.kind==='thing'?look.model==='shoe'?.08:look.model==='sacks'?.52:.28:

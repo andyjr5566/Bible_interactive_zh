@@ -6,7 +6,7 @@ export type Gesture =
   | 'idle' | 'talk' | 'shrug' | 'point' | 'nod' | 'shake' | 'cough' | 'flinch' | 'sweat'
   | 'turnBack'            // 轉身讓人看見背後，再轉回來
   | 'stepBack'            // 小跳三步往後退，停一下，再走回原位；人和牛都會
-  | 'moo' | 'lick' | 'bite' | 'lookAway' | 'stare' | 'wobble' | 'oath';
+  | 'moo' | 'lick' | 'bite' | 'lookAway' | 'stare' | 'wobble' | 'oath' | 'sitUp' | 'yawn' | 'doze';
 
 /** 排隊的人一起做的反應。leave＝隊伍最後面的三個人起身離開，不再回來（至少留五個人），setCast 後恢復 */
 export type Crowd = 'stepBack' | 'hush' | 'laugh' | 'whisper' | 'cheer' | 'leave';
@@ -15,16 +15,17 @@ export type Crowd = 'stepBack' | 'hush' | 'laugh' | 'whisper' | 'cheer' | 'leave
 export interface PersonLook {
   kind: 'person';
   body: 'slim' | 'round' | 'old' | 'child';
-  pose?: 'sit' | 'huddle';
-  robe: string; sash: string; skin: string;
+  pose?: 'sit' | 'huddle' | 'lie';
+  robe: string; cloak2?: string; sash: string; skin: string;
   hair: 'short' | 'curly' | 'bald' | 'wrap' | 'scarf'; hairColor: string;
   beard: 'none' | 'short' | 'long' | 'mustache';
   brows: 'thin' | 'thick' | 'bushy';
   /** patches＝背後三個補丁、grass＝手裡一把草、board＝寫字板和蘆葦筆、staff＝杖 */
-  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket')[];
+  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak')[];
 }
-export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake'
+export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean; fakeEars?: boolean; sandals?: boolean }
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'date' | 'secondCloak'
+  purse?: boolean; color?: string
   knots?: number; legs?: boolean; cover?: boolean; bread?: boolean; from?: string; to?: string
   heldBy?: string; under?: string; strap?: string }
 export type Look = PersonLook | AnimalLook | ThingLook;
@@ -49,7 +50,7 @@ export type Shot = { moods?:Faces; turns?:Faces } & (
   | { do:'roll'; who:string; what:string; to:string }
   | { do:'solo'; who:string }
   | { do:'walk'; who:string[]; carry?:string }
-  | { do:'wide'; leave?:string; show?:string[] }
+  | { do:'wide'; who?:string[]; leave?:string; show?:string[] }
   | { do:'night' }
 )
 // game.ts uses Step[] for both a single shot and an empty joke sequence.
