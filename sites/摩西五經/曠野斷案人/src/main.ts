@@ -123,7 +123,7 @@ let waiting=0
 let pending=Promise.resolve()
 function setCast(id:string,members:CastMember[]) {
   pending=pending.then(async()=>{
-    if (cast===id) return
+    if (id && cast===id) return // 空的名字是案子：每一案都要重新擺，不可以跳過
     await scene.setCast(members)
     cast=id
     waiting=-1

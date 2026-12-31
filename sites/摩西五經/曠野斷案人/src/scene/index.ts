@@ -747,6 +747,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
         arrange()
         move(null,true)
         elapsed=1
+        yaw=pitch=0 // 換了場景，上一案拖過的角度不留著
+        scale=resetTime=1
         await renderer.compileAsync(scene,camera)
         if(!disposed) resume()
       }catch(error){rejectReady(error);throw error}
