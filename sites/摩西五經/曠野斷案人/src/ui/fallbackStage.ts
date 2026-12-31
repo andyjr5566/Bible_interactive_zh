@@ -20,6 +20,10 @@ export const createStage:CreateStage = canvas => {
   let progress=0
   let light:Light='dawn'
   let waiting=12
+  let aisle=false
+  let division:ReturnType<typeof setTimeout>|undefined
+  let finishDivision:()=>void=()=>{}
+  let playback:ReturnType<typeof timeline>|undefined
   function draw() {
     const w = canvas.clientWidth, h = canvas.clientHeight
     const scale = Math.min(2,devicePixelRatio)
@@ -44,6 +48,7 @@ export const createStage:CreateStage = canvas => {
     if (!roles && !focus) {
       const count=Math.min(waiting,Math.max(12,Math.floor(width/12)))
       for (let i=0;i<count;i++) {
+        if (aisle && Math.abs(i-count/2)<3) continue
         const x=insets.left+width*(i+.5)/count
         const y=insets.top+height*(.08+.04*(i%3))
         ctx.fillStyle=['#926344','#7a7964','#68617a'][i%3]
@@ -84,10 +89,33 @@ export const createStage:CreateStage = canvas => {
   resize.observe(canvas)
   const stage:ReturnType<CreateStage> & {setWaiting:(n:number)=>void}={
     ready:Promise.resolve(),
-    async setCast(list) { roles=undefined; cast=structuredClone(list); hidden.clear(); focus=null; draw() },
+    async setCast(list) { stage.skip(); aisle=false; roles=undefined; cast=structuredClone(list); hidden.clear(); focus=null; draw() },
     setLight(value){light=value;draw()},
     setWaiting(n){waiting=n;draw()},
-    focus(id){focus=id==='crowd'?null:id; canvas.dataset.camera=id??''; draw()},
+    setAisle(open){aisle=open;draw()},
+    divide(ids){
+      stage.skip()
+      bright=ids
+      return new Promise<void>(resolve=>{
+        finishDivision=()=>{
+          clearTimeout(division)
+          division=undefined
+          bright=[]
+          waiting=0
+          draw()
+          resolve()
+        }
+        division=setTimeout(finishDivision,8000)
+      })
+    },
+    skip(){
+      playback?.skip()
+      playback=undefined
+      if (division) finishDivision()
+      talking.clear()
+      draw()
+    },
+    focus(id){focus=id==='crowd'||id?.startsWith('over:')?null:id; canvas.dataset.camera=id??''; draw()},
     async crowd(){},
     focusJudge(_mood,_wet){focus=null; canvas.dataset.camera='judge'; draw()},
     mood(){},
@@ -129,6 +157,7 @@ export const createStage:CreateStage = canvas => {
         finish(){talking.clear()},
         turns(){}
       })
+      playback=play
       let last=performance.now()
       play.advance(0)
       const timer=setInterval(()=>{
@@ -151,7 +180,7 @@ export const createStage:CreateStage = canvas => {
     onFrame(fn){callbacks.add(fn); return ()=>callbacks.delete(fn)},
     setInsets(value){insets=value; draw()},
     highlight(ids){bright=ids??[]; draw()},
-    dispose(){resize.disconnect(); callbacks.clear()}
+    dispose(){stage.skip();resize.disconnect(); callbacks.clear()}
   }
   return stage
 }

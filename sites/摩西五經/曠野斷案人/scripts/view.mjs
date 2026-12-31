@@ -1,15 +1,19 @@
 // 拍主畫面、故事、早晚、試玩間、審過的案子每一頁：node scripts/view.mjs <輸出資料夾> <網址> [寬x高…]
 import {mkdirSync} from 'node:fs'
-const {launch,sleep}=await import('../../../../tools/browser.mjs').catch(()=>import('../../../../../../tools/browser.mjs'))
+const {launch,sleep,pool}=await import('../../../../tools/browser.mjs').catch(()=>import('../../../../../../tools/browser.mjs'))
 const [out,url,...rest]=process.argv.slice(2)
 if(!out||!url) throw new Error('node scripts/view.mjs <輸出資料夾> <網址> [寬x高…]')
 mkdirSync(out,{recursive:true})
-const sizes=rest.length?rest:['1440x900','844x390','740x360','390x844']
-await Promise.all(sizes.map(async size=>{
+const sizes=rest.length?rest:['1440x900','844x390','740x360','390x844','1024x768','900x900','768x1024']
+await pool(sizes,4,async size=>{
   const [width,height]=size.split('x').map(Number)
   const t=await launch({width,height,mobile:width<=844,gpu:true})
   const js=x=>t.evaluate(x)
-  const click=(action,id='')=>js(`document.querySelector('[data-action="${action}"][data-id="${id}"]').click()`)
+  const click=async(action,id='')=>{
+    const selector=`[data-action="${action}"][data-id="${id}"]`
+    await wait(selector)
+    await js(`document.querySelector('${selector}').click()`)
+  }
   const wait=async selector=>{
     for(let i=0;i<90;i++){
       if(await js(`!!document.querySelector('${selector}')`).catch(()=>false))return
@@ -20,13 +24,13 @@ await Promise.all(sizes.map(async size=>{
   const shot=async(name,selector)=>{
     await wait(selector)
     await js("document.querySelector('.story-paper')?.click()")
-    await sleep(520)
-    const problems=await js(`[...document.querySelectorAll('button,main,header,p,small')].filter(e=>{
+    await sleep(name.startsWith('finale')?650:380)
+    const problems=await js(`[...document.querySelectorAll('button,main,header,p,small,b,section,nav')].filter(e=>{
       const r=e.getBoundingClientRect()
       if(!r.height||e.closest('.result-content')&&r.top>innerHeight)return false
-      return r.x<-.5||r.right>innerWidth+.5||!e.closest('.result-content')&&(r.top<-.5||r.bottom>innerHeight+.5)||parseFloat(getComputedStyle(e).fontSize)<14||e.tagName==='BUTTON'&&r.height<43.9
+      return e.matches('main.finale,main.finale section')&&e.scrollWidth>e.clientWidth+1||r.x<-.5||r.right>innerWidth+.5||!e.closest('.result-content')&&(r.top<-.5||r.bottom>innerHeight+.5)||parseFloat(getComputedStyle(e).fontSize)<14||e.tagName==='BUTTON'&&r.height<43.9
     }).map(e=>[e.innerText.slice(0,10),e.getBoundingClientRect().toJSON()])`)
-    if(problems.length)console.log(size,name,JSON.stringify(problems).slice(0,450))
+    if(problems.length){process.exitCode=1;console.log(size,name,JSON.stringify(problems).slice(0,450))}
     await t.shot(out+'/'+size+'-'+name+'.png')
   }
   const nav=async hash=>{
@@ -50,20 +54,55 @@ await Promise.all(sizes.map(async size=>{
     await shot('resume','[data-action=resetDays]')
     await click('lab')
     await shot('lab','.lab .rows')
-    for(const id of ['0:sunset','1:morning','1:sunset','2:morning','2:sunset','0:endless','2:finale']){
+    for(const id of ['0:sunset','1:morning','1:sunset','2:morning','2:sunset','0:endless']){
       await click('visit',id)
       await shot(id.replace(':','-'),'main.story.lobby')
       if(id==='2:sunset'){
         await sleep(3400)
         await shot('2-night','main.story.lobby')
       }
-      if(id==='2:finale'){
-        await click('advance')
-        await shot('total','[data-action=endless]')
-      }
       await nav('lab')
       await wait('.lab .rows')
     }
+    for(const beat of [1,2,3,4,5,6,7,8,9,10,11]){
+      const parts=beat===4?3:1
+      for(let part=0;part<parts;part++){
+        await js('window.__game.jumpFinale('+beat+','+part+')')
+        const selector='main[data-beat="'+beat+'"]'
+        if(beat===3) {
+          await shot('finale-3-silence',selector)
+          await wait(selector+' p')
+        }
+        await shot('finale-'+beat+(parts>1?'-'+part:''),selector)
+        if(beat===7) {
+          await sleep(3500)
+          await shot('finale-7-divide',selector)
+        }
+        if(beat===6) {
+          await click('chooseLeader')
+          await shot('finale-6-reply',selector+' p')
+          await click('skip')
+          await wait('[data-action=nextLeader]')
+          for(let i=0;i<2;i++){
+            await click('nextLeader')
+            await wait('[data-action=chooseLeader]:enabled')
+            await click('chooseLeader')
+            await wait('[data-action=skip]')
+            await click('skip')
+            await wait('[data-action=nextLeader]')
+          }
+          await shot('finale-6-ready','[data-action=sendLeaders]')
+        }
+      }
+      if([2,5,9].includes(beat)){
+        await click('skip')
+        await shot('finale-'+beat+'-choice','main[data-beat="'+beat+'"] button')
+      }
+    }
+    await click('skip')
+    await shot('total','[data-action=endless]')
+    await nav('lab')
+    await wait('.lab .rows')
     await click('jump','ox-gores-ox/win')
     await wait('[data-action=skip]')
     await click('skip')
@@ -78,7 +117,9 @@ await Promise.all(sizes.map(async size=>{
     await click('endless')
     await click('unlock')
     await shot('endless','[data-action=begin]')
-    console.log(size,t.consoleLog.filter(x=>x.includes('[error]')||x.includes('[exception]')).slice(0,3))
-  }catch(e){console.log(size,e.message,t.consoleLog.slice(-3))}
+    const errors=t.consoleLog.filter(x=>x.includes('[error]')||x.includes('[exception]'))
+    if(errors.length)process.exitCode=1
+    console.log(size,errors.slice(0,3))
+  }catch(e){process.exitCode=1;console.log(size,e.message,t.consoleLog.slice(-3))}
   finally{await t.close()}
-}))
+})

@@ -1,4 +1,4 @@
-﻿import type { EndingLine, Shot, ShotOptions } from './contract'
+import type { EndingLine, Shot, ShotOptions } from './contract'
 
 export function duration(shot:Shot,lines:EndingLine[]) {
   const motion = {give:2.1,offer:2.1,take:2.25,feed:2.1,split:1.65,walk:2.95,
@@ -11,7 +11,7 @@ export function duration(shot:Shot,lines:EndingLine[]) {
     end=start+length
     return {start,end,line}
   })
-  const action=Math.max(motion,...cues.map(({start,line:[,,cue]})=>cue?.act==='oath'?start+3.5:0))
+  const action=Math.max(motion,...cues.map(({start,line:[,,cue]})=>cue?.act==='oath'?start+3.5:cue?.act==='drape'?start+2.4:cue?.act==='drink'?start+2.15:cue?.act==='worn'?start+1.65:0))
   return {action,cues,length:shot.do==='night'?.9:Math.max(1.8,Math.max(action,end)+.5)}
 }
 

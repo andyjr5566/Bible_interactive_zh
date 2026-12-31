@@ -30,6 +30,8 @@ export interface JokeCommon { ask:string[]; after:string[]; repeat:string[]; tir
 export interface Scene { lines?: Line[], steps: Step[], light?: Light }
 type Ending = After & { news: string, scenes: Scene[], hint?:string }
 export interface Case {
+  leader?:{id:string, ok:boolean, quote:string, reply:string}[]
+  final?:boolean
   guide?: MapOf<string>
   crowdName?: string
   confess: string[]

@@ -1,3 +1,5 @@
+import { enterFinale,move } from './engine/finale'
+import { elder,finaleCast,showFinale } from './ui/finale'
 import { music, updateMusic } from './music'
 import './skin.css'
 import './styles.css'
@@ -96,7 +98,7 @@ if (!stage) {
   stage=fallback(canvas,options)
   await stage.setCast(plans.home as CastMember[])
 }
-const scene=stage as Stage & {setWaiting?:(n:number)=>void}
+const scene=stage as Stage
 canvas.classList.add('ready')
 if (scene.orbit) (await import('./ui/drag')).enableDrag(canvas,scene)
 
@@ -119,13 +121,13 @@ function setCast(id:string,members:CastMember[]) {
     if (cast===id) return
     await scene.setCast(members)
     cast=id
-    waiting=0
+    waiting=-1
   })
   return pending
 }
 function light(value:Light,n:number) {
   scene.setLight(value)
-  if (waiting!==n) scene.setWaiting?.(n)
+  if (waiting!==n) scene.setWaiting(n)
   waiting=n
 }
 function daylight() {
@@ -138,7 +140,7 @@ function saveRun() {
 function save() {
   const c=loaded!
   const s=state!
-  if (!testing && (s.phase==='result' && !s.next || s.original)) {
+  if ((!testing || run?.lastCase) && (s.phase==='result' && !s.next || s.original)) {
     const report=score(c,s)
     if (run && !run.counted) {
       finish(run,{marks:report.marks,testimony:report.text?report.speaker+'「'+report.text+'」':'',
@@ -146,6 +148,7 @@ function save() {
       daylight()
       if (run.next) void fetchCase(run.next).catch(()=>{})
     }
+    if (testing) return
     const best=report.marks.map((v,i)=>v || !!stamps.get(c.id)?.[i])
     if (!run || !stamps.has(c.id) || stamps.get(c.id)?.some((v,i)=>v!==best[i]) ||
         [...stamps.keys()].at(-1)!==c.id) {
@@ -162,6 +165,7 @@ function save() {
 }
 function resetCurrent(r:Run) {
   if (!r.counted) return
+  if (r.lastCase) {r.counted=false;return}
   r.count--
   r.reports.pop()
   r.counted=false
@@ -184,11 +188,11 @@ function showCase(c:Loaded,s:State) {
   const p=run && position(run)
   const teach=teaching || (!testing && (run?run.first && !run.count:!read('guide')))
   teaching=false
-  if (check) Object.assign(window,{__game:{stage:scene,state:s,run,music,load}})
+  if (check) Object.assign(window,{__game:{stage:scene,state:s,run,music,load,jumpFinale}})
   header.replaceChildren()
   dispose=mount(c,s,scene,list,save,{
-    label:run?label(run):'',waiting:run?.mode==='days'?p?.waiting:undefined,
-    next:run?today(run).length===length(run)?'太陽下山了':'下一件':testing?'回試玩間':'審過的案子',
+    home:()=>go(''),label:run?label(run):'',waiting:run?.mode==='days'?p?.waiting:undefined,
+    next:run?.lastCase?'繼續':run?today(run).length===length(run)?'太陽下山了':'下一件':testing?'回試玩間':'審過的案子',
     advance:next,tutorial,restart:()=>{if(run)resetCurrent(run)},stopped:()=>run?.mode==='endless'?run.stopped:0,teach,light:daylight
   })
 }
@@ -209,6 +213,15 @@ function page(content:string,style='result lobby') {
 }
 function layout() {
   if (!main.classList.contains('lobby')) return
+  if (main.classList.contains('finale')) {
+    scene.setInsets({top:header.offsetHeight,left:0,right:0,
+      bottom:innerHeight-main.getBoundingClientRect().top,whole:true})
+    return
+  }
+  if (main.classList.contains('lab')) { // 試玩間的紙蓋住整個畫面，後面照平常擺，回去時鏡頭才不會從很遠的地方飛回來
+    scene.setInsets({top:header.offsetHeight,left:0,right:0,bottom:0,whole:true})
+    return
+  }
   const portrait=matchMedia('(max-aspect-ratio:11/10)').matches // 和 styles.css 的直排一致
   const opening=main.classList.contains('open')
   const title=main.querySelector('h1')
@@ -226,7 +239,8 @@ function showHome() {
 function showInterlude(r:Run,signal:AbortSignal) {
   if (r.phase==='total') {
     if (!testing) { unlocked=true;record();history.replaceState({summary:true},'') }
-    page(summary(r))
+    page(summary(r),'result lobby total')
+    header.insertAdjacentHTML('beforeend',button('home','回主畫面'))
     return
   }
   const {lines,html}=interlude(r)
@@ -267,7 +281,11 @@ async function render() {
   header.replaceChildren()
   canvas.style.filter=''
   canvas.style.transition=''
-  scene.focus(null)
+  const staying=run?.phase==='finale' && location.hash==='#days' // 葉忒羅那一段換拍：鏡頭和讓開的路都不收回
+  if (!staying) {
+    scene.focus(null)
+    scene.setAisle(false)
+  }
   canvas.dataset.camera=''
   updateMusic({started:false,speaking:false,folder:false,hush:false,acting:false,result:false})
   const hash=location.hash.slice(1)
@@ -276,10 +294,33 @@ async function render() {
   if (!direct && !run && !['','cases',...(lab?['lab']:[])].includes(hash)) {
     history.replaceState(null,'',location.pathname+location.search)
   }
-  if (check) Object.assign(window,{__game:{stage:scene,run,music,load}})
+  if (check) Object.assign(window,{__game:{stage:scene,run,music,load,jumpFinale}})
   const id=direct || (run?.phase==='case'?run.id:'')
   if (!id) {
-    await setCast('home',plans.home as CastMember[])
+    if (run?.phase==='finale') {
+      const r=run
+      const members=finaleCast(r,entries)
+      const f=r.finale!
+      const key='finale:'+f.beat+':'+members.map(m=>m.id).join(',')
+      await setCast(key+':'+f.arrived+':'+f.waiting,members)
+      if (signal.aborted) return
+      daylight()
+      page('','lobby finale')
+      dispose=showFinale(r,entries,scene,layout,(action,id)=>{
+        if (signal.aborted) return
+        move(r,entries,action,id)
+        saveRun()
+        void render()
+      })
+      return
+    }
+    if (run?.phase==='total') {
+      await setCast('total',finaleCast(run,entries))
+      if (signal.aborted) return
+      scene.setAisle(false)
+      scene.focus('alone')
+    } else if (run?.mode==='days' && run.day===2) await setCast('third',[...plans.home as CastMember[],elder])
+    else await setCast('home',plans.home as CastMember[])
     if (signal.aborted) return
     daylight()
     if (run) showInterlude(run,signal)
@@ -326,10 +367,19 @@ function filter(status:string) {
 }
 let freshStart=false
 function go(hash:string) {
-  if (location.hash==='#'+hash) {
+  if (location.hash.slice(1)===hash) {
     history.replaceState(null,'')
     route()
   } else location.hash=hash
+}
+function jumpFinale(beat:number,part=0,waiting=false) {
+  const r=preview(2,true,entries)
+  enterFinale(r,entries,beat)
+  r.finale!.part=part
+  r.finale!.waiting=waiting||beat===6
+  r.finale!.arrived=beat===2
+  previewRun=r
+  go('days')
 }
 function tutorial() {
   teaching=true
@@ -361,12 +411,18 @@ document.addEventListener('click',event=>{
   const b=(event.target as Element).closest<HTMLButtonElement>('button[data-action]')
   if (!b || !main.classList.contains('lobby')) return
   const {action,id=''}=b.dataset
-  if (action==='home') { if (location.hash) location.hash=''; else route() }
+  if (action==='home') go('')
   if (action==='closePaper') closePaper()
   if (action==='back') showHome()
   if (action==='about') page(information())
   if (action==='sound') {toggleSound(false);showHome()}
   if (action==='days' || action==='endless') {
+    if (action==='endless' && testing && run?.phase==='total') {
+      previewRun=start('endless')
+      beginCase(previewRun,entries)
+      go('endless')
+      return
+    }
     if (action==='endless' && !unlocked) {expanded=!expanded;showHome();return}
     startSound()
     go(action)
@@ -397,10 +453,10 @@ document.addEventListener('click',event=>{
     go('case-'+caseId)
   }
   if (action==='visit') {
-    const [day,phase]=id.split(':')
+    const [day,phase,beat]=id.split(':')
     const mode=phase==='endless'?'endless':'days'
     previewRun=preview(+day,phase!=='morning',entries,mode)
-    if (phase==='finale') advance(previewRun,entries)
+    if (phase==='finale') enterFinale(previewRun,entries,Number(beat)||1)
     go(mode)
   }
   if (action==='advance') next()

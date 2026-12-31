@@ -4,6 +4,8 @@ import { Actor, ease } from './actor'
 import { camp } from './camp'
 import { load, joint, vector, type Models } from './models'
 import { performanceFor, measure } from './play'
+import { drape } from './props'
+import { route, separate, smooth } from './waiting'
 
 const portraitPlaces:Partial<Record<Spot,[number,number,number]>>={
   judge:[-1.5,0,-2.3],leftBack:[-.1,0,-2.6],queue:[1.5,0,-2.3],
@@ -32,6 +34,11 @@ export const createStage:CreateStage=(canvas,{base})=>{
   let playback:ReturnType<typeof performanceFor>|undefined
   let shotInsets:typeof insets|undefined
   let report=false
+  let division:{start:number;leaders:Actor[];origins:T.Vector3[];resolve:()=>void}|undefined
+  let lift=0
+  let transfer:{from:Actor;to:Actor}|undefined
+  let night=false
+  let sideElder:Actor|undefined
   let manual=false
   let disposed=false,frame=0,time=0,last=0
   let width=0,height=0
@@ -69,6 +76,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       resetTime=0
     }
     focus=id
+    if(!division) lift=0
     start.copy(arranged.position)
     rotation.copy(arranged.quaternion)
     initialPivot.copy(pivot)
@@ -79,6 +87,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
   const opening=new Map<Actor,T.Vector3>()
   const initialYaw=new Map<Actor,number>()
   function arrange(){
+    sideElder=undefined
     for(const [actor,position] of opening){
       const {id,spot,place}=actor.member
       const portrait=width<height
@@ -122,6 +131,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const narrow=!portrait&&w<h*1.1
     const compactViewport=narrow&&!insets.whole
     const crowdClose=focus==='crowd'
+    const over=focus?.startsWith('over:')?actors.get(focus.slice(5)):undefined
     const selected=focus?actors.get(focus):undefined
     const selectedLook=selected?.member.look
     const clue=selectedLook?.kind==='thing'&&['shoe','sacks'].includes(selectedLook.model)||
@@ -154,6 +164,28 @@ export const createStage:CreateStage=(canvas,{base})=>{
       direction.set(0,portrait?.69:.31,1)
       distance=Math.max((portrait?5.85:9.6)*height/w,(portrait?5.7:3.65)*height/h)/.728
     }
+    const crowd=landscape.crowd
+    const population=clamp((crowd.size-11)/61,0,1)
+    const expanded=crowd.configured&&population>0
+    const alone=focus==='alone'
+    const panorama=expanded&&insets.whole&&!actor&&!over&&!crowdClose
+    if(panorama){
+      const factor=Math.min(1,population*1.8)
+      target.set(0,.85,-1.75-1.8*factor)
+      direction.set(0,portrait?1.13:.466,1)
+      distance=Math.max((portrait?6.15+3.5*factor:12.7+5.5*factor)*height/w,
+        (portrait?7.6+3*factor:6.2+3.7*factor)*height/h)/.728
+      if(!portrait&&height<=500) distance/=1.2
+      center=portrait?.5:height<=500?.37:.41
+      framingTurn=1
+    }
+    if(crowd.configured&&insets.whole&&!actor&&!over&&!crowdClose&&!expanded&&narrow){
+      target.set(0,.8,-1.7)
+      direction.set(0,.73,1)
+      distance=Math.max(12.6*height/w,7.2*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
     if(crowdClose){
       target.set(portrait?-.97:0,.72,portrait?-5.56:-5.0)
       direction.set(portrait?0:0,.16,1)
@@ -164,6 +196,14 @@ export const createStage:CreateStage=(canvas,{base})=>{
         center=.55
       }
       distance=Math.max((portrait?3.42:3.95)*height/w,(standing?2.62:1.62)*height/h)/.728
+      if(expanded){
+        target.set(0,.77+population*.35,-5.55-population*.9)
+        direction.y=.37+population*.54
+        center=.51
+        distance=Math.max((portrait?4.1+population*3.9:6+population*8.4)*height/w,
+          (3.5+population*3.5)*height/h)/.728
+        framingTurn=1
+      }
     } else if(actor){
       const look=actor.member.look
       const animal=look.kind==='animal'
@@ -195,7 +235,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
       }
       const ownerView=placed&&!portrait&&actor.member.id==='owner'&&actors.has('donkey')
-      const angle=ownerView?actor.yaw-.08:actor.member.id==='judge'?(portrait?-.21:1.18):actor.member.spot==='queue'?-.35:holder?.yaw??(actor.yaw+(animal?-.18:.35))
+      const angle=crowd.configured&&actor.member.id==='judge'?actor.yaw:ownerView?actor.yaw-.08:actor.member.id==='judge'?(portrait?-.21:1.18):actor.member.spot==='queue'?-.35:holder?.yaw??(actor.yaw+(animal?-.18:.35))
       direction.applyAxisAngle(vector(0,1,0),angle)
       if(actor.member.spot==='queue') size=1.86
       if(actor.member.id==='judge') size=1.28
@@ -265,9 +305,68 @@ export const createStage:CreateStage=(canvas,{base})=>{
       const aspect=clueWidth||(clue&&look.kind==='animal'&&look.dead?2.82:clue&&look.kind==='thing'&&look.model==='sacks'?1.54:size*.73)
       distance=Math.max(size*height/h,aspect*height/w)/.728
     }
+    if(actor?.gesture==='drink'||actor?.gesture==='worn'){
+      target.copy(actor.point())
+      target.y-=.15
+      direction.set(0,.1,1).applyAxisAngle(vector(0,1,0),actor.yaw+.12)
+      distance=Math.max(1.45*height/w,1.72*height/h)/.728
+      framingTurn=1
+      center=.5
+    }
+    if(transfer){
+      const {from,to}=transfer
+      target.lerpVectors(from.point(),to.point(),.5)
+      target.y-=.38
+      direction.set(0,.12,1)
+      distance=Math.max((portrait?2.2:2.76)*height/w,2.25*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
+    if(lift>0){
+      target.set(0,.75,-5.5)
+      direction.set(0,.62+lift*1.24,1)
+      distance=Math.max((portrait?7:13)*height/w,9*height/h)/.728*(1+lift*.34)
+      center=.5
+      framingTurn=1
+    }
     // Keep the camera inside the hills even when the dialogue leaves a narrow strip.
-    const lens=framingTurn?Math.min(1,10/distance):1
+    let lens=framingTurn?Math.min(1,10/distance):1
+    if(panorama||lift||expanded&&crowdClose) lens=Math.min(1,18/distance)
     destination.position.copy(target).addScaledVector(direction.normalize(),distance*lens)
+    if(alone){
+      const short=height<=500
+      const span=portrait?5.95:short?9.1:8.5
+      target.set(0,.96,0)
+      const depth=Math.max(span,2.62*height/w)/.728
+      const tilt=portrait?.16:short?.19:.18
+      destination.position.copy(target).add(vector(.11,tilt,1).normalize().multiplyScalar(depth))
+      lens=1
+      center=portrait?.56:.59
+    }else if(over&&focus==='over:jethro'){
+      const short=height<=500
+      const depth=portrait?11.6:short?12.3:11.8
+      const tilt=portrait?.2:short?.22:.21
+      destination.position.set(0,2.36,depth)
+      target.set(portrait?.32:short?1.35:1.05,2.36-tilt*depth,0)
+      lens=portrait?.91:short?.9:.92
+      center=.5
+    }else if(over){
+      const head=over.head.getWorldPosition(vector())
+      const judge=actors.get('judge')!
+      const centerPoint=vector(0,1,-5.8)
+      const witness=actors.get('jethro')
+      target.copy(over===judge&&witness?witness.point():centerPoint)
+      if(over!==judge) target.copy(judge.point()).lerp(centerPoint,portrait?.28:.41)
+      const forward=target.clone().sub(head).setY(0).normalize()
+      const side=vector(-forward.z,0,forward.x)
+      const facing=over===judge?1:Math.sign(judge.root.position.clone().sub(head).dot(side))||1
+      const depth=portrait?1.55:height<=500?1.83:2.15
+      const offset=clamp(.34*w/h,.31,.76)
+      destination.position.copy(head).addScaledVector(forward,-depth).addScaledVector(side,facing*offset)
+      destination.position.y+=portrait?.47:.62
+      lens=portrait?.7:height<=500?.83:.85
+      center=.5
+    }
     destination.lookAt(target)
     elapsed+=dt
     const p=ease(elapsed/.61)
@@ -318,8 +417,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
     camera.setViewOffset(width,height,offset.x,offset.y,width,height)
     camera.updateMatrixWorld()
     const titlePage=opening.size>0&&highlighted.size===0
-    const subjectsInView=holder?[holder,actor!]:actor?[actor]:[]
-    landscape.crowd.frame(camera,subjectsInView.map(subject=>subject.point()),portrait&&titlePage,dt)
+    const subjectsInView=transfer?[transfer.from,transfer.to]:holder?[holder,actor!]:actor?[actor]:[]
+    landscape.crowd.frame(camera,subjectsInView.map(subject=>subject.point()),alone||portrait&&titlePage&&!crowd.configured,alone?1:dt)
     const fog=scene.fog as T.Fog
     fog.near=camera.position.distanceTo(target)+4
     fog.far=fog.near+29
@@ -339,6 +438,15 @@ export const createStage:CreateStage=(canvas,{base})=>{
         foreground?false:compact?['left','right','leftBack'].includes(other.member.spot):
         !close||subject||ahead>radius&&(ahead>=depth-.2||lateral>radius+ahead*.24)
       other.rig.visible=visible&&!crowdClose
+      if(alone) other.rig.visible=other.member.id==='judge'||other.member.id==='aaron'
+      if(transfer) other.rig.visible=other===transfer.from||other===transfer.to
+      if(over){
+        other.rig.visible=other===over||other.member.id==='judge'||over.member.id==='judge'&&other.member.id==='jethro'
+        if(other===over){
+          other.root.rotation.y=Math.atan2(target.x-other.root.position.x,target.z-other.root.position.z)
+          other.head.rotation.y=0
+        }
+      }
       if(sight&&other!==close&&other!==holder) other.watch(sight)
       other.halo.visible=other.rig.visible&&!actor&&highlighted.has(other.member.id)
     }
@@ -364,11 +472,79 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const judge=actors.get('judge')!
     const crowd=landscape.crowd
     const selected=focus?actors.get(focus):undefined
+    if(division){
+      const seconds=Math.min(8,time-division.start)
+      lift=smooth(seconds/8)
+      crowd.divide(seconds)
+      const {leaders,origins}=division
+      leaders.forEach((actor,i)=>{
+        const x=(i-(leaders.length-1)/2)*2.65
+        const side=x<0?-1:1
+        const origin=origins[i]
+        const total=Math.ceil((crowd.size-3)/leaders.length)
+        const destination=route({x,side,rank:0,origin,total},seconds)
+        const change=destination.clone().sub(actor.root.position)
+        if(change.lengthSq()>.0001) actor.yaw=Math.atan2(change.x,change.z)
+        actor.root.position.copy(destination)
+        actor.walk=seconds*3.5
+        actor.root.visible=Math.abs(destination.x)<13&&destination.z> -15
+      })
+      const fixed=[...actors.values()].filter(a=>!leaders.includes(a)&&a.root.visible&&a.member.look.kind!=='thing')
+        .map(a=>({position:a.root.position,radius:.59}))
+      separate(leaders.map(a=>a.root.position),fixed,.59)
+      if(seconds>=8){
+        division.resolve()
+        division=undefined
+      }
+    }
     const gaze=playback?.subjects[0]?.root.position??selected?.root.position??null
-    crowd.update(time,judge.root.position,width<height,gaze,dt,!!playback||report)
+    if(crowd.configured&&width<height&&opening.size&&!playback&&!report){
+      const aaron=actors.get('aaron')
+      if(aaron&&!aaron.member.place?.tall&&actors.has('ox')){
+        aaron.root.position.set(-2.27,0,-.15)
+        const elder=actors.get('elder')
+        if(elder&&!elder.member.place?.tall) elder.root.position.set(1.73,0,-2.5)
+      }
+    }
+    const portrait=width<height
+    const openingShot=focus==='over:jethro'&&!playback&&!report
+    if(openingShot){
+      const short=height<=500
+      const witness=actors.get('jethro')
+      witness?.root.position.set(portrait?.51:short?1.85:1.48,0,portrait?9.15:short?9.55:9.12)
+      judge.root.position.set(0,.43,0)
+      judge.yaw=-.62
+    }else if(focus==='alone'&&!playback&&!report){
+      const aaron=actors.get('aaron')
+      const gap=portrait?.68:height<=500?.86:.8
+      judge.root.position.set(-gap,.43,0)
+      judge.yaw=.16
+      aaron?.root.position.set(gap,0,0)
+      if(aaron) aaron.yaw=.06
+    }
+    if(crowd.configured&&insets.whole&&!focus&&!playback&&!report&&!transfer){
+      if(!portrait&&crowd.size>11) judge.yaw=.42
+      sideElder=[...actors.values()].find(({member:{look,place}})=>look.kind==='person'&&look.pose==='huddle'&&!place)
+      if(sideElder){
+        sideElder.root.position.set(portrait?2.27:height<=500?4.48:4.35,0,portrait?-.92:-1.12)
+        sideElder.yaw=-.22
+        sideElder.glance=0
+      }
+    }else if(sideElder&&!playback&&!report&&!transfer){
+      arrange()
+    }
+    const obstacles=crowd.configured?[...actors.values()].filter(a=>a.root.visible&&a.member.look.kind!=='thing')
+      .map(a=>({position:a.root.position,radius:a.member.look.kind==='animal'?1.15:a.member.look.kind==='person'&&a.member.look.body==='child'?.38:.59})):[]
+    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report)
     landscape.seat.position.copy(judge.root.position)
     landscape.seat.position.y=0
-    for(const actor of actors.values()) actor.update(time)
+    const progress=transfer?.from.progress(time)
+    for(const actor of actors.values()) actor.update(time,night)
+    if(sideElder&&!playback&&!report) sideElder.head.rotation.x-=portrait?.66:.36
+    if(transfer&&progress!==undefined){
+      drape(transfer.from,transfer.to,progress)
+      if(progress===1) transfer=undefined
+    }
     playback?.contact()
     if(!playback&&!report) for(const actor of actors.values()){
       const look=actor.member.look
@@ -427,7 +603,12 @@ export const createStage:CreateStage=(canvas,{base})=>{
     if(!document.hidden) frame=requestAnimationFrame(tick)
   }
   function clear(){
-    landscape?.crowd.reset()
+    transfer=undefined
+    sideElder=undefined
+    division?.resolve()
+    division=undefined
+    lift=0
+    landscape?.crowd.reset(true)
     playback?.skip()
     playback=undefined
     report=false
@@ -436,6 +617,9 @@ export const createStage:CreateStage=(canvas,{base})=>{
     for(const actor of actors.values()){
       actor.settle()
       actor.root.removeFromParent()
+      for(const item of actor.props.values()) item.traverse(o=>{
+        if(o instanceof T.Mesh) o.material.dispose()
+      })
       actor.root.traverse(o=>{if(o instanceof T.Mesh && o.geometry!==actor.hit.geometry && o.geometry!==actor.halo.geometry) o.geometry.dispose()})
     }
     actors.clear()
@@ -454,7 +638,13 @@ export const createStage:CreateStage=(canvas,{base})=>{
         const occupied=new Map<Spot,number>()
         const override=cast.find(member=>member.id==='judge')
         const members=cast.filter(member=>member.id!=='judge')
-        for(const [i,member] of [...members,{...judge,place:override?.place}].entries()){
+        for(const [i,entry] of [...members,{...judge,place:override?.place}].entries()){
+          const member={...entry}
+          if(member.id==='jethro'||member.name==='葉忒羅'){
+            const look=member.look
+            if(look.kind==='person') member.look={...look,body:'old',hair:'wrap',beard:'long',
+              hairColor:'#ddd4bf',robe:'#1e5145',sash:'#d7aa59',extras:['staff']}
+          }
           const actor=new Actor(models,member,i)
           if(member.id!=='judge'&&member.look.kind!=='thing'&&member.spot!=='offstage'){
             const radius=member.look.kind==='animal'?1.25:.675
@@ -475,8 +665,60 @@ export const createStage:CreateStage=(canvas,{base})=>{
         if(!disposed) resume()
       }catch(error){rejectReady(error);throw error}
     },
-    setLight(light){landscape.light(light)},
-    focus(id,view='face'){part=view;move(id)},
+    setLight(light){
+      landscape.light(light)
+      night=light==='night'
+      landscape.crowd.setNight(night)
+    },
+    setWaiting(count){
+      if(division) stage.skip()
+      lift=0
+      landscape.crowd.setWaiting(count,time)
+      if(!disposed&&width) update(0)
+    },
+    setAisle(open){landscape.crowd.setAisle(open,time)},
+    divide(ids){
+      if(division) stage.skip()
+      const leaders=[...new Set(ids)].map(id=>actors.get(id))
+        .filter((actor):actor is Actor=>!!actor&&actor.member.look.kind==='person'&&actor.member.id!=='judge')
+      if(!leaders.length) return Promise.resolve()
+      playback?.skip()
+      playback=undefined
+      report=false
+      landscape.crowd.beginDivision(leaders.length)
+      for(const actor of leaders){
+        actor.root.visible=true
+        actor.stand(1)
+      }
+      move(null,true)
+      return new Promise<void>(resolve=>{
+        division={start:time,leaders,origins:leaders.map(actor=>actor.root.position.clone()),resolve}
+      })
+    },
+    skip(){
+      playback?.skip()
+      if(division) division.start=time-8
+      if(transfer){
+        drape(transfer.from,transfer.to,1)
+        transfer=undefined
+      }
+      actors.forEach(actor=>actor.settle())
+      elapsed=1
+      if(!disposed&&width) update(0)
+    },
+    focus(id,view='face'){
+      if((sideElder||focus==='alone'||focus==='over:jethro')&&focus!==id&&!report&&!playback) arrange()
+      if(report&&id==='jethro'){
+        report=false
+        playback=undefined
+        arrange()
+        const actor=actors.get(id)!
+        actor.root.position.set(0,0,-1.36)
+        actor.yaw=.15
+      }
+      part=view
+      move(id)
+    },
     orbit(dx,dy){
       resetTime=1
       const rate=2.8/Math.min(canvas.clientWidth||700,700)
@@ -497,7 +739,29 @@ export const createStage:CreateStage=(canvas,{base})=>{
       move('judge',true)
     },
     mood(id,mood){actors.get(id)?.setMood(mood,time)},
-    act(id,gesture){return actors.get(id)?.act(gesture,time)??Promise.resolve()},
+    act(id,gesture){
+      const actor=actors.get(id)
+      if(!actor) return Promise.resolve()
+      if(gesture==='drink'||gesture==='worn'){
+        part='face'
+        move(id)
+      }
+      if(gesture==='drape'){
+        const others=[...actors.values()].filter(a=>a!==actor&&a.root.visible&&a.member.look.kind==='person')
+        const to=others.find(a=>a.member.look.kind==='person'&&a.member.look.pose==='huddle')
+          ??others.sort((a,b)=>actor.root.position.distanceTo(a.root.position)-actor.root.position.distanceTo(b.root.position))[0]
+        if(to){
+          transfer={from:actor,to}
+          const center=to.root.position.clone()
+          const side=actor.root.position.x<=center.x?-1:1
+          actor.root.position.set(center.x+side*.77,0,center.z-.82)
+          actor.yaw=-side*.42
+          to.yaw=0
+          move(null,true)
+        }
+      }
+      return actor.act(gesture,time)
+    },
     crowd(reaction){
       if(disposed||!landscape||!actors.size) return Promise.resolve()
       return landscape.crowd.react(reaction,time)
@@ -593,24 +857,24 @@ export const createStage:CreateStage=(canvas,{base})=>{
   }
   document.addEventListener('visibilitychange',resume)
   if(new URLSearchParams(location.search).has('check')){
-    stage.probe=()=>({
-      ...(playback?.status??{index:-1,shot:report?'report':null,time:0,duration:0,action:0,speaker:'',text:'',lineEnd:0,reactionAt:-1,reactionLineEnd:-1}),
-      camera:[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom],
-      bodies:measure(actors,camera,width,height),
-      linked:playback?.linked??[]
-    })
+    stage.probe=()=>{
+      const bodies=measure(actors,camera,width,height)
+      landscape.crowd.probe(camera,width,height,bodies)
+      return {
+        ...(playback?.status??{index:-1,shot:report?'report':null,time:0,duration:0,action:0,speaker:'',text:'',lineEnd:0,reactionAt:-1,reactionLineEnd:-1}),
+        camera:[...camera.position.toArray(),...camera.quaternion.toArray(),camera.zoom],
+        bodies,
+        linked:playback?.linked??[]
+      }
+    }
     Object.assign(window,{__scene:{
       manual(value:boolean){manual=value},
       advance(seconds:number){update(seconds)},
       info:()=>({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}),
       settle(){
-        playback?.skip()
-        actors.forEach(actor=>actor.settle())
-        elapsed=1
-        update(0)
+        stage.skip()
       }
     }})
   }
   return stage
 }
-

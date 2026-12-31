@@ -1,8 +1,9 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { clamp, ease } from './actor'
 import { ball, paint } from './models'
-import type { Crowd } from './contract'
+import type { Crowd, Probe } from './contract'
+import { aisleX, lanes, radius, route, rows, separate, smooth, waitingSize, type Lane } from './waiting'
 
 const durations:Record<Crowd,number>={stepBack:3,hush:1.6,laugh:1.8,whisper:2,cheer:1.6,leave:2.5}
 const {sin,PI}=Math
@@ -16,10 +17,11 @@ const places=[
     return [7*sin(angle)+.12*sin((i+1)*12.73),-5.9*Math.cos(angle)-.3+.12*sin((i+1)*7.31)] as [number,number]
   })
 ]
-const portraitPlaces=[
+const portraitPlaces:[number,number][]=[
   [-2.2,-5.56],[-1.42,-5.56],[-.56,-5.56],[.32,-5.56],[1.28,-5.56],[2.2,-5.56],
   [-2.68,-6.32],[-1.02,-6.46],[-.15,-6.46],[.72,-6.46],[2.86,-6.32]
 ]
+const wide=rows(places), tall=rows(portraitPlaces,true)
 const scarves=[1,4,7,10]
 const child=2
 const robes=[0xb75737,0x43888b,0xd79945,0x885778,0x7d914c,0xc46b55]
@@ -31,8 +33,47 @@ export function createCrowd(scene:T.Scene){
   const meshes:T.InstancedMesh[]=[]
   const material=paint.clone()
   material.transparent=true
-  const positions=places.map(()=>new T.Vector3())
-  function part(geometry:T.BufferGeometry,amount=count){
+  const positions=wide.map(()=>new T.Vector3())
+  const heads=wide.map(()=>new T.Vector3())
+  const angles=wide.map(()=>0)
+  const heights=wide.map(()=>1.65)
+  const arrivals=wide.map(()=>0)
+  let configured=false, night=false, wanted=count
+  let pendingCast=false
+  let aisle=0, aisleStart=0, aisleFrom=0, aisleGoal=0
+  let paths:Lane[]=[]
+  let division=0
+  let lastTime=0
+  type Obstacle={position:T.Vector3;radius:number}
+  function setWaiting(value:number,time:number){
+    stop()
+    const next=waitingSize(value)
+    pendingCast=false
+    for(let i=0;i<Math.max(next,remaining);i++){
+      if(!configured) arrivals[i]=1
+      else if(i>=remaining) arrivals[i]=0
+    }
+    remaining=configured?Math.max(remaining,next):next
+    wanted=next
+    configured=true
+    paths=[]
+    division=0
+    lastTime=time
+  }
+  function setAisle(open:boolean,time:number){
+    if(pendingCast&&aisleGoal===Number(open)){
+      configured=true
+      remaining=wanted
+      arrivals.fill(1)
+      lastTime=time
+      pendingCast=false
+    }
+    if(aisleGoal===Number(open)) return
+    aisleFrom=aisle
+    aisleStart=time
+    aisleGoal=Number(open)
+  }
+  function part(geometry:T.BufferGeometry,amount=wide.length){
     const mesh=new T.InstancedMesh(geometry,material,amount)
     mesh.frustumCulled=false
     meshes.push(mesh)
@@ -50,12 +91,12 @@ export function createCrowd(scene:T.Scene){
   const bodies=part(mergeGeometries([
     shape(0,.48,0,.31,.56,.25),shape(0,.37,0,.32,.068,.26,0xffd69a)
   ])!)
-  const knees=part(shape(0,0,0,1,1,1),count*2)
+  const knees=part(shape(0,0,0,1,1,1),wide.length*2)
   const feet=part(mergeGeometries([
     shape(0,0,0,.1,.075,.16,0x76412b),shape(0,.05,.025,.088,.054,.124,0xbd8357)
-  ])!,count*2)
-  const arms=part(shape(0,-.18,0,.105,.27,.11),count*2)
-  const hands=part(shape(0,-.46,0,.082,.13,.09,0xbd8357),count*2)
+  ])!,wide.length*2)
+  const arms=part(shape(0,-.18,0,.105,.27,.11),wide.length*2)
+  const hands=part(shape(0,-.46,0,.082,.13,.09,0xbd8357),wide.length*2)
   const eyes=[]
   for(const side of [-1,1]){
     eyes.push(shape(side*.107,.25,.213,.087,.097,.059,0xfff8e5))
@@ -82,7 +123,10 @@ export function createCrowd(scene:T.Scene){
   let start=0
   let finish:(()=>void)|undefined
   function stop(){
-    if(active==='leave') remaining=Math.max(5,remaining-3)
+    if(active==='leave'){
+      remaining=Math.min(remaining,Math.max(5,remaining-3))
+      wanted=remaining
+    }
     active=undefined
     finish?.()
     finish=undefined
@@ -92,16 +136,36 @@ export function createCrowd(scene:T.Scene){
     if(parent) pose.matrix.premultiply(parent.matrix)
     mesh.setMatrixAt(index,pose.matrix)
   }
-  for(let i=0;i<count;i++){
-    bodies.setColorAt(i,new T.Color(robes[i%robes.length]))
+  for(let i=0;i<wide.length;i++){
+    const robe=new T.Color(robes[i%robes.length])
+    if(i>=count) robe.offsetHSL(.045*sin(i*13),-.12*(i%3),.085*sin(i*5))
+    bodies.setColorAt(i,robe)
     for(const mesh of [arms,knees]){
-      for(const side of [0,1]) mesh.setColorAt(i*2+side,new T.Color(robes[i%robes.length]))
+      for(const side of [0,1]) mesh.setColorAt(i*2+side,robe)
     }
     caps.setColorAt(i,new T.Color(hair[i%hair.length]))
     beards.setColorAt(i,new T.Color(hair[i%hair.length]))
-    wraps.setColorAt(i,new T.Color(scarfColors[scarves.indexOf(i)]??0xefa95c))
+    wraps.setColorAt(i,new T.Color(scarfColors[i<count?scarves.indexOf(i):i%4]??0xefa95c))
+  }
+  function blocks(camera:T.Camera,point:T.Vector3,margin:number,skip=-1){
+    const direction=point.clone().sub(camera.position)
+    const distance=direction.length()
+    const ray=new T.Ray(camera.position,direction.normalize())
+    const nearest=new T.Vector3()
+    let gap=Infinity
+    for(let i=0;i<remaining;i++){
+      if(i===skip) continue
+      const position=positions[i]
+      const top=position.clone()
+      top.y+=heights[i]
+      const squared=ray.distanceSqToSegment(position,top,nearest)
+      if(nearest.distanceTo(camera.position)<distance) gap=Math.min(gap,Math.sqrt(squared))
+    }
+    return T.MathUtils.smoothstep(gap,margin,margin+.58)
   }
   return {
+    get configured(){return configured},
+    get size(){return wanted},
     get reaction(){return active},
     get standing(){return active==='cheer'||active==='leave'},
     react(reaction:Crowd,time:number){
@@ -110,11 +174,55 @@ export function createCrowd(scene:T.Scene){
       start=time
       return new Promise<void>(resolve=>finish=resolve)
     },
-    reset(){stop();remaining=count},
+    setWaiting,setAisle,
+    setNight(value:boolean){night=value},
+    beginDivision(total:number){
+      stop()
+      paths=lanes(positions.slice(0,remaining),total)
+      division=0
+    },
+    divide(seconds:number){
+      division=seconds
+      if(seconds>=8){
+        remaining=wanted=Math.min(3,remaining)
+        paths=[]
+      }
+    },
+    reset(clear=false){
+      stop()
+      if(clear){
+        pendingCast=configured
+        configured=false
+        // Keep the last destination across a cast change, even mid-stride.
+        aisle=aisleFrom=aisleGoal
+        paths=[]
+        division=0
+      }
+      remaining=configured?wanted:count
+    },
+    probe(camera:T.Camera,width:number,height:number,bodies:Probe['bodies']){
+      if(!configured||!material.opacity) return
+      for(const actor of bodies){
+        const point=new T.Vector3(actor.head[0]*2/width-1,1-actor.head[1]*2/height,0).unproject(camera)
+        const direction=point.sub(camera.position).normalize()
+        const distance=new T.Vector3().fromArray(actor.feet).distanceTo(camera.position)
+        actor.blocked ||= blocks(camera,point.copy(camera.position).addScaledVector(direction,distance),.32)===0
+      }
+      for(let i=0;i<remaining;i++){
+        if(paths[i]&&(Math.abs(positions[i].x)>13||positions[i].z< -15)) continue
+        const projected=heads[i].clone().project(camera)
+        const angle=new T.Vector3(sin(angles[i]),0,Math.cos(angles[i])).angleTo(camera.position.clone().sub(heads[i]))
+        bodies.push({id:'waiting:'+i,feet:positions[i].toArray(),radius,angle:angle*180/PI,
+          head:[(projected.x+1)*width/2,(1-projected.y)*height/2],
+          visible:Math.abs(projected.x)<1&&Math.abs(projected.y)<1&&Math.abs(projected.z)<1,
+          blocked:blocks(camera,heads[i],.3,i)===0})
+      }
+    },
     frame(camera:T.Camera,subjects:T.Vector3[],hide:boolean,dt:number){
       let opacity=hide?0:1
+      if(configured) for(const point of subjects) opacity=Math.min(opacity,blocks(camera,point,.54))
       const up=new T.Vector3(0,1.65,0)
-      for(const point of subjects){
+      if(!configured) for(const point of subjects){
         const direction=point.clone().sub(camera.position)
         const distance=direction.length()
         const ray=new T.Ray(camera.position,direction.normalize())
@@ -129,34 +237,72 @@ export function createCrowd(scene:T.Scene){
       material.opacity+=T.MathUtils.clamp(opacity-material.opacity,-dt*5,dt*5)
       for(const mesh of meshes) mesh.visible=material.opacity>0
     },
-    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false){
+    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false){
+      pendingCast=false
+      const expanded=configured&&!ending
+      if(expanded){
+        aisle=T.MathUtils.lerp(aisleFrom,aisleGoal,smooth((time-aisleStart)/1.35))
+        const step=(time-lastTime)/1.35
+        lastTime=time
+        for(let i=0;i<remaining;i++) arrivals[i]=clamp(arrivals[i]+(i<wanted?step:-step))
+        while(remaining>wanted&&arrivals[remaining-1]===0) remaining--
+      }
       const elapsed=time-start
       if(active&&elapsed>=durations[active]) stop()
       for(const mesh of meshes) mesh.count=remaining
       arms.count=hands.count=knees.count=feet.count=remaining*2
+      const seats=portrait?tall:wide
+      const retreat=(i:number)=>{
+        const t=Math.max(0,elapsed-i*.012)
+        const hops=clamp(t/.84)*3
+        const returning=clamp((t-1.84)/1.02)
+        return (Math.floor(hops)+ease(hops%1))/3-ease(returning)
+      }
+      const targets=positions.slice(0,remaining).map((point,i)=>{
+        if(paths[i]) return route(paths[i],division)
+        if(!expanded&&ending&&i<count) return point.set(((i%7)-3)*1.12,0,i<7?-3.4:-4.6)
+        if(opening&&i>=36&&i<66){
+          const row=Math.floor((i-36)%10/2)
+          const column=Math.floor((i-36)/10)
+          const side=i%2?1:-1
+          return point.set(side*((portrait?1.15:2.3)+column*1.14+row*.16),0,3.6-row*1.18)
+        }
+        const [seatX,z]=seats[i]
+        const x=shortPanorama&&wanted>=40?seatX*(wanted>=66?1.17:1.32):seatX
+        const travel=expanded?1-smooth(arrivals[i]):0
+        const step=expanded&&active==='stepBack'&&i<count?retreat(i):0
+        const leave=expanded&&active==='leave'&&i>=Math.max(5,remaining-3)?clamp((elapsed-.5)/2):0
+        return point.set(aisleX(x,expanded?aisle:0)+Math.sign(x||1)*(travel*.8+leave*2.1)+step*.18,
+          0,z-travel*3.8-step*.59-leave*4.9)
+      })
+      if(configured) separate(targets,obstacles)
       for(let i=0;i<remaining;i++){
-        const [x,z]=ending?[((i%7)-3)*1.12,i<7?-3.4:-4.6]:(portrait?portraitPlaces:places)[i]
+        const {x,z}=targets[i]
+        const rear=expanded&&i>=count
+        const path=paths[i]
+        const reaction=rear&&active!=='leave'?undefined:active
         const local=time+i*1.71
         const phase=elapsed+i*.27
         const motion=Math.max(0,sin(time*.55+i*1.7))**12
         const pair=i%2?1:-1
-        const leaving=active==='leave'&&i>=Math.max(5,remaining-3)
+        const leaving=reaction==='leave'&&i>=Math.max(5,remaining-3)
         let rise=ending?1:0,jump=0,back=0,walk=0,turn=0,raise=0,open=0
         let lean=0,tilt=0,bob=0,nod=0
-        const yaw=Math.atan2(-x,.3-z)+.1*sin(3*i)
+        const facing=opening||aisleGoal?judge:null
+        const yaw=Math.atan2((facing?.x??0)-x,(facing?.z??.3)-z)+.1*sin(3*i)
         let glance=0
-        if(active==='hush'){
+        if(reaction==='hush'){
           glance=Math.atan2(judge.x-x,judge.z-z)-yaw
-        }else if(active==='stepBack'){
+        }else if(reaction==='stepBack'){
           const t=Math.max(0,elapsed-i*.012)
           const hops=clamp(t/.84)*3
           const returning=clamp((t-1.84)/1.02)
-          back=(Math.floor(hops)+ease(hops%1))/3-ease(returning)
+          back=retreat(i)
           jump=.085*Math.abs(sin(hops*PI))+.035*Math.abs(sin(returning*4*PI))
           raise=back*.8
           open=back
           lean=-.18*back
-        }else if(active==='laugh'){
+        }else if(reaction==='laugh'){
           const laugh=sin(phase*(9+i%4))
           const strength=sin(PI*elapsed/1.8)**.45
           lean=.34*laugh*strength
@@ -164,13 +310,13 @@ export function createCrowd(scene:T.Scene){
           tilt=(i===1?.32:.09*laugh)*strength
           open=.8+.2*laugh
           raise=i===0?.78:.3
-        }else if(active==='whisper'&&i-pair<remaining){
+        }else if(reaction==='whisper'&&i-pair<remaining){
           const peek=Math.max(0,sin((elapsed+Math.floor(i/2)*.31)*5))**10
           const close=sin(PI*elapsed/2)**.45*(1-peek)
           tilt=pair*.15*close
           glance=-pair*.6*close
           raise=.5*close
-        }else if(active==='cheer'){
+        }else if(reaction==='cheer'){
           rise=ease(elapsed*5)*ease((1.6-elapsed)*5)
           jump=.22*Math.abs(sin(phase*8))*rise
           raise=2.65*rise
@@ -184,16 +330,44 @@ export function createCrowd(scene:T.Scene){
           bob=.012*sin(local*2)
           nod=i%3===0?-.35*motion:0
           tilt=i%3===1?.12*motion:0
-          const idleGlance=i%3===2?motion*.82:0
-          const point=gaze??new T.Vector3(0,0,.3)
+          const idleGlance=!facing&&i%3===2?motion*.82:0
+          const point=opening?judge:gaze??facing??new T.Vector3(0,0,.3)
           const desired=T.MathUtils.clamp(Math.atan2(point.x-x,point.z-z)-yaw+idleGlance,-.65,.65)
-          glance+=(desired-glance)*(1-Math.exp(-dt*(1.25+.12*(i%4))))
+          glance+=facing?desired:(desired-glance)*(1-Math.exp(-dt*(1.25+.12*(i%4))))
         }
-        body.position.set(x+back*.18+walk*2.1*Math.sign(x||1),jump+bob,z-back*.59-walk*4.9)
+        const moving=expanded&&arrivals[i]<1
+        const shifting=expanded&&aisle!==aisleGoal
+        const sleeping=expanded&&night&&!path&&!moving&&!leaving
+        if(rear&&!leaving){
+          rise=i>=28?1:0
+          nod-=rise*(.13+.08*sin(local))
+          if(active&&!leaving) tilt+=.085*sin(phase*4)
+        }
+        if(sleeping){
+          const wake=Math.max(0,sin(time*.43+i*2.39))**32
+          rise=0
+          lean=.16*(1-wake)
+          nod=(.48+.16*sin(local*1.3))*(1-wake)
+          tilt=-pair*.21*(1-wake)
+          glance=0
+        }
+        if(moving||shifting||path){
+          const progress=path?division/8:moving?arrivals[i]:clamp((time-aisleStart)/1.35)
+          walk=progress
+          rise=path?ease(division*2):moving?ease((1-progress)*5):sin(progress*PI)**.5
+          bob=.044*sin(walk*PI*12)*rise
+          if(path) turn=(Math.atan2(path.side*.72,-.69)-yaw)/PI*ease(division)
+          else if(moving&&i>=wanted) turn=1
+          else if(shifting) turn=Math.sign(x||1)*(aisleGoal-aisleFrom)*.42*rise
+        }
+        const shift=expanded?0:back
+        const leavingWalk=leaving&&!expanded?walk:0
+        body.position.set(x+shift*.18+leavingWalk*2.1*Math.sign(x||1),jump+bob,z-shift*.59-leavingWalk*4.9)
         positions[i].copy(body.position)
         body.rotation.set(lean,yaw+turn*PI,tilt,'YXZ')
-        const size=i===child?.79:1
-        body.scale.setScalar(size)
+        const size=i===child?.79:rear?.91+.08*sin(i*6.7):1
+        const outside=path&&(Math.abs(x)>13||z< -15)
+        body.scale.setScalar(outside?0:size)
         // The torso changes height independently of the head and limbs.
         body.updateMatrix()
         detail.position.set(0,.08+rise*.17,0)
@@ -212,26 +386,29 @@ export function createCrowd(scene:T.Scene){
           detail.scale.setScalar(1)
           place(feet,index,detail,body)
           detail.position.set(side*.26,.58+rise*.3,0)
-          const slap=active==='laugh'&&i===0&&side===1
-          const swing=ending&&active==='laugh'?-.4+.38*sin(phase*16):slap?-.38-.46*sin(phase*15):-raise+stride*.42-.72*(1-rise)
+          const slap=reaction==='laugh'&&i===0&&side===1
+          const swing=ending&&reaction==='laugh'?-.4+.38*sin(phase*16):slap?-.38-.46*sin(phase*15):-raise+stride*.42-.72*(1-rise)
           detail.rotation.set(swing,0,side*(.08+raise*.23))
           detail.scale.set(1,1,1)
           place(arms,index,detail,body)
           hands.setMatrixAt(index,detail.matrix)
         }
-        head.position.set(0,.51+rise*.48,0)
+        head.position.set(0,.51+rise*.48+(rear?rise*.12:0),0)
         head.rotation.set(nod,glance,0)
         head.scale.setScalar(1)
         place(faces,i,head,body)
         brows.setMatrixAt(i,head.matrix)
-        const scarf=scarves.includes(i)
+        heads[i].set(0,.24,.22).applyMatrix4(head.matrix)
+        heights[i]=expanded?heads[i].y+.32:1.65
+        angles[i]=yaw+turn*PI+glance
+        const scarf=rear?i%5<2:scarves.includes(i)
         detail.position.set(0,0,0)
         detail.rotation.set(0,0,0)
         detail.scale.setScalar(scarf?0:1)
         place(caps,i,detail,head)
         detail.scale.setScalar(scarf?1:0)
         place(wraps,i,detail,head)
-        const beardLength=scarf||i===child||i===5?0:i%3===0?1:.56
+        const beardLength=rear?[0,.55,1,.73,0,1.22,0][i%7]:scarf||i===child||i===5?0:i%3===0?1:.56
         detail.scale.set(beardLength?1:0,beardLength,beardLength?1:0)
         place(beards,i,detail,head)
         detail.position.set(0,.105,.254)

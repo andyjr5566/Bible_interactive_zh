@@ -1,6 +1,14 @@
 import { scenesFor, endJoke, returnToReport, type Case, type State } from '../engine/game'
 import { crowdSound } from '../sound'
-import type { Mood, Stage } from '../scene/contract'
+import type { Mood, Stage, Step, ShotOptions } from '../scene/contract'
+
+// 案件結局和葉忒羅共用場景的時間軸、台詞和跳過操作。
+export function playShot(stage:Stage,steps:Step[],index:number,lines:ShotOptions['lines'],say:ShotOptions['say']) {
+  return stage.play(steps,{index,lines,say,react(reaction){
+    void stage.crowd(reaction)
+    crowdSound(reaction)
+  }})
+}
 
 export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayback,skipped,speak,
   moodsBefore,setMood,syncMusic,render,showTrial}:{
@@ -25,16 +33,9 @@ export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayb
         canvas.style.filter = 'brightness(0)'
         stage.setLight('night')
       }
-      const playback = stage.play(scene.steps,{
-        index, lines:scene.lines??[],
-        say([who,text,cue],pause){
-          // The scene owns gestures and timing. Use the existing dialogue and voice renderer.
-          void speak([[who,text,{offstage:true, pause, hide:cue?.hide}]])
-        },
-        react(reaction){
-          void stage.crowd(reaction)
-          crowdSound(reaction)
-        }
+      const playback = playShot(stage,scene.steps,index,scene.lines??[],([who,text,cue],pause)=>{
+        // The scene owns gestures and timing. Use the existing dialogue and voice renderer.
+        void speak([[who,text,{offstage:true, pause, hide:cue?.hide}]])
       })
       setPlayback(playback)
       await playback.done

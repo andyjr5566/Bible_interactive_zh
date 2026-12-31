@@ -102,6 +102,24 @@ const cases = files.map(file => {
   }
   validateCueFields(data)
   validateEndings(data,file)
+  assert(data.final===undefined || typeof data.final==='boolean',file+' final')
+  if (data.status==='ready') assert(data.leader?.length,file+' 缺少 leader')
+  const seen=new Set()
+  function spoken(value,member,quote) {
+    if (!value || typeof value!=='object') return false
+    if (Array.isArray(value) && typeof value[0]==='string' && typeof value[1]==='string' &&
+        (value[0]===member.name || value[0]===member.name.split('裡的').at(-1))) {
+      return value[1].replace(/{([^|]+)\|[^}]+}/g,'$1').includes(quote)
+    }
+    return Object.values(value).some(child=>spoken(child,member,quote))
+  }
+  for (const {id,ok,quote,reply} of data.leader??[]) {
+    const member=data.cast.find(m=>m.id===id)
+    assert(member?.look.kind==='person' && !['judge','aaron'].includes(id) && !seen.has(id),file+' leader '+id)
+    seen.add(id)
+    assert(typeof ok==='boolean' && quote?.trim() && reply?.trim(),file+' leader '+id)
+    assert(spoken(data,member,quote),file+' 找不到 '+member.name+' 的台詞 '+quote)
+  }
   if (data.jokes) {
     const actors = new Set(data.cast.map(member=>member.name).concat(Object.values(data.targets).map(name=>name.split('裡的').at(-1)),[data.crowdName,'']))
     const on = new Set(data.cast.map(member=>member.id).concat(['all']))
@@ -193,10 +211,31 @@ verse.text = IN_VAULT
   ? read(join(VAULT_ROOT,'raw_scripture',first.book,'第'+verse.chapter+'章.txt')).split(/\r?\n/)[verse.verses[0]-1]
   : JSON.parse(read('src/data/journey.json')).verse.text
 assert(verse.text,verse.ref)
-const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws})=>{
+const previous=IN_VAULT?null:JSON.parse(read('src/data/journey.json'))
+assert.deepEqual(journey.finale.map(b=>b.beat),Array.from({length:11},(_,i)=>i+1))
+for (const beat of journey.finale) {
+  if (!beat.verse) continue
+  const chapter=beat.chapter??18
+  const lines=IN_VAULT?read(join(VAULT_ROOT,'raw_scripture',first.book,'第'+chapter+'章.txt')).split(/\r?\n/):null
+  beat.text=[beat.verse].flat().map((n,i)=>lines?lines[n-1]:previous?.finale?.[beat.beat-1]?.text?.[i])
+  assert(beat.text.every(Boolean),'出 '+chapter+' '+beat.verse)
+  beat.speech=beat.text.map(text=>text.slice(text.indexOf('：')+1))
+  if (beat.beat===5) {
+    const end=beat.speech[0].indexOf('恨不義之財的人')
+    assert(end>=0)
+    beat.speech[0]=beat.speech[0].slice(0,end+'恨不義之財的人'.length)
+  }
+}
+journey.finale[1].choices.unshift(journey.finale[3].speech[0].split('因').at(-1))
+assert(cases.filter(c=>c.status==='ready' && c.final).length<=1,'最後一案只能有一件')
+const catalog = cases.map(({id,law,title,number,status,size,level,follows,stamps,book,laws,leader,cast,final})=>{
   assert(follows===undefined || (ids.has(follows) && follows!==id),id+' follows')
   const ref = book+' '+Object.values(laws).map(v=>v.ref.replace(/^出 /,'')).join('、')
-  return {id,law,title,number,status,size,level,follows,stamps,ref}
+  const candidates=leader?.map(item=>{
+    const {name,look}=cast.find(m=>m.id===item.id)
+    return {...item, name,look}
+  })
+  return {id,law,title,number,status,size,level,follows,stamps,ref,final,leader:candidates}
 })
 const lab = Object.fromEntries(cases.map(({id,next,swaps})=>{
   const endings=Object.entries(next).flatMap(([key,value])=>[value].flat().map((ending,index)=>({
@@ -207,7 +246,7 @@ const lab = Object.fromEntries(cases.map(({id,next,swaps})=>{
 const publicIndex=cases.filter(c=>c.status==='ready').map(({id,law,title,number,tone})=>({id,law,title,number,tone}))
 const outputs=[['src/data/cases.json',cases],['public/cases.json',publicIndex],['src/data/catalog.json',catalog],['src/data/lab.json',lab],['src/data/journey.json',journey]]
 for (const c of cases) {
-  const version=createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0,12)
+  const version=createHash('sha256').update(JSON.stringify(c, (key,value)=>key==='leader'?undefined:value)).digest('hex').slice(0,12)
   outputs.push(['public/case-files/'+c.id+'.json',{...c,version}])
 }
 for (const [path,value] of outputs) {

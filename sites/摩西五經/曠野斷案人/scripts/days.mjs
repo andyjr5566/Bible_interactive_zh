@@ -13,23 +13,27 @@ const wait=async (expr)=>{
   }
   throw Error(expr+' '+await js('document.body.innerText'))
 }
-const click=async action=>{
-  const selector='[data-action='+action+']'
+const click=async (action,id='')=>{
+  const selector='[data-action='+action+']'+(id?'[data-id="'+id+'"]':'')
   await wait("!!document.querySelector('"+selector+"')")
   await js("document.querySelector('"+selector+"').click()")
+}
+const judge=async()=>{
+  await wait("!!window.__game?.state && window.__game.state.phase==='story'")
+  const id=await js('window.__game.run.id')
+  const c=JSON.parse((await import('node:fs')).readFileSync('public/case-files/'+id+'.json'))
+  const s={phase:'acting',cards:Object.keys(c.cards),facts:c.correct.map((v,i)=>Object.keys(c.cards).find(k=>c.cards[k].reads[i]===v)),filed:c.correct,
+    verdict:Object.fromEntries(c.slots.map(([slot],i)=>[slot,c.solutions[0][i]]))}
+  await js('window.__game.load('+JSON.stringify(JSON.stringify(s))+')')
+  await click('skip')
+  await wait('!!document.querySelector("[data-action=next]")')
+  return id
 }
 try {
   await t.send('Page.navigate',{url:url+'?check&plain#days'})
   for(let i=0;i<7;i++){
     if([0,2,4].includes(i)) await click('advance')
-    await wait("!!window.__game?.state && window.__game.state.phase==='story'")
-    const id=await js('window.__game.run.id')
-    const c=JSON.parse((await import('node:fs')).readFileSync('public/case-files/'+id+'.json'))
-    const s={phase:'acting',cards:Object.keys(c.cards),facts:c.correct.map((v,i)=>Object.keys(c.cards).find(k=>c.cards[k].reads[i]===v)),filed:c.correct,
-      verdict:Object.fromEntries(c.slots.map(([slot],i)=>[slot,c.solutions[0][i]]))}
-    await js('window.__game.load('+JSON.stringify(JSON.stringify(s))+')')
-    await click('skip')
-    await wait('!!document.querySelector("[data-action=next]")')
+    const id=await judge()
     assert.equal(await js('window.__game.run.count'),i+1)
     console.log(id,await js('document.querySelector("[data-action=next]").innerText'))
     if(i===0){
@@ -45,7 +49,62 @@ try {
       await click('advance')
     }
   }
-  await click('advance')
+  const beat=async n=>{
+    await wait('document.querySelector("main")?.dataset.beat==='+JSON.stringify(String(n)))
+    assert.equal(await js('window.__game.run.finale.beat'),n)
+    console.log('葉忒羅',n)
+  }
+  const skip=async n=>{await beat(n);await click('skip')}
+  await beat(1)
+  await t.send('Page.reload')
+  await wait('!!window.__game?.run?.finale')
+  await skip(1)
+  await beat(2)
+  for(const id of ['1','2']){
+    await click('answer',id)
+    await beat(3)
+    await wait('!!document.querySelector("main.finale p")')
+    await click('skip')
+    await beat(2)
+    assert.equal(await js('document.querySelector("[data-action=answer][data-id=\\"'+id+'\\"]").disabled'),true)
+  }
+  await click('answer','0')
+  await beat(4)
+  await wait('window.__game.run.finale.part===1')
+  await skip(4)
+  await beat(5)
+  await click('pick')
+  await beat(6)
+  const select=async()=>{
+    await click('chooseLeader')
+    await skip(6)
+    await wait('window.__game.run.finale.waiting')
+  }
+  await select()
+  assert.equal(await js('window.__game.run.finale.refused.length'),1)
+  await click('nextLeader')
+  await select()
+  await click('removeLeader')
+  await select()
+  await click('nextLeader')
+  await select()
+  await click('sendLeaders')
+  await beat(7)
+  await beat(8)
+  await skip(8)
+  await beat(9)
+  await click('drink')
+  await beat(10)
+  await wait('window.__game.run.finale.beat===11 || !!document.querySelector("[data-action=listen]")')
+  if(await js('!!document.querySelector("[data-action=listen]")')){
+    await click('listen')
+    await judge()
+    await click('next')
+  }
+  await beat(11)
+  await click('skip')
+  await wait('window.__game.run.phase==="total"')
+  assert.equal(await js('window.__game.run.count'),7)
   await click('endless')
   await wait("!!window.__game?.state && window.__game.state.phase==='story'")
   console.log('endless',await js('window.__game.run.id'))

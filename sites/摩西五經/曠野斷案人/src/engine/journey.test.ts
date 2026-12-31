@@ -46,7 +46,7 @@ test('無盡 130 件，抽完才重洗，跳過草稿，日落和連對能還原
   expect(r.peak).toBe(123)
 })
 test('兩案走完三天，第一件固定，隔天早上接總成績',()=>{
-  const entries=cases.map(c=>({...c,status:'ready',level:1,size:'normal'} as Entry))
+  const entries=cases.filter(c=>!c.final).map(c=>({id:c.id,status:'ready',level:1,size:'normal'} as Entry))
   const r=start('days',true)
   const waiting=[]
   let last=''

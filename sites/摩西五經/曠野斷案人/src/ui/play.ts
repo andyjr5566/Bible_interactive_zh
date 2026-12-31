@@ -13,7 +13,7 @@ import { crowdBeat, crowdSpeakerBeat, settleDestination, shouldDelayCrowd } from
 function icon(name:string) {
   return `<i aria-hidden="true" class="skin-icon ${name}"></i>`
 }
-export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow:{label:string,waiting?:number,next:string,advance:()=>void,stopped:()=>number,teach:boolean,light:()=>void,tutorial:()=>void,restart:()=>void}) {
+export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow:{home:()=>void,label:string,waiting?:number,next:string,advance:()=>void,stopped:()=>number,teach:boolean,light:()=>void,tutorial:()=>void,restart:()=>void}) {
   const lifetime = new AbortController()
   const {signal} = lifetime
   const header = document.querySelector('header')!
@@ -430,7 +430,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>void,flow
       }
       stop()
       save()
-      location.hash=''
+      flow.home()
       return
     }
     if (action==='next') { flow.advance(); return }

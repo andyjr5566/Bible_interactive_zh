@@ -927,3 +927,8 @@ jokes:
   - ['', 亞倫抬起頭，嘴角動了一下。, {on: aaron, mood: smug}]
   - [驢主人, 你剛剛笑了。, {mood: angry, act: point}]
   - [亞倫, 我沒有。, {mood: guilty, act: lookAway, crowd: laugh}]
+
+leader:
+  - {id: owner, ok: false, quote: 驢出事的時候，我一直在帳棚裡。, reply: 亞倫：「他說這句話的時候，鞋在驢底下。」}
+  - {id: borrower, ok: false, quote: 我沒借！我是好心幫他看驢！, reply: 亞倫：「他很好心。驢是借的。」}
+  - {id: child, ok: false, quote: 我看到八隻腳走過去。, reply: 亞倫：「他很誠實。可是他中午要睡覺。」}

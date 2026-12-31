@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { bake, ball, joint, model, sides, vector, type Models } from './models'
+import { prop, grip, reach } from './props'
 import type { CastMember, Gesture, Mood, Spot } from './contract'
 
 const expressions = {
@@ -18,7 +19,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -42,6 +43,43 @@ export class Actor {
   private changed=-1
   gesture:Gesture='idle'
   private start=0
+  readonly props=new Map<string,T.Group>()
+  private wornCloak=false
+  handSide(){
+    const look=this.member.look
+    return look.kind==='person'&&look.extras?.some(item=>['staff','board','grass'].includes(item))?'L':'R'
+  }
+  prop(name:'cup'|'cloak'|'pen'){
+    let item=this.props.get(name)
+    if(!item){
+      item=prop(name)
+      this.rig.add(item)
+      this.props.set(name,item)
+    }
+    return item
+  }
+  progress(time:number){return clamp((time-this.start)/(duration[this.gesture]??.84))}
+  private warmth=0
+  private toward=0
+  warm(amount:number,toward:number){
+    this.warmth=amount
+    this.toward=toward
+    this.huddle()
+  }
+  wear(){this.wornCloak=true}
+
+  private huddle(){
+    const relaxed=this.warmth
+    this.head.position.set(0,1.145+.045*relaxed,.225-.035*relaxed)
+    this.head.rotation.set(.26-.56*relaxed,this.toward*relaxed,0)
+    for(const side of sides){
+      const sign=side==='L'?1:-1
+      const upper=joint(this.rig,'upperArm_'+side)
+      upper.position.set(sign*(.205+.02*relaxed),1.035-.045*relaxed,.082)
+      const hand=vector(sign*.098,.765+.018*relaxed,.377)
+      reach(this,side,this.rig.localToWorld(hand),1,vector(sign,-.7,0))
+    }
+  }
   private retreat=vector()
   turn=0
   private finish?:()=>void
@@ -114,7 +152,30 @@ export class Actor {
         joint(this.feet,'foot_R').add(leg)
         this.wobbleLeg=leg
       }
-      this.sitting=look.pose==='sit'?1:0
+      this.sitting=look.pose?1:0
+      for(const name of ['cup','pen','cloak'] as const){
+        if(look.extras?.includes(name)) this.prop(name)
+      }
+      if(look.pose==='huddle'&&this.legs){
+        this.legs.clear()
+        const robe=new T.MeshLambertMaterial({color:look.robe})
+        const skin=new T.MeshLambertMaterial({color:look.skin})
+        for(const sign of [-1,1]){
+          const leg=new T.Mesh(ball,robe)
+          leg.name=sign<0?'shin_R':'shin_L'
+          leg.scale.set(.138,.286,.138)
+          leg.position.set(sign*.124,.31,.275)
+          leg.rotation.x=-.14
+          const foot=new T.Mesh(ball,skin)
+          foot.scale.set(.092,.065,.157)
+          foot.position.set(sign*.126,.071,.38)
+          const thigh=new T.Mesh(ball,robe)
+          thigh.scale.set(.145,.135,.29)
+          thigh.position.set(sign*.124,.22,.09)
+          thigh.rotation.x=-.61
+          this.legs.add(thigh,leg,foot)
+        }
+      }
       this.posture()
       if(id==='judge'){
         this.root.position.set(-2.23,.43,2.15)
@@ -244,6 +305,7 @@ export class Actor {
       this.bare=visible
       this.posture()
     }
+    if(name==='cup'||name==='pen'||name==='cloak') this.prop(name).visible=visible
     if(name==='stones'&&this.stones) this.stones.visible=visible
     if(name==='knot'){
       const knot=joint(this.rig,'knot')
@@ -251,6 +313,10 @@ export class Actor {
     }
   }
 
+  sit(){
+    this.sitting=1
+    this.posture()
+  }
   stand(progress:number){
     if(!this.sitting) return
     this.sitting=1-progress
@@ -323,6 +389,20 @@ export class Actor {
     }
     this.stop()
     this.gesture=gesture
+    if(this.member.look.kind==='person'){
+      if(gesture==='drink') this.prop('cup').visible=true
+      if(gesture==='worn'){
+        this.setMood('tired',t)
+        this.prop('pen').visible=true
+        const reed=joint(this.rig,'reed')
+        if(reed) reed.visible=false
+      }
+      if(gesture==='drape'){
+        this.prop('cloak').visible=true
+        const staff=this.rig.getObjectByName('staff')
+        if(staff) staff.visible=false
+      }
+    }
     if(gesture==='stepBack'){
       const {x,z}=this.root.position
       const side=x<0?-1:1
@@ -359,7 +439,7 @@ export class Actor {
     this.sweatAt=-5
   }
 
-  update(t:number){
+  update(t:number,night=false){
     const {look}=this.member
     const g=this.gesture
     const p=clamp((t-this.start)/(duration[g]??.84))
@@ -519,6 +599,38 @@ export class Actor {
         upper.quaternion.slerp(raised,this.carrying)
         fore.quaternion.slerp(raised.invert().multiply(bent),this.carrying)
       }
+    }
+    if(look.pose==='huddle'&&this.sitting){
+      const tremble=night?.034*sin(local*23)*(.35+.65*Math.max(0,sin(local*1.4))**6):0
+      this.rig.rotation.z+=tremble
+      this.huddle()
+      this.head.rotation.x+=.035*breath
+    }
+    const lift=ease(p*3.6)*ease((1-p)*3.6)
+    const side=g==='worn'?'R':this.handSide()
+    const sip=g==='drink'?ease((p-.22)*7)*ease((.78-p)*7):0
+    if(g==='drink'||g==='worn'){
+      if(g==='worn'){
+        const raised=this.head.localToWorld(vector(-.54,.22,.2))
+        reach(this,side,raised,lift)
+        this.head.rotation.z+=.12*lift
+      }else{
+        this.head.rotation.x-=.22*sip
+        const mouth=this.head.localToWorld(vector(0,.045,.31))
+        const held=this.rig.localToWorld(vector(-.29,.92,.32))
+        const contact=mouth.sub(vector(.02,.015,.035).applyQuaternion(this.root.quaternion))
+        reach(this,side,held.lerp(contact,sip),lift)
+      }
+    }
+    for(const [name,item] of this.props){
+      if(name==='cloak'&&this.wornCloak) continue
+      const hand=name==='pen'?'R':this.handSide()
+      item.position.copy(this.rig.worldToLocal(grip(this,hand)))
+      if(name==='cup'){
+        item.position.z+=.16
+        item.rotation.x=-.63*sip
+      }else if(name==='pen') item.rotation.z=-.05
+      if(name==='cloak') item.scale.setScalar(.62)
     }
     const sweat=joint(this.head,'sweat')
     const drop=clamp((t-this.sweatAt)/1.13)

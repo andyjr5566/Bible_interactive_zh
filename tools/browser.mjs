@@ -47,7 +47,9 @@ export async function launch({ width = 1440, height = 900, mobile = false, dpr =
     await exited;
     const path = resolvePath(dir);
     if (dirname(path) === resolvePath(tmpdir()) && basename(path).startsWith('bi-look-')) {
-      await rm(path, { recursive: true, force: true, maxRetries: 3, retryDelay: 200 });
+      // 電腦忙的時候，Chrome 關掉後檔案還會被佔住一陣子；刪不掉就留著，不要讓檢查因此當掉。
+      await rm(path, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+        .catch((error) => console.warn('暫存資料夾刪不掉：' + path + '（' + error.code + '）'));
     }
   };
   let ws;

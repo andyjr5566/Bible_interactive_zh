@@ -1,6 +1,7 @@
-﻿import * as T from 'three'
+import * as T from 'three'
 import { Actor, clamp, ease } from './actor'
 import { joint, vector } from './models'
+import { drape } from './props'
 import { timeline } from './timing'
 import type { Shot, ShotOptions, Probe } from './contract'
 
@@ -40,6 +41,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   let span=4.8, height=2.65, level=1.06, center=0, tilt=.12
   let move=(_p:number)=>{}
   let contact=()=>{}
+  let transfer:{from:Actor;to:Actor}|undefined
   const lead=(who:Actor,animal:Actor,side='R')=>{
     const hand=joint(who.rig,'hand_'+side).getWorldPosition(vector())
     const nose=animal.point()
@@ -145,9 +147,24 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
       stand(shot.who[0],-.68,0,.34)
       stand(shot.who[1],.68,0,-.34)
     }else stand(shot.who,0)
-    span=shot.do==='pair'?2.66:1.45
-    level=1.44
-    height=1.5
+    const action=options.lines.flatMap(line=>[line[2]?.act].flat())
+    if(action.includes('drape')&&shot.do==='pair'){
+      const [left,right]=subjects
+      right.root.position.x=.39
+      left.root.position.set(-.38,0,-.82)
+      left.yaw=.42
+      right.yaw=0
+      for(const actor of subjects){
+        if(actor.member.look.kind==='person'&&actor.member.look.pose==='huddle') actor.sit()
+      }
+      height=2.5
+      level=.96
+    }
+    span=action.includes('drape')?2.95:shot.do==='pair'?2.66:1.45
+    if(!action.includes('drape')){
+      level=1.44
+      height=1.5
+    }
     tilt=.025
   }else if(shot.do==='walk'){
     const [gap,depth,start,path]=tall?[.95,.62,-.7,1.3]:[1.32,.48,-.86,2.35]
@@ -199,6 +216,10 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
       if(mood) actor.setMood(mood,now())
       const gesture=[cue?.act].flat()[0]
       actor.halfOath=gesture==='oath'&&options.lines.some(l=>l[0]!==name&&l[2]?.act==='shake')
+      if(gesture==='drape'){
+        const to=subjects.find(a=>a!==actor&&a.member.look.kind==='person')
+        if(to) transfer={from:actor,to}
+      }
       void actor.act(gesture??'nod',now())
       void actor.act('talk',now())
     },
@@ -206,7 +227,14 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     turns(){moods(shot.turns)}
   })
   play.advance(0)
-  return {...play,get status(){return play.status},subjects,linked,contact,frame:{span,height,level,center,tilt}}
+  return {...play,get status(){return play.status},subjects,linked,contact(){
+    contact()
+    if(transfer){
+      const progress=transfer.from.gesture==='drape'?transfer.from.progress(now()):1
+      drape(transfer.from,transfer.to,progress)
+      if(progress===1) transfer=undefined
+    }
+  },frame:{span,height,level,center,tilt}}
 }
 
 export function measure(actors:Map<string,Actor>,camera:T.PerspectiveCamera,width:number,height:number):Probe['bodies']{

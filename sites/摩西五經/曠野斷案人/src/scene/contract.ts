@@ -2,6 +2,7 @@
 export type Mood = 'calm' | 'smug' | 'guilty' | 'angry' | 'cry' | 'shock' | 'tired';
 /** 人和牲畜共用一份名單；做不到的動作就當 'idle' */
 export type Gesture =
+  | 'drink' | 'drape' | 'worn'
   | 'idle' | 'talk' | 'shrug' | 'point' | 'nod' | 'shake' | 'cough' | 'flinch' | 'sweat'
   | 'turnBack'            // 轉身讓人看見背後，再轉回來
   | 'stepBack'            // 小跳三步往後退，停一下，再走回原位；人和牛都會
@@ -14,13 +15,13 @@ export type Crowd = 'stepBack' | 'hush' | 'laugh' | 'whisper' | 'cheer' | 'leave
 export interface PersonLook {
   kind: 'person';
   body: 'slim' | 'round' | 'old' | 'child';
-  pose?: 'sit';
+  pose?: 'sit' | 'huddle';
   robe: string; sash: string; skin: string;
   hair: 'short' | 'curly' | 'bald' | 'wrap'; hairColor: string;
   beard: 'none' | 'short' | 'long' | 'mustache';
   brows: 'thin' | 'thick' | 'bushy';
   /** patches＝背後三個補丁、grass＝手裡一把草、board＝寫字板和蘆葦筆、staff＝杖 */
-  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones')[];
+  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen')[];
 }
 export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean }
 export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks'; heldBy?: string; under?: string; strap?: string }
@@ -75,7 +76,12 @@ export interface Stage {
   ready: Promise<void>;
   setCast(cast: CastMember[]): Promise<void>;
   setLight(light: Light): void;
+  setWaiting(count: number): void;
+  setAisle(open: boolean): void;
+  divide(leaders: string[]): Promise<void>;
+  skip(): void;
   /** 鏡頭靠近某一個；'crowd' 是排隊的那群人；null 回到全景 */
+  /** 'alone' 從正面遠看並排的摩西和亞倫。 */
   focus(id: string | null, part?: FocusPart): void;
   /** 特寫摩西的臉（例如被牛舔了一臉） */
   focusJudge(mood?: Mood, wet?: boolean): void;

@@ -152,9 +152,27 @@ export function camp(scene:T.Scene) {
     new T.PointsMaterial({color:0xfff3d0,size:2.4,sizeAttenuation:false,fog:false}))
   scene.add(stars)
   const crowd=createCrowd(scene)
+  // Keep the outer rows in the gaps between shelters when the square fills up.
+  const outerSites=[[-13,-8],[-8,-11.6],[-3,-12.8],[4,-12.6],[11.7,-9.4]]
+  let open=false
   return {
     clearSight(camera:T.Vector3,target:T.Vector3,dt:number){
       const length=camera.distanceTo(target)
+      const expanded=crowd.configured&&crowd.size>11
+      if(open!==expanded){
+        open=expanded
+        outerSites.forEach((site,i)=>{
+          const [x,z]=open?site:sites[i]
+          const {pose,inverse}=shelters[i]
+          pose.position.set(x,0,z)
+          pose.updateMatrix()
+          inverse.copy(pose.matrix).invert()
+          pose.position.y=-3*shelters[i].sink
+          pose.updateMatrix()
+          tents.setMatrixAt(i,pose.matrix)
+        })
+        tents.instanceMatrix.needsUpdate=true
+      }
       shelters.forEach(({pose,inverse,sink},i)=>{
         // Keep testing the original footprint while the tent sinks.
         eye.copy(camera).applyMatrix4(inverse)

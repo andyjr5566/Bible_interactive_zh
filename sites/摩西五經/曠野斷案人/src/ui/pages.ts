@@ -1,6 +1,7 @@
 import { endingFor, score, hasDifferentReading, type Case, type State } from '../engine/game'
 
 const roles:Record<string,string> = {
+  pick:'skin-main',chooseLeader:'skin-main',sendLeaders:'skin-main',drink:'skin-main',listen:'skin-main',removeLeader:'skin-tag',
   days:'skin-main', endless:'skin-quiet', advance:'skin-main',
   guide:'skin-verb folder-button', finishGuide:'skin-quiet',
   target:'skin-tag', verb:'skin-verb', item:'skin-verb', fact:'skin-shard', fill:'skin-shard',

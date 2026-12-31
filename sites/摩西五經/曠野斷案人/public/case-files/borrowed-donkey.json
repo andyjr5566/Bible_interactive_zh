@@ -3880,6 +3880,26 @@
       ]
     }
   ],
+  "leader": [
+    {
+      "id": "owner",
+      "ok": false,
+      "quote": "驢出事的時候，我一直在帳棚裡。",
+      "reply": "亞倫：「他說這句話的時候，鞋在驢底下。」"
+    },
+    {
+      "id": "borrower",
+      "ok": false,
+      "quote": "我沒借！我是好心幫他看驢！",
+      "reply": "亞倫：「他很好心。驢是借的。」"
+    },
+    {
+      "id": "child",
+      "ok": false,
+      "quote": "我看到八隻腳走過去。",
+      "reply": "亞倫：「他很誠實。可是他中午要睡覺。」"
+    }
+  ],
   "size": "normal",
   "jokeCommon": {
     "ask": [

@@ -37,3 +37,16 @@ days:
     sunset:
       - 今天審了 3 件。外面有 312 個人。
       - 那位老人還在等。天黑了，他沒有外衣。
+
+finale:
+  - {beat: 1, light: dawn, focus: "over:jethro", count: [312, 327], ms: 3000}
+  - {beat: 2, focus: jethro, verse: 14, choices: [我也想知道。, 您先排隊。]}
+  - {beat: 3, focus: jethro, ms: 2000, line: 亞倫：「換一句。」}
+  - {beat: 4, focus: "over:judge", verse: [15, 17, 18]}
+  - {beat: 5, focus: jethro, verse: 21, button: 挑人}
+  - {beat: 6, conditions: 有才能、敬畏神、誠實無妄、恨不義之財}
+  - {beat: 7, count: [327, 201, 88, 0], ms: 8000}
+  - {beat: 8, light: noon, verse: 26, chapter: 22}
+  - {beat: 9, line: 亞倫：「……現在要做什麼？」, button: 喝口水}
+  - {beat: 10, focus: judge, line: 首領：「有一件，我們不敢判。」, button: 我來聽}
+  - {beat: 11, light: sunset, verse: 26}

@@ -86,6 +86,35 @@ function sandal(){
   return root
 }
 
+function wrap(head:T.Object3D){
+  const fabric=joint(head,'hair_wrap')
+  const robe=fabric.children.find(o=>o instanceof T.Mesh&&o.material.name==='robe') as T.Mesh
+  const sash=fabric.children.find(o=>o instanceof T.Mesh&&o.material.name==='sash') as T.Mesh
+  for(const child of [...fabric.children]) child.removeFromParent()
+  const crown=new T.Mesh(new T.SphereGeometry(1,24,12),robe.material)
+  crown.scale.set(.34,.235,.34)
+  crown.position.y=.35
+  fabric.add(crown)
+  for(const [y,r,t] of [[.29,.337,.024],[.35,.341,.016],[.425,.316,.025]]){
+    const band=new T.Mesh(new T.TorusGeometry(r,t,8,32),sash.material)
+    band.rotation.x=Math.PI/2
+    band.position.y=y
+    fabric.add(band)
+  }
+  const curtain=new T.PlaneGeometry(1,1,36,10)
+  const points=curtain.attributes.position
+  for(let i=0;i<points.count;i++){
+    const angle=(points.getX(i)*2)*1.77
+    const drop=.5-points.getY(i)
+    const fold=Math.cos(angle*6)
+    const radius=.345-drop*(.055+.028*fold)
+    const hem=.07*Math.cos(angle*2)+.026*fold
+    points.setXYZ(i,radius*Math.sin(angle),.31-drop*(.55+hem),-radius*Math.cos(angle)-drop*.055)
+  }
+  curtain.computeVertexNormals()
+  fabric.add(new T.Mesh(curtain,robe.material))
+}
+
 export function person(models:Models,look:PersonLook) {
   const root = models.people.clone()
   const style=look.body==='child'?'slim':look.body
@@ -93,6 +122,7 @@ export function person(models:Models,look:PersonLook) {
     if (/^(body|arms)_/.test(part.name) && !part.name.endsWith('_'+style)) part.removeFromParent()
   }
   const head = joint(root,'head')
+  if(look.hair==='wrap') wrap(head)
   if (style!=='round') head.position.copy(joint(root,'head_'+style).position)
   if(look.body==='child'){
     root.scale.setScalar(.55)
@@ -152,7 +182,7 @@ export function person(models:Models,look:PersonLook) {
   }
   const extras=look.extras??[]
   const body=joint(root,'body_'+style)
-  const changeFeet=extras.includes('bareFoot')||look.pose==='sit'
+  const changeFeet=extras.includes('bareFoot')||!!look.pose
   const detail=(name:string)=>joint(models.details,name).clone()
   // Replace the sculpted soles while preserving the skin and the leather belt.
   body.traverse(part=>{
@@ -205,9 +235,9 @@ export function person(models:Models,look:PersonLook) {
       }
       root.add(feet)
     }
-    if(look.pose==='sit') root.add(detail('crossed'))
+    if(look.pose) root.add(detail('crossed'))
   }
-  if(!extras.includes('bareFoot')&&look.pose!=='sit'){
+  if(!extras.includes('bareFoot')&&!look.pose){
     for(const sign of [-1,1]){
       const shoe=detail('shoe')
       shoe.position.set(sign*({round:.42,old:.26,slim:.185}[style])*.45,0,.066)
@@ -224,7 +254,7 @@ export function person(models:Models,look:PersonLook) {
     root.add(knot)
   }
   bake(root,{skin:look.skin,robe:look.robe,sash:look.sash,hair:look.hairColor,brow:look.hairColor},
-    name=>name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
+    name=>name==='reed'||name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
       changeFeet&&name.startsWith('body_')||/^(head|upperArm_|forearm_|grass|brows_|lid_|pupil_|tear_|rim_|mouth_|sweat)/.test(name))
   return root
 }

@@ -3763,6 +3763,26 @@
         ]
       }
     ],
+    "leader": [
+      {
+        "id": "owner",
+        "ok": false,
+        "quote": "我的牛最乖了，從來沒頂過人！",
+        "reply": "亞倫：「他說的每一句，我都記了兩次。」"
+      },
+      {
+        "id": "neighbor",
+        "ok": true,
+        "quote": "那頭牛本來就會頂人，上個月才頂過我叔叔！",
+        "reply": "亞倫：「他哭的時候也沒有亂講。」"
+      },
+      {
+        "id": "elder",
+        "ok": true,
+        "quote": "我當天就去告訴牛主人了。",
+        "reply": "老先生：「可以。我站著審。」"
+      }
+    ],
     "size": "normal",
     "jokeCommon": {
       "ask": [
@@ -7684,6 +7704,26 @@
             }
           ]
         ]
+      }
+    ],
+    "leader": [
+      {
+        "id": "owner",
+        "ok": false,
+        "quote": "驢出事的時候，我一直在帳棚裡。",
+        "reply": "亞倫：「他說這句話的時候，鞋在驢底下。」"
+      },
+      {
+        "id": "borrower",
+        "ok": false,
+        "quote": "我沒借！我是好心幫他看驢！",
+        "reply": "亞倫：「他很好心。驢是借的。」"
+      },
+      {
+        "id": "child",
+        "ok": false,
+        "quote": "我看到八隻腳走過去。",
+        "reply": "亞倫：「他很誠實。可是他中午要睡覺。」"
       }
     ],
     "size": "normal",
