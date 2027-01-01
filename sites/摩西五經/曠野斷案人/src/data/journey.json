@@ -111,6 +111,15 @@
     }
   ],
   "first": "ox-gores-ox",
+  "cases": [
+    "ox-gores-ox",
+    "borrowed-donkey",
+    "open-well",
+    "dig-wage",
+    "stolen-ox",
+    "lying-man",
+    "pledged-cloak"
+  ],
   "verse": {
     "ref": "出 22:26",
     "chapter": 22,

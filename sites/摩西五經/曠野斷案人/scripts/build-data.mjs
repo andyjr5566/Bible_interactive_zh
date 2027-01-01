@@ -277,6 +277,8 @@ const journey = parse(read('journey.yaml'))
 for(const member of journey.home) validateLook(member,'journey.yaml')
 const first = cases.find(c=>c.id===journey.first && c.status==='ready')
 assert(first && journey.days.length===3)
+for (const id of journey.cases) assert(cases.some(c=>c.id===id && c.status==='ready' && !c.final),'journey.yaml cases 找不到 '+id)
+assert(journey.cases.length>=journey.days.reduce((n,d)=>n+d.waiting.length-1,0),'三天的案子不夠')
 for (const day of journey.days) assert(day.waiting.length===day.lights.length && day.waiting.length>1)
 Object.assign(journey.home.find(m=>m.id==='judge'),JSON.parse(read('src/scene/judge.json')))
 journey.openingVerse = first.openingVerse

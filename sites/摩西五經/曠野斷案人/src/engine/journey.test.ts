@@ -1,5 +1,6 @@
 import {expect,test} from 'vitest'
 import {advance,beginCase,draw,finish,loadRun,position,start,type Entry} from './journey'
+import plans from '../data/journey.json'
 import {cases,jump,restore,endingFor,ready,scenesFor} from './game'
 
 const pool:Entry[]=Array.from({length:120},(_,i)=>({id:'c'+i,status:i===119?'draft':'ready',
@@ -65,6 +66,19 @@ test('兩案走完三天，第一件固定，隔天早上接總成績',()=>{
   expect(waiting).toEqual([12,15,19,47,63,86,156,201,254,312])
   expect(r.phase).toBe('total')
   expect(r.count).toBe(7)
+})
+test('三天只抽固定的幾案，新案只進無盡模式',()=>{
+  const old=plans.cases.map(id=>({id,status:'ready',level:1,size:'normal'} as Entry))
+  const more=Array.from({length:60},(_,i)=>({id:'new'+i,status:i===59?'draft':'ready',level:1,size:'short'} as Entry))
+  const entries=[...old,...more]
+  const seen=(mode:'days'|'endless',n:number)=>{
+    const r=start(mode), ids:string[]=[]
+    for(let i=0;i<n;i++){const id=draw(r,entries);ids.push(id);r.used.push(id);r.count++;r.previous=id}
+    return ids
+  }
+  for(let i=0;i<20;i++) expect(seen('days',old.length).every(id=>plans.cases.includes(id))).toBe(true)
+  expect(new Set(seen('endless',old.length+59)).size).toBe(old.length+59)
+  expect(seen('endless',old.length+59)).not.toContain('new59')
 })
 test('壞檔不會進入遊戲',()=>{
   for(const raw of [null,{},[],{...start('days'),day:5},{...start('days'),reports:[null]},

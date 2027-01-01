@@ -20,7 +20,7 @@ export function label(run:Run) {
 export function home(days:Run|null,endless:Run|null,unlocked:boolean,played:boolean,expanded:boolean) {
   const verse=plans.openingVerse
   const active=days && days.phase!=='total'
-  const caption=active?'接著審・'+(days.phase==='finale'?'隔天早上':label(days).replace('・','')):days?'再來三天，案子會不一樣':'三天，'+(last(entries)?'八':'七')+'個案子'
+  const caption=active?'接著審・'+(days.phase==='finale'?'隔天早上':label(days).replace('・','')):days?'再來三天':'三天，'+(last(entries)?'八':'七')+'個案子'
   const second=!unlocked?'審完三天才開放':endless?.count?
     '已經審了 '+endless.count+' 件・最多連對 '+endless.peak+' 件':'案子一直來，看你能連對幾件'
   return '<h1 class="skin-title" aria-label="曠野斷案人"></h1>'+
