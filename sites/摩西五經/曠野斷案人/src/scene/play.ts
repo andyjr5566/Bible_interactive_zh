@@ -396,7 +396,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     move=p=>group.forEach((actor,i)=>{
       actor.root.position.x=(i-(group.length-1)/2)*gap+start+p*path
       actor.walk=stride(p,tall?4:6)
-      actor.yaw=.85+.07*p
+      actor.yaw=.8+.06*p
     })
   }else if(shot.do==='wide'){
     const people=[...actors.values()].filter(a=>a.member.look.kind==='person'&&(a.member.spot!=='offstage'||shot.who?.includes(a.member.id))&&a.member.id!=='judge')
