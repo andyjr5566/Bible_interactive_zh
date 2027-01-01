@@ -1,5 +1,5 @@
 import {selectLeaders,judgeLast} from './finale-tools.mjs'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 // 審案以外的每一頁（主畫面、審案簿、試玩間、早上、日落、三天審完了）：看得到的按鈕都真的按一次，要 0 個問題。
 // 找出：按了沒反應、被別的東西蓋住、在畫面外、按了出錯、進不了案子。審案裡面的按鈕用 press.mjs。
 // node scripts/press-lobby.mjs <網址> [寬x高…]　一種尺寸同時開四個瀏覽器分著按。
@@ -8,7 +8,13 @@ const [url,...rest]=process.argv.slice(2)
 if(!url) throw new Error('node scripts/press-lobby.mjs <網址> [寬x高…]')
 const p='wilderness-judge:'
 const first=JSON.parse(readFileSync(new URL('../public/case-files/ox-gores-ox.json',import.meta.url),'utf8'))
+const playing=c=>({version:c.version,state:{phase:'play',truth:c.truths[0],
+  cards:[],facts:c.correct.map(()=>''),verdict:{},dialogue:c.intro,target:Object.keys(c.targets)[0],tab:''}})
+const folder=new URL('../public/case-files/',import.meta.url)
+const everyCase=readdirSync(folder).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(readFileSync(new URL(f,folder),'utf8')))
 const seeds={
+  // 版本故意寫舊的：改版以前玩到一半的人也要進得去。
+  每一案都審到一半:Object.fromEntries(everyCase.map(c=>[p+c.id,{...playing(c),version:'old'}])),
   第一次來:{},
   審到一半:{[p+first.id]:{version:first.version,state:{phase:'play',truth:first.truths[0],
     cards:[],facts:first.correct.map(()=>''),verdict:{},dialogue:first.intro,target:'owner',tab:''}}},
@@ -71,6 +77,7 @@ async function crawl(size){
     const here=node.seed+await key();if(seen.has(here))return
     seen.add(here)
     for(const b of await list()){
+      if(node.seed==='每一案都審到一半'&&(['visit','filter'].includes(b.a)||b.a==='jump'&&!b.id.endsWith('/start')))continue // 其他起點按過了
       if(['jump','visit','replay','filter','journalAccount','moreJokes'].includes(b.a)||b.tag==='A'){ // 一樣的按鈕按過一次就好
         const k=node.seed+b.a+b.id+b.text;if(done.has(k))continue;done.add(k)
       }
@@ -86,6 +93,7 @@ async function crawl(size){
     if(!await turned(before)&&!b.on){bad.push([where,b.text,'按了沒反應']);return}
     await settle()
     if(['jump','replay','resume','startCase','continueCase','tutorial'].includes(b.a)&&!await wait("!!window.__game?.state||!!document.querySelector('[data-action=continueCase]')"))bad.push([where,b.text,'進不了案子'])
+    if(b.a==='jump'&&b.id.endsWith('/start')&&!await js("window.__game?.state?.phase==='story'"))bad.push([where,b.text+' '+b.id,'沒有從頭開始'])
     const next=node.seed+await key()
     if(!await js('!!window.__game?.state||!!document.querySelector("main.finale")')&&!seen.has(next))jobs.push({node:{seed:node.seed,path:[...node.path,b]}})
   }

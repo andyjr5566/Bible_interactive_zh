@@ -363,8 +363,8 @@ async function render() {
     const saved=run?run.state:old?.state??old
     const version=run?run.version:old?.version
     const restored=recover(c,saved,version)
-    changed=restored.changed || (run?run.changed:old?.changed)===true && restored.state.phase==='story'
-    const s=jumpTo?jump(c,jumpTo):restored.state
+    changed=!freshStart && (restored.changed || (run?run.changed:old?.changed)===true && restored.state.phase==='story')
+    const s=jumpTo?jump(c,jumpTo):freshStart?fresh(c):restored.state
     jumpTo=''
     if (teaching) s.phase='play'
     if (direct && saved && !testing && !teaching && !freshStart && !resume && (s.phase!=='story'||s.storyLines)) {
@@ -411,6 +411,8 @@ function route() {
   expanded=false
   run=null
   const selected=pendingRoute??history.state
+  // 試玩間的〈從頭〉就是從頭，不再問要不要接著審。
+  freshStart=teaching || !!pendingRoute?.fromLab && !pendingRoute.testing
   pendingRoute=undefined
   if (!teaching) jumpTo=''
   const directRoute=selected?.caseId && hash==='case-'+selected.caseId
