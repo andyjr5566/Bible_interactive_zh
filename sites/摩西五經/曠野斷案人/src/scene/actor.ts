@@ -22,7 +22,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={fitTent:4.4,clang:1.3,pickHandle:1.7,guardBasin:1.2,revealBasin:3.3,veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -334,6 +334,11 @@ export class Actor {
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
       }
+      if(look.model==='tornTent'){
+        this.hit.scale.set(1.34,1.28,.12)
+        this.hit.position.y=1.28
+        this.halo.scale.set(1.34,.28,1)
+      }
       if(look.model==='brokenPot'||look.model==='cookingPot'){
         this.hit.scale.set(.68,.39,.68)
         this.hit.position.y=.39
@@ -395,7 +400,7 @@ export class Actor {
   }
 
   clearEndingProps(){
-    const props=['endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
+    const props=['endingBasin','endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
     for(const name of props){
       const item=this.root.getObjectByName(name)
       if(!item) continue

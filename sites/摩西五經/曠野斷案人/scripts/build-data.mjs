@@ -28,7 +28,7 @@ const lookFields = {
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot tornTent brassHandle'
 }
 const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag spoon waterJars clayMark'.split(' ')
 
@@ -63,6 +63,7 @@ function validateLook({id,look},file){
 
 function validateEndings(data,file){
   const required = {
+    passBasins:['who'],carryTent:['who'],patchTent:['who'],moreHoles:['who'],borrowedGoods:['who'],catchThief:['who'],payDonkey:['who'],
     passCoat:['from','to'],offerBread:['from','to'],pickPen:['from','to'],
     carryPot:['who','what'],serveSoup:['who','what'],waitSoup:['who','what'],inspectBreak:['who','what'],
     cloudClaims:['who'],rehearse:['who'],checkMarks:['who'],
@@ -91,7 +92,7 @@ function validateEndings(data,file){
       const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
+      const group=['passBasins','borrowedGoods','payDonkey','carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
       if(['release','chase','trail'].includes(kind)){
@@ -122,6 +123,9 @@ function validateEndings(data,file){
         assert(data.cast.some(m=>m.look?.model==='mound'),where+' mound')
         assert(roles.length===(kind==='liftAlone'?1:kind==='relay'?3:2),where+' mound')
         if(kind==='liftTogether') roles.push('donkey')
+      }else if(['passBasins','borrowedGoods','payDonkey','carryTent','patchTent','moreHoles','catchThief'].includes(kind)){
+        assert(cast.get('tent')?.look.model==='tornTent',where+' 破帳棚布')
+        assert(roles.length===(kind==='passBasins'&&roles[0]==='thief'||kind==='borrowedGoods'||kind==='payDonkey'?3:kind==='passBasins'?2:1),where+' 人數')
       }else if(group&&!(kind in potRoles)) assert(['halfCoat','laundry','walk','wide'].includes(kind)?roles.length>0:roles.length===2,where+' 人數')
       const item=cast.get(shot.what)?.look
       if(kind==='roll'){

@@ -58,7 +58,7 @@ export interface Case {
   items: MapOf<string | {name:string, show?:After & {except?:string, text:string}}>
   verbs: MapOf<string>
   readings: MapOf<{slot:number,text:string}>
-  cards: MapOf<{from:string,text:string,reads:MapOf<string>}>
+  cards: MapOf<{when?:string,from:string,text:string,reads:MapOf<string>}>
   scene: MapOf<MapOf<Beat[] | MapOf<Beat | Beat[]>>>
   follow: MapOf<Beat | Beat[]>
   tips: [string,string,string,string][]
@@ -604,8 +604,9 @@ export function scenesFor(c:Case,s:State) {
 }
 export function clues(c:Case,s:State) {
   const report = s.original??s
-  const found = report.cards.length + report.items.length
-  const total = Object.keys(c.cards).length + Object.keys(c.items).length
+  const cards = Object.keys(c.cards).filter(id=>active(c.cards[id],report.truth))
+  const found = cards.filter(id=>report.cards.includes(id)).length + report.items.length
+  const total = cards.length + Object.keys(c.items).length
   return {found,total}
 }
 export function score(c:Case,s:State) {
@@ -616,9 +617,7 @@ export function score(c:Case,s:State) {
   const number = (n:number) => ['','一','兩','三','四','五','六','七','八','九','十'][n] ?? String(n)
   const missing = [
     marks[0] ? c.stamps[0][1] : (() => {
-      const cards = Object.keys(c.cards).length - report.cards.length
-      const items = Object.keys(c.items).length - report.items.length
-      const amount = cards + items
+      const amount = total - found
       return `還差${number(amount)}條線索`
     })(),
     marks[1] ? c.stamps[1][1] : `重審了${number(report.retrials)}次`,

@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { brassHandle,tornTent } from './basinModels'
 import { mound } from './mound'
 import { garment } from './garment'
 import { pottery, potteryExtras } from './pottery'
@@ -281,6 +282,8 @@ export function model(models:Models,look:Look) {
   if (look.kind==='thing') {
     if(['tugCoat','peg','yarn'].includes(look.model)) return garment(look)
     if(look.model==='brokenPot'||look.model==='cookingPot') return pottery(look.model==='brokenPot')
+    if(look.model==='tornTent')return tornTent()
+    if(look.model==='brassHandle')return brassHandle()
     if(look.model==='mound') return mound()
     const built=handmade(look)
     if(built) return built

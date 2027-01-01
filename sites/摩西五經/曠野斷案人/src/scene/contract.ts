@@ -2,6 +2,7 @@
 export type Mood = 'calm' | 'smug' | 'guilty' | 'angry' | 'cry' | 'shock' | 'tired';
 /** 人和牲畜共用一份名單；做不到的動作就當 'idle' */
 export type Gesture =
+  | 'clang' | 'fitTent' | 'pickHandle' | 'guardBasin' | 'revealBasin'
   | 'veil' | 'answer' | 'unveil' | 'fitShard' | 'tapPot' | 'guardBack' | 'guardSpoon' | 'hideSpoon' | 'tremble' | 'bowTogether' | 'halfStep'
   | 'sneeze' | 'pinEars' | 'chase' | 'drink' | 'drape' | 'worn'
   | 'idle' | 'talk' | 'shrug' | 'point' | 'nod' | 'shake' | 'cough' | 'flinch' | 'sweat'
@@ -25,7 +26,7 @@ export interface PersonLook {
   extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak' | 'waistBag' | 'spoon' | 'waterJars' | 'clayMark')[];
 }
 export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean; fakeEars?: boolean; sandals?: boolean }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot'
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot' | 'tornTent' | 'brassHandle'
   impactTruth?:string | string[];
   level?:number; donkey?:string
   size?: 'small'|'large'; left?:string; right?:string; tilt?:'left'|'right'|'level'
@@ -66,6 +67,8 @@ export type Shot = { moods?:Faces; turns?:Faces } & (
   | { do:'liftAlone'; who:string }
   | { do:'carryPot'|'serveSoup'|'waitSoup'|'inspectBreak'; who:string[]; what:string }
   | { do:'cloudClaims'|'rehearse'|'checkMarks'; who:string }
+  | { do:'passBasins'|'borrowedGoods'|'payDonkey'; who:string[] }
+  | { do:'carryTent'|'patchTent'|'moreHoles'|'catchThief'; who:string }
   | { do:'night' }
 )
 // game.ts uses Step[] for both a single shot and an empty joke sequence.
@@ -102,7 +105,7 @@ export interface Stage {
   skip(): void;
   /** 鏡頭靠近某一個；'crowd' 是排隊的那群人；null 回到全景 */
   /** 'alone' 從正面遠看並排的摩西和亞倫。 */
-  setTruth?(truth:string):void
+  setTruth?(truth:string, confessed?:boolean):void
   present?(item:string):void
   endGesture?():void
   focus(id: string | null, part?: FocusPart): void;

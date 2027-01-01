@@ -98,6 +98,24 @@
       2
     ]
   },
+  "thief-looks-like-you": {
+    "endings": [
+      {
+        "key": "noThief",
+        "index": 0,
+        "label": "昨天判抓不到小偷"
+      },
+      {
+        "key": "justReturn",
+        "index": 0,
+        "label": "昨天判把盆子還回"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "this-is-mine": {
     "endings": [
       {

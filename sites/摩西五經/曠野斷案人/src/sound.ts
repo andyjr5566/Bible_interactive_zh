@@ -189,3 +189,19 @@ export function crowdSound(kind:Crowd) {
     for (let i=0;i<7;i++) pulse(i*.19,.21,.4,i%2?280:550)
   }
 }
+
+export function clang(){
+  if(!enabled||!context)return
+  const now=context.currentTime
+  for(const [pitch,volume] of [[835,.18],[1410,.09],[2260,.055],[3440,.023]]){
+    const tone=context.createOscillator()
+    const level=context.createGain()
+    tone.frequency.value=pitch
+    level.gain.setValueAtTime(0,now)
+    level.gain.linearRampToValueAtTime(volume,now+.004)
+    level.gain.exponentialRampToValueAtTime(.0001,now+.68)
+    tone.connect(level).connect(gain)
+    tone.start(now)
+    tone.stop(now+.72)
+  }
+}

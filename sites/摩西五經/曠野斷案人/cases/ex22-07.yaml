@@ -1,0 +1,913 @@
+id: thief-looks-like-you
+status: draft
+level: 1
+law: ex22-07
+title: 小偷長得好像你
+number: 第十二案
+follows: three-witnesses
+tone: 輕鬆
+crowdName: 排隊的人
+truths: [keeper, thief, donkey]
+opening: 第十二案：小偷長得好像你
+story:
+  - 鄰居出門前，請看守的人幫忙看著亮晶晶的大銅盆。
+  - 鄰居回來以後，那只大銅盆不見了。
+  - 看守的人說，昨晚有小偷鑽破帳棚把盆子偷走了。
+  - 真的有小偷嗎？盆子去哪了？摩西，你來審。
+intro:
+  - [鄰居, 摩西！我的大銅盆不見了！, {act: wobble, mood: angry, frame: whole}]
+  - [鄰居, 我把他家破帳棚布都拆來了！, {mood: angry, act: point}]
+  - [看守的人, 昨晚有小偷鑽破帳棚偷走了！小偷瘦瘦小小的！, {mood: smug, act: shrug}]
+  - [排隊的人, 這破洞比門還寬，小偷是橫著走進來的嗎？, {mood: smug, crowd: laugh}]
+book: 出埃及記
+openingVerse:
+  ref: '出 18:16'
+  chapter: 18
+  verses: [16]
+  book: 出埃及記
+laws:
+  '8':
+    ref: '出 22:8–9'
+    use: 託人看守的器具不見，查出看守人自己拿了
+    marks: [找不到賊, 看看他拿了原主的物件沒有, 加倍賠還]
+    chapter: 22
+    verses: [8, 9]
+  '7':
+    ref: '出 22:7'
+    use: 託人看守的器具被偷，而且抓到了小偷
+    marks: [交付鄰舍看守, 把賊找到了, 加倍賠還]
+    chapter: 22
+    verses: [7]
+  '12':
+    ref: '出 22:12'
+    use: 託人看守的牲畜被偷了
+    marks: [從看守的那裡被偷去, 賠還本主]
+    chapter: 22
+    verses: [12]
+  '10':
+    ref: '出 22:10–11'
+    use: 託人看守的牲畜死了，沒有人看見
+    marks: [交付鄰舍看守, 無人看見]
+    chapter: 22
+    verses: [10, 11]
+happened: 鄰居免費託看守的人保管的大銅盆不見了，帳棚破了個人形大洞
+lawAsk: 先查昨晚到底有沒有小偷，再看銅盆現在藏在哪裡。
+lawNote: 「家具」指盆罐等日用器具；「加倍賠還」是原物還回去，再多賠一個。
+account:
+  events:
+    - [在吵什麼, 鄰居的大銅盆不見了，看守的人說遭了小偷。鄰居就把破帳棚布拆來請摩西審案。]
+    - [其實, 鄰居出門前，請看守的人幫忙看著大銅盆。看守的人覺得戴著好看，捨不得還。]
+    - [半夜的時候, 他戴著銅盆想偷藏，從帳棚裡面撞出人形大洞，把手扯斷勾在布邊。]
+    - [怎麼知道, 布邊往外翻，形狀像他。敲頭有噹聲，拿出把手後露出頭巾裡的銅盆。]
+    - [為什麼說謊, 他捨不得還盆子，就用頭巾包住，說是瘦瘦小小的小偷偷走了。]
+  point: 找不到小偷，就要查看守的人自己拿了沒有。
+cast:
+  - id: keeper
+    mood: smug
+    place: {wide: [1.88, 0, 0], tall: [1.88, 0, 0]}
+    name: 看守的人
+    spot: right
+    look: {kind: person, body: round, robe: '#6d7f5e', sash: '#c9a66b', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: mustache, brows: bushy}
+    evidence: false
+  - id: neighbor
+    mood: angry
+    place: {wide: [-1.88, 0, 0], tall: [-1.88, 0, 0]}
+    name: 鄰居
+    spot: left
+    look: {kind: person, body: slim, robe: '#8a5a44', sash: '#dbc376', skin: '#c48f65', hair: short, hairColor: '#3a2d25', beard: none, brows: thick}
+    evidence: false
+  - id: elder
+    mood: calm
+    place: {wide: [3.18, 0, 0.65], tall: [3.18, 0, 0.65]}
+    name: 隔壁老人
+    spot: rightBack
+    look: {kind: person, body: slim, robe: '#a69884', sash: '#6b5a45', skin: '#b87d52', hair: curly, hairColor: '#8f8982', beard: long, brows: thin}
+    evidence: false
+  - id: aaron
+    mood: tired
+    place: {wide: [-3.18, 0, 0.65], tall: [-3.18, 0, 0.65]}
+    name: 亞倫
+    spot: leftBack
+    look: {kind: person, body: slim, robe: '#d6cbb8', sash: '#465d82', skin: '#b9825a', hair: wrap, hairColor: '#69625b', beard: long, brows: thick, extras: [pen, board]}
+    evidence: false
+  - id: tent
+    place: {wide: [0, 0, -0.88], tall: [0, 0, -0.88]}
+    name: 破帳棚布
+    spot: center
+    look: {kind: thing, model: tornTent}
+    evidence: true
+  - id: handle
+    name: 銅盆把手
+    spot: offstage
+    look: {kind: thing, model: brassHandle}
+    evidence: true
+  - id: judge
+    place: {wide: [-3.65, 0.43, 1.28, 1.05], tall: [-1.18, 0.43, 2.95, 0.45]}
+  - id: thief
+    name: 小偷
+    spot: offstage
+    look: {kind: person, body: slim, robe: '#546777', sash: '#dbc376', skin: '#c48f65', hair: wrap, hairColor: '#3a2d25', beard: none, brows: thick}
+  - id: donkey
+    name: 驢
+    spot: offstage
+    look: {kind: animal, model: donkey, coat: '#927d65'}
+  - id: loot0
+    name: 鍋
+    spot: offstage
+    look: {kind: thing, model: cookingPot}
+  - id: loot1
+    name: 布
+    spot: offstage
+    look: {kind: thing, model: cloth}
+  - id: loot2
+    name: 袋子
+    spot: offstage
+    look: {kind: thing, model: sacks}
+targets:
+  keeper: 看守的人
+  neighbor: 鄰居
+  elder: 隔壁老人
+  aaron: 亞倫
+  tent: 破帳棚布
+verbs:
+  look: 看
+  ask: 問
+  touch: 摸
+  show: 拿給他看
+items:
+  handle: 銅盆把手
+scene:
+  look:
+    tent:
+      - lines:
+          - ['', 破洞是一個人形：圓肚子、兩手張開，頭上還頂著一個盆子。, {frame: whole}]
+          - [看守的人, 那是……小偷剛好也喜歡頂東西走路！, {mood: guilty, act: shrug, crowd: laugh}]
+        cards: [holeShape]
+      - lines:
+          - ['', 破洞邊的布毛茸茸往外炸開，像剛被撞穿。, {mood: calm, act: stare}]
+          - ['', 再仔細看，布邊好像還勾著一點亮亮的東西。, {mood: calm, act: stare}]
+      - after: item/handle
+        lines:
+          - ['', 破洞邊的布毛茸茸往外炸開，像剛被撞穿。, {mood: calm, act: stare}]
+          - ['', 洞口邊的布邊還是外翻著，風呼呼灌進來。, {mood: calm, act: nod}]
+      - after: confess/keeper
+        lines:
+          - ['', 那個人形破洞越看越像看守的人，連肚子的弧度都一樣。, {frame: whole, crowd: laugh}]
+          - ['', 洞口邊的布邊還是外翻著，風呼呼灌進來。, {mood: calm, act: nod}]
+        cards: [holeShape]
+    keeper:
+      - lines:
+          - ['', 他的頭巾包得特別高，稍微一點頭，整團頭巾就往旁邊歪。, {act: wobble, mood: guilty, frame: whole}]
+          - [看守的人, 今天風大，我多繞了兩圈頭巾保暖。, {mood: smug, act: shrug, crowd: laugh}]
+        cards: [tallTurban]
+      - lines:
+          - ['', 他站得筆直，連脖子都不敢亂轉一下。, {mood: guilty, act: sweat, 'on': keeper}]
+          - [看守的人, 看什麼看？我站姿一直都這麼端正。, {mood: smug, act: shake}]
+      - after: confess/keeper
+        lines:
+          - ['', 頭巾鬆開了，他紅著臉把亮晶晶的大銅盆抱在懷裡。, {mood: tired, act: nod}]
+          - [看守的人, 我再也不敢戴了。, {mood: guilty, act: shake}]
+        cards: [tallTurban]
+    neighbor:
+      - lines:
+          - ['', 鄰居扶著拆下來的破帳棚布，氣得手還在抖。, {mood: angry, act: wobble, frame: whole}]
+          - [鄰居, 我氣不過，直接把他家帳棚布拆來給你看了！, {mood: angry, act: point, crowd: laugh}]
+      - lines:
+          - ['', 鄰居盯著破布看了半天，眉頭越皺越緊。, {mood: angry, act: stare}]
+          - [鄰居, 這布拆下來以後，我總算看清他有多心虛了。, {mood: angry, act: point}]
+      - after: confess/keeper
+        lines:
+          - [鄰居, 總算水落石出，我的大銅盆沒被小偷拿走！, {mood: calm, act: nod}]
+          - [鄰居, 可是把手都撞斷了，這口氣我還沒消！, {mood: angry, act: point}]
+    elder:
+      - lines:
+          - ['', 隔壁老人揉著眼睛，看起來昨晚真的沒睡好。, {mood: tired, act: nod, frame: whole}]
+          - [隔壁老人, 半夜隔壁那陣怪聲，吵得我天亮才瞇一下。, {mood: tired, act: shake}]
+      - lines:
+          - ['', 老人揉完眼睛，還打了一個大大的哈欠。, {mood: tired, act: nod}]
+          - [隔壁老人, 半夜隔壁那陣怪聲，吵得我天亮才瞇一下。, {mood: tired, act: shake}]
+      - after: confess/keeper
+        lines:
+          - ['', 老人瞇眼盯著他懷裡那只大銅盆。, {mood: calm, act: nod}]
+          - [隔壁老人, 難怪我昨晚沒睡好，光澤亮得真扎眼。, {mood: tired, act: shake}]
+    aaron:
+      - lines:
+          - ['', 亞倫拿筆在空中對著破洞比畫，又瞄了看守的人一眼。, {mood: tired, act: stare}]
+          - [亞倫, 真巧，這破洞的寬窄模樣，跟看守的人分毫不差。, {mood: smug, act: point, crowd: laugh}]
+        tips: true
+      - lines:
+          - ['', 亞倫把筆咬在嘴邊，眼光在破布和人群間來回掃。, {mood: calm, act: stare}]
+          - [亞倫, 別光站著看，還沒摸過的地方記得伸手試試。, {mood: calm, act: point}]
+        tips: true
+      - after: confess/keeper
+        tips: true
+        lines:
+          - [亞倫, 案情都清楚了，摩西，可以開始斷案啦。, {mood: calm, act: nod}]
+          - [亞倫, 記得先看律法，再決定他要怎麼賠。, {mood: calm, act: point}]
+  ask:
+    keeper:
+      - lines:
+          - [看守的人, '昨晚有{小偷|thief}鑽破帳棚偷走了！小偷瘦瘦小小的！', {mood: smug, act: point}]
+          - ['', 他說完往破洞前面一站，身形剛好嚴絲合縫。, {'on': keeper, act: fitTent, frame: whole}]
+          - [排隊的人, ……, {crowd: hush, judge: shock}]
+          - [排隊的人, 小偷長得好像你喔！, {crowd: laugh}]
+          - [看守的人, 別笑！這是巧合！, {mood: angry, act: shake}]
+        cards: [thiefLie, stolenClaim]
+      - lines:
+          - [看守的人, 小偷真的很矮，跑起來跟一陣風一樣快！, {mood: guilty, act: sweat}]
+          - [看守的人, 別再問了，再問我也記不住他的臉！, {mood: angry, act: shake}]
+      - after: confess/keeper
+        lines:
+          - [看守的人, 可是我戴著那只銅盆照水，真的很好看嘛……, {mood: cry, act: shrug, crowd: laugh}]
+          - [看守的人, 根本沒有小偷，洞是我自己撞破的！, {mood: guilty, act: shake}]
+        cards: [thiefLie, stolenClaim]
+    neighbor:
+      - lines:
+          - [鄰居, '我只是請他幫忙{看住盆子|entrust}，等我回來拿。', {mood: angry, act: point}]
+          - [鄰居, 我可沒答應借他用，更沒送給他！, {mood: angry, act: shake}]
+          - [鄰居, 回來盆子不見，帳棚破了大洞，他說遭小偷！, {mood: angry, act: wobble}]
+      - lines:
+          - [鄰居, 那個銅盆我天天擦，亮到能拿來當鏡子照！, {mood: angry, act: point}]
+          - [鄰居, 我只盼今天能原封不動把盆子拿回家。, {mood: tired, act: shake}]
+      - after: confess/keeper
+        lines:
+          - [鄰居, 總算水落石出，我的大銅盆沒被小偷拿走！, {mood: calm, act: nod}]
+          - [鄰居, 可是把手都撞斷了，這口氣我還沒消！, {mood: angry, act: point}]
+    elder:
+      - lines:
+          - [隔壁老人, 我只聽見聲音，沒親眼看到人，不敢亂指誰是賊。, {mood: calm, act: nod}]
+          - [隔壁老人, '半夜聽到「噹！」、「哎唷！」，還有人說「{小聲一點|quiet}」。', {mood: calm, act: shrug, crowd: laugh}]
+          - [亞倫, 還挺有禮貌的小偷。, {mood: tired, act: cough}]
+        cards: [elderHeard]
+      - lines:
+          - [隔壁老人, 要我再學一次昨晚那聲「噹」，喉嚨會啞掉。, {mood: calm, act: shake}]
+          - [隔壁老人, 總之聲音就在隔壁帳棚，不是外面跑來的。, {mood: calm, act: nod}]
+      - after: confess/keeper
+        cards: [elderHeard]
+        lines:
+          - [隔壁老人, 我只聽見聲音，沒親眼看到人，不敢亂指誰是賊。, {mood: calm, act: nod}]
+          - [隔壁老人, 他還小聲唸了句：「哎唷，我的腦袋差點扁掉！」, {mood: calm, act: shrug}]
+    aaron:
+      - lines:
+          - [亞倫, 我剛比完尺寸，覺得破洞跟那團高頭巾都很有戲。, {mood: smug, act: point}]
+        tips: true
+      - tips: true
+        lines:
+          - [亞倫, 有些地方光用問的不會答，摩西自己去查。, {mood: calm, act: stare}]
+      - after: ask/keeper
+        tips: true
+        lines:
+          - [亞倫, 我剛記完他說「巧合」，筆都快笑歪了。, {mood: smug, act: point}]
+      - after: confess/keeper
+        tips: true
+        lines:
+          - [亞倫, 案情都清楚了，摩西，可以開始斷案啦。, {mood: calm, act: nod}]
+          - [亞倫, 記得先看律法，再決定他要怎麼賠。, {mood: calm, act: point}]
+    tent:
+      - lines:
+          - ['', 破帳棚布在風裡晃了一下，圓肚子跟著抖了抖。, {crowd: laugh}]
+          - ['', 風吹過破洞，呼呼作響，聽起來像在裝傻。, {mood: calm, act: shrug}]
+      - lines:
+          - ['', 你對著破洞問：「昨晚到底是誰撞破你的？」, {mood: calm, act: stare}]
+          - ['', 風吹過破洞，呼呼作響，聽起來像在裝傻。, {mood: calm, act: shrug}]
+      - after: confess/keeper
+        lines:
+          - ['', 洞口邊的布邊還是外翻著，風呼呼灌進來。, {mood: calm, act: nod}]
+          - ['', 這下大家都知道，是誰親手撞出這個大洞了。, {mood: calm, act: stare}]
+  touch:
+    tent:
+      - lines:
+          - ['', 布邊全是往外翻的，還勾著一截剛扯斷的亮銅把手。, {frame: whole, crowd: hush, act: pickHandle, 'on': tent}]
+          - [鄰居, 那是我大銅盆的把手！怎麼勾在破洞上！, {act: flinch, mood: shock}]
+        item: handle
+        hide: [handle]
+        cards: [outwardEdge]
+      - after: item/handle
+        lines:
+          - ['', 破洞布邊往外翻著，銅把手已經在你手上了。, {mood: calm}]
+          - ['', 洞口邊的布邊還是外翻著，風呼呼灌進來。, {mood: calm, act: nod}]
+      - after: confess/keeper
+        lines:
+          - ['', 洞口邊的布邊還是外翻著，風呼呼灌進來。, {mood: calm, act: nod}]
+          - ['', 這下大家都知道，是誰親手撞出這個大洞了。, {mood: calm, act: stare}]
+    keeper:
+      - lines:
+          - ['', 你伸手輕輕敲了敲他高高的頭巾——「噹——！」, {'on': keeper, act: clang, mood: shock, crowd: hush, frame: whole}]
+          - [排隊的人, ……, {crowd: hush, judge: shock}]
+          - [看守的人, 我頭比較硬。, {mood: smug, act: shrug, crowd: laugh}]
+          - [亞倫, 好，我把「頭比較硬」寫進簿子了。, {mood: tired, act: cough}]
+        cards: [clangHead]
+      - lines:
+          - ['', 你又輕輕敲了一下——還是清脆的「噹——！」, {mood: shock, act: clang, 'on': keeper, frame: whole}]
+          - [看守的人, 再敲！再敲我的頭還是這麼硬！, {mood: guilty, act: flinch}]
+      - after: confess/keeper
+        lines:
+          - ['', 銅盆已經拿下來了，這次敲頭不再發出「噹」聲。, {mood: calm, crowd: laugh}]
+          - [看守的人, 這次真的只有我的頭了。, {mood: guilty, act: shrug}]
+        cards: [clangHead]
+    neighbor:
+      - lines:
+          - [鄰居, 別碰我，我還沒拿到我的亮晶晶銅盆！, {mood: angry, act: wobble}]
+      - lines:
+          - ['', 你碰了碰鄰居的肩膀，他還是緊抓著破布不放。, {mood: angry, act: flinch}]
+          - [鄰居, 摸我沒用啦，我的盆子又不在我身上！, {mood: angry, act: shake}]
+      - after: confess/keeper
+        lines:
+          - [鄰居, 總算水落石出，我的大銅盆沒被小偷拿走！, {mood: calm, act: nod}]
+          - [鄰居, 可是把手都撞斷了，這口氣我還沒消！, {mood: angry, act: point}]
+    elder:
+      - lines:
+          - [隔壁老人, 別碰！我只聽見聲響沒見人，耳朵可靈得很。, {mood: calm, act: nod}]
+      - lines:
+          - ['', 你輕拍老人手背，他立刻把耳朵側了過來。, {mood: calm, act: nod}]
+          - [隔壁老人, 要我再聽什麼嗎？現在只有風在吹喔。, {mood: calm, act: shrug}]
+      - after: confess/keeper
+        lines:
+          - ['', 你輕拍老人手背，他立刻把耳朵側了過來。, {mood: calm, act: nod}]
+          - [隔壁老人, 要我再聽什麼嗎？現在只有風在吹喔。, {mood: calm, act: shrug}]
+    aaron:
+      - lines:
+          - [亞倫, 敲我不會發出噹聲啦。, {mood: tired, act: point}]
+        tips: true
+      - lines:
+          - ['', 亞倫把你的手輕輕擋開，一臉無奈。, {mood: tired, act: shake}]
+          - [亞倫, 都說我沒偷藏東西了，別再敲我腦袋啦。, {mood: tired, act: flinch}]
+        tips: true
+      - after: confess/keeper
+        tips: true
+        lines:
+          - [亞倫, 案情都清楚了，摩西，可以開始斷案啦。, {mood: calm, act: nod}]
+          - [亞倫, 記得先看律法，再決定他要怎麼賠。, {mood: calm, act: point}]
+  show:
+    handle:
+      keeper:
+        - lines:
+            - ['', 你舉起銅盆把手，空氣安靜了三秒。, {pause: 3000, crowd: hush, frame: whole, 'on': keeper}]
+            - ['', 看守的人本能伸手護住頭。, {'on': keeper, act: guardBasin, mood: shock, frame: whole}]
+            - ['', 頭巾當場鬆開，露出大銅盆！, {'on': keeper, act: revealBasin, frame: whole, crowd: laugh}]
+            - [看守的人, 好啦！是我自己拿的，我只是覺得戴著很好看嘛！, {mood: cry, act: wobble}]
+            - [看守的人, 根本沒有小偷，洞是我自己撞破的！, {mood: cry, act: sweat}]
+          cards: [basinShown, ownUp]
+          confess: true
+        - after: card/clangHead
+          lines:
+            - ['', 你把銅盆把手舉到他眼前。空氣安靜了三秒。, {pause: 3000, crowd: hush, frame: whole, 'on': keeper}]
+            - ['', 看守的人眼神一飄，雙手猛地伸上去護住頭！, {'on': keeper, act: guardBasin, mood: shock, frame: whole}]
+            - ['', 頭巾一鬆開，一只亮晶晶的大銅盆閃得全場瞇起眼。, {'on': keeper, act: revealBasin, frame: whole, crowd: laugh}]
+            - [看守的人, 好啦！是我戴著捨不得還，半夜撞破帳棚想藏起來！, {mood: cry, act: wobble}]
+            - [看守的人, 根本沒有小偷，洞是我自己撞破的！, {mood: cry, act: sweat}]
+          cards: [basinShown, ownUp]
+          confess: true
+        - after: confess/keeper
+          lines:
+            - [看守的人, 快收起來吧，我一看到這截把手就臉紅。, {mood: guilty, act: lookAway}]
+      neighbor:
+        - lines:
+            - [鄰居, 就是我那只銅盆的把手！上面還有我磨亮的痕跡！, {mood: angry, act: point}]
+        - after: confess/keeper
+          lines:
+            - [鄰居, 把手都斷成這樣，這只盆子他非賠不可！, {mood: angry, act: point}]
+      elder:
+        - lines:
+            - [隔壁老人, 難怪昨晚那聲「噹」那麼響亮！, {mood: calm, act: nod}]
+        - after: confess/keeper
+          lines:
+            - [隔壁老人, 原來是撞斷了把手！, {mood: calm, act: nod}]
+      aaron:
+        - lines:
+            - [亞倫, 拿給看守的人看，看他的手往哪裡護。, {mood: smug, act: point}]
+        - after: card/clangHead
+          lines:
+            - [亞倫, 拿給「頭比較硬」那位看，看他的手往哪裡護。, {mood: smug, act: point}]
+        - after: confess/keeper
+          lines:
+            - [亞倫, 這截把手立了大功，收好別弄丟了。, {mood: calm, act: nod}]
+      tent:
+        - lines:
+            - ['', 這截把手正是從破洞布邊勾下來的。, {mood: calm}]
+follow:
+  thief:
+    - lines:
+        - [看守的人, 對！瘦瘦小小的，跟我一點都不像！, {mood: smug, act: fitTent, frame: whole}]
+        - [亞倫, 你先離開破洞前面再說這句，比較有說服力。, {mood: tired, act: point, crowd: laugh}]
+    - after: confess/keeper
+      lines:
+        - [看守的人, 根本沒有小偷，洞是我自己撞破的！, {mood: cry, act: sweat}]
+  entrust:
+    - lines:
+        - [鄰居, 我平白無故託他看管，沒收錢也沒少他好處！, {mood: angry, act: wobble}]
+  quiet:
+    - lines:
+        - [隔壁老人, 他還小聲唸了句：「哎唷，我的腦袋差點扁掉！」, {mood: calm, act: shrug}]
+questions: [昨晚真的有小偷嗎？, 銅盆在哪裡？]
+doubts:
+  - [昨晚真的有小偷從外面鑽進來嗎？, 去摸摸破帳棚布的破洞邊緣，再問問隔壁老人。, tent]
+  - [銅盆真的被偷走了嗎？, 去看看看守人的頭巾，摸一下他的頭。, keeper]
+hints: {initial: 先問問鄰居, second: 再問問看守的人, more: 還沒問清楚，可以問亞倫}
+heard: [ask/neighbor, ask/keeper, ask/elder]
+tips:
+  - [card, thiefLie, 去問一問看守的人。, keeper]
+  - [card, holeShape, 去仔細看看破帳棚布的破洞。, tent]
+  - [item, handle, 伸手摸一摸破帳棚布的布邊。, tent]
+  - [card, tallTurban, 去仔細看看看守的人。, keeper]
+  - [card, clangHead, 伸手摸一摸看守的人的頭。, keeper]
+  - [card, elderHeard, 去問一問隔壁老人。, elder]
+  - [confess, keeper, 把銅盆把手拿給看守的人看。, keeper]
+  - ['', '', 到〈查明〉寫下來吧。, folder]
+readings:
+  inside: {slot: 0, text: 洞是從裡面撞破的}
+  thiefIn: {slot: 0, text: 昨晚有瘦小小偷鑽進來}
+  inTurban: {slot: 1, text: 在他的頭巾裡}
+  stolen: {slot: 1, text: 被小偷偷走了}
+  caught: {slot: 0, text: 真的有小偷，已經抓到了}
+  missing: {slot: 0, text: 真的有小偷，還沒抓到}
+  lostDonkey: {slot: 1, text: 驢被偷走了}
+cards:
+  thiefLie:
+    from: 看守的人
+    text: 「小偷瘦瘦小小的！」
+    reads: {0: thiefIn}
+  stolenClaim:
+    from: 看守的人
+    text: 「昨晚有小偷鑽破帳棚偷走了！」
+    reads: {0: thiefIn, 1: stolen}
+  holeShape:
+    from: 破帳棚布
+    text: 破洞圓肚子、兩手張開，頭頂還圓鼓鼓的，身形很寬。
+    reads: {0: inside}
+  outwardEdge:
+    from: 破帳棚布
+    text: 破洞的布邊全往外翻，是有人從裡面撞破的。
+    reads: {0: inside}
+  elderHeard:
+    from: 隔壁老人
+    text: 「半夜聽到『噹！』、『哎唷！』，還有人說『小聲一點』。」
+    reads: {0: inside}
+  tallTurban:
+    from: 看守的人
+    text: 他的頭巾包得特別高，一點頭就歪向一邊。
+    reads: {1: inTurban}
+  clangHead:
+    from: 看守的人
+    text: 摸他的頭發出「噹——」一聲，他說：「我頭比較硬。」
+    reads: {1: inTurban}
+  basinShown:
+    from: 看守的人
+    text: 他伸手護頭，頭巾鬆開，亮晶晶的大銅盆露了出來。
+    reads: {1: inTurban}
+  ownUp:
+    text: 根本沒有小偷，洞是我自己撞破的！
+    reads: {0: inside}
+    from: 看守的人
+  caughtThief:
+    when: thief
+    from: 小偷
+    text: 真的有小偷，已經抓到了。銅盆被小偷偷走了。
+    reads: {0: caught, 1: stolen}
+  donkeyLoss:
+    when: donkey
+    from: 鄰居
+    text: 真的有小偷，還沒抓到。驢被偷走了。
+    reads: {0: missing, 1: lostDonkey}
+checks:
+  - match: {0: [tallTurban, clangHead, basinShown]}
+    again:
+      - [亞倫, 這是銅盆在哪裡，還沒回答昨晚有沒有小偷啦。, {mood: tired, act: cough}]
+  - match: {1: [holeShape, outwardEdge, elderHeard, ownUp, thiefLie]}
+    again:
+      - [亞倫, 這是昨晚破洞的樣子，還沒回答銅盆藏在哪裡喔。, {mood: tired, act: cough}]
+  - match: {0: thiefIn, 1: stolen}
+    again:
+      - [亞倫, 你真信有瘦小偷？我手抖，這話記不進簿子。, {mood: tired, act: shake}]
+      - [亞倫, 第一題『有沒有小偷』錯了，回去看破洞吧。, {mood: calm, act: point}]
+  - match: {0: missing}
+    when: keeper
+    again:
+      - [亞倫, 你真信有瘦小偷？我手抖，這話記不進簿子。, {mood: tired, act: shake}]
+      - [亞倫, 第一題『有沒有小偷』錯了，回去看破洞吧。, {mood: calm, act: point}]
+  - match: {0: caught}
+    when: keeper
+    again:
+      - [亞倫, 你真信有瘦小偷？我手抖，這話記不進簿子。, {mood: tired, act: shake}]
+      - [亞倫, 第一題『有沒有小偷』錯了，回去看破洞吧。, {mood: calm, act: point}]
+  - match: {0: thiefIn, 1: inTurban}
+    again:
+      - [亞倫, 盆子都在他頭巾裡了，小偷是順便幫他戴上去的嗎？, {mood: smug, act: point}]
+  - match: {0: inside, 1: stolen}
+    again:
+      - [亞倫, 洞都從裡面撞破了，盆子還會長腳跑掉？去摸他的頭。, {mood: smug, act: point}]
+  - match: {1: lostDonkey}
+    when: keeper
+    again:
+      - [亞倫, 洞都從裡面撞破了，盆子還會長腳跑掉？去摸他的頭。, {mood: smug, act: point}]
+correct: [inside, inTurban]
+slots:
+  - [law, {'8': '出 22:8–9', '7': '出 22:7', '12': '出 22:12', '10': '出 22:10–11'}]
+  - [who, {keeper: 看守的人, neighbor: 鄰居, elder: 隔壁老人, aaron: 亞倫, thief: 小偷}]
+  - [act, {double: 還銅盆，再賠一個, returnOnly: 把銅盆還回去就好, drop: 不必賠，等抓到賊再說, wearWalk: 戴著銅盆繞營三圈, returnTent: 把帳棚布還給他, payDonkey: 賠一頭驢}]
+verdictSentence: '根據{0}，{1}{2}。'
+rules:
+  - match: {law: '8'}
+    when: keeper
+    needs: {0: inside, 1: inTurban}
+  - match: {law: '7'}
+    when: keeper
+    needs: {0: caught, 1: stolen}
+  - match: {law: '12'}
+    when: keeper
+    needs: {0: missing, 1: lostDonkey}
+  - match: {law: '10'}
+    when: keeper
+    needs: {0: missing, 1: inTurban}
+  - match: {law: '8', who: keeper, act: double}
+    when: keeper
+    win: true
+  - match: {law: '8'}
+    when: thief
+    needs: {0: inside, 1: inTurban}
+  - match: {law: '7'}
+    when: thief
+    needs: {0: caught, 1: stolen}
+  - match: {law: '12'}
+    when: thief
+    needs: {0: missing, 1: lostDonkey}
+  - match: {law: '10'}
+    when: thief
+    needs: {0: missing, 1: inTurban}
+  - match: {law: '7', who: thief, act: double}
+    when: thief
+    win: true
+  - match: {law: '7', who: thief}
+    when: thief
+    again:
+      - [亞倫, 抓到了賊，該賠幾個盆子？, {mood: calm, act: point}]
+  - match: {law: '7', who: [keeper, neighbor, elder, aaron]}
+    when: thief
+    again:
+      - [亞倫, 這回是小偷被抓到了，該找誰賠？, {mood: tired, act: shake}]
+  - match: {law: '8'}
+    when: donkey
+    needs: {0: inside, 1: inTurban}
+  - match: {law: '7'}
+    when: donkey
+    needs: {0: caught, 1: stolen}
+  - match: {law: '12'}
+    when: donkey
+    needs: {0: missing, 1: lostDonkey}
+  - match: {law: '10'}
+    when: donkey
+    needs: {0: missing, 1: inTurban}
+  - match: {law: '12', who: keeper, act: payDonkey}
+    when: donkey
+    win: true
+  - match: {law: '12', who: keeper}
+    when: donkey
+    again:
+      - [亞倫, 驢被偷了，該賠鄰居什麼？, {mood: calm, act: point}]
+  - match: {law: '12', who: [neighbor, elder, aaron, thief]}
+    when: donkey
+    again:
+      - [亞倫, 誰答應幫鄰居看著驢的？, {mood: tired, act: shake}]
+  - match: {law: '8', who: keeper, act: drop}
+    next: noThief
+    when: keeper
+  - match: {law: '8', who: keeper, act: returnOnly}
+    next: justReturn
+    when: keeper
+  - match: {law: '8', who: keeper, act: payDonkey}
+    when: keeper
+    again:
+      - [看守的人, 我拿的是銅盆，哪裡冒出一頭驢啦？, {mood: shock, act: sweat}]
+      - [亞倫, 盆子不會吃草，今天這案沒有驢啦。, {mood: tired, act: shake}]
+  - match: {law: '8', who: neighbor, act: payDonkey}
+    when: keeper
+    again:
+      - [鄰居, 我丟了銅盆，還要我倒貼一頭驢？, {mood: angry, act: flinch}]
+      - [鄰居, 這審判也太虧本了吧！, {mood: cry, act: shake}]
+  - match: {law: '8', who: elder, act: payDonkey}
+    when: keeper
+    again:
+      - [隔壁老人, 我只是睡不著聽個聲，哪來驢賠？, {mood: shock, act: shrug}]
+      - [隔壁老人, 我家連拴驢的木樁都沒有喔！, {mood: calm, act: shake}]
+  - match: {law: '8', who: aaron, act: payDonkey}
+    when: keeper
+    again:
+      - [亞倫, 我只是幫你記案子，沒弄丟驢啦。, {mood: tired, act: shake}]
+      - [亞倫, 你把今天的案子記反了嗎？, {mood: tired, act: stare}]
+  - match: {law: '8', who: thief, act: payDonkey}
+    when: keeper
+    again:
+      - [亞倫, 這裡根本沒小偷，也沒有驢啊！, {mood: tired, act: point}]
+      - [亞倫, 難道要叫空氣牽一頭驢來賠嗎？, {mood: smug, act: shrug}]
+  - match: {law: '8', who: [elder, aaron, thief], act: drop}
+    when: keeper
+    again:
+      - [亞倫, 這個人本來就沒事，判他免賠也太客氣了。, {mood: tired, act: shrug}]
+      - [亞倫, 別忙著等抓賊，先罰真正該賠的那一位！, {mood: smug, act: point}]
+  - match: {law: '8', who: keeper}
+    when: keeper
+    again:
+      - [亞倫, 這條選得挺準，可惜後面那句亂判一通。, {mood: tired, act: shake}]
+      - [亞倫, 他拿了人家的盆子，律法寫要賠幾倍？, {mood: smug, act: point}]
+  - match: {law: '8', who: [neighbor, elder, aaron, thief]}
+    when: keeper
+    again:
+      - [亞倫, 誰把人家的盆子藏起來了？, {mood: calm, act: point}]
+      - [亞倫, 找那個人賠呀！, {mood: tired, act: shake}]
+  - again:
+      - [亞倫, 再看看昨晚到底發生了什麼事。, {mood: calm, act: stare}]
+solutions:
+  - ['8', keeper, double]
+success:
+  slot: act
+  variants:
+    double: []
+  news: 銅盆案已結案，失主領回一舊一新兩只銅盆；西側帳棚多了塊人形補丁，成了全營新地標。
+  scenes:
+    - steps: [{do: passBasins, who: [keeper, neighbor]}]
+      lines:
+        - ['', 看守的人捧出兩個銅盆，交給鄰居。, {mood: guilty, act: nod}]
+        - [看守的人, 原本的還你，照律法再賠一個新的。, {mood: tired, act: nod}]
+    - steps: [{do: carryTent, who: keeper}]
+      lines:
+        - ['', 他抱著破帳棚布，灰溜溜走回家。, {mood: tired, act: flinch}]
+        - [看守的人, 唉，趁今天把這個大洞補起來。, {mood: tired, act: shake}]
+    - steps: [{do: patchTent, who: elder}]
+      lines:
+        - [隔壁老人, 洞是看守的人自己補的，你們看這塊橘補丁！, {mood: calm, act: point}]
+        - [隔壁老人, 圓肚子、張開兩手，根本就是他本人嘛！, {mood: shock, act: point, crowd: laugh}]
+    - steps: [{do: patchTent, who: aaron}]
+      lines:
+        - [亞倫, 人形補丁當招牌，從此全營都認得他家了。, {mood: smug, act: nod}]
+        - [亞倫, 下一案。, {mood: tired, act: nod}]
+next:
+  noThief:
+    news: 昨天判抓不到小偷就算了。今天全營帳棚都破了人形的洞，人人都說遭小偷。
+    scenes:
+      - steps: [{do: night}]
+      - steps: [{do: moreHoles, who: elder}]
+        lines:
+          - [隔壁老人, 摩西，西邊一早冒出好幾頂圓肚子破洞帳棚，都說遭賊！, {mood: shock, act: point, crowd: laugh}]
+      - steps: [{do: solo, who: aaron, moods: {aaron: tired}, turns: {aaron: angry}}]
+        lines:
+          - [亞倫, 大家全學他從裡面撞破帳棚了。這案得重審。, {mood: tired, act: shake}]
+    hint: 再想想，看守的人自己拿了盆子，該怎麼賠？
+  justReturn:
+    news: 昨天判把盆子還回去就好。今天大家都先拿別人的東西用，被抓到再還。
+    scenes:
+      - steps: [{do: night}]
+      - steps: [{do: borrowedGoods, who: [neighbor, keeper, elder]}]
+        lines:
+          - [鄰居, 摩西！今早三個人拿走我的鍋子，還笑說抓到再還！, {mood: angry, act: wobble, crowd: laugh}]
+      - steps: [{do: solo, who: aaron, moods: {aaron: tired}, turns: {aaron: shock}}]
+        lines:
+          - [亞倫, 被抓到只還原物，誰會怕？律法要加倍賠還，重審吧。, {mood: tired, act: cough}]
+    hint: 再想想，看守的人自己拿了盆子，該怎麼賠？
+swaps:
+  - label: 跟今天一樣
+    truth: keeper
+    facts: [inside, inTurban]
+    law: '8'
+    decision: 看守的人還銅盆，再賠一個。
+  - label: 真的有小偷，也抓到了
+    truth: thief
+    facts: [caught, stolen]
+    law: '7'
+    decision: 小偷加倍賠，看守的人不用賠。
+    solution: ['7', thief, double]
+    ending:
+      news: 抓到真賊，鄰居領回一舊一新兩只銅盆。
+      scenes:
+        - steps: [{do: catchThief, who: thief}]
+          lines:
+            - ['', 真小偷被帶了上來，手裡還抱著那只大銅盆。, {mood: calm, act: stare}]
+            - [小偷, 我一時貪心鑽進帳棚，現在認罪，我賠兩個盆子。, {mood: cry, act: flinch}]
+        - steps: [{do: passBasins, who: [thief, neighbor, keeper]}]
+          lines:
+            - [鄰居, 舊的回來了，又多賠一個新的，這下扯平了！, {mood: smug, act: nod}]
+            - [看守的人, 我就說不是我拿的，這下總算洗清冤屈了！, {mood: smug, act: shrug}]
+  - label: 託他看的是一頭驢，被偷了，沒抓到賊
+    truth: donkey
+    facts: [missing, lostDonkey]
+    law: '12'
+    decision: 託人看守的牲畜被偷，看守的人要賠。
+    ending:
+      news: 託看守的驢被偷，看守人乖乖賠了一頭新驢。
+      scenes:
+        - steps: [{do: pair, who: [keeper, neighbor]}]
+          lines:
+            - [看守的人, 摩西，這次真不是我偷懶，驢是被偷走的。, {mood: cry, act: sweat}]
+            - [鄰居, 可你是答應幫我看著驢的，牠是在你那裡不見的。, {mood: calm, act: point}]
+        - steps: [{do: payDonkey, who: [keeper, neighbor, aaron]}]
+          lines:
+            - ['', 看守的人牽來一頭新驢，老老實實交給鄰居。, {mood: calm, act: nod}]
+            - [看守的人, 答應顧好的牲畜丟了，照律法該我賠還。, {mood: calm, act: nod}]
+            - [亞倫, 這樣公道，該守的責任不能隨便推掉。, {mood: calm, act: nod}]
+    solution: ['12', keeper, payDonkey]
+stamps:
+  - [明察秋毫, 線索全找到]
+  - [按律公斷, 一次就判對]
+  - [敲頭神探, 讓頭巾裡的銅盆露出來, 銅盆還沒從頭巾裡露出來]
+titles: [對著頭巾敲敲打打的人, 人形破洞鑑賞家, 叫誰賠銅盆都可以的人, 多敲了三下頭的人, 補丁地標設計師]
+counter: touch/keeper
+counts: [敲他的頭, 亞倫聽不下去]
+confess: [keeper]
+leader:
+  - {id: elder, ok: true, quote: 我只聽見聲音，沒親眼看到人，不敢亂指誰是賊。, reply: 亞倫：「半夜耳尖、白天又不亂扣帽子，這位長輩靠得住。」}
+  - {id: keeper, ok: false, quote: 我頭比較硬。, reply: 亞倫：「叫他當首領，大家以後頭巾都會越包越高。」}
+  - {id: neighbor, ok: false, quote: 我氣不過，直接把他家帳棚布拆來給你看了！, reply: 亞倫：「還沒開審就先把人家的房子拆了，脾氣太急。」}
+best:
+  - [ask/keeper/1, 看守的人, 昨晚有小偷鑽破帳棚偷走了！小偷瘦瘦小小的！]
+  - [touch/keeper/1, 看守的人, 我頭比較硬。]
+  - [look/neighbor/1, 鄰居, 我氣不過，直接把他家帳棚布拆來給你看了！]
+  - [ask/elder/1, 隔壁老人, 我只聽見聲音，沒親眼看到人，不敢亂指誰是賊。]
+  - [show/handle/keeper, 看守的人, 好啦！是我戴著捨不得還，半夜撞破帳棚想藏起來！]
+  - [ask/keeper/2, 看守的人, 可是我戴著那只銅盆照水，真的很好看嘛……]
+jokes:
+  - match: {who: aaron, act: double}
+    show:
+      - [亞倫, 我頭上沒戴銅盆，不信你摸摸看。, {mood: tired, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: aaron, act: wearWalk}
+    show:
+      - [亞倫, 摩西，我戴頭冠就已經夠重了。, {mood: tired, act: shake}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: aaron, act: returnOnly}
+    show:
+      - [亞倫, 那盆子從頭到尾都在他頭上啊。, {mood: tired, act: cough}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: aaron, act: returnTent}
+    show:
+      - [亞倫, 我手裡只有筆，帳棚布在鄰居那。, {mood: tired, act: shrug}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: elder, act: double}
+    show:
+      - [隔壁老人, 我只是睡不著，怎麼變我賠銅盆？, {mood: shock, act: shrug}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: elder, act: wearWalk}
+    show:
+      - [隔壁老人, 我年紀大了，戴銅盆會閃到腰！, {mood: shock, act: wobble}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: elder, act: returnOnly}
+    show:
+      - [隔壁老人, 我剛才才第一次看到那只銅盆！, {mood: calm, act: shake}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: elder, act: returnTent}
+    show:
+      - [隔壁老人, 我家帳棚好好的，沒破人形洞喔。, {mood: calm, act: nod}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: neighbor, act: double}
+    show:
+      - [鄰居, 盆子本來是我的，我賠給誰啊？, {mood: angry, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: neighbor, act: returnOnly}
+    show:
+      - [鄰居, 把我自己的盆子還給小偷嗎？, {mood: angry, act: wobble}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: neighbor, act: wearWalk}
+    show:
+      - [鄰居, 我帳棚都拆了，還叫我戴銅盆？, {mood: angry, act: shake}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: neighbor, act: drop}
+    show:
+      - [亞倫, 鄰居本來就不必賠，別弄反了。, {mood: tired, act: cough}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: neighbor, act: returnTent}
+    show:
+      - [鄰居, 賠我盆子，這塊破布我立刻還他！, {mood: angry, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: thief, act: wearWalk}
+    show:
+      - [亞倫, 小偷就站洞前面，還找誰繞營？, {mood: smug, act: point, crowd: laugh}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: thief, act: returnOnly}
+    show:
+      - [亞倫, 外面沒小偷，你要空氣還銅盆？, {mood: tired, act: shrug}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: thief, act: returnTent}
+    show:
+      - [鄰居, 帳棚布是我拆的，別找空氣要！, {mood: angry, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: thief, act: drop}
+    show:
+      - [亞倫, 聽起來像繞口令，我們重選吧。, {mood: tired, act: cough}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: keeper, act: wearWalk}
+    show:
+      - [看守的人, 其實我戴著走……好像真的挺帥？, {mood: smug, act: wobble, crowd: laugh}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: keeper, act: returnTent}
+    show:
+      - [鄰居, 那是他自己的帳棚布，我要盆子！, {mood: angry, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: aaron, act: drop}
+    show:
+      - [亞倫, 我從頭到尾都沒拿盆，當然免賠。, {mood: tired, act: nod}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: elder, act: drop}
+    show:
+      - [隔壁老人, 我本來就不用賠，謝摩西啦。, {mood: calm, act: nod}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+  - match: {who: thief, act: double, law: '8'}
+    show:
+      - [亞倫, 根本沒有外來小偷，人就在現場。, {mood: smug, act: point}]
+      - [排隊的人, ……, {crowd: laugh}]
+    when: keeper
+replies:
+  - law: '8'
+    when: thief
+    facts: [caught, stolen]
+    again:
+      - [亞倫, 這條是找不到賊、查看守人自己拿了沒。, {act: point}]
+      - [亞倫, 但這次假設真小偷都抓到了耶！, {act: stare}]
+      - [亞倫, 既然抓到賊，就直接照抓到賊那條罰他啦。, {act: shake}]
+  - law: '12'
+    when: thief
+    facts: [caught, stolen]
+    again:
+      - [亞倫, 這條講託人看守的牲畜被偷。, {act: point}]
+      - [亞倫, 大銅盆不是牛也不是驢，套不上啦。, {act: shake}]
+  - law: '10'
+    when: thief
+    facts: [caught, stolen]
+    again:
+      - [亞倫, 這條講託人看守的牲畜死了、無人看見。, {act: point}]
+      - [亞倫, 這案被偷的是銅盆，哪裡有牲畜死掉啦。, {act: shake}]
+  - law: '8'
+    when: donkey
+    facts: [missing, lostDonkey]
+    again:
+      - [亞倫, 這條是託管器具找不到賊、查出看守人自己拿。, {act: point}]
+      - [亞倫, 這次假設託他看的是一頭活生生的驢被偷耶。, {act: stare}]
+      - [亞倫, 牲畜被偷有牲畜專用的那一條啦。, {act: shake}]
+  - law: '7'
+    when: donkey
+    facts: [missing, lostDonkey]
+    again:
+      - [亞倫, 這條是託管銀錢器具被偷、還抓到了賊。, {act: point}]
+      - [亞倫, 這次被偷的是驢，選牲畜被偷那條才對喔。, {act: shake}]
+  - law: '10'
+    when: donkey
+    facts: [missing, lostDonkey]
+    again:
+      - [亞倫, 這條是牲畜自己死了、沒有人看見才起誓。, {act: point}]
+      - [亞倫, 這次驢是被偷走不是死掉，別搞混啦。, {act: shake}]
+  - law: '7'
+    when: keeper
+    facts: [inside, inTurban]
+    again:
+      - [亞倫, 這條是「把賊找到了」叫真賊賠的。, {mood: calm, act: point}]
+      - [亞倫, 外面根本沒小偷，人就在你面前包著頭巾耶。, {mood: tired, act: shake}]
+  - law: '12'
+    when: keeper
+    facts: [inside, inTurban]
+    again:
+      - [亞倫, 這條是「牲畜被偷去」才用的。, {mood: calm, act: point}]
+      - [亞倫, 銅盆不會吃草也不會叫，哪算牲畜啦。, {mood: tired, act: shake}]
+  - law: '10'
+    when: keeper
+    facts: [inside, inTurban]
+    again:
+      - [亞倫, 這條是託看守的「牲畜死了，無人看見」。, {mood: calm, act: point}]
+      - [亞倫, 銅盆頂多被戴在頭上，又不會死。, {mood: tired, act: shake}]
+  - law: '8'
+    when: keeper
+    facts: [thiefIn, stolen]
+    again:
+      - [亞倫, 先看看破洞的布邊，再查查盆子在哪裡。, {mood: tired, act: shake}]
+  - law: '7'
+    when: keeper
+    facts: [thiefIn, stolen]
+    again:
+      - [亞倫, 你有抓到小偷嗎？光聽他說可不算。, {mood: tired, act: shake}]
+  - law: '12'
+    when: keeper
+    facts: [thiefIn, stolen]
+    again:
+      - [亞倫, 這回託人看的是盆子，哪裡有驢？, {mood: tired, act: shake}]
+  - law: '10'
+    when: keeper
+    facts: [thiefIn, stolen]
+    again:
+      - [亞倫, 盆子又不會死，先查查是誰拿的。, {mood: tired, act: shake}]

@@ -82,6 +82,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function stop(){
     stage.endGesture?.()
+    if (c.id==='thief-looks-like-you') stage.setTruth?.(s.truth,s.confess.includes('keeper'))
     stage.present?.('')
     generation++
     finishLine?.()
@@ -274,7 +275,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     guide.reposition()
   }
   function render(){
-    stage.setTruth?.(s.truth)
+    stage.setTruth?.(s.truth, !playingLines && s.confess.includes('keeper'))
     syncMusic()
     const newTitle=save()
     const story = s.phase==='story'
@@ -385,7 +386,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     flow.light()
     void stage.setCast(c.cast).then(()=>{
       if (signal.aborted) return
-      stage.setTruth?.(s.truth)
+      stage.setTruth?.(s.truth, !playingLines && s.confess.includes('keeper'))
       for (const id of s.hidden) stage.show(id,false)
       for (const member of people) {
         const mood = s.moods[member.id] ?? member.mood ?? c.intro.find(([who])=>who===member.name)?.[2]?.mood ?? 'calm'

@@ -71,6 +71,13 @@ function sceneText(c, scenes) {
       serveSoup: who + '煮熱湯', waitSoup: who + '伸出湯匙排隊等湯',
       inspectBreak: who + '查看側面撞破的鍋子', cloudClaims: '排隊的人三人一組指著雲',
       rehearse: '排隊的人兩兩對詞、咳嗽', checkMarks: who + '在板上畫三個勾',
+      passBasins: '把一舊一新兩個銅盆交給鄰居',
+      carryTent: who + '抱著破帳棚布走回家',
+      patchTent: who + '看著補好的人形破洞',
+      moreHoles: '好幾頂帳棚都破了同樣的洞',
+      borrowedGoods: '大家抱著別人的鍋、布和袋子',
+      catchThief: '小偷抱著大銅盆出場',
+      payDonkey: '看守的人牽驢交給鄰居',
       sitScale: who + '坐上秤'
     }
     assert(actions[step.do], c.title + ' 有新動作需要補上說明')

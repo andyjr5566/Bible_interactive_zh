@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import {basinScene} from './basin'
 import {potteryScene} from './pottery'
 import {moundScene} from './mound'
 import {coatScene,clearCoats,exchange} from './garment'
@@ -66,7 +67,13 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
-  if(shot.do==='carryPot'||shot.do==='serveSoup'||shot.do==='waitSoup'||shot.do==='inspectBreak'||shot.do==='cloudClaims'||shot.do==='rehearse'||shot.do==='checkMarks'){
+  const basin=actors.has('tent')?basinScene(shot,actors,stand,rope):undefined
+  if(basin){
+    ;({span,height,level,center,tilt}=basin)
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>basin.contact(progress)
+  }else if(shot.do==='carryPot'||shot.do==='serveSoup'||shot.do==='waitSoup'||shot.do==='inspectBreak'||shot.do==='cloudClaims'||shot.do==='rehearse'||shot.do==='checkMarks'){
     const frame=potteryScene(shot,stand,tall)
     span=frame.span
     height=frame.height
