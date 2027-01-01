@@ -33,6 +33,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   let clueCount = clues(c,s).found
   let folderOpened = !!s.tab
   const targets = Object.keys(c.targets)
+  const hill=c.cast.find(m=>m.look?.kind==='thing'&&m.look.model==='mound')
+  const covered=()=>hill&&!s.hidden.includes(hill.id+'.cover')
   const people = c.cast.filter(m=>m.name?.trim() && m.spot!=='offstage' &&
     m.look?.kind==='person' && Object.hasOwn(c.targets,m.id))
   let playback:ReturnType<Stage['play']> | undefined
@@ -297,7 +299,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       names.hidden = !!s.tab && (!ids.length || portraitVerdict)
       if (portraitVerdict) names.classList.remove('dock')
       names.innerHTML = targets.filter(id=>!s.tab || ids.includes(id))
-        .map(id=>button('target',c.targets[id],id,ids.includes(id)||s.target===id)).join('')
+        .filter(id=>!hill||id!==(hill.look.kind==='thing'?hill.look.donkey:undefined)||!covered())
+        .map(id=>button('target',hill&&id===hill.id&&!covered()?'\u5bb6\u5177':c.targets[id],id,ids.includes(id)||s.target===id)).join('')
       const actions = s.target ? Object.entries(c.verbs).filter(([id])=>id!=='show'||s.items.length)
         .map(([id,label])=>button('verb',icon(id)+label,id,s.verb===id)).join('') : ''
       const wide = camera && s.target ? button('wide',icon('panorama'))

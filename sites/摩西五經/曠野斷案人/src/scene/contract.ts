@@ -2,7 +2,7 @@
 export type Mood = 'calm' | 'smug' | 'guilty' | 'angry' | 'cry' | 'shock' | 'tired';
 /** 人和牲畜共用一份名單；做不到的動作就當 'idle' */
 export type Gesture =
-  | 'chase' | 'drink' | 'drape' | 'worn'
+  | 'sneeze' | 'pinEars' | 'chase' | 'drink' | 'drape' | 'worn'
   | 'idle' | 'talk' | 'shrug' | 'point' | 'nod' | 'shake' | 'cough' | 'flinch' | 'sweat'
   | 'turnBack'            // 轉身讓人看見背後，再轉回來
   | 'stepBack'            // 小跳三步往後退，停一下，再走回原位；人和牛都會
@@ -24,7 +24,7 @@ export interface PersonLook {
   extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak' | 'waistBag')[];
 }
 export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean; fakeEars?: boolean; sandals?: boolean }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn'
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound'
   level?:number; donkey?:string
   size?: 'small'|'large'; left?:string; right?:string; tilt?:'left'|'right'|'level'
   purse?: boolean; color?: string
@@ -40,7 +40,7 @@ export interface CastMember {
   place?: { wide?: Position; tall?: Position }
   mood?: Mood
 }
-export type FocusPart = 'cuff' | 'face' | 'whole' | 'feet' | 'waist'
+export type FocusPart = 'bread'|'cuff' | 'face' | 'whole' | 'feet' | 'waist'
 
 type Faces = Record<string,Mood>
 type Two = [string,string]
@@ -60,6 +60,8 @@ export type Shot = { moods?:Faces; turns?:Faces } & (
   | { do:'release'|'chase'; what:string }
   | { do:'trail'; what:string; who:string }
   | { do:'halfCoat'|'laundry'; who:string[] }
+  | { do:'liftTogether'|'wipeFaces'|'detour'|'doorPile'|'handReins'|'relay'; who:string[] }
+  | { do:'liftAlone'; who:string }
   | { do:'night' }
 )
 // game.ts uses Step[] for both a single shot and an empty joke sequence.

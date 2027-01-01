@@ -18,6 +18,11 @@ const list=(picked.length?picked:c.jokes.map((_,i)=>String(i+1))).flatMap(one=>{
   if(!found){console.log('!! 第',one,'個笑話拼不到');process.exitCode=1;return []}
   return [{name:String(one).padStart(2,'0')+'-'+found.slice(1).join('_'),row:found}];
 });
+const progress=engine.fresh(c);
+if(c.id==='enemy-donkey'){
+  engine.act(c,progress,'touch','load');
+  engine.act(c,progress,'touch','donkey');
+}
 const problems=[],queue=[...list];
 async function worker(){
   const t=await launch({width:w,height:h,mobile:w<=844,gpu:true}),js=x=>t.evaluate(x);
@@ -27,7 +32,7 @@ async function worker(){
     for(let i=0;i<200&&!(await js("!!window.__game?.state").catch(()=>0));i++)await sleep(150);
     while(queue.length){
       const one=queue.shift(),tag=size+'-'+one.name,log=[],bad=why=>{problems.push(tag+' '+why);log.push('!! '+why)};
-      const state={phase:'play',tab:'verdict',cards:Object.keys(c.cards),items:Object.keys(c.items),facts,filed:c.correct,verdict:Object.fromEntries(keys.map((k,i)=>[k,one.row[i]])),times:Object.fromEntries(c.heard.map(k=>[k,1]))};
+      const state={phase:'play',tab:'verdict',cards:Object.keys(c.cards),items:Object.keys(c.items),hidden:progress.hidden,facts,filed:c.correct,verdict:Object.fromEntries(keys.map((k,i)=>[k,one.row[i]])),times:Object.fromEntries(c.heard.map(k=>[k,1]))};
       await js(`window.__game.load(${JSON.stringify(JSON.stringify(state))})`);await sleep(700);
       await press('judge');await sleep(500);await t.shot(`${out}/${tag}-0.png`);
       log.push(tag+' 問｜'+await js("document.querySelector('.reply')?.innerText.replace(/\\s+/g,' ')"));

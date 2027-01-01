@@ -3,7 +3,7 @@ const data = import.meta.env.MODE==='test' ? (await import('../data/cases.json')
 
 type MapOf<T> = Record<string, T>
 export interface Cue {
-  frame?: 'cuff'|'feet'|'waist'|'whole'
+  frame?: 'bread'|'cuff'|'feet'|'waist'|'whole'
   crowd?: Crowd
   on?: string | string[]
   mood?: Mood | Mood[]

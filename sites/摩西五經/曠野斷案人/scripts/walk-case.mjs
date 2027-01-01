@@ -52,6 +52,12 @@ function plan() {
   add('收起案卷', [['close']])
   const investigation = steps.length
   const targets = Object.keys(c.targets)
+  const hill=c.cast.find(m=>m.look?.model==='mound')
+  if(hill){
+    const donkey=hill.look.donkey
+    targets.splice(targets.indexOf(donkey),1)
+    targets.splice(targets.indexOf(hill.id)+1,0,donkey)
+  }
   for (const target of targets) {
     add('選-' + target, [['target', target]], '選-' + target)
     for (const verb of Object.keys(c.verbs).filter(v => v !== 'show')) {

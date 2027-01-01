@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import {moundScene} from './mound'
 import {coatScene,clearCoats,exchange} from './garment'
 import { Actor, clamp, ease } from './actor'
 import { joint, vector } from './models'
@@ -64,7 +65,17 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
-  if(shot.do==='passCoat'||shot.do==='pickPen'||shot.do==='offerBread'){
+  if(shot.do==='liftTogether'||shot.do==='liftAlone'||shot.do==='wipeFaces'||shot.do==='detour'||shot.do==='doorPile'||shot.do==='relay'||shot.do==='handReins'){
+    const scene=moundScene(shot,actors,stand)
+    center=scene.center
+    span=scene.span
+    height=scene.height
+    level=scene.level
+    tilt=scene.tilt
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>scene.contact(progress)
+  }else if(shot.do==='passCoat'||shot.do==='pickPen'||shot.do==='offerBread'){
     const from=stand(shot.from,-.56,0,.69)
     const to=stand(shot.to,.56,0,-.69)
     const animate=exchange(shot.do,from,to)

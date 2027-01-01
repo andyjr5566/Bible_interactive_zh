@@ -251,7 +251,7 @@ export function createCrowd(scene:T.Scene){
       material.opacity+=T.MathUtils.clamp(opacity-material.opacity,-dt*5,dt*5)
       for(const mesh of meshes) mesh.visible=material.opacity>0
     },
-    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false,passage=0,stones=false){
+    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false,passage=0,stones=false,routeKind?:string){
       pendingCast=false
       const expanded=configured&&!ending
       if(expanded){
@@ -275,6 +275,15 @@ export function createCrowd(scene:T.Scene){
         return (Math.floor(hops)+ease(hops%1))/3-ease(returning)
       }
       const targets=positions.slice(0,remaining).map((point,i)=>{
+        if(routeKind==='mound'||routeKind==='detour'){
+          const z=-2.85-i*1.16
+          const x=routeKind==='mound'?3.62+1.05*Math.sin(i*.8):1.83*Math.cos(z*.95)
+          return point.set(x,0,z)
+        }
+        if(routeKind&&ending&&routeKind!=='doorPile'){
+          return point.set((i%2?1:-1)*(2.82+Math.floor(i/2)*1.12),0,-3.3-i%3*.72)
+        }
+        if(routeKind==='doorPile') return point.set((i%2?1:-1)*(2.9+Math.floor(i/2)*1.23),0,-.8)
         if(paths[i]) return route(paths[i],division)
         if(!expanded&&ending&&i<count) {
           const x=(i%7)-3
@@ -305,10 +314,10 @@ export function createCrowd(scene:T.Scene){
         const motion=Math.max(0,sin(time*.55+i*1.7))**12
         const pair=i%2?1:-1
         const leaving=reaction==='leave'&&i>=Math.max(5,remaining-3)
-        let rise=ending?1:0,jump=0,back=0,walk=0,turn=0,raise=0,open=0
+        let rise=routeKind==='doorPile'?0:ending||routeKind==='mound'?1:0,jump=0,back=0,walk=0,turn=0,raise=0,open=0
         let lean=0,tilt=0,bob=0,nod=0
         const facing=opening||aisleGoal?judge:null
-        const yaw=Math.atan2((facing?.x??0)-x,(facing?.z??.3)-z)+.1*sin(3*i)
+        const yaw=routeKind==='detour'?-.75*sin(z*.95):Math.atan2((facing?.x??0)-x,(facing?.z??.3)-z)+.1*sin(3*i)
         let glance=0
         if(reaction==='hush'){
           glance=Math.atan2(judge.x-x,judge.z-z)-yaw
@@ -354,6 +363,7 @@ export function createCrowd(scene:T.Scene){
           const desired=T.MathUtils.clamp(Math.atan2(point.x-x,point.z-z)-yaw+idleGlance,-.65,.65)
           glance+=facing?desired:(desired-glance)*(1-Math.exp(-dt*(1.25+.12*(i%4))))
         }
+        if(routeKind==='detour') walk=time*.35
         const moving=expanded&&arrivals[i]<1
         const shifting=expanded&&aisle!==aisleGoal
         const sleeping=expanded&&night&&!path&&!moving&&!leaving

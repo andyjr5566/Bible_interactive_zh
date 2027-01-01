@@ -64,6 +64,8 @@ function sceneText(c, scenes) {
       trail: who + '拖著' + what + '回家', halfCoat: '每個人只穿半件外衣', laundry: '大家圍著曬衣繩認衣服',
       passCoat: name(step.from) + '把自己的外衣遞給' + name(step.to), offerBread: name(step.from) + '拿餅請' + name(step.to) + '吃',
       pickPen: name(step.from) + '的筆掉了，' + name(step.to) + '撿起來', chase: '驢披著外衣跑了',
+      relay: who + '隔著亞倫傳話', liftTogether: who + '一起把東西抬開', liftAlone: who + '一個人把東西抬開',
+      wipeFaces: who + '抹臉', detour: '隊伍繞過路上倒的東西', doorPile: '門口堆滿家具，大家坐著等', handReins: '路過的人牽著驢，把繩子交給亞倫',
       pour: who + '倒出' + step.cups + '杯麥子', weighBeans: who + '用秤量豆子',
       sitScale: who + '坐上秤'
     }

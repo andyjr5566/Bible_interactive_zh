@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract'
+import {Mound} from './mound'
 import {Tug,clearCoats} from './garment'
 import { Actor, ease } from './actor'
 import { camp } from './camp'
@@ -25,6 +26,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
   renderer.setPixelRatio(Math.min(2,devicePixelRatio))
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(40,1,.04,100)
+  let mound:Mound|undefined
   let tug:Tug|undefined
   const actors=new Map<string,Actor>()
   const ground=new T.Group()
@@ -453,6 +455,51 @@ export const createStage:CreateStage=(canvas,{base})=>{
       center=.5
       framingTurn=1
     }
+    const hillView=mound&&(!focus||selected===mound.hill||selected===mound.animal)
+    if(hillView&&mound){
+      const detail=part==='bread'
+      const covered=mound.cover.visible
+      target.set(0,covered?1.05:.89,0)
+      direction.set(0,portrait?.42:.23,1)
+      let span=focus?3.22:portrait?4.65:8.45
+      let heightInView=focus?2.68:2.95
+      if(detail){
+        target.copy(mound.loaf.getWorldPosition(vector()))
+        target.z-=.1
+        direction.set(0,1.48,1)
+        span=.84
+        heightInView=.73
+      }else if(selected===mound.animal&&!covered&&part==='whole'){
+        target.y=.72
+        direction.y=.45
+        heightInView=2.95
+      }else if(selected===mound.animal&&!covered&&part==='face'){
+        target.copy(mound.animal.point())
+        target.x+=.23
+        target.y-=.09
+        direction.y=.53
+        span=2.32
+        heightInView=2.08
+      }
+      distance=Math.max(span*height/w,heightInView*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
+    if(mound&&crowdClose){
+      target.set(3.65,1.1,-3.55)
+      direction.set(.13,.17,1)
+      distance=Math.max(3.4*height/w,2.65*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
+    if(mound&&turning===mound.right){
+      target.copy(turning.root.position)
+      target.y=part==='waist'?.88:1.01
+      direction.set(0,.12,1).applyAxisAngle(vector(0,1,0),turning.root.rotation.y+(part==='waist'?2.72:1.19))
+      distance=Math.max(1.48*height/w,(part==='waist'?1.68:2.32)*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
     if(transfer){
       const {from,to}=transfer
       target.lerpVectors(from.point(),to.point(),.5)
@@ -558,7 +605,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     camera.updateMatrixWorld()
     const titlePage=opening.size>0&&highlighted.size===0
     const subjectsInView=transfer?[transfer.from,transfer.to]:holder?[holder,actor!]:actor?[actor]:[]
-    landscape.crowd.frame(camera,subjectsInView.map(subject=>subject.point()),cuff||alone||portrait&&titlePage&&!crowd.configured,cuff||alone?1:dt)
+    landscape.crowd.frame(camera,subjectsInView.map(subject=>subject.point()),cuff||alone||portrait&&titlePage&&!crowd.configured||!!mound&&turning===mound.right,cuff||alone?1:dt)
     const fog=scene.fog as T.Fog
     fog.near=camera.position.distanceTo(target)+4
     fog.far=fog.near+29
@@ -598,8 +645,12 @@ export const createStage:CreateStage=(canvas,{base})=>{
           [tug.left,tug.right,tug.coat,tug.donkey].includes(other)||
           other.member.look.kind==='thing'&&other.member.look.model==='yarn'
       }
+      if(hillView&&mound&&(other===mound.hill||other===mound.animal)) other.rig.visible=true
+      if(hillView&&focus&&mound&&other!==mound.hill&&other!==mound.animal) other.rig.visible=false
+      if(hillView&&part==='bread'&&mound) other.rig.visible=other===mound.hill
+      if(mound&&turning===mound.right) other.rig.visible=other===turning
       if(detail) other.rig.visible=other===selected||other===holder||other===tug?.donkey&&selectedLook?.kind==='thing'&&selectedLook.model==='yarn'
-      if(sight&&!pair&&other!==close&&other!==holder) other.watch(sight)
+      if(sight&&!pair&&other!==close&&other!==holder&&other!==mound?.left&&other!==mound?.right) other.watch(sight)
       const cloakTarget=other.secondCloak?.visible&&highlighted.has(other.member.id+'.secondCloak')
       const bagTarget=highlighted.has(other.member.id+'.waistBag')&&!!other.rig.getObjectByName('waistBag')
       other.halo.visible=other.rig.visible&&!actor&&(highlighted.has(other.member.id)||!!cloakTarget||bagTarget)
@@ -733,7 +784,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const obstacles=crowd.configured?[...actors.values()].filter(a=>a.root.visible&&a.member.look.kind!=='thing')
       .map(a=>({position:a.root.position,radius:a.member.look.kind==='animal'?1.15:a.member.look.kind==='person'&&a.member.look.body==='child'?.38:.59})):[]
     if(tug&&!playback&&!report) obstacles.push({position:vector(0,0,-2.1),radius:1.8})
-    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report,playback?.aisle??0,!!playback?.stones)
+    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report,playback?.aisle??0,!!playback?.stones,mound?playback?.status.shot??'mound':undefined)
     landscape.seat.position.copy(judge.root.position)
     landscape.seat.position.y=0
     const progress=transfer?.from.progress(time)
@@ -785,7 +836,10 @@ export const createStage:CreateStage=(canvas,{base})=>{
       actor.rig.scale.setScalar(.92)
       actor.root.visible=holder.root.visible&&actor.enabled
     }
-    if(!playback&&!report) tug?.update(time,focus)
+    if(!playback&&!report){
+      tug?.update(time,focus)
+      mound?.update(time,actors.get('aaron')!,part==='bread',part==='waist')
+    }
     if(playback||report) fixedFrame()
     else compose(dt)
     landscape.sky.position.copy(camera.position)
@@ -835,6 +889,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     weightParents.clear()
     panWeights.clear()
     weights.length=balances.length=0
+    mound=undefined
     tug=undefined
     actors.clear()
     ground.traverse(part=>{if(part instanceof T.Mesh) part.geometry.dispose()})
@@ -879,6 +934,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
         const coat=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='tugCoat')
         if(coat) tug=new Tug(actors,coat)
+        const hill=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='mound')
+        if(hill) mound=new Mound(hill,actors)
         arrange()
         move(null,true)
         elapsed=1
@@ -993,6 +1050,10 @@ export const createStage:CreateStage=(canvas,{base})=>{
     talkEnd(id){actors.get(id)?.endTalk()},
     show(id,visible){
       const actor=actors.get(id)
+      if(mound&&!visible&&id.startsWith(mound.hill.member.id+'.')){
+        mound.hide(id.split('.')[1])
+        return
+      }
       if(tug&&!visible&&id.startsWith(tug.coat.member.id+'.')){
         tug.hide(id.slice(tug.coat.member.id.length+1),time)
         return
@@ -1107,10 +1168,16 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(owner&&!owner.secondCloak?.visible) return {x:0,y:0,visible:false}
       if(focus==='crowd'||!actor?.root.visible||!actor.rig.visible) return {x:0,y:0,visible:false}
       const point=bag?joint(actor.rig,'waistBag').getWorldPosition(vector()):owner?new T.Box3().setFromObject(owner.secondCloak!).getCenter(vector()):actor.anchor()
+      if(actor===mound?.hill){
+        point.y=mound.cover.visible?2.22:1.85
+      }
+      if(actor===mound?.animal){
+        point.set(.6,.18,1.22)
+      }
       if(actor===tug?.coat) point.copy(actor.hit.getWorldPosition(vector())).y+=.32
       point.project(camera)
       const mobile=width<700&&!focus
-      const drop=actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
+      const drop=actor!==mound?.hill&&actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
       return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,
         visible:Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1}
     },

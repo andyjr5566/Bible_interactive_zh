@@ -62,17 +62,18 @@ cast:
   name: 驢主人
   spot: left
   mood: angry
-  place: {wide: [-1.9, 0, 0.1], tall: [-1.32, 0, -0.36]}
+  place: {wide: [-1.88, 0, 0.1, -0.24], tall: [-1.54, 0, -0.25, -0.24]}
   look: {kind: person, body: round, robe: '#786397', sash: '#dbc376', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: mustache, brows: bushy, extras: []}
 - id: passer
   name: 路過的人
   spot: right
   mood: smug
-  place: {wide: [1.9, 0, 0.15], tall: [1.15, 0, -0.25]}
+  place: {wide: [1.88, 0, 0.1, -0.46], tall: [1.54, 0, -0.25, -0.46]}
   look: {kind: person, body: slim, robe: '#567a6e', sash: '#8c3340', skin: '#bd8357', hair: short, hairColor: '#3a2d25', beard: none, brows: thin, extras: []}
 - id: walker
   name: 後面的人
   spot: queue
+  place: {wide: [2.72, 0, -1.5, -0.32], tall: [2.24, 0, -1.65, -0.32]}
   mood: calm
   look: {kind: person, body: slim, robe: '#a68d68', sash: '#6b5a45', skin: '#bd8357', hair: curly, hairColor: '#443328', beard: none, brows: thick, extras: []}
 - id: aaron
@@ -81,9 +82,8 @@ cast:
   mood: tired
   place: {wide: [-3.45, 0, 0.55, 0.46], tall: [-2.4, 0, 1.35, 0.46]}
   look: {kind: person, body: slim, robe: '#4a6382', sash: '#f1c980', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: long, brows: thick, extras: [board]}
-# 下面三樣先借現有的模型，專用的蓋布小山、家具和半塊餅做好再換
 - {id: donkey, name: 驢, spot: leftBack, look: {kind: animal, model: donkey, coat: '#927d65'}}
-- {id: load, name: 小山, spot: center, evidence: true, look: {kind: thing, model: sacks, strap: '#8c3340'}}
+- {id: load, name: 小山, spot: center, evidence: true, look: {kind: thing, model: mound, left: owner, right: passer, donkey: donkey}}
 - {id: bread, name: 半塊餅, spot: offstage, look: {kind: thing, model: cloth}}
 - id: judge
   place: {wide: [-3.65, 0.43, 1.85, 1.05], tall: [-1.18, 0.43, 2.95, 0.45]}
@@ -113,7 +113,7 @@ scene:
       - ['', 布條還綁在他腰上。, {'on': passer, act: sweat}]
     - after: confess/passer
       lines:
-      - ['', 他用手遮住腰上的布條，沒再多說話。, {'on': passer, mood: guilty, act: lookAway}]
+      - ['', 他用手遮住腰上的布條，沒再多說話。, {'on': passer, mood: guilty, act: turnBack, frame: waist}]
     walker:
     - lines:
       - ['', 他剛從彎彎曲曲的隊伍走出來。, {mood: calm}]
@@ -127,10 +127,10 @@ scene:
     - cards: [mountain]
       lines:
       - ['', 一塊暗紅大布蓋成小山，頂上露出兩隻長耳朵。, {frame: whole, mood: calm}]
-      - ['', 小山突然抖了一下，發出「哈啾」一聲。, {crowd: laugh, judge: shock}]
+      - ['', 小山突然抖了一下，發出「哈啾」一聲。, {act: sneeze, 'on': donkey, frame: whole, crowd: laugh}]
       - [驢主人, 我真的只放了一點點，就一張桌子而已。, {mood: smug, act: point}]
     - lines:
-      - ['', 小山又抖了一下。, {crowd: whisper}]
+      - ['', 小山又抖了一下。, {act: sneeze, 'on': donkey, frame: whole, crowd: whisper}]
     - after: item/cloth
       cards: [heavyLoad]
       lines:
@@ -139,14 +139,14 @@ scene:
       - [排隊的人, 兩張桌子叫一點點？, {crowd: whisper}]
     donkey:
     - lines:
-      - ['', 大布旁邊露出兩隻長耳朵，一抖一抖的，看起來很委屈。, {frame: whole, mood: calm}]
+      - ['', 大布旁邊露出兩隻長耳朵，一抖一抖的，看起來很委屈。, {act: pinEars, frame: whole, mood: calm}]
     - after: item/cloth
       lines:
       - ['', 驢被兩張桌子壓在地上，眼睛眨巴眨巴。, {frame: whole, mood: calm}]
       - [亞倫, 驢旁邊地上好像掉了什麼，去摸摸看。, {mood: calm, act: point}]
     - after: item/bread
       lines:
-      - ['', 地上只剩幾粒餅屑，驢又打了個小噴嚏。, {frame: whole, crowd: laugh}]
+      - ['', 地上只剩幾粒餅屑，驢又打了個小噴嚏。, {act: sneeze, 'on': donkey, frame: whole, crowd: laugh}]
   ask:
     owner:
     - cards: [ownerClaim]
@@ -194,11 +194,11 @@ scene:
       - [亞倫, 他們再叫我傳話，我就要收餅了。, {mood: tired, act: cough}]
     donkey:
     - lines:
-      - [驢, 哈——啾！, {crowd: laugh}]
+      - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
       - [亞倫, 牠說法很一致，從剛剛到現在都在打噴嚏。, {mood: tired, act: nod}]
     load:
     - lines:
-      - ['', 你對著小山問了一聲，底下只傳來一聲噴嚏。, {crowd: laugh}]
+      - ['', 你對著小山問了一聲，底下只傳來一聲噴嚏。, {act: sneeze, 'on': donkey, frame: whole, crowd: laugh}]
       - [亞倫, 問小山它不會回答。摸摸看那塊大布吧。, {mood: tired, act: point}]
     - after: item/cloth
       lines:
@@ -206,9 +206,10 @@ scene:
   touch:
     load:
     - item: cloth
+      hide: load.cover
       cards: [hillLie, mountain, underCloth, napLie]
       lines:
-      - ['', 你一把掀開那塊大布，底下是一頭被重物壓趴的驢！, {'on': passer, act: flinch, mood: shock, judge: shock}]
+      - ['', 你一把掀開那塊大布，底下是一頭被重物壓趴的驢！, {'on': load, frame: whole, mood: shock}]
       - [驢主人, 哎呀，那是我的桌子、鍋子、帳棚，還有另一張桌子！, {mood: shock, act: point}]
       - [亞倫, 剛剛有人說「我沒看見驢，只看見一座小山」。, {mood: tired, act: stare}]
       - [路過的人, 我以為牠在睡午覺，幫牠蓋個被子。, {mood: guilty, act: shrug, crowd: laugh}]
@@ -219,12 +220,13 @@ scene:
       - ['', 布還沒掀開，你只摸到兩隻熱呼呼的長耳朵。, {crowd: laugh}]
     - after: item/cloth
       item: bread
+      hide: load.bread
       cards: [foundBread]
       lines:
-      - ['', 驢旁邊的沙地上，有一塊咬了一半、還溫溫的餅。, {'on': passer, act: flinch, mood: shock, crowd: hush}]
+      - ['', 驢旁邊的沙地上，有一塊咬了一半、還溫溫的餅。, {'on': load, frame: bread, crowd: hush}]
     - after: item/bread
       lines:
-      - ['', 你輕輕拍拍驢耳朵，牠又打了個噴嚏。, {crowd: laugh}]
+      - ['', 你輕輕拍拍驢耳朵，牠又打了個噴嚏。, {act: sneeze, 'on': donkey, frame: whole, crowd: laugh}]
     owner:
     - lines:
       - [驢主人, 別碰我，我正在生氣！, {mood: angry, act: wobble}]
@@ -247,7 +249,7 @@ scene:
         - [路過的人, 我的餅！原來掉在驢旁邊！, {mood: shock, act: flinch, crowd: hush, judge: shock}]
         - [亞倫, 你自己說那是驢了。, {mood: smug, act: point, crowd: laugh}]
         - [路過的人, 好啦！我一眼就認出是他的驢！, {mood: angry, act: wobble}]
-        - [路過的人, 我不想幫他，怕人叫我幫，才拿布蓋起來！, {mood: guilty, act: lookAway}]
+        - [路過的人, 我不想幫他，怕人叫我幫，才拿布蓋起來！, {mood: guilty, act: turnBack, frame: waist}]
       - lines:
         - [路過的人, 你先幫我收著，沾到沙子了。, {mood: tired, act: shake}]
       owner:
@@ -262,7 +264,7 @@ scene:
         - [亞倫, 拿給說沒看見驢的那個人看，看看他認不認得。, {mood: smug, act: point}]
       donkey:
       - lines:
-        - ['', 驢聞了一下半塊餅，忍不住又打了個噴嚏。, {crowd: laugh}]
+        - ['', 驢聞了一下半塊餅，忍不住又打了個噴嚏。, {act: sneeze, 'on': donkey, frame: whole, crowd: laugh}]
       load:
       - lines:
         - ['', 餅就是在這堆東西旁邊撿的。, {judge: calm}]
@@ -330,11 +332,11 @@ cards:
   hillLie: {from: 路過的人, text: 「我沒看見驢，只看見一座小山。」, reads: {0: unsaw}}
   napLie: {from: 路過的人, text: 「我以為牠在睡午覺，幫牠蓋個被子。」, reads: {1: free}}
   walkerSaw: {from: 後面的人, text: 「我看見這個人靠在小山旁邊吃餅，啃一半就繞開走了。」, reads: {0: saw}}
-  sashMatch: {from: 你看到, text: 他腰間的布條，花色跟大布一模一樣。, reads: {0: saw}}
-  foundBread: {from: 你摸到, text: 驢旁邊有一塊咬了一半、還溫溫的餅。, reads: {0: saw}}
+  sashMatch: {from: 你, text: 他腰間的布條，花色跟大布一模一樣。, reads: {0: saw}}
+  foundBread: {from: 你, text: 驢旁邊有一塊咬了一半、還溫溫的餅。, reads: {0: saw}}
   passerAdmit: {from: 路過的人, text: 「我的餅！原來掉在驢旁邊！」, reads: {0: saw}}
-  mountain: {from: 你看到, text: 小山露出兩隻長耳朵，還會打噴嚏。, reads: {1: crushed}}
-  underCloth: {from: 你摸到, text: 大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。, reads: {1: crushed}}
+  mountain: {from: 你, text: 小山露出兩隻長耳朵，還會打噴嚏。, reads: {1: crushed}}
+  underCloth: {from: 你, text: 大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。, reads: {1: crushed}}
   ownerClaim: {from: 驢主人, text: 「牠就倒在大路上，我只放了一點點東西。」, reads: {1: crushed}}
   heavyLoad: {from: 驢主人, text: 「我真的只放了一點點，就桌子、鍋子、帳棚和另一張桌子。」, reads: {1: crushed}}
 checks:
@@ -416,8 +418,8 @@ next:
   ownerAlone:
     news: 今天路上倒了什麼，大家都繞過去，全營的路彎成一條蛇。
     scenes:
-    - steps: [{do: night}]
-    - steps: [{do: walk, who: [walker, passer], moods: {walker: tired, passer: smug}}]
+    - steps: [{do: liftAlone, who: owner}]
+    - steps: [{do: detour, who: [walker, passer], moods: {walker: tired, passer: smug}}]
       lines:
       - [後面的人, 前面又倒了一袋糧，大家繼續往右繞喔！, {mood: tired, act: point}]
     - steps: [{do: solo, who: aaron}]
@@ -426,8 +428,8 @@ next:
   passerAlone:
     news: 今天大家把最重的東西全搬到仇人門口，坐著等他抬。
     scenes:
-    - steps: [{do: night}]
-    - steps: [{do: sit, who: [owner, walker], moods: {owner: smug, walker: calm}}]
+    - steps: [{do: liftAlone, who: passer}]
+    - steps: [{do: doorPile, who: [owner, walker], moods: {owner: smug, walker: calm}}]
       lines:
       - [驢主人, 你跟他說，我又多搬了兩口大鍋到他門口，慢慢抬！, {mood: smug, act: point, crowd: laugh}]
     - steps: [{do: pair, who: [passer, aaron], moods: {passer: cry, aaron: tired}}]
@@ -438,18 +440,18 @@ success:
   variants: {none: []}
   news: 「會打噴嚏的小山」拆掉了，隊伍變直了，兩位仇人三年來第一次一起喊「一、二、三」。
   scenes:
-  - steps: [{do: pair, who: [owner, passer], moods: {owner: angry, passer: angry}}]
+  - steps: [{do: relay, who: [owner, passer, aaron], moods: {owner: angry, passer: angry}}]
     lines:
     - [驢主人, 亞倫，你跟他說，先抬左邊那張桌子。, {mood: angry, act: point}]
     - [路過的人, 你跟他說，左邊那是鍋子。, {mood: smug, act: shrug}]
   - steps: [{do: solo, who: aaron}]
     lines:
     - [亞倫, 我不傳了。你們自己喊。, {mood: tired, act: shake}]
-  - steps: [{do: pair, who: [owner, passer], moods: {owner: calm, passer: calm}}]
+  - steps: [{do: liftTogether, who: [owner, passer], moods: {owner: calm, passer: calm}}]
     lines:
     - [驢主人, ……一、二、三！, {mood: calm, act: nod}]
-    - [驢, 哈——啾！, {crowd: laugh, offstage: true}]
-  - steps: [{do: wide, who: [owner, passer, aaron], moods: {owner: shock, passer: shock, aaron: smug}}]
+    - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
+  - steps: [{do: wipeFaces, who: [owner, passer], moods: {owner: shock, passer: shock, aaron: smug}}]
     lines:
     - [路過的人, 噴我一臉……你那張桌子真的太重了。, {mood: shock, act: wobble, crowd: laugh}]
     - [驢主人, 你那塊餅掉在牠鼻子前面，牠才一直打噴嚏。, {mood: calm, act: shrug}]
@@ -468,7 +470,7 @@ swaps:
   ending:
     news: 今天有人牽著仇人的驢走到門口，請亞倫轉交繩子。
     scenes:
-    - steps: [{do: pair, who: [passer, aaron], moods: {passer: guilty, aaron: tired}}]
+    - steps: [{do: handReins, who: [passer, aaron], moods: {passer: guilty, aaron: tired}}]
       lines:
       - [路過的人, 亞倫，你跟他說，他的驢跑出來了，還給他。, {mood: guilty, act: point}]
     - steps: [{do: pair, who: [owner, aaron], moods: {owner: calm, aaron: tired}}]
@@ -483,7 +485,7 @@ swaps:
   ending:
     news: 兩個人抬到半夜才把驢挖出來，從此驢主人出門只帶一個糧袋。
     scenes:
-    - steps: [{do: pair, who: [owner, passer], moods: {owner: tired, passer: tired}}]
+    - steps: [{do: liftTogether, who: [owner, passer], moods: {owner: tired, passer: tired}}]
       lines:
       - [路過的人, 你跟他說，這是第幾張桌子了？, {mood: tired, act: wobble}]
     - steps: [{do: solo, who: owner}]
@@ -513,7 +515,7 @@ jokes:
 - match: {who: donkey, penalty: talkDays}
   show:
   - [亞倫, 牠除了打噴嚏，也沒別的話講。, {mood: tired, act: cough}]
-  - [驢, 哈——啾！, {crowd: laugh}]
+  - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
 - match: {who: aaron, act: lift}
   show:
   - [亞倫, 我還要記筆錄，誰來幫我拿筆？, {mood: tired, act: cough}]
@@ -525,7 +527,7 @@ jokes:
 - match: {who: aaron, act: blanket}
   show:
   - [亞倫, 我蓋完被子還要替牠唱歌？, {mood: tired, act: shake}]
-  - [驢, 哈——啾！, {crowd: laugh}]
+  - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
 - match: {who: aaron, penalty: payDonkey}
   show:
   - [亞倫, 摩西，我賠不起一頭活驢。, {mood: shock, act: flinch, crowd: laugh}]
@@ -549,7 +551,7 @@ jokes:
 - match: {who: donkey, act: liftSolo}
   show:
   - [驢主人, 牠要是抬得開，就不會趴著了。, {mood: angry, act: point}]
-  - [驢, 哈——啾！, {crowd: laugh}]
+  - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
 - match: {who: donkey, act: lead}
   show:
   - [亞倫, 讓驢牽自己回去，我寫不下去。, {mood: tired, act: cough, crowd: laugh}]
@@ -585,7 +587,7 @@ jokes:
 - match: {who: both, act: lift, penalty: payDonkey}
   show:
   - [路過的人, 牠還好好的打噴嚏，幹嘛賠驢？, {mood: shock, act: shrug}]
-  - [驢, 哈——啾！, {crowd: laugh}]
+  - [驢, 哈——啾！, {crowd: laugh, act: sneeze}]
 - match: {penalty: payTable}
   show:
   - [驢主人, 桌子沒壞，只是全壓在驢背上。, {mood: guilty, act: shrug}]

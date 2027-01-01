@@ -21,7 +21,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -332,6 +332,11 @@ export class Actor {
         this.hit.scale.set(radius,height/2,radius)
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
+      }
+      if(look.model==='mound'){
+        this.hit.scale.set(1.04,.93,.86)
+        this.hit.position.y=.93
+        this.halo.scale.set(1.15,1.05,1)
       }
       if(look.model==='tugCoat'){
         this.hit.position.y=.76
@@ -696,7 +701,7 @@ export class Actor {
     if(look.kind==='animal'&&look.dead) return
     const turn=g==='turnBack'?ease(p*4.4)*ease((1-p)*4.4):0
     this.turn=turn
-    this.root.rotation.y=this.yaw+(PI+.35)*turn
+    this.root.rotation.y=this.yaw+(g==='turnBack'&&this.rig.getObjectByName('wovenSash')?-.9:PI+.35)*turn
     const retreat=g==='stepBack'
     const hops=clamp(p*retreatDuration/.84)*3
     const returnWalk=clamp((p*retreatDuration-1.84)/.81)
@@ -728,6 +733,22 @@ export class Actor {
         joint(this.rig,'lid_'+side).position.y=.109-.15*Math.max(0,sin(local*1.57))**80
         joint(this.rig,'front_'+side).rotation.x=step*.34*s
         joint(this.rig,'back_'+side).rotation.x=-step*.34*s
+      }
+      if(g==='sneeze'||g==='pinEars'){
+        const windup=ease(p/.44)*(1-ease((p-.44)/.12))
+        const snap=ease((p-.44)/.12)*(1-ease((p-.56)/.41))
+        if(g==='sneeze'){
+          this.head.rotation.x+=snap*.79-windup*.54
+          jaw.rotation.x+=windup*.33+snap*.25
+          this.head.position.z=.61+snap*.14
+        }
+        for(const side of sides){
+          joint(this.rig,'ear_'+side).rotation.x=-(g==='pinEars'?pulse:windup+snap)*1.24
+          joint(this.rig,'lid_'+side).position.y-=snap*.15
+        }
+      }else if(look.model==='donkey'&&this.rig.userData.loaded){
+        this.head.position.z=.61
+        for(const side of sides) joint(this.rig,'ear_'+side).rotation.x=0
       }
       this.updateTether?.()
       return

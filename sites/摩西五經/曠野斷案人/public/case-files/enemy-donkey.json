@@ -157,14 +157,16 @@
       "mood": "angry",
       "place": {
         "wide": [
-          -1.9,
+          -1.88,
           0,
-          0.1
+          0.1,
+          -0.24
         ],
         "tall": [
-          -1.32,
+          -1.54,
           0,
-          -0.36
+          -0.25,
+          -0.24
         ]
       },
       "look": {
@@ -187,14 +189,16 @@
       "mood": "smug",
       "place": {
         "wide": [
-          1.9,
+          1.88,
           0,
-          0.15
+          0.1,
+          -0.46
         ],
         "tall": [
-          1.15,
+          1.54,
           0,
-          -0.25
+          -0.25,
+          -0.46
         ]
       },
       "look": {
@@ -214,6 +218,20 @@
       "id": "walker",
       "name": "後面的人",
       "spot": "queue",
+      "place": {
+        "wide": [
+          2.72,
+          0,
+          -1.5,
+          -0.32
+        ],
+        "tall": [
+          2.24,
+          0,
+          -1.65,
+          -0.32
+        ]
+      },
       "mood": "calm",
       "look": {
         "kind": "person",
@@ -279,8 +297,10 @@
       "evidence": true,
       "look": {
         "kind": "thing",
-        "model": "sacks",
-        "strap": "#8c3340"
+        "model": "mound",
+        "left": "owner",
+        "right": "passer",
+        "donkey": "donkey"
       }
     },
     {
@@ -463,7 +483,8 @@
               {
                 "on": "passer",
                 "mood": "guilty",
-                "act": "lookAway"
+                "act": "turnBack",
+                "frame": "waist"
               }
             ]
           ]
@@ -533,8 +554,10 @@
               "",
               "小山突然抖了一下，發出「哈啾」一聲。",
               {
-                "crowd": "laugh",
-                "judge": "shock"
+                "act": "sneeze",
+                "on": "donkey",
+                "frame": "whole",
+                "crowd": "laugh"
               }
             ],
             [
@@ -553,6 +576,9 @@
               "",
               "小山又抖了一下。",
               {
+                "act": "sneeze",
+                "on": "donkey",
+                "frame": "whole",
                 "crowd": "whisper"
               }
             ]
@@ -597,6 +623,7 @@
               "",
               "大布旁邊露出兩隻長耳朵，一抖一抖的，看起來很委屈。",
               {
+                "act": "pinEars",
                 "frame": "whole",
                 "mood": "calm"
               }
@@ -631,6 +658,8 @@
               "",
               "地上只剩幾粒餅屑，驢又打了個小噴嚏。",
               {
+                "act": "sneeze",
+                "on": "donkey",
                 "frame": "whole",
                 "crowd": "laugh"
               }
@@ -886,7 +915,8 @@
               "驢",
               "哈——啾！",
               {
-                "crowd": "laugh"
+                "crowd": "laugh",
+                "act": "sneeze"
               }
             ],
             [
@@ -907,6 +937,9 @@
               "",
               "你對著小山問了一聲，底下只傳來一聲噴嚏。",
               {
+                "act": "sneeze",
+                "on": "donkey",
+                "frame": "whole",
                 "crowd": "laugh"
               }
             ],
@@ -939,6 +972,7 @@
       "load": [
         {
           "item": "cloth",
+          "hide": "load.cover",
           "cards": [
             "hillLie",
             "mountain",
@@ -950,10 +984,9 @@
               "",
               "你一把掀開那塊大布，底下是一頭被重物壓趴的驢！",
               {
-                "on": "passer",
-                "act": "flinch",
-                "mood": "shock",
-                "judge": "shock"
+                "on": "load",
+                "frame": "whole",
+                "mood": "shock"
               }
             ],
             [
@@ -1010,6 +1043,7 @@
         {
           "after": "item/cloth",
           "item": "bread",
+          "hide": "load.bread",
           "cards": [
             "foundBread"
           ],
@@ -1018,9 +1052,8 @@
               "",
               "驢旁邊的沙地上，有一塊咬了一半、還溫溫的餅。",
               {
-                "on": "passer",
-                "act": "flinch",
-                "mood": "shock",
+                "on": "load",
+                "frame": "bread",
                 "crowd": "hush"
               }
             ]
@@ -1033,6 +1066,9 @@
               "",
               "你輕輕拍拍驢耳朵，牠又打了個噴嚏。",
               {
+                "act": "sneeze",
+                "on": "donkey",
+                "frame": "whole",
                 "crowd": "laugh"
               }
             ]
@@ -1138,7 +1174,8 @@
                 "我不想幫他，怕人叫我幫，才拿布蓋起來！",
                 {
                   "mood": "guilty",
-                  "act": "lookAway"
+                  "act": "turnBack",
+                  "frame": "waist"
                 }
               ]
             ]
@@ -1207,6 +1244,9 @@
                 "",
                 "驢聞了一下半塊餅，忍不住又打了個噴嚏。",
                 {
+                  "act": "sneeze",
+                  "on": "donkey",
+                  "frame": "whole",
                   "crowd": "laugh"
                 }
               ]
@@ -1537,14 +1577,14 @@
       }
     },
     "sashMatch": {
-      "from": "你看到",
+      "from": "你",
       "text": "他腰間的布條，花色跟大布一模一樣。",
       "reads": {
         "0": "saw"
       }
     },
     "foundBread": {
-      "from": "你摸到",
+      "from": "你",
       "text": "驢旁邊有一塊咬了一半、還溫溫的餅。",
       "reads": {
         "0": "saw"
@@ -1558,14 +1598,14 @@
       }
     },
     "mountain": {
-      "from": "你看到",
+      "from": "你",
       "text": "小山露出兩隻長耳朵，還會打噴嚏。",
       "reads": {
         "1": "crushed"
       }
     },
     "underCloth": {
-      "from": "你摸到",
+      "from": "你",
       "text": "大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。",
       "reads": {
         "1": "crushed"
@@ -1968,14 +2008,15 @@
         {
           "steps": [
             {
-              "do": "night"
+              "do": "liftAlone",
+              "who": "owner"
             }
           ]
         },
         {
           "steps": [
             {
-              "do": "walk",
+              "do": "detour",
               "who": [
                 "walker",
                 "passer"
@@ -2023,14 +2064,15 @@
         {
           "steps": [
             {
-              "do": "night"
+              "do": "liftAlone",
+              "who": "passer"
             }
           ]
         },
         {
           "steps": [
             {
-              "do": "sit",
+              "do": "doorPile",
               "who": [
                 "owner",
                 "walker"
@@ -2091,10 +2133,11 @@
       {
         "steps": [
           {
-            "do": "pair",
+            "do": "relay",
             "who": [
               "owner",
-              "passer"
+              "passer",
+              "aaron"
             ],
             "moods": {
               "owner": "angry",
@@ -2142,7 +2185,7 @@
       {
         "steps": [
           {
-            "do": "pair",
+            "do": "liftTogether",
             "who": [
               "owner",
               "passer"
@@ -2167,7 +2210,7 @@
             "哈——啾！",
             {
               "crowd": "laugh",
-              "offstage": true
+              "act": "sneeze"
             }
           ]
         ]
@@ -2175,11 +2218,10 @@
       {
         "steps": [
           {
-            "do": "wide",
+            "do": "wipeFaces",
             "who": [
               "owner",
-              "passer",
-              "aaron"
+              "passer"
             ],
             "moods": {
               "owner": "shock",
@@ -2242,7 +2284,7 @@
           {
             "steps": [
               {
-                "do": "pair",
+                "do": "handReins",
                 "who": [
                   "passer",
                   "aaron"
@@ -2314,7 +2356,7 @@
           {
             "steps": [
               {
-                "do": "pair",
+                "do": "liftTogether",
                 "who": [
                   "owner",
                   "passer"
@@ -2468,7 +2510,8 @@
           "驢",
           "哈——啾！",
           {
-            "crowd": "laugh"
+            "crowd": "laugh",
+            "act": "sneeze"
           }
         ]
       ]
@@ -2539,7 +2582,8 @@
           "驢",
           "哈——啾！",
           {
-            "crowd": "laugh"
+            "crowd": "laugh",
+            "act": "sneeze"
           }
         ]
       ]
@@ -2682,7 +2726,8 @@
           "驢",
           "哈——啾！",
           {
-            "crowd": "laugh"
+            "crowd": "laugh",
+            "act": "sneeze"
           }
         ]
       ]
@@ -2905,7 +2950,8 @@
           "驢",
           "哈——啾！",
           {
-            "crowd": "laugh"
+            "crowd": "laugh",
+            "act": "sneeze"
           }
         ]
       ]
@@ -3021,5 +3067,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "f8e683cb9bf7"
+  "version": "c66eb3ed2d69"
 }

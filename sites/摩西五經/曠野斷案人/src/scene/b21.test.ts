@@ -1,4 +1,4 @@
-import {act, fresh, restore, cases as games} from '../engine/game'
+import {act, fresh, restore, cases as games, decide, confirmJoke, endJoke, scenesFor} from '../engine/game'
 import type {Shot} from './contract'
 
 import {it,expect,vi} from 'vitest'
@@ -1250,4 +1250,52 @@ it('B44 coat interaction and saved evidence',async()=>{
     }
     stage.dispose()
   }
+})
+
+it('enemy-donkey keeps the cover and bread removed through jokes and endings',async()=>{
+  const game=games.find(c=>c.id==='enemy-donkey')!
+  const state=fresh(game)
+  state.phase='play'
+  act(game,state,'touch','load')
+  act(game,state,'touch','donkey')
+  expect(state.hidden).toEqual(['load.cover','load.bread'])
+  const stage=createStage({clientWidth:390,clientHeight:844} as HTMLCanvasElement,{base:'/'})
+  await stage.setCast(game.cast)
+  tick(100)
+  const {advance,manual}=windowMock.__scene
+  manual(true)
+  for(const id of state.hidden) stage.show(id,false)
+  stage.focus('load','bread')
+  advance(0)
+  advance(.5)
+  const hill=world.getObjectByName('stack')!.parent!
+  const visible=(name:string)=>hill.getObjectByName(name)!.visible
+  expect(visible('bread')).toBe(true)
+  advance(.65)
+  const check=()=>{
+    expect(visible('cover')).toBe(false)
+    expect(visible('bread')).toBe(false)
+    expect(visible('stack')).toBe(true)
+  }
+  check()
+  state.filed=game.correct
+  state.verdict={law:'down',who:'donkey',act:'liftSolo',penalty:'none'}
+  decide(game,state,true)
+  confirmJoke(game,state)
+  expect(state.jokeAfter).toBeTruthy()
+  for(const [speaker,,cue] of scenesFor(game,state)[0].lines!){
+    stage.focus(game.cast.find(m=>m.name===speaker)?.id??null,cue?.frame)
+    advance(1)
+    check()
+  }
+  endJoke(game,state)
+  state.verdict={law:'down',who:'both',act:'lift',penalty:'none'}
+  decide(game,state)
+  for(const [index,scene] of scenesFor(game,state).entries()){
+    stage.play(scene.steps,{index,lines:scene.lines??[],say(){},react(){}})
+    advance(.9)
+    expect(visible('cover')).toBe(false)
+    expect(visible('bread')).toBe(false)
+  }
+  stage.dispose()
 })
