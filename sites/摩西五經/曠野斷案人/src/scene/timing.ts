@@ -3,13 +3,18 @@ import type { EndingLine, Shot, ShotOptions } from './contract'
 // 一句話停多久（秒）：先看人、再讀字，一般讀者每秒約八個字。台詞、演出、開場都用這一個。
 export const reading=(text:string)=>Math.max(1.8,1+text.length*.12)
 
+export const cupSeconds=1.16
+export function pourDuration(shot:Extract<Shot,{do:'pour'}>){
+  return shot.cups*cupSeconds+(shot.pauseAfter?(shot.pauseSeconds??1.4):0)
+}
+
 export function duration(shot:Shot,lines:EndingLine[]) {
-  const motion = {give:2.8,offer:2.8,take:3,feed:2.7,split:2.2,walk:3.6,
-    roll:4.2,sit:2.8,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
+  const motion = shot.do==='pour'?pourDuration(shot):{give:2.8,offer:2.8,take:3,feed:2.7,split:2.2,walk:3.6,
+    roll:4.2,sit:2.8,sitScale:2.6,weighBeans:1.3,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
   let end=0
   const cues=lines.map(line=>{
     const [,text,cue]=line
-    const start=cue?.late?Math.max(end,motion):end
+    const start=cue?.late||shot.do==='sitScale'?Math.max(end,motion):end
     end=start+reading(text)
     return {start,end,line}
   })

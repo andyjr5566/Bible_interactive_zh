@@ -354,10 +354,23 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function respond(id:string,item=''){
     const beat = act(c,s,id,s.target,item)
-    focus(s.target)
+    focus(s.target,id==='touch'&&c.id==='heavy-stone'?beat.lines[0]?.[2]?.frame:undefined)
     for (const hidden of [beat.hide].flat()) if (hidden) stage.show(hidden,false)
     s.choosing = false
-    void speak(s.dialogue)
+    const leadIn=beat.leadIn
+    if(leadIn){
+      const token=generation
+      playingLines=true
+      visible=[]
+      renderDialogue()
+      void delay(leadIn.pause).then(async()=>{
+        if(token!==generation) return
+        focus('crowd')
+        crowdSound(leadIn.crowd)
+        await stage.crowd(leadIn.crowd)
+        if(token===generation) void speak(s.dialogue)
+      })
+    }else void speak(s.dialogue)
   }
   function resetScene(){
     skipped = false

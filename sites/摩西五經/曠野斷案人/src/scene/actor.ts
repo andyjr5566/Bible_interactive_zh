@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { bake, ball, joint, model, sides, vector, type Models } from './models'
 import { secondCloak, seatedRobe, seatedShoulder, sizes, bucket, tether, bedding } from './handmade'
+import { leanAngle, panSides, stoneRadius, waistBag } from './weights'
 import { prop, grip, reach } from './props'
 import type { CastMember, Gesture, Mood, Spot } from './contract'
 
@@ -119,6 +120,14 @@ export class Actor {
   private wobbleLeg?:T.Mesh
   private legs?:T.Object3D
   private stones?:T.Object3D
+  private lean=0
+  private readonly standingScale:number
+  private straightenAt?:number
+  private tilt=0
+  private tiltFrom=0
+  private tiltAt=-2
+  comparing=false
+  readonly panOverrides=new Map<string,boolean>()
   carrying=0
   readonly loads=new Set<string>()
   readonly bags=new Map<string,T.Object3D>()
@@ -126,6 +135,7 @@ export class Actor {
     this.phase=index*1.71
     const {id,look,spot}=member
     this.rig=model(models,look)
+    this.standingScale=this.rig.scale.y
     this.root.add(this.rig,this.hit,this.halo)
     this.head=joint(this.rig,'head')??this.rig
     this.halo.rotation.x=-PI/2
@@ -165,7 +175,17 @@ export class Actor {
         joint(this.feet,'foot_R').add(leg)
         this.wobbleLeg=leg
       }
-      this.sitting=look.pose?1:0
+      if(look.extras?.includes('waistBag')) this.rig.add(waistBag(look))
+      if(look.pose==='lean'){
+        this.lean=1
+        for(const shoe of [...this.rig.children]){
+          if(!shoe.name.startsWith('planted')) continue
+          this.root.add(shoe)
+          shoe.position.multiply(this.rig.scale)
+          shoe.scale.multiply(this.rig.scale)
+        }
+      }
+      this.sitting=look.pose&&look.pose!=='lean'?1:0
       if(look.pose==='lie'){
         this.bed=bedding(look,this.rig)
         this.root.add(this.bed.legs)
@@ -312,6 +332,18 @@ export class Actor {
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
       }
+      if(look.model==='weightStone'){
+        const r=stoneRadius(look.size)
+        this.hit.scale.setScalar(r)
+        this.hit.position.y=r
+        this.halo.scale.setScalar(r+.04)
+      }
+      if(look.model==='scale'){
+        this.tilt=this.tiltFrom=look.tilt==='left'?1:look.tilt==='right'?-1:0
+        this.hit.scale.set(.91,.86,.59)
+        this.hit.position.y=.86
+        this.halo.scale.setScalar(.97)
+      }
       if(look.model==='mat'||look.model==='prints'||look.model==='shovel'||look.model==='ears'){
         const depth=look.model==='mat'?1.27:look.model==='shovel'?.79:.55
         this.hit.scale.z=depth
@@ -342,7 +374,53 @@ export class Actor {
     this.root.rotation.y=this.yaw
   }
 
-  showExtra(name:string,visible:boolean){
+  clearEndingProps(){
+    const props=['endingStone','endingScale','endingBeans','endingWeight','endingPour']
+    for(const name of props){
+      const item=this.root.getObjectByName(name)
+      if(!item) continue
+      const geometries=new Set<T.BufferGeometry>()
+      const materials=new Set<T.Material>()
+      item.traverse(part=>{
+        if(part instanceof T.Mesh){
+          geometries.add(part.geometry)
+          materials.add(part.material)
+        }
+      })
+      for(const geometry of geometries) geometry.dispose()
+      for(const material of materials) material.dispose()
+      item.removeFromParent()
+    }
+  }
+
+  showExtra(name:string,visible:boolean,time=0){
+    const look=this.member.look
+    if(look.kind==='thing'&&look.model==='scale'){
+      if(name==='left'||name==='right') this.panOverrides.set(name,visible)
+      if(name==='compare'){
+        this.comparing=!visible
+        this.panOverrides.clear()
+        if(visible) this.setTilt(look.tilt,time)
+      }
+      if(name==='tiltLeft'||name==='tiltRight'){
+        this.setTilt(visible?'level':name==='tiltLeft'?'left':'right',time)
+      }
+    }
+    if(look.kind==='person'){
+      if(name==='waistBag'){
+        const bag=this.rig.getObjectByName(name)
+        if(bag){
+          bag.scale.set(visible?1:.76,visible?1:.65,visible?1:.22)
+          bag.position.z=visible?(look.body==='round'?.23:.16):.16
+        }
+      }
+      if(name==='lean'&&look.pose==='lean'){
+        if(visible){
+          this.lean=1
+          this.straightenAt=undefined
+        }else if(this.lean&&this.straightenAt===undefined) this.straightenAt=time
+      }
+    }
     if(name==='strap'&&this.member.look.kind==='thing'&&this.member.look.model==='sacks'){
       const bag=this.bags.get('L')!
       joint(bag,'strap').visible=visible
@@ -369,10 +447,18 @@ export class Actor {
     }
   }
 
+  private setTilt(side:'left'|'right'|'level'|undefined,time:number){
+    const next=side==='left'?1:side==='right'?-1:0
+    if(this.tilt===next) return
+    this.tiltFrom=joint(this.rig,'beam').rotation.z/leanAngle
+    this.tilt=next
+    this.tiltAt=time
+  }
+
   sit(amount=1){
     const {look}=this.member
     if(look.kind!=='person') return
-    if(!look.pose&&!this.seat){
+    if((!look.pose||look.pose==='lean')&&!this.seat){
       this.seat=seatedRobe(look)
       this.seat.scale.copy(this.rig.scale)
       this.root.add(this.seat)
@@ -388,6 +474,16 @@ export class Actor {
     this.posture()
   }
 
+  restHandsOnKnees(){
+    if(this.seat&&this.sitting){
+      for(const side of sides){
+        const knee=joint(this.seat,'knee_'+side)
+        const target=knee.localToWorld(vector(0,.95,0))
+        reach(this,side,target,this.sitting)
+      }
+    }
+  }
+
   private posture(){
     const {look}=this.member
     if(this.seat&&look.kind==='person'){
@@ -399,10 +495,20 @@ export class Actor {
       this.baseY=(headHeight-this.standingHeight)*amount*scale
       this.rig.position.y=this.baseY
       this.seat.visible=seated
+      if(!seated) this.seat.position.set(0,0,0)
       this.seat.scale.y=scale*mix(this.shoulderHeight/shoulder,1,amount)
       this.seat.scale.z=this.rig.scale.z*mix(.55,1,amount)
       if(this.body) this.body.visible=!seated&&!this.hem
       if(this.hem) this.hem.visible=!seated
+      if(look.pose==='lean'){
+        for(const shoe of this.root.children) if(shoe.name.startsWith('planted')) shoe.visible=!seated
+        if(this.hem){
+          this.hem.visible=true
+          this.hem.scale.y=seated?.58:.85
+          this.hem.position.y=seated?this.standingHeight*.42:.2
+          if(this.body) this.body.visible=false
+        }
+      }
       if(this.feet) this.feet.visible=!seated
       // The standing robe is baked into the rig mesh for people without a separate hem.
       if(!this.hem){
@@ -567,6 +673,12 @@ export class Actor {
     if(p>=1) this.stop()
     this.halo.material.opacity=.82+.18*sin(t*3)
     if(look.kind==='thing'){
+      if(look.model==='scale'){
+        const p=clamp((t-this.tiltAt)/1.2)
+        const angle=leanAngle*mix(this.tilt,this.tiltFrom,(1-p)**2*Math.cos(4*PI*p))
+        joint(this.rig,'beam').rotation.z=angle
+        for(const side of panSides) joint(this.rig,side).rotation.z=-angle
+      }
       if(look.model==='pot') this.rig.children.forEach((part,i)=>{
         if(part.name==='steam') part.rotation.z=.12*sin(t*1.6+i)
       })
@@ -670,7 +782,16 @@ export class Actor {
       upper.rotation.z=mix(upper.rotation.z,0,this.reach)
       fore.rotation.x=mix(fore.rotation.x,-.15,this.reach)
     }
+    const leftHand=joint(this.rig,'hand_L')
+    if(leftHand.userData.holding){
+      leftHand.rotation.set(0,0,0)
+      leftHand.userData.holding=false
+    }
     const hand=joint(this.rig,'hand_R')
+    if(hand.userData.holding){
+      hand.rotation.set(0,0,0)
+      hand.userData.holding=false
+    }
     joint(hand,'palm').visible=oath>.35
     for(const part of hand.children) if(part instanceof T.Mesh) part.visible=oath<=.35
     if(g==='oath'){
@@ -729,13 +850,7 @@ export class Actor {
         fore.quaternion.slerp(raised.invert().multiply(bent),this.carrying)
       }
     }
-    if(this.seat&&this.sitting){
-      for(const side of sides){
-        const knee=joint(this.seat,'knee_'+side)
-        const target=knee.localToWorld(vector(0,.95,0))
-        reach(this,side,target,this.sitting)
-      }
-    }
+    this.restHandsOnKnees()
     if(look.pose==='huddle'&&this.sitting){
       const tremble=night?.034*sin(local*23)*(.35+.65*Math.max(0,sin(local*1.4))**6):0
       this.rig.rotation.z+=tremble
@@ -767,6 +882,16 @@ export class Actor {
         item.rotation.x=-.63*sip
       }else if(name==='pen') item.rotation.z=-.05
       if(name==='cloak') item.scale.setScalar(.62)
+    }
+    if(look.pose==='lean'&&!this.sitting){
+      const p=this.straightenAt===undefined?0:clamp((t-this.straightenAt)/.66)
+      this.lean=1-ease(p)
+      const bounce=sin(PI*p)*p
+      const angle=leanAngle*(this.lean-.22*bounce)
+      this.rig.rotation.z-=angle
+      this.rig.position.x-=.18*Math.sin(angle)*this.rig.scale.x
+      this.rig.scale.y=this.standingScale*(1+.019*bounce)
+      this.rig.position.y+=(-.036*this.lean+.058*bounce)*this.rig.scale.y
     }
     if(this.lying){
       const up=g==='sitUp'?ease(p*5)*(1-T.MathUtils.smoothstep(p,.51,1)):0

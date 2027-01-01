@@ -95,6 +95,20 @@ export function createCrowd(scene:T.Scene){
   const feet=part(mergeGeometries([
     shape(0,0,0,.1,.075,.16,0x76412b),shape(0,.05,.025,.088,.054,.124,0xbd8357)
   ])!,wide.length*2)
+  let rocks:T.InstancedMesh[]|undefined
+  function queueStones(){
+    const square=new T.BoxGeometry(.32,.29,.25)
+    const colors=new Float32Array(square.attributes.position.count*3)
+    colors.fill(1)
+    square.setAttribute('color',new T.BufferAttribute(colors,3))
+    const shapes=[shape(0,0,0,.18,.17,.155),shape(0,0,0,.21,.09,.14),square]
+    return shapes.map(geometry=>{
+      const mesh=part(geometry)
+      mesh.name='queueStone'
+      for(let i=0;i<wide.length;i++) mesh.setColorAt(i,new T.Color(0x898783))
+      return mesh
+    })
+  }
   const arms=part(shape(0,-.18,0,.105,.27,.11),wide.length*2)
   const hands=part(shape(0,-.46,0,.082,.13,.09,0xbd8357),wide.length*2)
   const eyes=[]
@@ -237,7 +251,7 @@ export function createCrowd(scene:T.Scene){
       material.opacity+=T.MathUtils.clamp(opacity-material.opacity,-dt*5,dt*5)
       for(const mesh of meshes) mesh.visible=material.opacity>0
     },
-    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false,passage=0){
+    update(time:number,judge:T.Vector3,portrait:boolean,gaze:T.Vector3|null,dt:number,ending=false,obstacles:Obstacle[]=[],opening=false,shortPanorama=false,passage=0,stones=false){
       pendingCast=false
       const expanded=configured&&!ending
       if(expanded){
@@ -249,7 +263,9 @@ export function createCrowd(scene:T.Scene){
       }
       const elapsed=time-start
       if(active&&elapsed>=durations[active]) stop()
+      if(stones&&!rocks) rocks=queueStones()
       for(const mesh of meshes) mesh.count=remaining
+      if(rocks) for(const mesh of rocks) mesh.count=0
       arms.count=hands.count=knees.count=feet.count=remaining*2
       const seats=portrait?tall:wide
       const retreat=(i:number)=>{
@@ -377,6 +393,13 @@ export function createCrowd(scene:T.Scene){
         detail.rotation.set(0,0,0)
         detail.scale.set(.95,.57+rise*.35,.96)
         place(bodies,i,detail,body)
+        if(stones&&rocks){
+          const stone=rocks[i%3]
+          detail.position.set(0,.78,.43)
+          detail.rotation.set(0,0,0)
+          detail.scale.setScalar(1)
+          place(stone,stone.count++,detail,body)
+        }
         for(const side of [-1,1]){
           const index=i*2+(side+1)/2
           const stride=side*sin(walk*PI*12)
@@ -391,7 +414,10 @@ export function createCrowd(scene:T.Scene){
           detail.position.set(side*.26,.58+rise*.3,0)
           const slap=reaction==='laugh'&&i===0&&side===1
           const swing=ending&&reaction==='laugh'?-.4+.38*sin(phase*16):slap?-.38-.46*sin(phase*15):-raise+stride*.42-.72*(1-rise)
-          detail.rotation.set(swing,0,side*(.08+raise*.23))
+          if(stones){
+            detail.position.set(side*.26,.88,0)
+            detail.rotation.set(-1.34,0,-side*.23)
+          }else detail.rotation.set(swing,0,side*(.08+raise*.23))
           detail.scale.set(1,1,1)
           place(arms,index,detail,body)
           hands.setMatrixAt(index,detail.matrix)
@@ -421,6 +447,6 @@ export function createCrowd(scene:T.Scene){
       }
       for(const mesh of meshes) mesh.instanceMatrix.needsUpdate=true
     },
-    dispose(){stop();material.dispose();for(const mesh of meshes) mesh.dispose()}
+    dispose(){stop();rocks?.forEach(mesh=>mesh.geometry.dispose());material.dispose();for(const mesh of meshes) mesh.dispose()}
   }
 }

@@ -3,7 +3,7 @@ import { joint, vector } from './models'
 import type { Actor } from './actor'
 import { smooth } from './waiting'
 
-export function prop(name:'cup'|'pen'|'cloak'){
+export function prop(name:'cup'|'pen'|'cloak',grain=false){
   const group=new T.Group()
   group.name=name
   const piece=(geometry:T.BufferGeometry,color:number,y:number,z=0)=>{
@@ -14,7 +14,7 @@ export function prop(name:'cup'|'pen'|'cloak'){
   }
   if(name==='cup'){
     piece(new T.CylinderGeometry(.119,.084,.205,20,1,true),0xf3b780,0).material.side=T.DoubleSide
-    piece(new T.CylinderGeometry(.107,.107,.008,20),0x638996,.065)
+    piece(new T.CylinderGeometry(.107,.107,.008,20),grain?0xdba747:0x638996,.065)
     piece(new T.CylinderGeometry(.121,.115,.035,20,1,true),0x203d69,.083).material.side=T.DoubleSide
     piece(new T.TorusGeometry(.119,.009,6,20),0xffdcad,.103).rotation.x=Math.PI/2
   }else if(name==='pen'){

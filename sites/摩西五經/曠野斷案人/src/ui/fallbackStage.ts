@@ -159,7 +159,10 @@ export const createStage:CreateStage = canvas => {
       if (shot.do==='wide') roles=shot.who??cast.filter(m=>m.look.kind==='person'&&m.spot!=='offstage').map(m=>m.id)
       const play=timeline(shot,options,{
         move(p){progress=p;draw()},
-        speak([name]){talking.add(cast.find(m=>m.name===name)?.id??'')},
+        speak([name,,cue]){
+          for(const id of cue?.hide??[]) hidden.add(id)
+          talking.add(cast.find(m=>m.name===name)?.id??'')
+        },
         finish(){talking.clear()},
         turns(){}
       })

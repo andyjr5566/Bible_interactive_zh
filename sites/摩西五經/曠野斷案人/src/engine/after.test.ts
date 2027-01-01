@@ -70,3 +70,29 @@ test('第二案、跳過教學和假設重審都能指回錯誤的律法',()=>{
     expect(nextGuide(c,s,{},false)?.point).toBe('retry')
   }
 })
+
+test('B41 only admits the switch during the comparison, with either stone',()=>{
+  const c=cases.find(c=>c.id==='heavy-stone')!
+  for(const stone of ['pebble','rock']){
+    const s=fresh(c)
+    act(c,s,'touch','sack')
+    expect(s.cards).toEqual([])
+    expect(s.dialogue.at(-1)?.[2]?.on).toBe('sack')
+    act(c,s,'ask','trader')
+    expect(s.cards).toContain('shrinkCard')
+    act(c,s,'touch','trader')
+    act(c,s,'touch','desk')
+    act(c,s,'ask','trader')
+    expect(s.got).toEqual([])
+    expect(s.dialogue.map(line=>line[1])).toEqual(['兩顆都在你手上了……','拜託，不要放上秤。'])
+    act(c,s,'look','desk')
+    act(c,s,'touch','desk')
+    expect(s.hidden).not.toContain('desk.tiltRight')
+    expect(s.confess).toEqual([])
+    const beat=act(c,s,'show','desk',stone)
+    expect(s.confess).toEqual(['trader'])
+    expect(s.cards).toContain('admission')
+    expect(s.hidden).toContain('desk.tiltRight')
+    expect(beat.leadIn).toEqual({pause:1600,crowd:'laugh'})
+  }
+})

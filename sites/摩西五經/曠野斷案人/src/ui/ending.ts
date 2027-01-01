@@ -22,7 +22,7 @@ export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayb
   const scenes = scenesFor(c,s)
   const joke = !!s.jokeAfter
   focus('')
-  if (joke) {
+  if (joke && !scenes[0].steps.length) {
     await speak(scenes[0].lines??[])
   } else {
     for (const [index,scene] of scenes.entries()) {
@@ -34,9 +34,9 @@ export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayb
         canvas.style.filter = 'brightness(0)'
         stage.setLight('night')
       }
-      const playback = playShot(stage,scene.steps,index,scene.lines??[],([who,text,cue],pause)=>{
+      const playback = playShot(stage,scene.steps,index,scene.lines??[],([who,text],pause)=>{
         // The scene owns gestures and timing. Use the existing dialogue and voice renderer.
-        void speak([[who,text,{offstage:true, pause, hide:cue?.hide}]])
+        void speak([[who,text,{offstage:true, pause}]])
       })
       setPlayback(playback)
       await playback.done
@@ -52,6 +52,11 @@ export async function play({c,s,stage,canvas,signal,focus,clearDialogue,setPlayb
   focus('')
   const trial = !!s.original
   if (joke) {
+    if(scenes[0].steps.length){
+      await stage.setCast(c.cast)
+      if(signal.aborted) return
+      for(const id of s.hidden) stage.show(id,false)
+    }
     endJoke(c,s,!testing)
     for (const [id,mood] of moodsBefore) setMood(id,mood)
   }

@@ -1,0 +1,4365 @@
+{
+  "id": "heavy-stone",
+  "status": "draft",
+  "level": 1,
+  "law": "lev06-02",
+  "title": "會變重的石頭",
+  "number": "第八案",
+  "tone": "輕鬆",
+  "crowdName": "排隊的人",
+  "truths": [
+    "fraud",
+    "mistake",
+    "voluntary"
+  ],
+  "opening": "第八案：會變重的石頭",
+  "story": [
+    "昨天，有人付錢買了二十杯麥子，抱回家。",
+    "他沒打開袋子，借鄰居的秤一秤，只有十五杯。",
+    "賣糧的人歪歪地站著，說當場秤過，沒有少。",
+    "麥子怎麼少的、該怎麼算？摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "買糧的人",
+      "二十杯少五杯，差太多了啦！",
+      {
+        "act": "point",
+        "mood": "angry"
+      }
+    ],
+    [
+      "賣糧的人",
+      "你自己看著秤的，怪我喔？",
+      {
+        "act": [
+          "shrug",
+          "lookAway"
+        ],
+        "mood": "smug"
+      }
+    ],
+    [
+      "亞倫",
+      "吵架聲好重，借我秤一下。",
+      {
+        "act": "stare",
+        "mood": "smug"
+      }
+    ]
+  ],
+  "book": "利未記",
+  "openingVerse": {
+    "book": "出埃及記",
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "fraud": {
+      "book": "利未記",
+      "ref": "利 6:2–5",
+      "chapter": 6,
+      "verses": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "use": "買賣時故意騙人，該怎麼賠",
+      "marks": [
+        "在交易上行了詭詐",
+        "如數歸還",
+        "另外加上五分之一"
+      ],
+      "text": "若有人犯罪，干犯耶和華，在鄰舍交付他的物上，或是在交易上行了詭詐，或是搶奪人的財物，或是欺壓鄰舍，或是在撿了遺失的物上行了詭詐，說謊起誓，在這一切的事上犯了什麼罪；他既犯了罪，有了過犯，就要歸還他所搶奪的，或是因欺壓所得的，或是人交付他的，或是人遺失他所撿的物，或是他因什麼物起了假誓，就要如數歸還，另外加上五分之一，在查出他有罪的日子要交還本主。"
+    },
+    "fair": {
+      "book": "利未記",
+      "ref": "利 19:35–36",
+      "chapter": 19,
+      "verses": [
+        35,
+        36
+      ],
+      "use": "買賣時要用公道的秤和法碼",
+      "marks": [
+        "公道天平",
+        "公道法碼",
+        "公道秤"
+      ],
+      "text": "你們施行審判，不可行不義；在尺、秤、升、斗上也是如此。要用公道天平、公道法碼、公道升斗、公道秤。我是耶和華─你們的神，曾把你們從埃及地領出來的。"
+    },
+    "alive": {
+      "book": "出埃及記",
+      "ref": "出 22:4",
+      "chapter": 22,
+      "verses": [
+        4
+      ],
+      "use": "偷了牛、驢或羊，牲畜還活著",
+      "marks": [
+        "或牛，或驢，或羊",
+        "存活",
+        "加倍賠還"
+      ],
+      "text": "若他所偷的，或牛，或驢，或羊，仍在他手下存活，他就要加倍賠還。"
+    },
+    "sold": {
+      "book": "出埃及記",
+      "ref": "出 22:1",
+      "chapter": 22,
+      "verses": [
+        1
+      ],
+      "use": "偷了牛或羊，已經宰了或賣了",
+      "marks": [
+        "偷牛或羊",
+        "宰了，是賣了",
+        "五牛賠一牛"
+      ],
+      "text": "人若偷牛或羊，無論是宰了，是賣了，他就要以五牛賠一牛，四羊賠一羊。"
+    }
+  },
+  "cast": [
+    {
+      "id": "trader",
+      "name": "賣糧的人",
+      "spot": "left",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#91432c",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "waistBag"
+        ],
+        "pose": "lean"
+      },
+      "place": {
+        "wide": [
+          -1.65,
+          0,
+          0.05
+        ],
+        "tall": [
+          -1.25,
+          0,
+          -0.25
+        ]
+      }
+    },
+    {
+      "id": "buyer",
+      "name": "買糧的人",
+      "spot": "right",
+      "mood": "angry",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#397778",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#48372c",
+        "beard": "none",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          1.72,
+          0,
+          0.05
+        ],
+        "tall": [
+          1.24,
+          0,
+          -0.25
+        ]
+      }
+    },
+    {
+      "id": "witness",
+      "name": "大娘",
+      "spot": "queue",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#63764a",
+        "sash": "#edbf75",
+        "skin": "#bd8357",
+        "hair": "scarf",
+        "hairColor": "#4a6382",
+        "beard": "none",
+        "brows": "thick",
+        "extras": []
+      },
+      "place": {
+        "wide": [
+          1.65,
+          0,
+          -2.4
+        ],
+        "tall": [
+          1.32,
+          0,
+          -2.55
+        ]
+      }
+    },
+    {
+      "id": "aaron",
+      "name": "亞倫",
+      "spot": "judge",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#4a6382",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      },
+      "place": {
+        "wide": [
+          -3.45,
+          0,
+          0.55,
+          0.46
+        ],
+        "tall": [
+          -2.4,
+          0,
+          1.35,
+          0.46
+        ]
+      }
+    },
+    {
+      "id": "desk",
+      "name": "秤",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "scale",
+        "left": "pebble",
+        "right": "rock",
+        "tilt": "level"
+      },
+      "place": {
+        "wide": [
+          -0.2,
+          0,
+          0.42
+        ],
+        "tall": [
+          -0.18,
+          0,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "sack",
+      "name": "麥袋",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "grainBag"
+      },
+      "place": {
+        "wide": [
+          1.43,
+          0,
+          0.43
+        ],
+        "tall": [
+          0.95,
+          0,
+          0.13
+        ]
+      }
+    },
+    {
+      "id": "pebble",
+      "name": "小石頭",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "weightStone",
+        "size": "small"
+      }
+    },
+    {
+      "id": "rock",
+      "name": "大石頭",
+      "spot": "offstage",
+      "look": {
+        "kind": "thing",
+        "model": "weightStone",
+        "size": "large",
+        "heldBy": "trader"
+      }
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.85,
+          1.05
+        ],
+        "tall": [
+          -1.18,
+          0.43,
+          2.95,
+          0.45
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    }
+  ],
+  "targets": {
+    "trader": "賣糧的人",
+    "buyer": "買糧的人",
+    "witness": "賣豆子的大娘",
+    "aaron": "亞倫",
+    "sack": "麥袋",
+    "desk": "秤"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "pebble": "小石頭",
+    "rock": "大石頭",
+    "sack": "麥袋"
+  },
+  "scene": {
+    "look": {
+      "trader": [
+        {
+          "lines": [
+            [
+              "",
+              "他站得歪向左邊，腰間布袋鼓鼓的。",
+              {
+                "on": "trader",
+                "frame": "whole"
+              }
+            ],
+            [
+              "亞倫",
+              "摩西，他比我的帳棚柱還斜。",
+              {
+                "act": "lookAway"
+              }
+            ],
+            [
+              "排隊的人",
+              "是不是昨天睡落枕了？",
+              {
+                "crowd": "whisper",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/rock",
+          "lines": [
+            [
+              "",
+              "腰間布袋扁了。他歪習慣了，還是歪著。",
+              {
+                "on": "trader",
+                "frame": "whole"
+              }
+            ],
+            [
+              "排隊的人",
+              "他是不是忘記怎麼站直？",
+              {
+                "crowd": "laugh",
+                "mood": "calm"
+              }
+            ]
+          ]
+        }
+      ],
+      "buyer": [
+        {
+          "lines": [
+            [
+              "",
+              "他緊盯著麥袋。",
+              {
+                "on": "buyer",
+                "act": "stare"
+              }
+            ],
+            [
+              "",
+              "麻繩打成死結，沒有解開過。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "亞倫",
+              "他盯得這麼緊，麥子想跑都不敢。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "witness": [
+        {
+          "lines": [
+            [
+              "",
+              "大娘的眼神像在挑壞掉的豆子。",
+              {
+                "on": "witness",
+                "act": "stare"
+              }
+            ],
+            [
+              "排隊的人",
+              "別對到眼，她一看就知道你有沒有鬼。",
+              {
+                "crowd": "whisper",
+                "mood": "calm"
+              }
+            ],
+            [
+              "大娘",
+              "排隊的安靜，少講話省口水。",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "",
+              "亞倫盯著木秤，眼神像看到烤羊腿。",
+              {
+                "on": "aaron",
+                "act": "stare"
+              }
+            ],
+            [
+              "亞倫",
+              "摩西，這案子太合我胃口了。",
+              {
+                "mood": "smug",
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "lines": [
+            [
+              "",
+              "麻布袋綁緊緊的，是賣糧的人的結。",
+              {
+                "on": "sack"
+              }
+            ],
+            [
+              "",
+              "袋身乾爽乾淨，沒濕也沒破。",
+              {
+                "on": "sack",
+                "judge": "calm"
+              }
+            ],
+            [
+              "亞倫",
+              "這繩結打得比綁駱駝還牢。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "desk": [
+        {
+          "lines": [
+            [
+              "",
+              "木秤一邊空盤，一邊放著灰小石頭。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "",
+              "石頭表面有幾道斜斜的淺花紋。",
+              {
+                "on": "pebble"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/pebble",
+          "lines": [
+            [
+              "",
+              "木秤光溜溜的，兩個盤子都空著。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "亞倫",
+              "現在它只剩空氣可以秤了。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "hide": [
+            "desk.compare",
+            "desk.tiltRight"
+          ],
+          "lines": [
+            [
+              "",
+              "右邊的秤盤沉下去了。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "亞倫",
+              "歪法都一樣，不用再量了。",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "ask": {
+      "trader": [
+        {
+          "cards": [
+            "weigh",
+            "shrinkCard",
+            "tilt"
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "昨天{當場秤過|weighed}，他看著我秤的。",
+              {
+                "act": "shrug"
+              }
+            ],
+            [
+              "賣糧的人",
+              "{麥子路上會縮|shrink}。",
+              {
+                "mood": "guilty",
+                "act": "lookAway"
+              }
+            ],
+            [
+              "賣糧的人",
+              "我天生{站歪|wind}，吹風吹的。",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "賣糧的人",
+              "真的啦，今天風特別大嘛。",
+              {
+                "act": [
+                  "shake",
+                  "sweat"
+                ]
+              }
+            ],
+            [
+              "排隊的人",
+              "可是頭髮一動也不動耶。",
+              {
+                "crowd": "whisper",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "排隊的人",
+              "好啦，大家一起往左歪喔！",
+              {
+                "crowd": "laugh",
+                "mood": "calm"
+              }
+            ],
+            [
+              "亞倫",
+              "奇怪，風怎麼只吹你左邊？",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/sack",
+          "cards": [
+            "weigh",
+            "shrinkCard",
+            "tilt",
+            "one"
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "昨天{當場秤過|weighed}，他看著我秤的。",
+              {
+                "act": "shrug"
+              }
+            ],
+            [
+              "賣糧的人",
+              "……好啦，麥子沒縮那麼多。",
+              {
+                "act": "sweat"
+              }
+            ],
+            [
+              "賣糧的人",
+              "我只有{這一顆|only}，沒別的啦。",
+              {
+                "mood": "guilty",
+                "act": "lookAway"
+              }
+            ],
+            [
+              "賣糧的人",
+              "我天生{站歪|wind}，吹風吹的。",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/rock",
+          "cards": [
+            "weigh",
+            "shrinkCard",
+            "tilt"
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "昨天{當場秤過|weighed}，他看著我秤的。",
+              {
+                "act": "shrug"
+              }
+            ],
+            [
+              "賣糧的人",
+              "我天生{站歪|wind}，吹風吹的。",
+              {
+                "act": "cough"
+              }
+            ],
+            [
+              "賣糧的人",
+              "那是壓帳棚的。",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "after": [
+            "item/rock",
+            "item/pebble"
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "兩顆都在你手上了……",
+              {
+                "act": "sweat"
+              }
+            ],
+            [
+              "賣糧的人",
+              "拜託，不要放上秤。",
+              {
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "cards": [
+            "admission",
+            "one",
+            "tent"
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "好啦，買進用{大的|large}，賣出用{小的|small}。",
+              {
+                "mood": "cry"
+              }
+            ]
+          ]
+        }
+      ],
+      "buyer": [
+        {
+          "cards": [
+            "sealed",
+            "honest"
+          ],
+          "lines": [
+            [
+              "買糧的人",
+              "昨天買了二十杯，錢也付清了。",
+              {
+                "mood": "angry",
+                "act": "nod"
+              }
+            ],
+            [
+              "買糧的人",
+              "借鄰居的秤一秤，只有{十五杯|fifteen}！",
+              {
+                "act": "point"
+              }
+            ],
+            [
+              "買糧的人",
+              "{袋子|bag}沒解開過，一路抱到家裡。",
+              {
+                "act": "shake"
+              }
+            ],
+            [
+              "買糧的人",
+              "上次{多一粒|extra}，我還走回去還。",
+              {
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "買糧的人",
+              "回家沒敢拆，直接借鄰居的秤。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "買糧的人",
+              "鄰居還以為我要借去秤小孩。",
+              {
+                "act": [
+                  "sweat",
+                  "shake"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "witness": [
+        {
+          "cards": [
+            "bigger"
+          ],
+          "lines": [
+            [
+              "大娘",
+              "{前天|beans}他跟我買豆子，我親自秤的。",
+              {
+                "mood": "smug",
+                "act": "nod"
+              }
+            ],
+            [
+              "大娘",
+              "他跟我買的時候，{石頭|size}比較大顆。",
+              {
+                "act": "point"
+              }
+            ],
+            [
+              "大娘",
+              "他那天沒歪，{腰袋|waist}也是扁的。",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "大娘",
+              "乾豆子一大包，一粒都沒少算。",
+              {
+                "act": "nod"
+              }
+            ],
+            [
+              "大娘",
+              "他付錢算得超精，半粒也不讓。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "大娘",
+              "他前天站得筆直，哪像今天。",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "賣糧的人",
+              "……前天風比較小。",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "lines": [
+            [
+              "大娘",
+              "他跟我買的時候，石頭比較大顆。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "兩邊都承認{二十杯|twenty}，錢也付了。",
+              {
+                "act": "nod"
+              }
+            ],
+            [
+              "亞倫",
+              "多注意那顆{石頭|weight}，還有他{站姿|posture}。",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "我也好想拿塊餅來秤秤看喔。",
+              {
+                "mood": "smug"
+              }
+            ]
+          ]
+        },
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "沒事，我是說公事要緊。",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "lines": [
+            [
+              "買糧的人",
+              "它不會回答啦！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ],
+            [
+              "亞倫",
+              "袋子沒破，那五杯去哪了？",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "賣糧的人",
+              "……那我{怎麼知道|where}它去哪裡了。",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "買糧的人",
+              "你再問，我怕它嚇到又變輕。",
+              {
+                "act": "sweat"
+              }
+            ],
+            [
+              "賣糧的人",
+              "它自己不講，可別賴在我頭上。",
+              {
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "大家全安靜了。",
+              {
+                "on": "sack",
+                "crowd": "hush"
+              }
+            ],
+            [
+              "亞倫",
+              "別聽了，裡面真的只有麥子。",
+              {
+                "act": "cough"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "lines": [
+            [
+              "亞倫",
+              "別聽了，裡面真的只有麥子。",
+              {
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "desk": [
+        {
+          "lines": [
+            [
+              "賣糧的人",
+              "祖傳的木頭，{準得不得了|accurate}。",
+              {
+                "mood": "smug",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "賣糧的人",
+              "它只是木頭，你別一直瞪它。",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ],
+            [
+              "排隊的人",
+              "木秤好像有點發抖耶。",
+              {
+                "crowd": "whisper",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我剛好像聽到秤盤嘆了口氣。",
+              {
+                "act": "stare"
+              }
+            ],
+            [
+              "賣糧的人",
+              "木頭老了會嘎吱響，很正常！",
+              {
+                "mood": "guilty",
+                "act": "sweat",
+                "crowd": "stepBack"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "touch": {
+      "trader": [
+        {
+          "item": "rock",
+          "hide": [
+            "trader.waistBag"
+          ],
+          "lines": [
+            [
+              "",
+              "你一摸他左腰布袋，沉甸甸又硬梆梆。",
+              {
+                "on": "trader",
+                "frame": "whole"
+              }
+            ],
+            [
+              "賣糧的人",
+              "欸欸！摸我腰幹嘛，會癢！",
+              {
+                "mood": "shock",
+                "act": "stepBack",
+                "frame": "whole"
+              }
+            ],
+            [
+              "",
+              "你掏出裡面那顆大石頭。",
+              {
+                "on": "rock",
+                "frame": "whole"
+              }
+            ],
+            [
+              "賣糧的人",
+              "那是壓帳棚的。",
+              {
+                "frame": "whole",
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ],
+            [
+              "排隊的人",
+              "你把帳棚穿在身上嗎？",
+              {
+                "frame": "whole",
+                "crowd": "laugh",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/rock",
+          "lines": [
+            [
+              "",
+              "左腰布袋空了。",
+              {
+                "on": "trader",
+                "frame": "whole"
+              }
+            ],
+            [
+              "賣糧的人",
+              "沒了啦，連壓帳棚的都沒了。",
+              {
+                "mood": "tired",
+                "act": "shake",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "lines": [
+            [
+              "",
+              "左腰布袋空了。",
+              {
+                "on": "trader",
+                "frame": "whole"
+              }
+            ],
+            [
+              "賣糧的人",
+              "這腰快斷了，快判一判啦！",
+              {
+                "mood": "tired",
+                "frame": "whole"
+              }
+            ]
+          ]
+        }
+      ],
+      "buyer": [
+        {
+          "lines": [
+            [
+              "",
+              "你拍拍他肩，他繃緊得像一根木樁。",
+              {
+                "on": "buyer",
+                "act": "flinch"
+              }
+            ],
+            [
+              "買糧的人",
+              "別拍！抖出灰我又要重借秤！",
+              {
+                "mood": "shock",
+                "act": "sweat"
+              }
+            ],
+            [
+              "亞倫",
+              "放心，灰很輕，秤不出來啦。",
+              {
+                "mood": "smug"
+              }
+            ]
+          ]
+        }
+      ],
+      "witness": [
+        {
+          "lines": [
+            [
+              "",
+              "你伸手想扶一下大娘。",
+              {
+                "on": "witness"
+              }
+            ],
+            [
+              "大娘",
+              "手拿開！豆子少一粒算你的。",
+              {
+                "mood": "angry",
+                "act": "stare"
+              }
+            ],
+            [
+              "亞倫",
+              "摩西，這位比石頭還硬。",
+              {
+                "act": [
+                  "stepBack",
+                  "sweat"
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "",
+              "你輕輕拍了一下亞倫的袖子。",
+              {
+                "on": "aaron"
+              }
+            ],
+            [
+              "亞倫",
+              "幹嘛摸我？我沒藏石頭喔！",
+              {
+                "mood": "shock",
+                "act": "sweat"
+              }
+            ],
+            [
+              "亞倫",
+              "……只有兩塊乾餅啦。",
+              {
+                "mood": "guilty",
+                "act": "lookAway"
+              }
+            ],
+            [
+              "亞倫",
+              "我覺得左邊那塊比右邊重耶。",
+              {
+                "act": "stare"
+              }
+            ]
+          ]
+        }
+      ],
+      "sack": [
+        {
+          "item": "sack",
+          "lines": [
+            [
+              "",
+              "你把袋底和繩結摸一遍。",
+              {
+                "on": "sack",
+                "judge": "calm"
+              }
+            ],
+            [
+              "亞倫",
+              "沒破洞，也沒有被咬過的痕跡。",
+              {
+                "act": "nod"
+              }
+            ],
+            [
+              "",
+              "繩結也沒動，不是漏掉的。",
+              {
+                "on": "sack"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/sack",
+          "lines": [
+            [
+              "",
+              "繩結也沒動，不是漏掉的。",
+              {
+                "on": "sack"
+              }
+            ]
+          ]
+        }
+      ],
+      "desk": [
+        {
+          "item": "pebble",
+          "hide": [
+            "pebble"
+          ],
+          "cards": [
+            "thin"
+          ],
+          "lines": [
+            [
+              "",
+              "你拿起小石頭掂一掂，覺得偏輕。",
+              {
+                "on": "pebble"
+              }
+            ],
+            [
+              "",
+              "不像二十杯該有的份量。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "亞倫",
+              "嗯？手感比我想的輕一截。",
+              {
+                "mood": "shock",
+                "act": "stare"
+              }
+            ],
+            [
+              "賣糧的人",
+              "石頭也會瘦。",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ],
+            [
+              "排隊的人",
+              "哇，連石頭都要吃少一點喔？",
+              {
+                "crowd": "laugh",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/pebble",
+          "lines": [
+            [
+              "",
+              "你敲敲空的木秤盤，發出叩叩聲。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "亞倫",
+              "挺結實的，等下可以好好秤一秤。",
+              {
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/trader",
+          "hide": [
+            "desk.compare",
+            "desk.tiltRight"
+          ],
+          "lines": [
+            [
+              "",
+              "右邊的秤盤沉下去了。",
+              {
+                "on": "desk"
+              }
+            ],
+            [
+              "亞倫",
+              "歪法都一樣，不用再量了。",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "show": {
+      "pebble": {
+        "trader": [
+          {
+            "lines": [
+              [
+                "賣糧的人",
+                "嗯？我的石頭啊，放回秤上嘛。",
+                {
+                  "mood": "guilty",
+                  "act": "shrug"
+                }
+              ],
+              [
+                "賣糧的人",
+                "看久了也不會變重啦。",
+                {
+                  "act": "lookAway"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "ask/trader",
+            "lines": [
+              [
+                "賣糧的人",
+                "石頭也會瘦。",
+                {
+                  "act": [
+                    "sweat",
+                    "shrug"
+                  ]
+                }
+              ],
+              [
+                "賣糧的人",
+                "天天曬太陽，少一圈很正常吧？",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "排隊的人",
+                "完蛋，我家門石昨天也瘦了。",
+                {
+                  "crowd": "stepBack",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/trader",
+            "lines": [
+              [
+                "賣糧的人",
+                "收回去啦，我知道它比較輕了。",
+                {
+                  "mood": "cry"
+                }
+              ]
+            ]
+          }
+        ],
+        "buyer": [
+          {
+            "lines": [
+              [
+                "買糧的人",
+                "欸！昨天放秤上的就是這顆！",
+                {
+                  "mood": "shock",
+                  "act": "stare"
+                }
+              ],
+              [
+                "買糧的人",
+                "比二十杯該有的份量輕一截啦！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ],
+              [
+                "買糧的人",
+                "早知叫他拿我上去秤好了。",
+                {
+                  "mood": "cry"
+                }
+              ]
+            ]
+          }
+        ],
+        "witness": [
+          {
+            "lines": [
+              [
+                "大娘",
+                "錯不了，不是前天那顆。",
+                {
+                  "act": "shake"
+                }
+              ],
+              [
+                "大娘",
+                "花紋一樣，可是小了整整一圈。",
+                {
+                  "act": "point"
+                }
+              ],
+              [
+                "大娘",
+                "想糊弄我這雙眼？再練十年。",
+                {
+                  "mood": "angry"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "比我想的輕。",
+                {
+                  "act": "shake"
+                }
+              ],
+              [
+                "亞倫",
+                "看起來明明不算小顆。",
+                {
+                  "mood": "calm"
+                }
+              ],
+              [
+                "亞倫",
+                "這案子越看越有意思。",
+                {
+                  "act": "lookAway"
+                }
+              ]
+            ]
+          }
+        ],
+        "sack": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "這顆石頭，配不上二十杯。",
+                {
+                  "act": "shake"
+                }
+              ],
+              [
+                "買糧的人",
+                "難怪鄰居的秤說少了！",
+                {
+                  "mood": "angry",
+                  "act": "cough"
+                }
+              ]
+            ]
+          }
+        ],
+        "desk": [
+          {
+            "lines": [
+              [
+                "",
+                "你拿小石頭給秤看。",
+                {
+                  "on": "desk"
+                }
+              ],
+              [
+                "亞倫",
+                "就它一顆，也沒東西比。",
+                {
+                  "act": "yawn"
+                }
+              ],
+              [
+                "大娘",
+                "反正跟我前天看到的比，小一圈。",
+                {
+                  "act": "stare"
+                }
+              ]
+            ]
+          },
+          {
+            "leadIn": {
+              "pause": 1600,
+              "crowd": "laugh"
+            },
+            "after": [
+              "item/rock",
+              "item/pebble"
+            ],
+            "hide": [
+              "desk.compare",
+              "desk.tiltRight"
+            ],
+            "confess": "trader",
+            "cards": [
+              "admission",
+              "tent"
+            ],
+            "lines": [
+              [
+                "排隊的人",
+                "跟老闆站得一模一樣！",
+                {
+                  "mood": "calm"
+                }
+              ],
+              [
+                "亞倫",
+                "歪法都一樣，不用再量了。",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ],
+              [
+                "賣糧的人",
+                "好啦，買進用大的，賣出用小的。",
+                {
+                  "mood": "cry"
+                }
+              ],
+              [
+                "賣糧的人",
+                "我認了，大石頭壓得我腰快斷。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ],
+              [
+                "大娘",
+                "早點認，省得我站著曬太陽。",
+                {
+                  "act": [
+                    "stare",
+                    "nod"
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/trader",
+            "hide": [
+              "desk.compare",
+              "desk.tiltRight"
+            ],
+            "lines": [
+              [
+                "",
+                "右邊的秤盤沉下去了。",
+                {
+                  "on": "desk"
+                }
+              ],
+              [
+                "亞倫",
+                "歪法都一樣，不用再量了。",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "rock": {
+        "trader": [
+          {
+            "lines": [
+              [
+                "賣糧的人",
+                "咦，你哪裡撿來的石頭啊？",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "賣糧的人",
+                "放腰上只是想練練力氣啦。",
+                {
+                  "mood": "guilty",
+                  "act": "sweat"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "ask/trader",
+            "cards": [
+              "tent"
+            ],
+            "lines": [
+              [
+                "賣糧的人",
+                "那是壓帳棚的。",
+                {
+                  "mood": "guilty",
+                  "act": "sweat"
+                }
+              ],
+              [
+                "賣糧的人",
+                "壓帳棚也要挑花紋啊。",
+                {
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "排隊的人",
+                "順便把秤也拿去壓帳棚？",
+                {
+                  "crowd": "laugh",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/trader",
+            "cards": [
+              "one",
+              "tent"
+            ],
+            "lines": [
+              [
+                "賣糧的人",
+                "別給我看啦，它害我腰快斷了。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "buyer": [
+          {
+            "lines": [
+              [
+                "買糧的人",
+                "哇，好沉！差點壓到我的腳趾。",
+                {
+                  "mood": "shock",
+                  "act": "stare"
+                }
+              ],
+              [
+                "買糧的人",
+                "有這顆，幹嘛藏在腰上？",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ],
+              [
+                "買糧的人",
+                "難怪昨天秤的時候，你就歪歪的！",
+                {
+                  "act": "nod"
+                }
+              ]
+            ]
+          }
+        ],
+        "witness": [
+          {
+            "lines": [
+              [
+                "大娘",
+                "對！就是這一顆！",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ],
+              [
+                "大娘",
+                "前天他買乾豆子，就用這顆。",
+                {
+                  "act": "nod"
+                }
+              ],
+              [
+                "大娘",
+                "我還誇它乾淨，氣死我了。",
+                {
+                  "act": "stare"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "cards": [
+              "pattern"
+            ],
+            "lines": [
+              [
+                "亞倫",
+                "花紋一模一樣，硬是大了一圈。",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "亞倫",
+                "快放上秤！我想看它翹起來！",
+                {
+                  "act": "point"
+                }
+              ],
+              [
+                "排隊的人",
+                "放上去！放上去！",
+                {
+                  "crowd": "cheer",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          }
+        ],
+        "sack": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "這份量，才是真的配二十杯的。",
+                {
+                  "act": "nod"
+                }
+              ],
+              [
+                "買糧的人",
+                "原來我的五杯，差在這一圈！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ],
+        "desk": [
+          {
+            "lines": [
+              [
+                "賣糧的人",
+                "咦，你哪裡撿來的石頭啊？",
+                {
+                  "mood": "shock"
+                }
+              ],
+              [
+                "亞倫",
+                "先問問賣糧的人吧。",
+                {
+                  "act": "point"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "ask/trader",
+            "lines": [
+              [
+                "亞倫",
+                "先摸摸秤上的小石頭。",
+                {
+                  "act": "point"
+                }
+              ]
+            ]
+          },
+          {
+            "leadIn": {
+              "pause": 1600,
+              "crowd": "laugh"
+            },
+            "after": [
+              "item/rock",
+              "item/pebble"
+            ],
+            "hide": [
+              "desk.compare",
+              "desk.tiltRight"
+            ],
+            "confess": "trader",
+            "cards": [
+              "admission",
+              "tent"
+            ],
+            "lines": [
+              [
+                "排隊的人",
+                "跟老闆站得一模一樣！",
+                {
+                  "mood": "calm"
+                }
+              ],
+              [
+                "亞倫",
+                "歪法都一樣，不用再量了。",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ],
+              [
+                "賣糧的人",
+                "好啦，買進用大的，賣出用小的。",
+                {
+                  "mood": "cry"
+                }
+              ],
+              [
+                "賣糧的人",
+                "我認了，大石頭壓得我腰快斷。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ],
+              [
+                "大娘",
+                "早點認，省得我站著曬太陽。",
+                {
+                  "act": [
+                    "stare",
+                    "nod"
+                  ]
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/trader",
+            "hide": [
+              "desk.compare",
+              "desk.tiltRight"
+            ],
+            "confess": "trader",
+            "lines": [
+              [
+                "",
+                "右邊的秤盤沉下去了。",
+                {
+                  "on": "desk"
+                }
+              ],
+              [
+                "亞倫",
+                "歪法都一樣，不用再量了。",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "sack": {
+        "trader": [
+          {
+            "lines": [
+              [
+                "賣糧的人",
+                "……嗯，我打結的手藝不錯啦。",
+                {
+                  "act": [
+                    "cough",
+                    "sweat"
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "buyer": [
+          {
+            "lines": [
+              [
+                "買糧的人",
+                "袋子沒解開過，一路抱到家裡。",
+                {
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "witness": [
+          {
+            "lines": [
+              [
+                "大娘",
+                "這繩結打得比綁駱駝還牢。",
+                {
+                  "act": "nod"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "沒破洞，也沒有被咬過的痕跡。",
+                {
+                  "act": "nod"
+                }
+              ]
+            ]
+          }
+        ],
+        "sack": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "別聽了，裡面真的只有麥子。",
+                {
+                  "act": "cough"
+                }
+              ]
+            ]
+          }
+        ],
+        "desk": [
+          {
+            "lines": [
+              [
+                "買糧的人",
+                "借鄰居的秤一秤，只有十五杯！",
+                {
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "follow": {
+    "weighed": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "秤盤停穩了，他還點頭咧。",
+            {
+              "mood": "smug"
+            }
+          ],
+          [
+            "買糧的人",
+            "我點頭是因為我餓了！",
+            {
+              "mood": "angry",
+              "act": "point"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "賣糧的人",
+            "好啦，買進用{大的|large}，賣出用{小的|small}。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "shrink": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "太陽曬一曬，當然會縮啊。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "排隊的人",
+            "那我曬太陽怎麼沒縮成小孩？",
+            {
+              "crowd": "laugh",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/sack",
+        "lines": [
+          [
+            "賣糧的人",
+            "……好啦，麥子沒縮那麼多。",
+            {
+              "act": "sweat"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "賣糧的人",
+            "好啦，買進用{大的|large}，賣出用{小的|small}。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "wind": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "左邊風大，吹著吹著就歪了。",
+            {
+              "act": [
+                "sweat",
+                "shrug"
+              ]
+            }
+          ]
+        ]
+      }
+    ],
+    "only": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "就秤上這顆，你愛看就看。",
+            {
+              "act": "shrug"
+            }
+          ],
+          [
+            "亞倫",
+            "你腰間那包倒是鼓得很有戲。",
+            {
+              "act": "lookAway"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/pebble",
+        "lines": [
+          [
+            "賣糧的人",
+            "你愛看就看。",
+            {
+              "act": "shrug"
+            }
+          ],
+          [
+            "亞倫",
+            "你腰間那包倒是鼓得很有戲。",
+            {
+              "act": "lookAway"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/rock",
+        "lines": [
+          [
+            "賣糧的人",
+            "那是壓帳棚的。",
+            {
+              "mood": "guilty",
+              "act": "sweat"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "賣糧的人",
+            "好啦，買進用{大的|large}，賣出用{小的|small}。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "large": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "小的只小一圈，我想沒人發現。",
+            {
+              "mood": "guilty",
+              "act": "sweat"
+            }
+          ],
+          [
+            "賣糧的人",
+            "這腰快斷了，快判一判啦！",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "fifteen": [
+      {
+        "lines": [
+          [
+            "買糧的人",
+            "連袋子都沒開，硬生生少五杯！",
+            {
+              "mood": "angry"
+            }
+          ],
+          [
+            "買糧的人",
+            "昨晚全家看著袋子，不敢打開。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "bag": [
+      {
+        "lines": [
+          [
+            "買糧的人",
+            "回家時我連繩頭都沒碰。",
+            {
+              "act": "shake"
+            }
+          ]
+        ]
+      }
+    ],
+    "extra": [
+      {
+        "lines": [
+          [
+            "買糧的人",
+            "少給我不行，多給我也不行。",
+            {
+              "act": "shrug"
+            }
+          ],
+          [
+            "大娘",
+            "真的，他上次還真的走回來。",
+            {
+              "act": "nod"
+            }
+          ]
+        ]
+      }
+    ],
+    "beans": [
+      {
+        "lines": [
+          [
+            "大娘",
+            "我把豆子放一邊，他把石頭放另一邊。",
+            {
+              "act": "point"
+            }
+          ]
+        ]
+      }
+    ],
+    "size": [
+      {
+        "lines": [
+          [
+            "大娘",
+            "比秤上這顆大一圈，錯不了。",
+            {
+              "act": [
+                "stare",
+                "shake"
+              ]
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/pebble",
+        "lines": [
+          [
+            "大娘",
+            "比小石頭大一圈，錯不了。",
+            {
+              "act": "stare"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "大娘",
+            "就是你剛才放上秤的那顆大的。",
+            {
+              "act": "point"
+            }
+          ]
+        ]
+      }
+    ],
+    "waist": [
+      {
+        "lines": [
+          [
+            "大娘",
+            "那天石頭放秤上，他腰間扁扁的。",
+            {
+              "act": "point"
+            }
+          ],
+          [
+            "大娘",
+            "今天鼓成那樣，藏隻兔子都信。",
+            {
+              "mood": "smug"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/rock",
+        "lines": [
+          [
+            "大娘",
+            "那天石頭放秤上，他腰間扁扁的。",
+            {
+              "act": "point"
+            }
+          ]
+        ]
+      }
+    ],
+    "twenty": [
+      {
+        "lines": [
+          [
+            "亞倫",
+            "不用爭買沒買，爭五杯去哪了。",
+            {
+              "mood": "calm"
+            }
+          ]
+        ]
+      }
+    ],
+    "weight": [
+      {
+        "lines": [
+          [
+            "亞倫",
+            "去摸摸秤上那顆，手感對不對。",
+            {
+              "act": "nod"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/pebble",
+        "lines": [
+          [
+            "亞倫",
+            "這顆偏輕，再想想少了什麼。",
+            {
+              "mood": "smug"
+            }
+          ]
+        ]
+      }
+    ],
+    "posture": [
+      {
+        "lines": [
+          [
+            "亞倫",
+            "他歪左邊，站得好辛苦的感覺。",
+            {
+              "act": "point"
+            }
+          ],
+          [
+            "賣糧的人",
+            "我腰長這樣，別一直盯著看！",
+            {
+              "mood": "angry"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "賣糧的人",
+            "好啦，買進用{大的|large}，賣出用{小的|small}。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "where": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "路上風大，麥子也怕曬啊。",
+            {
+              "act": [
+                "lookAway",
+                "shrug"
+              ]
+            }
+          ],
+          [
+            "排隊的人",
+            "風還會隔著繩結掏麥子喔？",
+            {
+              "crowd": "laugh",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "item/sack",
+        "lines": [
+          [
+            "賣糧的人",
+            "……好啦，麥子沒縮那麼多。",
+            {
+              "act": "sweat"
+            }
+          ]
+        ]
+      },
+      {
+        "after": "confess/trader",
+        "lines": [
+          [
+            "賣糧的人",
+            "好啦，買進用{大的|large}，賣出用{小的|small}。",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ],
+    "accurate": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "木頭歪我負責！石頭別問太多。",
+            {
+              "act": "shrug"
+            }
+          ],
+          [
+            "大娘",
+            "木頭我看是沒問題啦。",
+            {
+              "act": "stare"
+            }
+          ]
+        ]
+      }
+    ],
+    "small": [
+      {
+        "lines": [
+          [
+            "賣糧的人",
+            "小的只小一圈，我想沒人發現。",
+            {
+              "mood": "guilty",
+              "act": "sweat"
+            }
+          ],
+          [
+            "賣糧的人",
+            "這腰快斷了，快判一判啦！",
+            {
+              "mood": "cry"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "happened": "買糧的人說少了五杯，賣糧的人說當場秤過。",
+  "lawAsk": "先看是偷走的還是買賣時騙的，再看他知不知道。",
+  "lawNote": "「法碼」是秤東西時放在另一邊的石頭。「如數」就是少多少還多少。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "買糧的人說麥子少了五杯，賣糧的人說當場秤過，沒有少。"
+      ],
+      [
+        "前天",
+        "賣糧的人向大娘買豆子，用的是大的、準的那顆石頭。"
+      ],
+      [
+        "昨天",
+        "賣糧的人用小石頭秤麥子，二十杯只給了十五杯。"
+      ],
+      [
+        "今天",
+        "他把大石頭藏在腰間，先說麥子會縮，又說石頭是壓帳棚的。"
+      ]
+    ],
+    "point": "五杯是不是秤的時候就少了？他知不知道？"
+  },
+  "questions": [
+    "那五杯麥子怎麼少的？",
+    "賣糧的人知道石頭不準嗎？"
+  ],
+  "doubts": [
+    [
+      "五杯去哪了？",
+      "問問買糧的人，再摸摸麥袋。",
+      "sack"
+    ],
+    [
+      "他知不知道？",
+      "問問賣豆子的大娘。",
+      "witness"
+    ]
+  ],
+  "hints": {
+    "initial": "先點人或東西，再選動作",
+    "second": "也聽聽別人怎麼說",
+    "more": "還沒問清楚，可以問亞倫"
+  },
+  "heard": [
+    "ask/trader",
+    "ask/buyer",
+    "ask/witness"
+  ],
+  "tips": [
+    [
+      "card",
+      "sealed",
+      "問問買糧的人。",
+      "buyer"
+    ],
+    [
+      "card",
+      "bigger",
+      "問問賣豆子的大娘。",
+      "witness"
+    ],
+    [
+      "card",
+      "weigh",
+      "問問賣糧的人。",
+      "trader"
+    ],
+    [
+      "item",
+      "pebble",
+      "摸摸秤。",
+      "desk"
+    ],
+    [
+      "item",
+      "rock",
+      "摸摸賣糧的人。",
+      "trader"
+    ],
+    [
+      "card",
+      "pattern",
+      "拿大石頭給亞倫看。",
+      "aaron"
+    ],
+    [
+      "card",
+      "admission",
+      "拿大石頭給秤看。",
+      "desk"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "readings": {
+    "short": {
+      "slot": 0,
+      "text": "秤的時候就少給了"
+    },
+    "road": {
+      "slot": 0,
+      "text": "帶回家的路上少掉的"
+    },
+    "knew": {
+      "slot": 1,
+      "text": "知道，買的時候他用另一顆"
+    },
+    "unaware": {
+      "slot": 1,
+      "text": "不知道，他以為只有一種"
+    }
+  },
+  "cards": {
+    "sealed": {
+      "from": "買糧的人",
+      "text": "「袋子沒解開過，一路抱到家裡。」",
+      "reads": {
+        "0": "short"
+      }
+    },
+    "shrinkCard": {
+      "from": "賣糧的人",
+      "text": "「麥子路上會縮。」",
+      "reads": {
+        "0": "road"
+      }
+    },
+    "weigh": {
+      "from": "賣糧的人",
+      "text": "「昨天當場秤過，他看著我秤的。」",
+      "reads": {
+        "0": "road"
+      }
+    },
+    "bigger": {
+      "from": "大娘",
+      "text": "「他跟我買的時候，石頭比較大顆。」",
+      "reads": {
+        "1": "knew"
+      }
+    },
+    "pattern": {
+      "from": "亞倫",
+      "text": "「花紋一模一樣，硬是大了一圈。」",
+      "reads": {
+        "1": "knew"
+      }
+    },
+    "admission": {
+      "from": "賣糧的人",
+      "text": "「好啦，買進用大的，賣出用小的。」",
+      "reads": {
+        "1": "knew"
+      }
+    },
+    "thin": {
+      "from": "賣糧的人",
+      "text": "「石頭也會瘦。」",
+      "reads": {
+        "1": "unaware"
+      }
+    },
+    "tent": {
+      "from": "賣糧的人",
+      "text": "「那是壓帳棚的。」",
+      "reads": {
+        "1": "unaware"
+      }
+    },
+    "one": {
+      "from": "賣糧的人",
+      "text": "「我只有這一顆，沒別的啦。」",
+      "reads": {
+        "1": "unaware"
+      }
+    },
+    "tilt": {
+      "from": "賣糧的人",
+      "text": "「我天生站歪，吹風吹的。」",
+      "reads": {}
+    },
+    "honest": {
+      "from": "買糧的人",
+      "text": "「上次多一粒，我還走回去還。」",
+      "reads": {}
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": [
+          "bigger",
+          "pattern",
+          "admission"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "大娘說的是前天，不是這一袋。",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "shrinkCard",
+          "weigh"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "麥子會縮，跟他知不知道沒關係。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": "sealed"
+      },
+      "again": [
+        [
+          "亞倫",
+          "袋沒開是沒漏，沒說他知不知道。",
+          {
+            "act": "cough"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "one",
+          "tent",
+          "thin"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這句說的是石頭，沒講麥子怎麼少的。",
+          {
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "tilt",
+        "1": "tilt"
+      },
+      "again": [
+        [
+          "亞倫",
+          "風吹歪人而已，又沒吹走麥子。",
+          {
+            "act": "shake",
+            "mood": "smug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "honest",
+        "1": "honest"
+      },
+      "again": [
+        [
+          "亞倫",
+          "他人老實，但沒講五杯去哪了。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "road",
+        "1": "knew"
+      },
+      "again": [
+        [
+          "亞倫",
+          "說他換石頭，又說麥子路上少？",
+          {
+            "act": [
+              "stare",
+              "shake"
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "short",
+        "1": "unaware"
+      },
+      "when": "fraud",
+      "again": [
+        [
+          "亞倫",
+          "少給了又不知道？再看看大娘怎麼說。",
+          {
+            "act": "sweat"
+          }
+        ]
+      ]
+    }
+  ],
+  "correct": [
+    "short",
+    "knew"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "fraud": "利 6:2–5",
+        "fair": "利 19:35–36",
+        "alive": "出 22:4",
+        "sold": "出 22:1"
+      }
+    ],
+    [
+      "amount",
+      {
+        "five": "五杯麥子",
+        "six": "六杯麥子",
+        "ten": "十杯麥子",
+        "twentyFive": "二十五杯麥子",
+        "water": "一杯水"
+      }
+    ],
+    [
+      "stone",
+      {
+        "large": "只用大的那顆",
+        "small": "只用小的那顆",
+        "both": "兩顆都留著",
+        "self": "用他自己坐上去"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，賣糧的人要給他{1}，以後{2}。",
+  "rules": [
+    {
+      "match": {
+        "law": "fraud"
+      },
+      "needs": {
+        "0": "short",
+        "1": "knew"
+      }
+    },
+    {
+      "match": {
+        "1": "knew",
+        "law": "fair"
+      },
+      "when": "fraud",
+      "again": [
+        [
+          "亞倫",
+          "這條有說要用公道秤，可是少寫一件事。",
+          {
+            "act": [
+              "nod",
+              "shake"
+            ]
+          }
+        ],
+        [
+          "亞倫",
+          "它沒寫「明知道還騙人」該多賠多少。",
+          {
+            "act": "point",
+            "review": 1
+          }
+        ],
+        [
+          "亞倫",
+          "我們已經查出他是故意的了，換一條吧。",
+          {
+            "act": "cough"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "fair"
+      },
+      "needs": {
+        "1": "unaware"
+      }
+    },
+    {
+      "match": {
+        "law": "sold"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這條寫的是偷牛又宰掉，或是賣掉耶。",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "這袋麥子從頭到尾都沒長腳，也沒喊哞。",
+          {
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "想一想，是偷走的，還是買賣時騙的？",
+          {
+            "act": "shake",
+            "review": 0
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "alive"
+      },
+      "needs": {
+        "0": "short",
+        "1": "knew"
+      }
+    },
+    {
+      "match": {
+        "law": "fraud",
+        "amount": "six",
+        "stone": "large"
+      },
+      "when": "fraud",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "fraud",
+        "amount": "six",
+        "stone": "large"
+      },
+      "when": "voluntary",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "fair",
+        "amount": "five",
+        "stone": "large"
+      },
+      "when": "mistake",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "fraud",
+        "amount": "five",
+        "stone": "large"
+      },
+      "when": "fraud",
+      "next": "missing"
+    },
+    {
+      "match": {
+        "law": "fraud",
+        "amount": "six",
+        "stone": "both"
+      },
+      "when": "fraud",
+      "next": "smaller"
+    },
+    {
+      "match": {
+        "law": "alive",
+        "amount": "ten",
+        "stone": "large"
+      },
+      "when": "fraud",
+      "next": "livestock"
+    },
+    {
+      "match": {
+        "law": "alive",
+        "amount": [
+          "five",
+          "six",
+          "ten",
+          "twentyFive",
+          "water"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這袋裡面是麥子，不是活牛、活驢、活羊。",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "亞倫",
+          "再說，他也沒偷走，是買賣時騙人的。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "想一想，是偷走的，還是買賣時騙的？",
+          {
+            "act": "point",
+            "review": 0
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "fair",
+        "amount": "five",
+        "stone": "large"
+      },
+      "again": [
+        [
+          "亞倫",
+          "第一題說路上少的，怎麼又叫他補五杯？",
+          {
+            "act": "stare",
+            "review": 0
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "fair",
+        "amount": [
+          "six",
+          "ten",
+          "twentyFive",
+          "water"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "第二題說他不知道，補足講好的數目就好。",
+          {
+            "act": "point",
+            "review": 1
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "fraud",
+        "amount": [
+          "five",
+          "ten",
+          "twentyFive",
+          "water"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "第一題少了五杯，還五杯再加五分之一。",
+          {
+            "act": "point",
+            "review": 0
+          }
+        ],
+        [
+          "亞倫",
+          "五分之一就是一杯。你算算看。",
+          {
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "stone": [
+          "small",
+          "both",
+          "self"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "第二題說的是石頭準不準。哪顆才準？",
+          {
+            "act": "stare",
+            "review": 1
+          }
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    [
+      "fraud",
+      "six",
+      "large"
+    ]
+  ],
+  "next": {
+    "missing": {
+      "hint": "第一題少了五杯，別漏了另外加的五分之一。",
+      "news": "今天全營都在搶購小石頭，越小顆賣越貴。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wide",
+              "who": [
+                "buyer",
+                "aaron",
+                "trader"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "隔天，全營賣東西的人都換了小石頭。",
+              {
+                "on": "all",
+                "crowd": "whisper"
+              }
+            ],
+            [
+              "買糧的人",
+              "你們怎麼也換了？",
+              {
+                "mood": "shock"
+              }
+            ],
+            [
+              "排隊的人",
+              "被抓到才還，又不吃虧。",
+              {
+                "mood": "smug",
+                "crowd": "laugh"
+              }
+            ],
+            [
+              "亞倫",
+              "少了那五分之一，就有人想試試看。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "smaller": {
+      "hint": "第二題說他明知石頭不準，留著小的會怎樣？",
+      "news": "今天全營的餅，只有一塊長得跟昨天一樣。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wide",
+              "who": [
+                "buyer",
+                "trader"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "排隊的人",
+              "欸，昨天明明判他賠六杯了！",
+              {
+                "mood": "angry",
+                "crowd": "whisper"
+              }
+            ],
+            [
+              "排隊的人",
+              "怎麼我們的餅都小了一圈？",
+              {
+                "mood": "shock",
+                "crowd": "hush"
+              }
+            ],
+            [
+              "買糧的人",
+              "只有你那塊跟昨天一樣大！",
+              {
+                "act": "point",
+                "mood": "angry"
+              }
+            ],
+            [
+              "賣糧的人",
+              "對啊，可是你又沒叫我丟掉小的。",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "livestock": {
+      "hint": "回頭看第一題，這是偷牲畜還是買賣時騙人？",
+      "news": "今天有人懷疑自己的麥子算不算一種羊。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "停一下！這一條說的是偷牛、偷驢、偷羊。",
+              {
+                "act": [
+                  "stare",
+                  "shake"
+                ]
+              }
+            ],
+            [
+              "亞倫",
+              "再問一次：是偷走的，還是買賣時騙的？",
+              {
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "trader"
+            }
+          ],
+          "lines": [
+            [
+              "賣糧的人",
+              "我只是拿小石頭，沒偷他家牛啊！",
+              {
+                "mood": "cry",
+                "act": "flinch"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "success": {
+    "slot": "stone",
+    "variants": {
+      "large": []
+    },
+    "news": "今天全營的餅都變大了。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "pour",
+            "who": "trader",
+            "fabric": true,
+            "cups": 6,
+            "pauseAfter": 5,
+            "pauseSeconds": 2.3,
+            "watch": [
+              "buyer",
+              "aaron",
+              "witness"
+            ],
+            "moods": {
+              "buyer": "angry"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "亞倫",
+            "還五杯，再加五分之一，就是一杯。",
+            {
+              "act": "nod"
+            }
+          ],
+          [
+            "賣糧的人",
+            "五杯……都還他了啦。",
+            {
+              "act": [
+                "sweat",
+                "lookAway"
+              ],
+              "crowd": "hush"
+            }
+          ],
+          [
+            "大娘",
+            "停什麼？五杯的五分之一呢？",
+            {
+              "act": "cough"
+            }
+          ],
+          [
+            "賣糧的人",
+            "……好啦，第六杯！",
+            {
+              "mood": "cry"
+            }
+          ],
+          [
+            "買糧的人",
+            "鄰居的秤終於可以還他了！",
+            {
+              "mood": "smug",
+              "act": "nod",
+              "late": true,
+              "crowd": "cheer"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "give",
+            "from": "trader",
+            "to": "buyer",
+            "what": "pebble"
+          }
+        ],
+        "lines": [
+          [
+            "賣糧的人",
+            "欸！我原來這麼高喔？",
+            {
+              "mood": "shock",
+              "late": true,
+              "hide": [
+                "trader.waistBag",
+                "trader.lean"
+              ]
+            }
+          ],
+          [
+            "排隊的人",
+            "恭喜啊，今天風終於停了！",
+            {
+              "crowd": "cheer",
+              "mood": "smug"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "weighBeans",
+            "who": [
+              "witness",
+              "trader"
+            ],
+            "what": "desk"
+          }
+        ],
+        "lines": [
+          [
+            "大娘",
+            "剛好。一粒不少。",
+            {
+              "act": "nod",
+              "mood": "smug"
+            }
+          ],
+          [
+            "賣糧的人",
+            "以後不藏了，藏著腰也累。",
+            {
+              "mood": "tired",
+              "act": "nod"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wide",
+            "who": [
+              "buyer",
+              "trader",
+              "witness",
+              "aaron"
+            ],
+            "stones": true,
+            "bread": "aaron"
+          }
+        ],
+        "lines": [
+          [
+            "亞倫",
+            "排好，終於能秤個夠。",
+            {
+              "mood": "smug",
+              "act": "nod"
+            }
+          ],
+          [
+            "亞倫",
+            "我的兩塊乾餅也來排一下。",
+            {
+              "act": "lookAway"
+            }
+          ],
+          [
+            "買糧的人",
+            "今晚能開袋煮飯了。",
+            {
+              "mood": "calm",
+              "act": "nod"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "fraud",
+      "facts": [
+        "short",
+        "knew"
+      ],
+      "law": "fraud",
+      "decision": "還五杯，再加一杯，以後只用大的那顆。"
+    },
+    {
+      "label": "買來時石頭就不準，他自己不知道。",
+      "truth": "mistake",
+      "facts": [
+        "short",
+        "unaware"
+      ],
+      "law": "fair",
+      "decision": "補足講好的數目，換一顆準的石頭。",
+      "solution": [
+        "fair",
+        "five",
+        "large"
+      ],
+      "ending": {
+        "news": "今天有個賣糧的，到處打聽賣石頭的人住哪。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "trader",
+                  "aaron"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "賣糧的人",
+                "蛤？我從頭到尾都被騙了喔？",
+                {
+                  "mood": "shock",
+                  "act": "stare"
+                }
+              ],
+              [
+                "賣糧的人",
+                "那我上次買的鹽，也少了嗎？",
+                {
+                  "mood": "cry",
+                  "act": "sweat"
+                }
+              ],
+              [
+                "亞倫",
+                "原來他也被賣石頭的人騙了。",
+                {
+                  "act": "nod"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pour",
+                "who": "trader",
+                "fabric": true,
+                "cups": 5,
+                "watch": [
+                  "buyer",
+                  "witness"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "大娘",
+                "下次買石頭，記得先找別顆對一下。",
+                {
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "沒有人發現，他晚上睡不著，自己來承認。",
+      "truth": "voluntary",
+      "facts": [
+        "short",
+        "knew"
+      ],
+      "law": "fraud",
+      "decision": "一樣還六杯。民 5:6–7 也說承認了要如數賠還，再加五分之一。",
+      "solution": [
+        "fraud",
+        "six",
+        "large"
+      ],
+      "ending": {
+        "news": "今天營地每個人回家，都先把家裡的麥子重倒一遍。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "trader",
+                  "buyer"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "賣糧的人",
+                "昨晚翻來覆去睡不著，我先認了。",
+                {
+                  "mood": "tired",
+                  "act": "yawn"
+                }
+              ],
+              [
+                "賣糧的人",
+                "五杯還你，再加一杯，這樣算清楚吧？",
+                {
+                  "mood": "cry"
+                }
+              ],
+              [
+                "買糧的人",
+                "蛤？我還沒有發現耶。",
+                {
+                  "mood": "shock",
+                  "act": "stare"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pour",
+                "who": "trader",
+                "fabric": true,
+                "cups": 6,
+                "watch": [
+                  "buyer",
+                  "aaron"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "亞倫",
+                "沒發現也要照算，六杯剛剛好。",
+                {
+                  "act": "nod",
+                  "late": true
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "火眼金睛",
+      "賣糧的人承認換了石頭",
+      "賣糧的人還沒承認換了石頭"
+    ]
+  ],
+  "titles": [
+    "跟木頭聊天的審判官",
+    "專摸腰袋的老手",
+    "秤盤平衡大師",
+    "袋口守門神",
+    "吹風破案王"
+  ],
+  "counter": "ask/sack",
+  "counts": [
+    "問麥袋",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "trader"
+  ],
+  "leader": [
+    {
+      "id": "witness",
+      "ok": true,
+      "quote": "他跟我買的時候，石頭比較大顆。",
+      "reply": "亞倫：「她看見什麼，就說什麼。」"
+    },
+    {
+      "id": "buyer",
+      "ok": true,
+      "quote": "上次多一粒，我還走回去還。",
+      "reply": "亞倫：「多給他的，他也會說。」"
+    },
+    {
+      "id": "trader",
+      "ok": false,
+      "quote": "好啦，買進用大的，賣出用小的。",
+      "reply": "亞倫：「他有兩顆石頭，就有兩種說法。」"
+    }
+  ],
+  "best": [
+    [
+      "ask/trader",
+      "賣糧的人",
+      "麥子路上會縮。"
+    ],
+    [
+      "touch/desk",
+      "賣糧的人",
+      "石頭也會瘦。"
+    ],
+    [
+      "touch/trader",
+      "賣糧的人",
+      "那是壓帳棚的。"
+    ],
+    [
+      "ask/trader",
+      "賣糧的人",
+      "我天生站歪，吹風吹的。"
+    ],
+    [
+      "ask/sack",
+      "賣糧的人",
+      "……那我怎麼知道它去哪裡了。"
+    ],
+    [
+      "show/trader/rock",
+      "賣糧的人",
+      "壓帳棚也要挑花紋啊。"
+    ]
+  ],
+  "jokes": [
+    {
+      "match": {
+        "amount": "six",
+        "stone": "self"
+      },
+      "seat": "trader",
+      "show": [
+        [
+          "",
+          "賣糧的人坐上木秤。另一邊的麥子飛到半空。"
+        ],
+        [
+          "買糧的人",
+          "照他這個重量，我得買兩百杯才夠。",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "排隊的人",
+          "完蛋，今天全營都買不起麥子了。",
+          {
+            "mood": "cry",
+            "crowd": "stepBack"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "five",
+        "stone": "self"
+      },
+      "seat": "trader",
+      "show": [
+        [
+          "賣糧的人",
+          "還五杯？那你以後要買得起我這體重。",
+          {
+            "mood": "smug",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "他一坐上去，秤盤先求饒了。",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "大娘",
+          "我豆子沒重到需要拿一個活人來壓。",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "ten",
+        "stone": "self"
+      },
+      "seat": "trader",
+      "show": [
+        [
+          "亞倫",
+          "喂！不要邊當法碼邊吃東西，會變重！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "買糧的人",
+          "這樣下去，我明天還要重算一次。",
+          {
+            "mood": "tired"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "twentyFive",
+        "stone": "self"
+      },
+      "seat": "trader",
+      "show": [
+        [
+          "賣糧的人",
+          "要給二十五杯，還要我坐上去？",
+          {
+            "mood": "cry",
+            "act": "stepBack"
+          }
+        ],
+        [
+          "排隊的人",
+          "乾脆直接把秤跟攤子一起搬他家。",
+          {
+            "crowd": "laugh",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "這判法比石頭還重，木頭要斷了。",
+          {
+            "act": "yawn"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "water",
+        "stone": "self"
+      },
+      "seat": "trader",
+      "show": [
+        [
+          "買糧的人",
+          "我家餓著肚子，你要我喝一杯水配老闆？",
+          {
+            "act": "stare",
+            "mood": "cry"
+          }
+        ],
+        [
+          "賣糧的人",
+          "坐久了我口渴，那杯水可以給我嗎？",
+          {
+            "mood": "shock"
+          }
+        ],
+        [
+          "排隊的人",
+          "今天是不是審太久，摩西累了？",
+          {
+            "crowd": "whisper",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "water",
+        "stone": "large"
+      },
+      "show": [
+        [
+          "亞倫",
+          "一杯水配大石頭，叫他喝完再搬石頭嗎？",
+          {
+            "act": [
+              "stare",
+              "shake"
+            ]
+          }
+        ],
+        [
+          "買糧的人",
+          "昨晚全家餓到只剩口水，現在真變水了。",
+          {
+            "mood": "cry"
+          }
+        ],
+        [
+          "大娘",
+          "再判水，我連豆子都拿來泡水！",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "water",
+        "stone": "small"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "謝謝喔，我回家順便多灌點水解暑。",
+          {
+            "mood": "smug",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "買糧的人",
+          "算了，麥子我不要了，我回家喝沙子。",
+          {
+            "mood": "angry",
+            "act": "stepBack"
+          }
+        ],
+        [
+          "排隊的人",
+          "今天是不是熱到連秤都渴了？",
+          {
+            "crowd": "whisper",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "water",
+        "stone": "both"
+      },
+      "show": [
+        [
+          "買糧的人",
+          "給水、留兩顆，你到底站哪一邊啦？",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "賣糧的人",
+          "太好了，我明天改用小石頭賣水。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "排隊的人",
+          "完了，連水都要縮水了。",
+          {
+            "mood": "shock",
+            "crowd": "stepBack"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "twentyFive",
+        "stone": "large"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "我才賣二十杯，你叫我賠二十五杯？",
+          {
+            "mood": [
+              "shock",
+              "cry"
+            ]
+          }
+        ],
+        [
+          "買糧的人",
+          "賺到了！等下我可以開第二攤了。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "五杯加五分之一是一杯，不是加五倍啦。",
+          {
+            "act": "sweat"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "twentyFive",
+        "stone": "small"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "等等，用小的那顆來數二十五杯喔？",
+          {
+            "mood": [
+              "cry",
+              "smug"
+            ]
+          }
+        ],
+        [
+          "亞倫",
+          "實際還過去不到十九杯。",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "大娘",
+          "好聰明，被罰了還可以再賺一筆！",
+          {
+            "act": "stare",
+            "crowd": "cheer"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "twentyFive",
+        "stone": "both"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "二十五杯是挺多，還好兩顆都在我手裡。",
+          {
+            "mood": "smug",
+            "act": "sweat"
+          }
+        ],
+        [
+          "亞倫",
+          "那你是要用大的收、用小的賠嗎？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "買糧的人",
+          "那數到明天早上也算不完。",
+          {
+            "mood": "angry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "five",
+        "stone": "small"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "謝謝，用小的那顆，五杯只要給不到四杯。",
+          {
+            "mood": "smug",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "大娘",
+          "你這樣判，他還倒賺一塊餅的份量。",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "排隊的人",
+          "老闆，下次我拿兩顆石頭跟你換。",
+          {
+            "crowd": "laugh",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "six",
+        "stone": "small"
+      },
+      "show": [
+        [
+          "亞倫",
+          "秤出來只有四杯半，比欠的還少！",
+          {
+            "act": "sweat"
+          }
+        ],
+        [
+          "買糧的人",
+          "怎麼越賠越少了啦！",
+          {
+            "act": "stare",
+            "mood": "cry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "ten",
+        "stone": "small"
+      },
+      "show": [
+        [
+          "買糧的人",
+          "給我十杯，結果用假石頭秤？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "亞倫",
+          "十杯秤出來只有七杯半。",
+          {
+            "act": "shake"
+          }
+        ],
+        [
+          "賣糧的人",
+          "我就說我石頭沒有很重吧。",
+          {
+            "mood": "smug",
+            "act": "lookAway"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "five",
+        "stone": "both"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "還五杯，又不用交石頭，明天再試一次。",
+          {
+            "mood": "smug",
+            "act": "shrug"
+          }
+        ],
+        [
+          "排隊的人",
+          "這買賣太穩了吧，大家來排隊學。",
+          {
+            "crowd": "whisper",
+            "mood": "calm"
+          }
+        ],
+        [
+          "買糧的人",
+          "以後我出門買糧都要自己帶一塊磚。",
+          {
+            "mood": "cry"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "ten",
+        "stone": "both"
+      },
+      "show": [
+        [
+          "賣糧的人",
+          "十杯咬牙先給，反正兩顆還在，兩天賺回來。",
+          {
+            "act": "sweat",
+            "mood": "smug"
+          }
+        ],
+        [
+          "大娘",
+          "留兩顆，等於給他留著繼續站歪歪。",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "亞倫",
+          "他腰遲早還是要斷的。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "amount": "ten",
+        "stone": "large"
+      },
+      "show": [
+        [
+          "買糧的人",
+          "多出來的四杯，我可以退回去嗎？",
+          {
+            "act": "stare"
+          }
+        ],
+        [
+          "賣糧的人",
+          "可以！我去拿小的那顆來秤。",
+          {
+            "mood": "smug"
+          }
+        ],
+        [
+          "大娘",
+          "你還敢拿！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ]
+      ]
+    }
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "bb5d5dc5a1e3"
+}

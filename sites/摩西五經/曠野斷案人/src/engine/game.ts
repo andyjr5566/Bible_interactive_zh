@@ -20,13 +20,13 @@ type Line = [string, string, Cue?]
 type Conditional = { when?: string }
 type After = { after?: string | string[] }
 type Beat = Conditional & After & {
-  lines: Line[], cards?: string[], item?: string, confess?: boolean,
-  tips?: boolean, hide?: string | string[]
+  lines: Line[], cards?: string[], item?: string, confess?: boolean | string,
+  tips?: boolean, hide?: string | string[], leadIn?: {pause:number; crowd:Crowd}
 }
 type Rule = Conditional & {
   match?: MapOf<string | string[]>, needs?:MapOf<string>, again?: Line[], win?: boolean, next?: string
 }
-export interface Joke { match:MapOf<string | string[]>; show:Line[] }
+export interface Joke { match:MapOf<string | string[]>; show:Line[]; seat?:string }
 export interface JokeCommon { ask:string[]; after:string[]; repeat:string[]; tired:string[]; same:string[] }
 export interface Scene { lines?: Line[], steps: Step[], light?: Light }
 type Ending = After & { news: string, scenes: Scene[], hint?:string }
@@ -349,7 +349,8 @@ function give(c:Case,s:State,beat:Beat) {
     s.got.push(itemName(c,beat.item))
   }
   for (const id of [beat.hide].flat()) if (id && !s.hidden.includes(id)) s.hidden.push(id)
-  if (beat.confess && !s.confess.includes(s.target)) s.confess.push(s.target)
+  const confession = beat.confess===true ? s.target : beat.confess
+  if (confession && !s.confess.includes(confession)) s.confess.push(confession)
   s.dialogue = [...beat.lines]
   if (beat.tips) s.dialogue.push([c.targets[s.target],tip(c,s)[2]])
   return beat
@@ -576,7 +577,11 @@ export function endingFor(c:Case,s:State) {
   return endings.filter(entry=>matchesAfter(s,entry)).at(-1) ?? endings.find(entry=>!entry.after)!
 }
 export function scenesFor(c:Case,s:State) {
-  if (s.jokeShow.length) return [{steps:[],lines:s.jokeShow}]
+  if (s.jokeShow.length) {
+    const seat=c.jokes?.find(joke=>JSON.stringify(joke.match)===s.jokeCurrent)?.seat
+    const steps:Step[]=seat?[{do:'sitScale',who:seat}]:[]
+    return [{steps,lines:s.jokeShow}]
+  }
   if (s.next) return endingFor(c,s).scenes
   if (s.original) return c.swaps[s.swap].ending!.scenes
   return [...c.success.variants[s.verdict[c.success.slot]],...c.success.scenes]

@@ -1,7 +1,11 @@
 ﻿import * as T from 'three'
 import type { PersonLook, ThingLook } from './contract'
 
+import { grainBag } from './grainBag'
+import { balance, weightStone } from './weights'
+
 export const sizes:Partial<Record<ThingLook['model'],[number,number]>>={
+  grainBag:[.33,.87],scale:[.86,1.65],weightStone:[.16,.32],
   sackHoles:[.57,.045],husks:[.3,.02],date:[.047,.031],
   pillow:[.4,.29],shovel:[.19,.14],pot:[.42,.95],ears:[.58,.37],mat:[.62,.07],folded:[.4,.26],prints:[.38,.04],
   well:[1.08,1.06],table:[1,.81],groove:[.13,.05],bell:[.12,.25],
@@ -394,6 +398,9 @@ export function disguise(root:T.Object3D,look:import('./contract').AnimalLook){
 export function handmade(look:ThingLook){
   const root=new T.Group()
   switch(look.model){
+    case 'grainBag': root.add(grainBag()); break
+    case 'scale': table(root,{...look,bread:false}); balance(root); break
+    case 'weightStone': root.add(weightStone(look.size)); break
     case 'sackHoles': sackHoles(root); break
     case 'husks': husks(root); break
     case 'date': dryDate(root); break
@@ -604,8 +611,10 @@ export function seatedRobe(look:PersonLook){
   border.scale.y=.39/width
   const torso=tube(seat,robe,0,(shoulder+.12)/2,0,width*.94,width,shoulder-.04,16)
   torso.scale.z=.83
+  torso.visible=look.pose!=='lean'
   const belt=ring(seat,look.sash,.32,width*.99,.018)
   belt.scale.y=.83
+  belt.visible=look.pose!=='lean'
   for(const side of [-1,1]){
     const x=side*width*.7
     lump(seat,robe,x,.19,.218,.17,.175,.29).rotation.x=-.36

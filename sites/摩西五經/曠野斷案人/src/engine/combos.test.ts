@@ -81,6 +81,7 @@ for (const c of cases) for (const truth of c.truths) test(c.title+' '+truth+'：
 /** 只會照指示做的玩家。沒有指示就等，等到提示出來。回傳用了幾步。 */
 function obey(c:Case,s:State,seen:Seen,limit=400) {
   const tried = new Map<string,Set<string>>()
+  const triedFacts = new Set<string>()
   const pick = (key:string,options:string[],now:string) => {
     const used = tried.get(key) ?? new Set<string>()
     let choice = options.find(id=>id!==now && !used.has(id))
@@ -107,7 +108,13 @@ function obey(c:Case,s:State,seen:Seen,limit=400) {
       if (s.tab==='facts') {
         const slot = s.factFlags[0] ?? s.factOn
         s.factOn = slot
-        fillFact(s,pick('fact'+slot,s.cards,s.facts[slot])); done='fact'
+        // Changing two flagged slots in lockstep can cycle through the same pairs.
+        const choices = s.cards.filter(id=>{
+          const row = [...s.facts]
+          row[slot] = id
+          return !triedFacts.has(JSON.stringify(row))
+        })
+        fillFact(s,pick('fact'+slot,choices.length?choices:s.cards,s.facts[slot])); done='fact'
       } else {
         const key = s.flags[0] ?? c.slots.find(([key])=>!s.verdict[key])?.[0] ?? c.slots[s.slotOn][0]
         s.slotOn = c.slots.findIndex(([slot])=>slot===key)
@@ -132,7 +139,10 @@ function obey(c:Case,s:State,seen:Seen,limit=400) {
     else if (action==='close') s.tab = ''
     else if (action==='tab') s.tab = id
     else if (action==='goFacts') { s.tab='facts'; s.factOn=s.factFlags[0]??s.factOn }
-    else if (action==='file') file(c,s)
+    else if (action==='file') {
+      triedFacts.add(JSON.stringify(s.facts))
+      file(c,s)
+    }
     else if (action==='laws' || step.id==='law' || step.id==='lawWrong') { chooseLaw(c,s,pick('law',Object.keys(c.laws),s.verdict[c.slots[0][0]])); done='useLaw' }
     else if (action==='judge') decide(c,s)
     else if (action==='retry') retry(c,s)
@@ -148,7 +158,9 @@ const ready = (c:Case,truth=c.truths[0]) => {
   s.phase='play'; s.cards=holding(c,truth); s.items=Object.keys(c.items)
   return s
 }
-const guided = (c:Case) => c.guide ? c : {...c,guide:cases.find(x=>x.guide)!.guide}
+const guided = (c:Case) => c.guide ? c : {
+  ...c,guide:{...cases.find(x=>x.guide)!.guide,first:c.heard[0].split('/')[1]}
+}
 
 for (const base of cases) {
   const c = guided(base)
@@ -182,7 +194,7 @@ for (const base of cases) {
   test(c.title+'：不管先查了什麼，照指示做都走得到判對', () => {
     type Move = (s:State)=>void
     const moves:Move[] = []
-    const gives = (beat:{cards?:unknown[],item?:string,confess?:boolean}) => !!(beat.cards?.length || beat.item || beat.confess)
+    const gives = (beat:{cards?:unknown[],item?:string,confess?:boolean|string}) => !!(beat.cards?.length || beat.item || beat.confess)
     const later = (beat:object) => 'after' in beat
     const again:Move[] = [], asks:Move[] = []
     const source = new Map<string,Move>()

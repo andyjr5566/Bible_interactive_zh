@@ -242,13 +242,16 @@ export function person(models:Models,look:PersonLook) {
       }
       root.add(feet)
     }
-    if(look.pose||look.hair==='scarf') root.add(detail('crossed'))
+    if(look.pose&&look.pose!=='lean'||look.hair==='scarf') root.add(detail('crossed'))
   }
-  if(!extras.includes('bareFoot')&&(!look.pose||look.pose==='lie')){
+  if(!extras.includes('bareFoot')&&(!look.pose||look.pose==='lie'||look.pose==='lean')){
     for(const sign of [-1,1]){
       const shoe=detail('shoe')
       shoe.position.set(sign*({round:.42,old:.26,slim:.185}[style])*.45,0,.066)
-      if(look.hair==='scarf'||look.pose==='lie') joint(root,'raised').add(shoe)
+      if(look.pose==='lean'){
+        shoe.name='planted'+sign
+        root.add(shoe)
+      }else if(look.hair==='scarf'||look.pose==='lie') joint(root,'raised').add(shoe)
       else body.add(shoe)
     }
   }
@@ -262,7 +265,7 @@ export function person(models:Models,look:PersonLook) {
     root.add(knot)
   }
   bake(root,{skin:look.skin,robe:look.robe,sash:look.sash,hair:look.hairColor,brow:look.hair==='scarf'?'#39251e':look.hairColor},
-    name=>name==='reed'||name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
+    name=>name.startsWith('planted')||name==='board'||name==='reed'||name==='foot_L'||name==='foot_R'||name==='shodLeft'||name==='palm'||name==='hand_R'||name==='knot'||name==='stones'||name==='crossed'||name==='feet'||name==='raised'||
       (changeFeet||extras.includes('mud'))&&name.startsWith('body_')||/^(head|upperArm_|forearm_|grass|brows_|lid_|pupil_|tear_|rim_|mouth_|sweat)/.test(name))
   if(extras.includes('handWraps')) for(const side of sides) wraps(joint(root,'hand_'+side))
   dress(root,look)

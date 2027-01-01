@@ -892,3 +892,254 @@ it('B34 focus and pick the cloak separately, then hide it',async()=>{
     stage.dispose()
   }
 })
+
+import { leanAngle, panTop } from './weights'
+import { cupAt } from './pour'
+import { cupSeconds, pourDuration } from './timing'
+import { performanceFor } from './play'
+
+const weighing:CastMember[]=[
+  {id:'worker',name:'worker',spot:'left',look:{...b34Look,pose:'lean',extras:['waistBag']}},
+  {id:'balance',name:'balance',spot:'center',look:{kind:'thing',model:'scale',left:'one',right:'two'}},
+  {id:'one',name:'one',spot:'center',look:{kind:'thing',model:'weightStone',size:'small'}},
+  {id:'two',name:'two',spot:'offstage',look:{kind:'thing',model:'weightStone',size:'large',heldBy:'worker'}}
+]
+
+it('B39 keeps the feet planted and the pans level during the two transitions',async()=>{
+  const models=await load('/')
+  const person=new Actor(models,weighing[0],0)
+  const scale=new Actor(models,weighing[1],1)
+  person.update(0)
+  const foot=joint(person.root,'planted1')
+  const start=foot.getWorldPosition(new T.Vector3())
+  const heights:number[]=[]
+  const angles:number[]=[]
+  expect(person.rig.rotation.z).toBeCloseTo(-leanAngle)
+  const bag=joint(person.rig,'waistBag')
+  person.showExtra('waistBag',false)
+  expect(bag.scale.z).toBeLessThan(.3)
+  void person.act('talk',0)
+  void person.act('nod',0)
+  scale.showExtra('tiltRight',false)
+  for(let i=0;i<=24;i++){
+    const time=i/20
+    if(i===8) person.showExtra('lean',false,time)
+    person.update(time)
+    scale.update(time)
+    heights.push(person.point().y)
+    angles.push(joint(scale.rig,'beam').rotation.z)
+    expect(foot.getWorldPosition(new T.Vector3()).distanceTo(start)).toBeLessThan(.001)
+    for(const name of ['left','right']){
+      const up=joint(scale.rig,name).localToWorld(new T.Vector3(0,1,0))
+      const base=joint(scale.rig,name).getWorldPosition(new T.Vector3())
+      expect(up.sub(base).y).toBeCloseTo(1)
+    }
+  }
+  expect(Math.max(...heights)).toBeGreaterThan(heights.at(-1)!)
+  expect(angles[5]).toBeLessThan(-leanAngle)
+  expect(angles[12]).toBeGreaterThan(-leanAngle)
+  expect(angles[18]).toBeLessThan(-leanAngle)
+  expect(joint(scale.rig,'beam').rotation.z).toBeCloseTo(-leanAngle)
+  expect(person.rig.rotation.z).toBeCloseTo(0)
+})
+
+it('B39 picks the balance, bag and both stones, then restores a comparison',async()=>{
+  for(const [clientWidth,clientHeight] of [[390,844],[1440,900]]){
+    const stage=createStage({clientWidth,clientHeight} as HTMLCanvasElement,{base:'/'})
+    await stage.setCast(weighing)
+    tick(100)
+    const {manual,advance}=windowMock.__scene
+    manual(true)
+    stage.highlight(['balance','worker.waistBag','one','two'])
+    for(const id of ['balance','worker.waistBag','one']){
+      stage.focus(id)
+      advance(1)
+      expect(stage.pick(clientWidth/2,clientHeight/2),id).toBe(id)
+    }
+    stage.show('one',false)
+    stage.focus('balance')
+    advance(.1)
+    expect(stage.anchor('one').visible).toBe(false)
+    stage.show('worker.waistBag',false)
+    stage.show('worker.lean',false)
+    stage.focus('two')
+    advance(1)
+    expect(stage.pick(clientWidth/2,clientHeight/2)).toBe('two')
+    stage.show('balance.compare',false)
+    stage.show('balance.tiltRight',false)
+    stage.focus('balance')
+    advance(2)
+    const rocks:T.Object3D[]=[]
+    world.traverseVisible(o=>{if(o.name==='weightStone') rocks.push(o)})
+    expect(rocks).toHaveLength(2)
+    expect(rocks[1].scale.x/rocks[0].scale.x).toBeGreaterThan(1.5)
+    for(const [i,rock] of rocks.entries()){
+      const pan=joint(world,i===0?'left':'right')
+      const base=pan.localToWorld(new T.Vector3(0,panTop,0))
+      expect(rock.getWorldPosition(new T.Vector3()).distanceTo(base)).toBeLessThan(.001)
+      const point=rock.localToWorld(new T.Vector3(0,1,0)).project(camera)
+      expect(Math.abs(point.x)).toBeLessThan(.8)
+      expect(Math.abs(point.y)).toBeLessThan(.8)
+    }
+    stage.show('one',false)
+    stage.show('balance.compare',false)
+    advance(.1)
+    expect(stage.anchor('one').visible).toBe(true)
+    stage.play([{do:'wide',stones:true}],{index:0,lines:[],say:()=>{},react:()=>{}})
+    advance(.1)
+    const rows=world.children.filter(o=>o.name==='queueStone') as T.InstancedMesh[]
+    expect(rows.reduce((sum,row)=>sum+row.count,0)).toBeGreaterThan(0)
+    stage.report()
+    expect(rows.every(row=>!row.count)).toBe(true)
+    stage.dispose()
+  }
+})
+
+it('B39 pauses after the requested cup and keeps the last cup and queue in contact',async()=>{
+  const shot={do:'pour',who:'worker',cups:6,pauseAfter:5,pauseSeconds:2} as const
+  expect(cupAt(shot,5*cupSeconds+1).total).toBeCloseTo(5/6)
+  expect(cupAt(shot,pourDuration(shot)).total).toBe(1)
+  const models=await load('/')
+  const people=new Map<string,Actor>()
+  for(const id of ['worker','a','b']) people.set(id,new Actor(models,{...weighing[0],id},0))
+  const actor=people.get('worker')!
+  const options={index:0,lines:[],say:()=>{},react:()=>{}}
+  const play=performanceFor(people,new T.Mesh(),shot,options,()=>0,true)
+  play.advance(.52*cupSeconds)
+  actor.update(0)
+  play.contact()
+  const grains=joint(actor.root,'wheat')
+  const cup=joint(actor.root,'grainCup')
+  const sack=joint(actor.root,'grainSack')
+  const palm=joint(actor.rig,'hand_R').localToWorld(new T.Vector3(0,-.07,0))
+  expect(cup.getWorldPosition(new T.Vector3()).distanceTo(palm)).toBeLessThan(.12)
+  const stream=grains.children.filter(o=>o.visible)
+  expect(stream.length).toBeGreaterThan(5)
+  const lip=cup.localToWorld(new T.Vector3(.119,.103,0))
+  expect(stream.at(-1)!.getWorldPosition(new T.Vector3()).distanceTo(lip)).toBeLessThan(.07)
+  const falling=stream[0].getWorldPosition(new T.Vector3())
+  const opening=sack.getWorldPosition(new T.Vector3())
+  expect(Math.hypot(falling.x-opening.x,falling.z-opening.z)).toBeLessThan(.24)
+  const before=sack.children[0].scale.x
+  play.skip()
+  play.contact()
+  expect(grains.children.some(o=>o.visible)).toBe(false)
+  expect(sack.children[0].scale.x).toBeGreaterThan(before)
+  const queue=performanceFor(people,new T.Mesh(),{do:'wide',stones:true},options,()=>0,true)
+  people.forEach(a=>a.update(1))
+  queue.contact()
+  for(const a of people.values()){
+    const rock=joint(a.rig,'endingStone')
+    const bounds=new T.Box3().setFromObject(rock)
+    for(const side of ['L','R']){
+      const hand=joint(a.rig,'hand_'+side)
+      const palm=hand.localToWorld(new T.Vector3(0,-.064,0))
+      expect(bounds.distanceToPoint(palm),a.member.id+side).toBeLessThan(.035)
+    }
+  }
+})
+
+it('Heavy stone: framing, seated pose, spacing and the second scene cue across three sizes',async()=>{
+  const c=cases.find(c=>c.id==='heavy-stone')!
+  for(const [clientWidth,clientHeight] of [[390,844],[844,390],[1440,900]]){
+    const stage=createStage({clientWidth,clientHeight} as HTMLCanvasElement,{base:'/'})
+    await stage.setCast(c.cast as CastMember[])
+    tick(100)
+    const {advance,manual}=windowMock.__scene
+    manual(true)
+    stage.highlight(Object.keys(c.targets))
+    stage.focus('desk')
+    advance(1)
+    const witness=stage.probe!().bodies.find(b=>b.id==='witness')
+    if(witness?.visible) expect(witness.blocked).toBe(false)
+    if(clientWidth===390){
+      stage.setInsets({top:225,bottom:244,left:0,right:0})
+      stage.focus('sack')
+      advance(1)
+      const buyer=stage.probe!().bodies.find(b=>b.id==='buyer')!
+      if(buyer) expect(buyer.head[1]).toBeGreaterThan(285)
+    }
+    stage.show('trader.waistBag',false)
+    stage.focus('rock','whole')
+    advance(1)
+    const bag=joint(world,'waistBag')
+    const stone=world.getObjectsByProperty('name','weightStone').find(part=>part.scale.x>.16)!
+    const face=joint(bag.parent!,'head')
+    const screen=(part:T.Object3D)=>part.getWorldPosition(new T.Vector3()).project(camera)
+    for(const part of [face,bag,stone]){
+      const point=screen(part)
+      expect(Math.max(Math.abs(point.x),Math.abs(point.y)),part.name).toBeLessThan(1)
+    }
+    expect(screen(stone).y).toBeLessThan(screen(face).y)
+    expect(Math.abs(screen(stone).x)).toBeLessThan(.2)
+    stage.setInsets({top:0,bottom:0,left:0,right:0})
+    stage.focus('trader')
+    advance(1)
+    expect(stage.anchor('rock').visible).toBe(false)
+    const options={index:0,lines:[],say(){},react(){}}
+    stage.play([{do:'sitScale',who:'trader'}],options)
+    advance(1.5)
+    const seat=joint(world,'seatedRobe')
+    const pan=joint(world,'seatPan')
+    expect(joint(bag.parent!,'raised').visible).toBe(true)
+    const headBounds=new T.Box3().setFromObject(face)
+    for(const name of ['grainPan','seatPan']){
+      const suspension=joint(world,name)
+      const cords=suspension.children.filter(child=>child instanceof T.Mesh&&child.geometry.type==='CylinderGeometry')
+      expect(cords).toHaveLength(3)
+      for(const child of suspension.children){
+        if(child instanceof T.Mesh) expect(new T.Box3().setFromObject(child,true).intersectsBox(headBounds)).toBe(false)
+      }
+    }
+    for(const side of ['L','R']){
+      const foot=joint(seat,'foot_'+side)
+      expect(new T.Box3().setFromObject(foot).min.y).toBeGreaterThanOrEqual(seat.position.y)
+      expect(joint(bag.parent!,'hand_'+side).getWorldPosition(new T.Vector3()).y).toBeGreaterThan(seat.position.y+.08)
+    }
+    expect(pan.getWorldPosition(new T.Vector3()).y).toBeLessThan(1.42)
+    expect(joint(world,'grainPan').getWorldPosition(new T.Vector3()).y).toBeGreaterThan(1.42)
+    expect(Math.abs(screen(face).x)).toBeLessThan(1)
+    expect(Math.abs(screen(face).y)).toBeLessThan(1)
+    for(const side of ['L','R']){
+      const knee=joint(seat,'knee_'+side).localToWorld(new T.Vector3(0,.95,0))
+      expect(joint(bag.parent!,'hand_'+side).getWorldPosition(new T.Vector3()).distanceTo(knee)).toBeLessThan(.08)
+    }
+    stage.show('trader.waistBag',true)
+    const scenes=c.success.scenes
+    stage.play(scenes[0].steps as import('./contract').Shot[],options)
+    advance(1)
+    const people=stage.probe!().bodies
+    for(const [i,a] of people.entries()) for(const b of people.slice(i+1)){
+      expect(Math.hypot(a.feet[0]-b.feet[0],a.feet[2]-b.feet[2])).toBeGreaterThan(.85*(a.radius+b.radius))
+    }
+    stage.play(scenes[1].steps as import('./contract').Shot[],{
+      ...options,lines:scenes[1].lines as import('./contract').EndingLine[]
+    })
+    advance(2.7)
+    expect(bag.scale.z).toBe(1)
+    advance(.2)
+    expect(bag.scale.z).toBeCloseTo(.22)
+    advance(1)
+    expect(bag.parent!.rotation.z).toBeCloseTo(0)
+    stage.play(c.success.scenes[2].steps as import('./contract').Shot[],options)
+    advance(1)
+    expect(joint(world,'beam').rotation.z).toBeCloseTo(0)
+    expect(bag.scale.z).toBeCloseTo(.22)
+    expect(bag.parent!.rotation.z).toBeCloseTo(0)
+    expect(joint(world,'endingBeans').parent?.name).toBe('left')
+    expect(joint(world,'endingWeight').parent?.name).toBe('right')
+    stage.play(c.success.scenes[3].steps as import('./contract').Shot[],options)
+    advance(1)
+    expect(bag.scale.z).toBeCloseTo(.22)
+    expect(bag.parent!.rotation.z).toBeCloseTo(0)
+    const loaves=world.getObjectsByProperty('name','flatbread')
+    expect(loaves).toHaveLength(2)
+    for(const [i,side] of ['R','L'].entries()){
+      const palm=joint(loaves[i].parent!.parent!,'hand_'+side)
+      expect(palm.getWorldPosition(new T.Vector3()).distanceTo(loaves[i].getWorldPosition(new T.Vector3()))).toBeLessThan(.12)
+    }
+    expect(loaves[0].parent!.parent!.getObjectByName('board')?.visible).toBeFalsy()
+    stage.dispose()
+    await stage.ready
+  }
+})

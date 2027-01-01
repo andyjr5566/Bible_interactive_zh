@@ -3,6 +3,9 @@ import { lidHeight, tabletop } from './handmade'
 import { Actor, clamp, ease } from './actor'
 import { joint, vector } from './models'
 import { drape, reach } from './props'
+import { grainBag } from './grainBag'
+import { carryStone, sitScale, stoneRadius, weightStone, panTop } from './weights'
+import { pour } from './pour'
 import { timeline } from './timing'
 import type { Shot, ShotOptions, Probe } from './contract'
 
@@ -30,6 +33,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     actor.rig.visible=true
     actor.halo.visible=false
     actor.root.position.set(10+Array.from(actors.values()).indexOf(actor)*3,0,-2)
+    actor.clearEndingProps()
     actor.rig.getObjectByName('endingBag')?.removeFromParent()
     actor.rig.getObjectByName('endingBread')?.removeFromParent()
     actor.walk=actor.pull=actor.feed=actor.pant=actor.glance=actor.reach=actor.carrying=0
@@ -58,11 +62,55 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
-  if(shot.do==='give'&&item?.kind==='thing'&&item.model==='purse'){
+  if(shot.do==='sitScale'){
+    const seated=stand(shot.who,0)
+    const animate=sitScale(seated)
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>animate(progress)
+    span=4.25
+    height=2.85
+    level=1.12
+    tilt=.14
+  }else if(shot.do==='weighBeans'){
+    stand(shot.who[0],-1.12,-.34,.32)
+    stand(shot.who[1],1.12,-.34,-.32)
+    const scale=stand(shot.what,0,.36)
+    const beam=joint(scale.rig,'beam')
+    scale.showExtra('tiltRight',true,now()-2)
+    const beans=grainBag(true,true)
+    beans.name='endingBeans'
+    beans.scale.setScalar(.64)
+    beans.position.y=panTop
+    const stone=weightStone('large')
+    stone.name='endingWeight'
+    stone.position.y=panTop
+    joint(beam,'left').add(beans)
+    joint(beam,'right').add(stone)
+    span=3.32
+    height=2.6
+    tilt=.13
+  }else if(shot.do==='pour'){
+    const worker=stand(shot.who,shot.watch?.length?-.45:0,0,-.16)
+    const gap=shot.fabric?1.16:.88
+    const watchers=(shot.watch??[]).map((id,i)=>{
+      const witness=shot.fabric&&shot.cups===5&&id==='witness'
+      return stand(id,.62+i*gap,witness?-.76:-.58,witness?-.22:-.52)
+    })
+    span=watchers.length?1.95+gap*watchers.length:1.68
+    center=watchers.length?(watchers.length-1)*gap/2:0
+    height=2.35
+    level=.98
+    tilt=.16
+    const animate=pour(worker,shot,watchers)
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>animate(progress)
+  }else if(shot.do==='give'&&item?.kind==='thing'&&(item.model==='purse'||item.model==='weightStone')){
     const start=tall?-1.05:-1.58
     const from=stand(shot.from,start,0,.65)
     const to=stand(shot.to,.57,0,-.65)
-    const purse=stand(shot.what,0)
+    const object=stand(shot.what,0)
     span=tall?3.65:4.8
     height=2.5
     linked.push([shot.from,shot.what],[shot.to,shot.what])
@@ -86,8 +134,11 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
         reach(from,'L',meeting,Math.sin(passed*pi))
         reach(to,'R',meeting,Math.sin(passed*pi))
       }
-      purse.root.position.lerpVectors(left,meeting,Math.min(1,passed*2)).lerp(right,hold)
-      purse.root.position.y-=.18
+      object.root.position.lerpVectors(left,meeting,Math.min(1,passed*2)).lerp(right,hold)
+      if(item.model==='weightStone'){
+        object.root.position.y-=stoneRadius(item.size)
+        object.root.position.z+=.06
+      }else object.root.position.y-=.18
     }
   }else if(shot.do==='roll'){
     const start=tall?-1.15:-1.65
@@ -320,6 +371,10 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     const lying=(shot.show??[]).filter(id=>{const {look}=get(id).member;return look.kind==='person'&&look.pose==='lie'})
     // 前面躺著一排人的時候，只有要說話的人站在後面，不然看不出誰躺著
     const front=people.filter(a=>shot.who?shot.who.includes(a.member.id):lying.length?options.lines.some(l=>l[0]===a.member.name||(l[2] as {on?:string}|undefined)?.on===a.member.id):!offstage.includes(a.member.name)&&(!offstage.length||options.lines.some(l=>l[0]===a.member.name)))
+    if(shot.stones&&shot.who){
+      const order=shot.who
+      front.sort((a,b)=>order.indexOf(a.member.id)-order.indexOf(b.member.id))
+    }
     const gap=tall?1.04:1.5
     // 站著的人放在兩張草蓆中間的後面，頭才不會和躺著的人疊在一起
     if(lying.length) front.forEach((actor,i)=>stand(actor.member.id,(i-(front.length-1)/2+(front.length%2===lying.length%2?.5:0))*gap,-1.1))
@@ -342,6 +397,24 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
       tilt=.38
     }else span=tall?Math.max(2.4,front.length*.84+.5,lying.length*gap+.2):6.7
     if(!shot.leave){height=3.1;tilt=.24}
+    if(shot.stones){
+      const spacing=tall?.99:1.16
+      front.forEach((actor,i)=>{
+        actor.root.position.set((i-(front.length-1)/2)*spacing,0,i%2?-.35:0)
+        actor.yaw=0
+      })
+      span=front.length*spacing+.42
+      height=2.55
+      if(shot.bread){
+        const baker=get(shot.bread)
+        baker.prop('pen').visible=false
+        for(const name of ['board','reed']){
+          const prop=baker.rig.getObjectByName(name)
+          if(prop) prop.visible=false
+        }
+      }
+      contact=()=>front.forEach((actor,i)=>carryStone(actor,i,actor.member.id===shot.bread))
+    }
     const row=(i:number)=>(i-(lying.length-1)/2)*gap
     lying.forEach((id,i)=>stand(id,row(i),.9).sit())
     const mats=(shot.show??[]).filter(id=>lying.length&&get(id).member.look.kind==='thing'&&(get(id).member.look as {model:string}).model==='mat')
@@ -379,7 +452,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     turns(){moods(shot.turns)}
   })
   play.advance(0)
-  return {...play,get status(){return play.status},get aisle(){return aisle},subjects,linked,contact(){
+  return {...play,stones:shot.do==='wide'&&shot.stones,get status(){return play.status},get aisle(){return aisle},subjects,linked,contact(){
     contact()
     if(transfer){
       const progress=transfer.from.gesture==='drape'?transfer.from.progress(now()):1

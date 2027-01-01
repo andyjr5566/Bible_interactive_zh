@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { endingFor, cases, fresh, fill, file, decide, ready, retry } from './game'
+import { act, tip, endingFor, cases, fresh, fill, file, decide, ready, retry } from './game'
 import { nextGuide, type Seen } from './guide'
 import { folder } from '../ui/pages'
 
@@ -38,4 +38,19 @@ test('重審錯在查明時清空判決，錯在判決時亮出錯格與隔天�
   s.tab='verdict';for(let i=0;i<c.solutions[0].length;i++){s.slotOn=i;fill(c,s,c.solutions[0][i])}
   s.phase='result';s.next='sold';s.filed=[...c.correct]
   s.verdict.what='neighbor';retry(c,s);expect(s.flags.length).toBeGreaterThan(0);expect(s.verdictSaid?.[0][1]).toBe(endingFor(c,{...s,next:'sold'}).hint)
+})
+
+test('heavy-stone: one question per target, before touching anything',()=>{
+  const c=cases.find(c=>c.id==='heavy-stone')!
+  const s=fresh(c)
+  s.phase='play'
+  for(const id of Object.keys(c.targets)) act(c,s,'ask',id)
+  expect(s.items).toEqual([])
+  expect(ready(c,s)).toBe(false)
+  expect(tip(c,s).slice(2)).toEqual(['摸摸秤。','desk'])
+  s.tab='facts'
+  const page=folder(c,s)
+  for(const id of s.cards) expect(page).toContain(c.cards[id].text)
+  expect(page).toContain('disabled')
+  expect(c.verdictSentence).toContain('{0}')
 })

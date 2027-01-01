@@ -121,6 +121,29 @@
       2
     ]
   },
+  "heavy-stone": {
+    "endings": [
+      {
+        "key": "missing",
+        "index": 0,
+        "label": "今天全營都在搶購"
+      },
+      {
+        "key": "smaller",
+        "index": 0,
+        "label": "今天全營的餅，只"
+      },
+      {
+        "key": "livestock",
+        "index": 0,
+        "label": "今天有人懷疑自己"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "dig-wage": {
     "endings": [
       {
