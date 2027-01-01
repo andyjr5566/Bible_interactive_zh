@@ -578,8 +578,8 @@ cards:
   decor: {from: "鄰居", text: "「這條繩子，掛在他帳棚門口當裝飾的。」", reads: {2: loose}}
   gored: {from: "老先生", text: "「上個月被那頭牛頂了。」", reads: {0: gores}}
   told: {from: "老先生", text: "「我當天就去告訴牛主人了。」", reads: {1: knew}}
-  patches: {from: "你", text: "牛主人的衣服補了三個洞，跟牛角一樣高", reads: {0: gores, 1: knew}}
-  newRope: {from: "你", text: "繩子又硬又直，沒打過結", reads: {2: loose}}
+  patches: {from: "你", text: "牛主人的衣服被牛角頂破三個洞。", reads: {0: gores, 1: knew}}
+  newRope: {from: "你", text: "繩子又硬又直，從來沒拴過牛。", reads: {2: loose}}
 checks:
   - match: {0: claimUnaware}
     again: [["亞倫", "「我真的不知道。」這句是牛說的？"], ["活牛", "哞。"]]

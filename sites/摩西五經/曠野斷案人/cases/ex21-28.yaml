@@ -124,8 +124,8 @@ targets: {woman: 婦人, father: 父親, messenger: 傳話的人, elder: 老先�
 verbs: {look: 看, ask: 問, touch: 摸, show: 拿給他看}
 items: {rope: 斷掉的繩子, record: 第一天的紀錄}
 readings:
-  never: {slot: 0, text: 這頭牛以前沒有頂過人}
-  known: {slot: 0, text: 有人告訴過她，這頭牛會頂人}
+  never: {slot: 0, text: 沒有人告訴過婦人，這頭牛以前也沒有頂過人}
+  known: {slot: 0, text: 有人告訴過婦人，這頭牛會頂人}
   tied: {slot: 1, text: 她每天都拴牛}
   loose: {slot: 1, text: 她平常沒有拴牛}
 scene:
@@ -331,7 +331,7 @@ hints:
   second: 再看看地上的東西
   more: 還沒問清楚，可以問亞倫
 heard: [ask/messenger, ask/elder, ask/woman]
-questions: [這頭牛以前頂過人嗎？, 婦人平常有把牛拴好嗎？]
+questions: [有人告訴過婦人，這頭牛會頂人嗎？, 婦人平常有把牛拴好嗎？]
 doubts:
 - [有人告訴過她嗎？是誰？, 再問問傳話的人。, messenger]
 - [再看看那條繩子。, 摸摸牛的脖子。, ox]
@@ -345,8 +345,8 @@ cards:
   daily: {from: 婦人, text: 「我每天晚上都拴牠。」, reads: {1: tied}}
   repair: {from: 婦人, text: 「斷了我就再接。」, reads: {1: tied}}
   dailyWitness: {from: 牛主人, text: 「她每天都拴。」, reads: {1: tied}}
-  knots: {from: 你, text: 繩子上接過七個結, reads: {1: tied}}
-  neck: {from: 你, text: 牛脖子上磨平的一圈, reads: {1: tied}}
+  knots: {from: 你, text: 繩子上接過七個結，斷了就再接。, reads: {1: tied}}
+  neck: {from: 你, text: 牛脖子磨平了一圈，是天天拴出來的。, reads: {1: tied}}
 checks:
 - match: {0: [daily, repair, dailyWitness, knots, neck], 1: [years, rumor, pointed, me, mistake]}
   again:

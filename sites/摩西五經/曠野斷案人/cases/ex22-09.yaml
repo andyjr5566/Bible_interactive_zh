@@ -467,7 +467,7 @@ cards:
   chewed: {from: 左邊的人, text: 「我家的驢咬的。」, reads: {0: left}}
   teeth: {from: 右邊的人, text: 「我自己咬的！肚子餓的時候。」, reads: {0: right}}
   wash: {from: 左邊的人, text: 「這件是我早上親手洗的。」, reads: {0: left}}
-  wool: {from: 亞倫, text: 「毛線卡牙縫，跟外衣同色。」, reads: {0: left}}
+  wool: {from: 你, text: 左邊的人的驢，牙縫裡卡著外衣的毛線。, reads: {0: left}}
   return: {from: 右邊的人, text: 「外衣還你，算我幫你收。」, reads: {0: left}}
   years: {from: 右邊的人, text: 「這件是我的，我穿很多年了。」, reads: {0: right}}
   hang: {from: 左邊的人, text: 「夾著兩個木夾在繩子上曬。」, reads: {1: line}}

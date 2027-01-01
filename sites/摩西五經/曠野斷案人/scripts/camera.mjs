@@ -8,7 +8,7 @@ async function open() {
   for (let i = 0; i < 100 && !(await js("!!window.__game&&!!document.querySelector('main [data-action=begin]')").catch(() => 0)); i++) await sleep(150);
   await js("try{localStorage.setItem('wilderness-judge:guide','off')}catch{};document.querySelector('main [data-action=begin]').click()");
   await sleep(400); await js("document.querySelector('[data-action=begin]')?.click()");
-  const quiet = async () => { for (let i = 0; i < 120; i++) { await sleep(150); if (!(await js("document.querySelector('canvas').dataset.speaking"))) return } };
+  const quiet = async () => { for (let i = 0; i < 600; i++) { await sleep(150); if (!(await js("document.querySelector('canvas').dataset.speaking"))) return } throw Error("對話超時") };
   const press = (a, k = '') => js(`(()=>{const b=[...document.querySelectorAll('[data-action="${a}"]')].find(e=>e.dataset.id===${JSON.stringify(k)}&&e.getClientRects().length&&!e.disabled);if(b)b.click();return !!b})()`);
   const cam = () => js("document.querySelector('canvas').dataset.camera??'?'");
   await js("document.querySelector('main .dialogue')?.click()"); await quiet();

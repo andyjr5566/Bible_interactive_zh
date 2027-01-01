@@ -397,8 +397,8 @@ cards:
   admitted: {from: 打人的, text: 「……我只是想嚇他。石頭飛得比我想的快。」, reads: {0: struck}}
   denial: {from: 打人的, text: 「我沒有碰到他，他自己跌倒的。」, reads: {0: fallen}}
   careless: {from: 打人的, text: 「他走路本來就不看路。」, reads: {0: fallen}}
-  tracks: {from: 你, text: 一串腳印從草蓆到湯鍋, reads: {1: walking}}
-  hidden: {from: 你, text: 草蓆底下藏著一根杖, reads: {1: walking}}
+  tracks: {from: 你, text: 一串腳印從草蓆到湯鍋，是他自己走過去的。, reads: {1: walking}}
+  hidden: {from: 你, text: 草蓆底下藏著一根杖，他扶著它走路。, reads: {1: walking}}
   soup: {from: 躺著的人, text: 「夜裡湯很香，我就起得來了。」, reads: {1: walking}}
   never: {from: 躺著的人, text: 「我這輩子都起不來了。」, reads: {1: stuck}}
   toesCard: {from: 躺著的人, text: 「我連腳趾都不敢動。」, reads: {1: stuck}}
@@ -433,7 +433,7 @@ checks:
   again:
   - [躺著的人, 對！起不來！, {mood: smug, act: nod}]
   - [亞倫, 那草蓆旁邊的腳印是誰的？, {act: point}]
-happened: 兩人搶著打水，一個人傷了腿。
+happened: 兩人搶著打水，一個人傷了腿
 lawAsk: 先看他是不是被打傷，再看他起不起得來。
 lawNote: 「扶杖而出」就是拄著杖走出去。「可算無罪」指不用按殺人受罰，仍要賠工錢、醫好傷。
 account:

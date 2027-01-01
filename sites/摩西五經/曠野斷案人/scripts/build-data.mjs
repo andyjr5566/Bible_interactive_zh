@@ -22,15 +22,15 @@ const dialogue = {
   'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
 }
 const lookFields = {
-  person: 'kind body pose robe sash skin hair hairColor beard brows extras cloak2',
+  person: 'kind body pose robe sash skin hair hairColor beard brows extras cloak2 group',
   animal: 'kind model coat dead hornCloth patch wornNeck tethered fakeEars sandals',
-  thing: 'kind model knots legs cover bread from to heldBy under strap purse color left right tilt size level donkey'
+  thing: 'kind model knots legs cover bread from to heldBy under strap purse color left right tilt size level donkey impactTruth'
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot'
 }
-const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag'.split(' ')
+const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag spoon waterJars clayMark'.split(' ')
 
 function validateLook({id,look},file){
   if(id==='judge'&&look===undefined) return
@@ -64,6 +64,8 @@ function validateLook({id,look},file){
 function validateEndings(data,file){
   const required = {
     passCoat:['from','to'],offerBread:['from','to'],pickPen:['from','to'],
+    carryPot:['who','what'],serveSoup:['who','what'],waitSoup:['who','what'],inspectBreak:['who','what'],
+    cloudClaims:['who'],rehearse:['who'],checkMarks:['who'],
     liftTogether:['who'],wipeFaces:['who'],detour:['who'],doorPile:['who'],handReins:['who'],relay:['who'],liftAlone:['who'],
     release:['what'],chase:['what'],trail:['what','who'],halfCoat:['who'],laundry:['who'],
     pour:['who','cups'],give:['from','to','what'],offer:['from','to','what'],take:['who','what'],
@@ -89,7 +91,7 @@ function validateEndings(data,file){
       const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
+      const group=['carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
       if(['release','chase','trail'].includes(kind)){
@@ -108,6 +110,10 @@ function validateEndings(data,file){
           roles.push(...shot.watch)
         }
       }
+      const potRoles={carryPot:5,serveSoup:1,waitSoup:3,inspectBreak:4}
+      if(kind in potRoles){
+        assert((roles.length===potRoles[kind]||kind==='inspectBreak'&&roles.length===1)&&cast.get(shot.what)?.look.model===(kind==='inspectBreak'?'brokenPot':'cookingPot'),where+' 陶鍋')
+      }
       if(kind==='weighBeans') assert(cast.get(shot.what)?.look.model==='scale',where+' 秤')
       if(shot.bread) assert(shot.stones&&shot.who.includes(shot.bread),where+' 乾餅')
       if('stones' in shot) assert(typeof shot.stones==='boolean'&&(!shot.stones||!shot.leave&&!shot.show),where+' stones')
@@ -116,11 +122,11 @@ function validateEndings(data,file){
         assert(data.cast.some(m=>m.look?.model==='mound'),where+' mound')
         assert(roles.length===(kind==='liftAlone'?1:kind==='relay'?3:2),where+' mound')
         if(kind==='liftTogether') roles.push('donkey')
-      }else if(group) assert(['halfCoat','laundry','walk','wide'].includes(kind)?roles.length>0:roles.length===2,where+' 人數')
+      }else if(group&&!(kind in potRoles)) assert(['halfCoat','laundry','walk','wide'].includes(kind)?roles.length>0:roles.length===2,where+' 人數')
       const item=cast.get(shot.what)?.look
       if(kind==='roll'){
         assert(item?.model==='table'&&cast.get(shot.to)?.look.model==='well',where+' 圓桌和井')
-      }else if(shot.what&&!['weighBeans','release','trail','chase'].includes(kind)){
+      }else if(shot.what&&!(kind in potRoles)&&!['weighBeans','release','trail','chase'].includes(kind)){
         assert(item?.kind==='animal'||kind==='give'&&['purse','weightStone'].includes(item?.model),where+' 交付物 '+shot.what)
       }
       if(shot.show) assert(Array.isArray(shot.show)&&shot.show.every(id=>cast.get(id)?.look.kind==='thing'||cast.get(id)?.look.pose==='lie'),where+' show 只能放東西或躺著的人')
@@ -165,6 +171,8 @@ const cases = files.map(file => {
   for (const member of data.cast) {
     validateLook(member,file)
     const look=member.look
+    if(look?.group) assert(data.cast.some(m=>m.id===look.group&&m.look?.group===look.group),file+' '+member.id+' group')
+    if(look?.impactTruth) assert(look.model==='brokenPot'&&[look.impactTruth].flat().every(truth=>data.truths.includes(truth)),file+' '+member.id+' impactTruth')
     if(look?.model==='scale'){
       for(const id of [look.left,look.right]){
         if(!id) continue
@@ -284,7 +292,7 @@ const cases = files.map(file => {
   }
   const {events,point} = data.account ?? {}
   assert(events?.length>=3 && events.length<=5 && events.every(([when,what])=>[...when].length<=5 && [...what].length<=40) &&
-    point && [...point].length<=24, file+' 案件始末 account：三到五件事，時間五個字內、每件四十字內，重點二十四字內')
+    point && [...point].length<=25, file+' 案件始末 account：三到五件事，時間五個字內、每件四十字內，重點二十五字內')
   const saved = IN_VAULT ? null : JSON.parse(read('src/data/cases.json')).find(c => c.id === data.id || (!c.law && c.id === data.law))
   function extract(verse, previous) {
     if (IN_VAULT) {

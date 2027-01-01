@@ -67,6 +67,10 @@ function sceneText(c, scenes) {
       relay: who + '隔著亞倫傳話', liftTogether: who + '一起把東西抬開', liftAlone: who + '一個人把東西抬開',
       wipeFaces: who + '抹臉', detour: '隊伍繞過路上倒的東西', doorPile: '門口堆滿家具，大家坐著等', handReins: '路過的人牽著驢，把繩子交給亞倫',
       pour: who + '倒出' + step.cups + '杯麥子', weighBeans: who + '用秤量豆子',
+      carryPot: who + '一起送新鍋，四人扛鍋，一人接收',
+      serveSoup: who + '煮熱湯', waitSoup: who + '伸出湯匙排隊等湯',
+      inspectBreak: who + '查看側面撞破的鍋子', cloudClaims: '排隊的人三人一組指著雲',
+      rehearse: '排隊的人兩兩對詞、咳嗽', checkMarks: who + '在板上畫三個勾',
       sitScale: who + '坐上秤'
     }
     assert(actions[step.do], c.title + ' 有新動作需要補上說明')

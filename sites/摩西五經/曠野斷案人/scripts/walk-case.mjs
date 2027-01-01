@@ -349,6 +349,9 @@ async function walk(size, url, launch, sleep) {
       }
       if (step.shot || step.reply) {
         await sleep(step.shot ? 1000 : 30)
+        // 電腦忙的時候一秒還不夠卷軸展開；等畫面上會結束的動畫走完再量，最多等八秒。
+        if (step.shot) await t.evaluate(`Promise.race([new Promise(done=>setTimeout(done,8000)),
+          Promise.all(document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.getComputedTiming().endTime<1e4).map(a=>a.finished.catch(()=>0)))]).then(()=>true)`)
         for (const issue of await t.evaluate('('+measure+')()')) issues.push(label + ' ' + issue)
       }
       if (step.shot) {

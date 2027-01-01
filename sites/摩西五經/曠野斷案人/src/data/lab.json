@@ -1,4 +1,22 @@
 {
+  "three-witnesses": {
+    "endings": [
+      {
+        "key": "clouds",
+        "index": 0,
+        "label": "今天大家都三個三"
+      },
+      {
+        "key": "practice",
+        "index": 0,
+        "label": "今天排隊的人一半"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "lying-man": {
     "endings": [
       {

@@ -81,6 +81,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     return true
   }
   function stop(){
+    stage.endGesture?.()
+    stage.present?.('')
     generation++
     finishLine?.()
     wake?.()
@@ -272,6 +274,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     guide.reposition()
   }
   function render(){
+    stage.setTruth?.(s.truth)
     syncMusic()
     const newTitle=save()
     const story = s.phase==='story'
@@ -311,7 +314,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       renderDialogue()
     } else if (story) {
       names.innerHTML = people
-        .map(m=>button('target',m.name,m.id,false,true)).join('')
+        .map(m=>button('target',m.look.kind==='person'&&m.look.group?c.targets[m.id]:m.name,m.id,false,true)).join('')
       main.innerHTML = storyPaper(c.story,s.storyLines,'begin','開始審',flow.notice?'<small>'+flow.notice+'</small>':'')
     } else if (!showingAbout && s.phase==='acting') {
       main.innerHTML = '<div class="conversation skin-hide"><div class="dialogue" aria-live="polite"></div></div>'+button('skip','略過演出')
@@ -357,6 +360,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function respond(id:string,item=''){
     const beat = act(c,s,id,s.target,item)
+    stage.present?.(item)
     focus(s.target,id==='touch'&&c.id==='heavy-stone'?beat.lines[0]?.[2]?.frame:undefined)
     for (const hidden of [beat.hide].flat()) if (hidden) stage.show(hidden,false)
     s.choosing = false
@@ -381,6 +385,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     flow.light()
     void stage.setCast(c.cast).then(()=>{
       if (signal.aborted) return
+      stage.setTruth?.(s.truth)
       for (const id of s.hidden) stage.show(id,false)
       for (const member of people) {
         const mood = s.moods[member.id] ?? member.mood ?? c.intro.find(([who])=>who===member.name)?.[2]?.mood ?? 'calm'

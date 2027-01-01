@@ -275,6 +275,14 @@ export function createCrowd(scene:T.Scene){
         return (Math.floor(hops)+ease(hops%1))/3-ease(returning)
       }
       const targets=positions.slice(0,remaining).map((point,i)=>{
+        if(routeKind==='cloudClaims'||routeKind==='rehearse'){
+          const group=routeKind==='cloudClaims'?3:2
+          const row=Math.floor(i/6)
+          const gap=group===3?.85:.96
+          const column=i%6
+          const space=group===3?(column<3?-.28:.28):(Math.floor(column/2)-1)*.4
+          return point.set((column-2.5)*gap+space,0,-1.4-row*1.48)
+        }
         if(routeKind==='mound'||routeKind==='detour'){
           const z=-2.85-i*1.16
           const x=routeKind==='mound'?3.62+1.05*Math.sin(i*.8):1.83*Math.cos(z*.95)
@@ -317,7 +325,7 @@ export function createCrowd(scene:T.Scene){
         let rise=routeKind==='doorPile'?0:ending||routeKind==='mound'?1:0,jump=0,back=0,walk=0,turn=0,raise=0,open=0
         let lean=0,tilt=0,bob=0,nod=0
         const facing=opening||aisleGoal?judge:null
-        const yaw=routeKind==='detour'?-.75*sin(z*.95):Math.atan2((facing?.x??0)-x,(facing?.z??.3)-z)+.1*sin(3*i)
+        let yaw=routeKind==='detour'?-.75*sin(z*.95):Math.atan2((facing?.x??0)-x,(facing?.z??.3)-z)+.1*sin(3*i)
         let glance=0
         if(reaction==='hush'){
           glance=Math.atan2(judge.x-x,judge.z-z)-yaw
@@ -362,6 +370,20 @@ export function createCrowd(scene:T.Scene){
           const point=opening?judge:gaze??facing??new T.Vector3(0,0,.3)
           const desired=T.MathUtils.clamp(Math.atan2(point.x-x,point.z-z)-yaw+idleGlance,-.65,.65)
           glance+=facing?desired:(desired-glance)*(1-Math.exp(-dt*(1.25+.12*(i%4))))
+        }
+        if(routeKind==='cloudClaims'){
+          yaw=0
+          nod=-.55
+          raise=2.5+.22*sin(time*3+i)
+          open=.66
+        }
+        if(routeKind==='rehearse'){
+          yaw=-pair*1.08
+          const cough=Math.max(0,sin(time*3+Math.floor(i/2)))**8
+          open=.55+.42*sin(time*8+i)
+          nod=cough*.42
+          lean=cough*.15
+          raise=cough*1.2
         }
         if(routeKind==='detour') walk=time*.35
         const moving=expanded&&arrivals[i]<1
@@ -427,7 +449,8 @@ export function createCrowd(scene:T.Scene){
           if(stones){
             detail.position.set(side*.26,.88,0)
             detail.rotation.set(-1.34,0,-side*.23)
-          }else detail.rotation.set(swing,0,side*(.08+raise*.23))
+          }else if(routeKind==='cloudClaims') detail.rotation.set(side===1?-2.6:0,0,side*.35)
+          else detail.rotation.set(swing,0,side*(.08+raise*.23))
           detail.scale.set(1,1,1)
           place(arms,index,detail,body)
           hands.setMatrixAt(index,detail.matrix)

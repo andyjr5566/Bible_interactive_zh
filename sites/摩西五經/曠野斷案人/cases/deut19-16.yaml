@@ -1,0 +1,769 @@
+id: three-witnesses
+status: draft
+level: 1
+law: deut19-16
+title: 三個人都看見了
+number: 第十一案
+follows: enemy-donkey
+tone: 輕鬆
+crowdName: 排隊的人
+truths: [rehearsed, seen, lone]
+opening: 第十一案：三個人都看見了
+story:
+- 一早，營地裡「喀啦」一聲，一口大陶鍋破了。
+- 鍋主人說是挑水的人打破的，要他賠一口新鍋。
+- 有三個人說他們都看見了。
+- 是不是真的？摩西，你來審。
+intro:
+- [鍋主人, 摩西啊！快看我這口寶貝鍋，今天就這樣報銷了！叫他賠一口新的！, {mood: angry, act: point}]
+- [三個見證人, 我看見了！, {'on': [first, second, third], mood: smug, act: oath}]
+- [排隊的人, 三個人都看見，這下穩了吧？, {mood: shock, crowd: whisper}]
+- [挑水的人, 等一下……我只是提著水路過而已啊！, {mood: shock, act: shake}]
+book: 申命記
+openingVerse: {book: 出埃及記, ref: 出 18:16, chapter: 18, verses: [16]}
+laws:
+  falsehood:
+    ref: 申 19:18–19
+    chapter: 19
+    verses: [18, 19]
+    use: 查出有人作假見證害人，該怎麼罰
+    marks: [細細地查究, 作假見證, 待他如同他想要待的弟兄]
+  witnesses:
+    ref: 申 19:15
+    chapter: 19
+    verses: [15]
+    use: 幾個人作見證才可以定案
+    marks: [不可憑一個人的口作見證, 兩三個人的口作見證]
+  ban:
+    book: 出埃及記
+    ref: 出 23:1
+    chapter: 23
+    verses: [1]
+    use: 不可跟人一起作假見證
+    marks: [不可與惡人連手妄作見證]
+  borrowed:
+    book: 出埃及記
+    ref: 出 22:14
+    chapter: 22
+    verses: [14]
+    use: 向人借的牲畜受傷或死了，主人不在旁邊
+    marks: [向鄰舍借, 總要賠還]
+happened: 鍋主人的陶鍋破了，他要挑水的人賠一口新的
+lawAsk: 先查三個人說的是不是真的，不要只數有幾隻手舉起來。
+lawNote: 「作假見證」就是故意說假話，讓別人受罰。
+account:
+  events:
+  - [在吵什麼, 鍋主人的陶鍋破了，他要挑水的人賠一口新的。]
+  - [一開始, 鍋主人把鍋子倒扣著當凳子，一坐就破了，碎片黏在他衣服後面。]
+  - [後來, 他不想自己買新鍋，就找三個人來，說是挑水的人拿石頭打破的。]
+  - [接著, 他答應新鍋煮好請三個人喝湯，先發一人一支新湯匙，叫他們把話背好。]
+  - [現在, 三個人說的話一字不差，可是連鍋子是什麼顏色都答不對。]
+  point: 作假見證害人，原本想害人受什麼罰，自己就受什麼罰。
+cast:
+- id: owner
+  name: 鍋主人
+  spot: left
+  mood: angry
+  place: {wide: [-1.95, 0, 0.15, 0.27], tall: [-1.78, 0, 0.1, 0.22]}
+  look: {kind: person, body: round, robe: '#786397', sash: '#dbc376', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: mustache, brows: bushy, extras: [clayMark]}
+- id: water
+  name: 挑水的人
+  spot: right
+  mood: tired
+  place: {wide: [1.88, 0, 0.1, -0.46], tall: [1.78, 0, 0.15, -0.22]}
+  look: {kind: person, body: slim, robe: '#567a6e', sash: '#8c3340', skin: '#bd8357', hair: short, hairColor: '#3a2d25', beard: none, brows: thin, extras: [waterJars]}
+- id: first
+  name: 第一個人
+  spot: queue
+  mood: smug
+  place: {wide: [0, 0, -1.65, 0], tall: [0, 0, -1.8, 0]}
+  look: {kind: person, body: slim, robe: '#a68d68', sash: '#6b5a45', skin: '#bd8357', hair: curly, hairColor: '#443328', beard: none, brows: thick, group: first, extras: [spoon]}
+- id: second
+  name: 第二個人
+  spot: leftBack
+  mood: calm
+  place: {wide: [-1.06, 0, -1.82, 0.12], tall: [-1.04, 0, -1.98, 0.12]}
+  look: {kind: person, body: round, robe: '#a05234', sash: '#dfbc6e', skin: '#bd8357', hair: short, hairColor: '#443328', beard: short, brows: thick, group: first, extras: [spoon]}
+- id: third
+  name: 第三個人
+  spot: rightBack
+  mood: guilty
+  place: {wide: [1.06, 0, -1.82, -0.12], tall: [1.04, 0, -1.98, -0.12]}
+  look: {kind: person, body: slim, robe: '#527491', sash: '#ebcc86', skin: '#bd8357', hair: wrap, hairColor: '#443328', beard: none, brows: thin, group: first, extras: [spoon]}
+- id: aaron
+  name: 亞倫
+  spot: judge
+  mood: tired
+  place: {wide: [-3.45, 0, 0.55, 0.46], tall: [-2.98, 0, -0.65, 0.4]}
+  look: {kind: person, body: slim, robe: '#4a6382', sash: '#f1c980', skin: '#bd8357', hair: wrap, hairColor: '#48372c', beard: long, brows: thick, extras: [board]}
+- {id: pot, name: 破鍋子, spot: center, place: {wide: [0, 0, 0], tall: [0, 0, 0]}, evidence: true, look: {kind: thing, model: brokenPot, impactTruth: [seen, lone]}}
+- {id: newPot, name: 新鍋, spot: offstage, look: {kind: thing, model: cookingPot}}
+- id: judge
+  place: {wide: [-3.65, 0.43, 1.85, 1.05], tall: [-2.95, 0.43, 1.75, 0.45]}
+targets: {owner: 鍋主人, first: 三個見證人, water: 挑水的人, aaron: 亞倫, pot: 破鍋子}
+verbs: {look: 看, ask: 問, touch: 摸, show: 拿給他看}
+items: {shard: 鍋子碎片, spoon: 新湯匙}
+scene:
+  look:
+    owner:
+    - cards: [back]
+      lines:
+      - ['', 他轉身指著破鍋子，衣服後面黏著一塊碎片。, {'on': owner, act: turnBack, frame: whole}]
+      - [排隊的人, ……, {crowd: hush}]
+      - [排隊的人, 你屁股後面黏著鍋子！, {crowd: laugh}]
+      - [鍋主人, 啊？你在說什麼風涼話？我背後哪有東西！, {mood: angry, act: wobble}]
+    - lines:
+      - ['', 那塊碎片還黏在他衣服後面，一晃一晃的。, {'on': owner, act: turnBack}]
+      - [亞倫, 他屁股後面那塊形狀，挺眼熟的喔。, {mood: smug, act: point}]
+    - after: item/shard
+      cards: [back]
+      lines:
+      - ['', 衣服後面只剩一圈灰印子。, {'on': owner, act: turnBack}]
+    - after: confess/owner
+      cards: [back]
+      lines:
+      - ['', 鍋主人兩手摀住衣服後面，眼睛飄到地上去。, {'on': owner, act: guardBack, mood: guilty}]
+      - [鍋主人, 別再看了啦，灰印拍掉就好了嘛……, {mood: guilty, act: shake}]
+    first:
+    - cards: [spoons]
+      lines:
+      - ['', 三個人擠成一團站著，你目光往下一掃——, {'on': first, frame: waist}]
+      - ['', 三個人腰上各掛著一支一模一樣的新大湯匙！, {'on': first, frame: waist}]
+      - [第一個人, '這支大湯匙是我平常{挖耳朵|ear}用的。', {mood: smug, act: shrug}]
+      - [排隊的人, 蛤？那支湯匙比你耳朵還大耶！, {crowd: laugh}]
+    - lines:
+      - ['', 你又盯著那三支新湯匙多看兩秒。, {'on': first, frame: waist}]
+      - ['', 第三個人一直往旁邊偷瞄，想把湯匙往背後塞。, {'on': third, act: hideSpoon, frame: waist}]
+      - [第三個人, 我……我耳朵就是很大，不行喔？, {mood: guilty, act: sweat}]
+    - after: item/spoon
+      cards: [spoons]
+      lines:
+      - ['', 第二個人和第三個人腰上還有兩支一樣的新湯匙。, {'on': [second, third], frame: waist}]
+      - [第三個人, 我……我耳朵就是很大，不行喔？, {mood: guilty, act: lookAway}]
+    - after: confess/first
+      cards: [spoons]
+      lines:
+      - ['', 三個人頭低得快碰到膝蓋，腰上還掛著兩支湯匙。, {'on': [first, second, third], mood: guilty, act: bowTogether}]
+      - [亞倫, 要不要我幫你們把筆錄改一下？改寫「等喝湯用的」？, {mood: smug, act: point}]
+    water:
+    - cards: [hands]
+      lines:
+      - ['', 挑水的人兩隻手各提一大罐滿滿的水。, {'on': water, frame: whole, mood: tired}]
+      - ['', 他胳膊肌肉都繃硬了，從進場到現在都沒放下。, {'on': water, act: sweat}]
+      - [挑水的人, 摩西，這兩罐水超重的，我手快斷了……可以快點審嗎？, {mood: tired, act: wobble}]
+    - lines:
+      - ['', 水面幾乎平平的，一滴都沒灑。, {'on': water, frame: whole}]
+      - [排隊的人, 這個人看起來連蒼蠅都怕，怎麼拿石頭砸人啊？, {crowd: whisper}]
+    aaron:
+    - tips: true
+      lines:
+      - ['', 亞倫抱著記事板，筆尖停在空白處。, {'on': aaron, mood: tired, act: stare}]
+      - [亞倫, 摩西，你要我記可以，但別叫我把同一聲咳嗽寫三次。, {mood: tired, act: cough}]
+    - tips: true
+      lines:
+      - ['', 板子上已經畫了好幾個勾。, {'on': aaron, act: nod}]
+      - [亞倫, 今天的案子，進度比我想像中快一點。, {mood: calm, act: shrug}]
+    pot:
+    - cards: [bottom]
+      lines:
+      - ['', 這是一口土黃色的大陶鍋，整個倒扣在地上。, {'on': pot, frame: whole}]
+      - ['', 鍋底正中間塌下去一大塊。, {'on': pot, frame: whole}]
+      - [亞倫, 怪了，石頭從旁邊砸過來，怎麼會是鍋底從上面塌進去？, {mood: shock, act: point}]
+      - [亞倫, 倒像是有人坐過。, {mood: tired, act: stare}]
+    - lines:
+      - ['', 塌下去的邊緣缺了一小塊，斷口像拼圖的缺角。, {'on': pot, frame: whole}]
+      - ['', 找到剛好補上去的那一塊，就知道誰離它最近了。, {judge: calm}]
+  ask:
+    owner:
+    - cards: [claim]
+      lines:
+      - [鍋主人, '還用問嗎？{三個人都看見|count}他拿石頭打破的！', {mood: angry, act: point}]
+      - [鍋主人, 摩西你幫我數數看，一、二、三！三個耶！這還不叫鐵證如山？, {mood: smug, act: nod}]
+    - lines:
+      - [鍋主人, 三個人都看見了，還查什麼？直接判賠就好！, {mood: angry, act: point}]
+      - [鍋主人, 你們這些審案的，怎麼這麼喜歡跟數字過不去啊！, {mood: angry, act: shrug}]
+    - after: confess/owner
+      lines:
+      - [鍋主人, 早知道我就坐石頭了……誰會想到自己養的鍋子這麼不耐坐。, {mood: guilty, act: lookAway}]
+      - [鍋主人, 你判輕一點啦，我腰現在還在痛耶。, {mood: tired, act: wobble}]
+    first:
+    - cards: [chorus]
+      lines:
+      - [三個見證人, '他右手拿石頭，匡啷一聲，{咳|cough}，鍋子就破了。', {'on': [first, second, third], act: cough, mood: calm}]
+      - ['', 三個人從第一個字到最後一個字完全一樣。, {'on': first, frame: whole}]
+      - ['', 連中間那聲「咳」都準時一起咳！, {judge: shock, crowd: hush}]
+      - [亞倫, 我寫一遍就好，後面兩個畫勾。, {mood: tired, act: nod}]
+      - [排隊的人, 三個人同一秒感冒喔？, {crowd: laugh}]
+    - cards: [colors]
+      lines:
+      - [亞倫, 你們三個轉過去。我把鍋子蓋住。這口鍋是什麼顏色？, {mood: calm, act: veil}]
+      - [第一個人, 黑的。, {mood: smug, act: answer}]
+      - [第二個人, 紅的。, {mood: calm, act: answer}]
+      - [第三個人, 跟他說的一樣。, {mood: guilty, act: answer}]
+      - ['', 亞倫把布掀開，鍋子是土黃色的。, {'on': pot, frame: whole, act: unveil}]
+      - [排隊的人, 到底是黑的還是紅的啦！, {crowd: laugh}]
+    - lines:
+      - [第三個人, 跟他說的一樣。, {mood: guilty, act: sweat}]
+    - after: confess/first
+      lines:
+      - [第一個人, 都是你啦！幹嘛問顏色時偷看我？, {mood: angry, act: point}]
+      - [第二個人, 那你幹嘛講黑的？誰叫你連咳嗽都背進去！, {mood: angry, act: shake}]
+      - [第三個人, 我最倒楣，連一句話都背不起來還要一起賠……, {mood: cry, act: shrug}]
+    water:
+    - cards: [rightHand]
+      lines:
+      - [挑水的人, '我兩隻手都提著水，{哪一隻|hand}拿石頭？', {mood: shock, act: shake}]
+      - [挑水的人, 我用下巴拿嗎？還是用腳趾頭甩過去？, {mood: tired, act: shrug}]
+      - [排隊的人, 對耶！他兩隻手都滿的！, {crowd: whisper}]
+    - lines:
+      - [挑水的人, 我兩隻手都提著水，沒做過的事我絕不亂認。, {mood: calm, act: nod}]
+      - [挑水的人, 鍋主人說我砸的，麻煩叫他講清楚我用哪根手指頭丟的。, {mood: tired, act: stare}]
+    aaron:
+    - tips: true
+      lines:
+      - [亞倫, 三個人講話一字不差，你信嗎？, {mood: tired, act: stare}]
+      - [亞倫, 鍋子就在地上，過去看看。, {mood: calm, act: point}]
+    - tips: true
+      lines:
+      - [亞倫, 不是數有幾隻手舉起來，要細細查清楚。, {mood: calm, act: shake}]
+      - [亞倫, 看看每個人身上帶著什麼。, {mood: calm, act: point}]
+    pot:
+    - lines:
+      - ['', 你蹲下來，對著破鍋子問：「說吧，是誰把你弄破的？」, {'on': pot, frame: whole}]
+      - [破鍋子, ……, {crowd: hush}]
+      - [亞倫, 摩西，鍋子破了，但它沒辦法當第四個見證人。, {mood: tired, act: shake}]
+    - lines:
+      - [排隊的人, 摩西是不是太陽曬太久，開始跟鍋子聊天了？, {crowd: laugh}]
+      - [挑水的人, 它如果會講話，第一個應該會哭著說「好重喔，不要坐我」。, {mood: tired, act: shrug}]
+  touch:
+    owner:
+    - item: shard
+      hide: [owner.shard]
+      lines:
+      - ['', 趁鍋主人往前比劃，你從他衣服後面捏下碎片。, {'on': owner, act: turnBack, frame: waist}]
+      - [鍋主人, 哎唷！誰偷摸我衣服？風吹過去了喔？, {mood: shock, act: guardBack}]
+    - lines:
+      - ['', 你往他背後再一摸，只剩一片土黃色的灰。, {'on': owner, act: turnBack}]
+      - [鍋主人, 喂！拍衣服不用拍兩次吧？我背後沒藏第二口鍋啦！, {mood: angry, act: shake}]
+    - after: confess/owner
+      lines:
+      - [鍋主人, 幹嘛又來摸我後面！沒有了啦，真的只掉那一塊！, {mood: guilty, act: guardBack}]
+      - [亞倫, 他現在看到摩西伸手，整個人都會縮一下。, {mood: smug, act: point}]
+    first:
+    - item: spoon
+      hide: [first.spoon]
+      lines:
+      - ['', 你從第一個人腰上借走一支新湯匙。, {'on': first, frame: waist, act: flinch}]
+      - ['', 另外兩支還在剩下兩個人腰上。, {'on': [second, third], frame: waist, mood: shock}]
+      - [第一個人, 欸！那是我的挖耳……呃，我的私人物品！借一下要還喔！, {mood: guilty, act: sweat}]
+    - lines:
+      - ['', 另外兩個人摀住腰上的湯匙，往後連退兩步。, {'on': [second, third], act: guardSpoon}]
+      - [第二個人, 不借了不借了！你拿一支去研究就夠了吧！, {mood: shock, act: shake}]
+    - after: confess/first
+      lines:
+      - [第三個人, 唉，不用摸了，你要的話自己拿去啦……, {mood: guilty, act: shrug}]
+      - [第三個人, 那個……新鍋煮好之後，湯還算我們一份嗎？, {mood: tired, act: stare}]
+    water:
+    - lines:
+      - ['', 你伸手扶了一下其中一罐水——哇，沉到不行！, {'on': water, frame: whole}]
+      - ['', 單手提起來都差點閃到腰。, {judge: tired}]
+      - [挑水的人, 小心喔，裝得剛剛好，灑出來又要多跑一趟。, {mood: shock, act: flinch}]
+    - lines:
+      - ['', 另一罐也一樣重得離譜，兩邊像用秤量過。, {'on': water, frame: whole}]
+      - [亞倫, 是真的水，沒有騙人。, {mood: calm, act: nod}]
+    aaron:
+    - tips: true
+      lines:
+      - [亞倫, 幹嘛？記事板上面都是我寫的字，沒有線索藏在墨水裡啦。, {mood: shock, act: flinch}]
+      - [亞倫, 要找證物，去問當事人，不要搜書記官的身。, {mood: tired, act: shake}]
+    - tips: true
+      lines:
+      - ['', 亞倫熟練地往後退半步，把筆插到耳朵後面。, {'on': aaron, act: halfStep}]
+      - [亞倫, 摩西，你再摸我，我就要寫「審案的人手很閒」。, {mood: tired, act: shake, crowd: laugh}]
+    pot:
+    - lines:
+      - ['', 你伸手摸過塌陷的鍋底，沿著缺口仔細比了比。, {'on': pot, frame: whole}]
+      - ['', 你記住了缺口的形狀。它不規則，帶點弧度。, {'on': pot, frame: whole}]
+    - lines:
+      - ['', 你又摸了一次缺口。土黃色的斷口刮起來粗粗的。, {'on': pot, frame: whole}]
+    - after: item/shard
+      lines:
+      - ['', 你掏出鍋子碎片，往缺口輕輕一靠——「喀！」, {'on': pot, frame: whole, act: fitShard}]
+      - ['', 邊緣嚴絲合縫，連裂紋都接得一模一樣！, {crowd: whisper}]
+      - [亞倫, 剛剛好。去拿給鍋主人看吧。, {mood: calm, act: point}]
+  show:
+    shard:
+      owner:
+      - lines:
+        - [鍋主人, 欸、欸，你幹嘛亂拿地上的碎片？, {mood: shock, act: flinch}]
+        - [亞倫, 先問問鍋主人。, {mood: calm, act: point}]
+      - after: [ask/owner, item/shard]
+        confess: true
+        cards: [admission]
+        lines:
+        - ['', 你把碎片舉到鍋主人臉前，指了指他背後的灰印。, {'on': owner, act: turnBack, frame: whole}]
+        - [鍋主人, 欸、欸，你幹嘛亂拿地上的碎……等等，這形狀怎麼這麼眼熟？, {mood: shock, act: flinch}]
+        - [鍋主人, 好啦！我只是想坐一下，誰知道它這麼脆！, {mood: guilty, act: wobble, judge: shock}]
+        - [鍋主人, 一屁股下去就開花，我哪賠得起嘛！, {mood: cry, act: shrug}]
+        - [排隊的人, 喔——原來是你的屁股！, {crowd: laugh}]
+      - after: confess/owner
+        lines:
+        - [鍋主人, 我腰現在還在痛耶。, {mood: tired, act: shake}]
+      first:
+      - lines:
+        - ['', 第三個人嘴巴張得好大。, {'on': third, frame: whole, mood: shock, act: stare}]
+        - [第一個人, 這……這碎片哪裡撿的？我怎麼不記得鍋子長這個顏色？, {mood: guilty, act: sweat}]
+        - [第二個人, 我也不記得！, {mood: shock, act: shake, then: {'on': third, act: halfStep}}]
+      - after: confess/first
+        lines:
+        - [第三個人, 我最倒楣，連一句話都背不起來還要一起賠……, {mood: cry, act: lookAway}]
+      water:
+      - lines:
+        - [挑水的人, 哇，這麼大一塊！可是我剛剛都在路上提水，根本沒碰過這口鍋。, {mood: shock, act: stare}]
+        - [挑水的人, 摩西，這上面的灰印看起來好熟，是不是黏過什麼布料啊？, {mood: calm, act: nod}]
+      aaron:
+      - tips: true
+        lines:
+        - [亞倫, 土黃色、弧形、斷口還是新的，跟鍋底缺的那塊對得上。, {mood: calm, act: stare}]
+        - [亞倫, 拿去給鍋主人本人瞧瞧吧，我已經把「招認」兩個字寫好一半了。, {mood: smug, act: point}]
+      - after: confess/owner
+        tips: true
+        lines:
+        - [亞倫, 剛剛好。, {mood: calm, act: nod}]
+      pot:
+      - lines:
+        - ['', 你把碎片對準缺口放上去，「喀」一聲。, {'on': pot, frame: whole, act: fitShard}]
+        - ['', 剛好拼成一個完整的圓弧。, {judge: calm}]
+        - [亞倫, 剛剛好。去拿給鍋主人看吧。, {mood: calm, act: point}]
+      - after: confess/owner
+        lines:
+        - [亞倫, 可惜拼好了還是會漏水，得賠一口新的。, {mood: tired, act: shake}]
+    spoon:
+      first:
+      - lines:
+        - [第一個人, 借一下要還喔！, {mood: guilty, act: flinch}]
+        - [亞倫, 先問問三個見證人。, {mood: calm, act: point}]
+      - after: [ask/first, item/spoon]
+        confess: true
+        cards: [rehearsal]
+        lines:
+        - ['', 你高高舉起新大湯匙，盯著三個人不講話。, {'on': [first, second, third], frame: whole}]
+        - ['', 空氣安靜了三秒，第三個人的腿開始發抖。, {'on': third, act: tremble, mood: guilty, crowd: hush}]
+        - [第三個人, 我受不了了啦！別再瞪我了！, {mood: cry, act: flinch}]
+        - [第三個人, 他說新鍋煮好，請我們喝第一碗湯！, {mood: guilty, act: point}]
+        - [第三個人, 先一人發一支新湯匙，叫我們照著他的話背！, {mood: guilty, act: sweat, judge: shock}]
+        - [第三個人, 我連他咳的那一聲都背好了！, {mood: cry, act: cough}]
+        - [第一個人, 你這笨蛋，你怎麼全講出來了！, {mood: angry, act: point, crowd: laugh}]
+      - after: confess/first
+        lines:
+        - [第三個人, 那個……新鍋煮好之後，湯還算我們一份嗎？, {mood: tired, act: stare}]
+      owner:
+      - lines:
+        - [鍋主人, 這、這湯匙怎麼了？營地裡長得一樣的湯匙多的是啊！, {mood: guilty, act: shrug}]
+        - [鍋主人, 你不要拿一支湯匙就想冤枉好人！, {mood: angry, act: point}]
+        - [鍋主人, 快看三個見證人，他們腰上……呃，我沒說什麼！, {mood: guilty, act: sweat}]
+      - after: confess/first
+        lines:
+        - [鍋主人, 這、這湯匙怎麼了？營地裡長得一樣的湯匙多的是啊！, {mood: guilty, act: lookAway}]
+      - after: confess/owner
+        lines:
+        - [鍋主人, 你判輕一點啦，我腰現在還在痛耶。, {mood: tired, act: wobble}]
+      water:
+      - lines:
+        - [挑水的人, 這麼漂亮的新湯匙，哪有人拿去挖耳朵啊？耳洞會變水井吧。, {mood: shock, act: shake, crowd: laugh}]
+        - [挑水的人, 拿這個煮湯倒是很適合，真希望我等下也有得喝。, {mood: calm, act: nod}]
+      aaron:
+      - tips: true
+        lines:
+        - [亞倫, 全新、沒用過，另外兩個人腰上各一支。, {mood: calm, act: point}]
+        - [亞倫, 拿去晃在他們面前，特別是最緊張的那一個，我想他撐不了三秒。, {mood: smug, act: stare}]
+      - after: confess/first
+        tips: true
+        lines:
+        - [亞倫, 要不要我幫你們把筆錄改一下？改寫「等喝湯用的」？, {mood: smug, act: nod}]
+      pot:
+      - lines:
+        - ['', 你拿新湯匙在破鍋子上輕輕敲了一下，「噹」一聲。, {'on': pot, frame: whole, act: tapPot}]
+        - [亞倫, 湯匙很紮實，可惜這口鍋裝不了湯了。, {mood: tired, act: shake}]
+follow:
+  cough:
+  - lines:
+    - [三個見證人, 啊……就是喉嚨很癢嘛，剛好講到「一聲」大家一起癢。, {'on': [first, second, third], mood: guilty, act: cough}]
+    - [三個見證人, 很巧對不對！, {'on': [first, second, third], mood: guilty, act: shrug}]
+  count:
+  - lines:
+    - [鍋主人, 有差嗎？反正加起來就是三個人！, {mood: smug, act: shrug}]
+    - [鍋主人, 律法不是說兩三個就可以定案了嗎！, {mood: smug, act: shrug}]
+  ear:
+  - lines:
+    - [第一個人, 這……這是我家特製的，我耳朵比較深，順便還能掏一下隔壁的！, {mood: guilty, act: point, crowd: laugh}]
+  hand:
+  - lines:
+    - [挑水的人, 右手提著右邊這罐水啊！你放開我試試看，我手一鬆水就灑光了啦！, {mood: tired, act: wobble}]
+questions: [三個見證人真的看見了嗎？, 鍋子是怎麼破的？]
+doubts:
+- [三個人說的話可信嗎？, 再問問三個見證人。, first]
+- [鍋子是怎麼破的？, 看看破鍋子。, pot]
+hints: {initial: 先問問鍋主人, second: 再問問三個見證人, more: 還沒問清楚，可以問亞倫}
+heard: [ask/owner, ask/first, ask/water]
+tips:
+- [card, claim, 問問鍋主人。, owner]
+- [card, chorus, 問問三個見證人。, first]
+- [card, rightHand, 問問挑水的人。, water]
+- [card, colors, 再問三個見證人一次。, first]
+- [card, bottom, 看看破鍋子。, pot]
+- [card, hands, 看看挑水的人。, water]
+- [card, back, 看看鍋主人。, owner]
+- [card, spoons, 看看三個見證人。, first]
+- [item, shard, 摸摸鍋主人。, owner]
+- [item, spoon, 摸摸三個見證人。, first]
+- [confess, owner, 拿碎片給鍋主人看。, owner]
+- [confess, first, 拿湯匙給三個見證人看。, first]
+- ['', '', 到〈查明〉寫下來吧。, folder]
+readings:
+  rehearsed: {slot: 0, text: 三個見證人沒有看見，是背好的}
+  seen: {slot: 0, text: 三個見證人真的看見了}
+  lone: {slot: 0, text: 只有一個人說他看見了}
+  sat: {slot: 1, text: 鍋主人自己坐破的}
+  stone: {slot: 1, text: 挑水的人拿石頭打破的}
+  hit: {slot: 1, text: 挑水的人沒看路，水罐撞破了鍋子}
+  unknown: {slot: 1, text: 只有一個人說水罐撞破了鍋子}
+cards:
+  chorus: {from: 三個見證人, text: 「他右手拿石頭，匡啷一聲，咳，鍋子就破了。」, reads: {0: seen}}
+  colors: {from: 你, text: 三個人說黑的、紅的、跟他說的一樣。鍋子是土黃色的。, reads: {0: rehearsed}}
+  spoons: {from: 你, text: 三個人各有一支一模一樣的新湯匙。, reads: {0: rehearsed}}
+  rehearsal: {from: 第三個人, text: 「先一人發一支新湯匙，叫我們照著他的話背！」, reads: {0: rehearsed}}
+  hands: {from: 你, text: 挑水的人兩手都提著水，沒有手可以拿石頭。, reads: {0: rehearsed}}
+  rightHand: {from: 挑水的人, text: 「我兩隻手都提著水，哪一隻拿石頭？」, reads: {0: rehearsed}}
+  claim: {from: 鍋主人, text: 「還用問嗎？三個人都看見他拿石頭打破的！」, reads: {1: stone}}
+  back: {from: 你, text: 鍋子碎片黏在鍋主人的屁股後面。, reads: {1: sat}}
+  bottom: {from: 你, text: 鍋子從鍋底正中間塌下去，像是有人坐過。, reads: {1: sat}}
+  admission: {from: 鍋主人, text: 「好啦！我只是想坐一下，誰知道它這麼脆！」, reads: {1: sat}}
+checks:
+- match: {0: [claim, back, bottom, admission]}
+  again:
+  - [亞倫, 這張字卡講的是鍋子怎麼破的，不是三個人有沒有串供。, {mood: tired, act: shake}]
+  - [亞倫, 換一格放，兩題不要混成一鍋湯。, {mood: calm, act: point}]
+- match: {1: [chorus, colors, spoons, rehearsal, hands, rightHand]}
+  again:
+  - [亞倫, 這張只說明他們說的話有問題，不能直接說鍋子是怎麼破的。, {mood: tired, act: shake}]
+  - [亞倫, 把它移回第一題，這邊放跟破鍋本身有關的。, {mood: calm, act: point}]
+- match: {0: seen}
+  when: rehearsed
+  again:
+  - [亞倫, 三個人連咳嗽都一樣，你不覺得怪嗎？, {mood: tired, act: cough}]
+  - [亞倫, 再多問他們一次。, {mood: calm, act: point}]
+- match: {1: stone}
+  when: rehearsed
+  again:
+  - [亞倫, 他兩隻手都提著水，哪一隻拿石頭？, {mood: tired, act: shrug}]
+  - [亞倫, 再看看鍋子是怎麼塌的。, {mood: calm, act: point}]
+correct: [rehearsed, sat]
+slots:
+- [law, {falsehood: 申 19:18–19, witnesses: 申 19:15, ban: 出 23:1, borrowed: 出 22:14}]
+- [who, {all: 鍋主人和三個見證人, water: 挑水的人, owner: 鍋主人, group: 三個見證人, aaron: 亞倫}]
+- [act, {payWater: 要賠挑水的人一口新鍋, payOwner: 要賠鍋主人一口新鍋, ten: 要賠十口新鍋, reflect: 回家反省就好, spoons: 要交出湯匙, carry: 要幫全營挑水三天, free: 不用賠}]
+verdictSentence: 根據{0}，{1}{2}。
+rules:
+- match: {law: falsehood}
+  needs: {0: rehearsed}
+- match: {law: witnesses}
+  when: seen
+  needs: {0: seen}
+- match: {law: witnesses}
+  when: lone
+  needs: {0: lone}
+- match: {law: ban}
+  when: seen
+  needs: {0: rehearsed}
+- match: {law: ban}
+  when: lone
+  needs: {0: rehearsed}
+- match: {law: borrowed}
+  when: seen
+  needs: {0: rehearsed}
+- match: {law: borrowed}
+  when: lone
+  needs: {0: rehearsed}
+- match: {law: falsehood, who: all, act: payWater}
+  when: rehearsed
+  win: true
+- match: {law: witnesses, who: water, act: payOwner}
+  when: seen
+  win: true
+- match: {law: witnesses, who: water, act: free}
+  when: lone
+  win: true
+- match: {law: witnesses, who: water, act: payOwner}
+  when: rehearsed
+  next: clouds
+- match: {law: falsehood, who: all, act: reflect}
+  when: rehearsed
+  next: practice
+- match: {law: ban, who: all, act: reflect}
+  when: rehearsed
+  next: practice
+- match: {law: falsehood, who: [owner, group]}
+  when: rehearsed
+  again:
+  - [亞倫, 等等，還有人也說了謊，沒算進去喔。, {mood: tired, act: point}]
+- match: {law: witnesses, who: [all, owner, group, water, aaron]}
+  when: rehearsed
+  again:
+  - [亞倫, 申 19:15 是說「兩三個人真的各自看見」才這樣定案。, {mood: calm, act: point}]
+  - [亞倫, 現在這三個人明明是背稿串供的，照這條判，好人不就被冤枉了？, {mood: tired, act: shake}]
+  - [亞倫, 換一條看看。, {mood: calm, act: nod}]
+- match: {law: ban, who: [all, owner, group, water, aaron]}
+  when: rehearsed
+  again:
+  - [亞倫, 出 23:1 只有叫大家不可以連手作假見證。, {mood: calm, act: point}]
+  - [亞倫, 沒寫被抓到要怎麼賠。, {mood: calm, act: point}]
+  - [亞倫, 申 19:18–19 才有寫怎麼處罰，這條比較完整。, {mood: calm, act: nod}]
+- match: {law: borrowed, who: [all, owner, group, water, aaron]}
+  when: rehearsed
+  again:
+  - [亞倫, 出 22:14 是管「向鄰舍借的東西弄壞了」怎麼辦。, {mood: calm, act: point}]
+  - [亞倫, 這口鍋本來就是鍋主人自己的，沒跟誰借，這條不合用喔。, {mood: tired, act: shake}]
+- match: {who: [water, aaron]}
+  when: rehearsed
+  again:
+  - [亞倫, 誰想讓挑水的人賠一口新鍋？, {mood: calm, act: stare}]
+- match: {who: all}
+  when: rehearsed
+  again:
+  - [亞倫, 他們原本要挑水的人賠什麼？, {mood: calm, act: point}]
+- match: {who: [all, owner, group, aaron]}
+  when: seen
+  again:
+  - [亞倫, 三個人各自看見了。是誰的水罐撞破鍋子？, {mood: calm, act: point}]
+- match: {who: water}
+  when: seen
+  again:
+  - [亞倫, 鍋主人要挑水的人賠什麼？, {mood: calm, act: point}]
+- match: {who: [all, owner, group, aaron]}
+  when: lone
+  again:
+  - [亞倫, 這一案，鍋主人要誰賠？, {mood: calm, act: point}]
+- match: {who: water}
+  when: lone
+  again:
+  - [亞倫, 只有一個人作證，能定案嗎？, {mood: calm, act: stare}]
+- again:
+  - [亞倫, 再看看律法卷，想一想誰該賠什麼。, {mood: calm, act: point}]
+solutions:
+- [falsehood, all, payWater]
+success:
+  slot: who
+  variants:
+    all: []
+  news: 今天全營見面都先問：「鍋子是什麼顏色？」
+  scenes:
+  - steps: [{do: carryPot, who: [owner, first, second, third, water], what: newPot, moods: {owner: tired, first: tired, second: tired, third: tired}}]
+    lines:
+    - ['', 隔天，四個人滿頭大汗，扛著新鍋送給挑水的人。]
+    - [鍋主人, 放這邊就好！千萬別叫我坐著休息，我離這口鍋遠一點！, {mood: guilty, act: halfStep}]
+  - steps: [{do: serveSoup, who: [water], what: newPot}]
+    lines:
+    - ['', 挑水的人煮了一大鍋熱湯。]
+    - [挑水的人, 來吧！第一碗湯，大家一起喝！, {mood: calm, act: nod, crowd: cheer}]
+  - steps: [{do: waitSoup, who: [first, second, third], what: newPot, moods: {first: guilty, second: guilty, third: guilty}}]
+    lines:
+    - [第一個人, 借一下要還喔！, {mood: guilty, act: nod}]
+    - ['', 三個人紅著臉拿出三支新湯匙，排成一排等湯。]
+    - [排隊的人, 哇！這三支「挖耳朵的湯匙」總算用對地方了！, {crowd: laugh}]
+  - steps: [{do: checkMarks, who: aaron}]
+    lines:
+    - ['', 亞倫在記事板上「勾、勾、勾」打了三個勾。]
+    - [亞倫, 湯匙總算用對地方了。下一案！, {mood: smug, act: nod}]
+next:
+  clouds:
+    news: 今天大家都三個三個來排隊，連天上的雲都有人認領。
+    hint: 三個人都說看見了，你有沒有查清楚？
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: cloudClaims, who: aaron}]
+      lines:
+      - ['', 隔天一大早，大家都三個三個手牽手來排隊。]
+      - [排隊的人, 摩西！那朵雲是我家的！, {crowd: whisper}]
+      - [排隊的人, 我看見了！, {crowd: laugh}]
+    - steps: [{do: solo, who: aaron}]
+      lines:
+      - [亞倫, 昨天判錯，今天連雲都要被搶走了……, {mood: tired, act: shake}]
+      - [亞倫, 摩西，我們重審那一案好不好？, {mood: tired, act: stare}]
+  practice:
+    news: 今天排隊的人一半在對台詞，一半在練咳嗽。
+    hint: 他們想害挑水的人受什麼罰？
+    scenes:
+    - steps: [{do: night}]
+    - steps: [{do: rehearse, who: aaron}]
+      lines:
+      - ['', 隔天，排隊的人有一半在互相對台詞、練咳嗽。]
+      - [排隊的人, 怕什麼，反正被拆穿也不用賠！大不了回家坐著反省兩分鐘！, {crowd: laugh}]
+    - steps: [{do: solo, who: aaron}]
+      lines:
+      - [亞倫, 再不管，全營都要來背台詞了。摩西，重審吧。, {mood: tired, act: shake}]
+swaps:
+- label: 跟今天一樣
+  truth: rehearsed
+  facts: [rehearsed, sat]
+  law: falsehood
+  decision: 鍋主人和三個見證人合賠挑水的人一口新鍋。
+- label: 三個人真的各自看見，水罐撞破了鍋子。
+  truth: seen
+  facts: [seen, hit]
+  law: witnesses
+  decision: 挑水的人賠鍋主人一口新鍋。
+  solution: [witnesses, water, payOwner]
+  ending:
+    news: 今天挑水的人走路，都離鍋子遠遠的。
+    scenes:
+    - steps: [{do: inspectBreak, who: [first, second, third, owner], what: pot}]
+      lines:
+      - ['', 三個人各自講出不同角度看到的細節。]
+      - ['', 鍋子顏色全答對，鍋主人背後也乾乾淨淨。]
+    - steps: [{do: pair, who: [water, aaron]}]
+      lines:
+      - [挑水的人, 對不起，我剛才抬頭看雲，水罐晃過去真的撞破了。, {mood: guilty, act: lookAway}]
+      - [亞倫, 依申 19:15，兩三個人各自看見就能定案。, {mood: calm, act: nod}]
+      - [亞倫, 挑水的人賠一口新鍋，以後走路記得看前面。, {mood: calm, act: point}]
+- label: 只有一個人說他看見水罐撞破了鍋子。
+  truth: lone
+  facts: [lone, unknown]
+  law: witnesses
+  decision: 一個人作證不能定案，挑水的人不用賠。
+  solution: [witnesses, water, free]
+  ending:
+    news: 今天有人出門看熱鬧，先找好另一個人一起看。
+    scenes:
+    - steps: [{do: inspectBreak, who: [first], what: pot}]
+      lines:
+      - ['', 另外兩個人當時都在帳棚裡睡午覺。]
+      - [第一個人, 我真的有看見他撞過去啊，怎麼沒有人信我？, {mood: shock, act: shrug}]
+    - steps: [{do: pair, who: [first, aaron]}]
+      lines:
+      - [亞倫, 依申 19:15，一個人作證不能定案，挑水的人不用賠。, {mood: calm, act: shake}]
+      - [亞倫, 下次記得找個伴一起看吧。, {mood: smug, act: nod, crowd: laugh}]
+stamps:
+- [明察秋毫, 線索全找到]
+- [按律公斷, 一次就判對]
+- [兩邊都認了, 鍋主人和三個見證人都認了, 還有人沒認]
+titles: [掀布問顏色的人, 不數人頭的審判官, 拼鍋子的高手, 湯匙正確用法老師, 聽得出咳嗽的人]
+counter: ask/pot
+counts: [問破鍋子, 亞倫聽不下去]
+confess: [owner, first]
+leader:
+- {id: water, ok: true, quote: 我兩隻手都提著水，沒做過的事我絕不亂認。, reply: 亞倫：「挑水要兩邊一樣重才走得穩，審案也是一樣。」}
+- {id: owner, ok: false, quote: 三個人都看見了，還查什麼？直接判賠就好！, reply: 亞倫：「你叫他審案，他只數有幾隻手舉起來就結案了。」}
+- {id: first, ok: false, quote: 這支大湯匙是我平常挖耳朵用的。, reply: 亞倫：「連鍋子什麼顏色都背錯，怎麼管十戶人家？」}
+best:
+- [show/spoon/first, 第三個人, 我連他咳的那一聲都背好了！]
+- [show/shard/owner, 鍋主人, 好啦！我只是想坐一下，誰知道它這麼脆！]
+- [look/first, 第一個人, 這支大湯匙是我平常挖耳朵用的。]
+- [ask/first, 三個見證人, 他右手拿石頭，匡啷一聲，咳，鍋子就破了。]
+jokes:
+- match: {who: aaron, act: payWater}
+  when: rehearsed
+  show:
+  - [亞倫, 我只是在旁邊畫勾，怎麼變我賠鍋？, {mood: shock, act: shrug}]
+  - [亞倫, 我連鍋子長什麼顏色都還是靠掀布才知道的耶。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: aaron, act: payOwner}
+  when: rehearsed
+  show:
+  - [亞倫, 摩西，我把板子賣了也買不起大陶鍋。, {mood: shock, act: shrug}]
+  - [亞倫, 而且我從頭到尾連那口鍋的邊都沒碰到啊！, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: aaron, act: carry}
+  when: rehearsed
+  show:
+  - [亞倫, 那誰來幫你記筆錄？三個見證人嗎？, {mood: shock, act: shrug}]
+  - [亞倫, 他們記的話，, {mood: tired, act: stare}]
+  - [亞倫, 可能每一頁中間都要多寫一個「咳」。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: aaron, act: spoons}
+  when: rehearsed
+  show:
+  - [亞倫, 那湯匙那麼大，耳朵會壞掉的。, {mood: shock, act: shrug}]
+  - [亞倫, 再說我也沒有湯匙，我腰上只有一支筆啦。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: water, act: ten}
+  when: rehearsed
+  show:
+  - [挑水的人, 一口都沒打破，怎麼變賠十口？, {mood: shock, act: shrug}]
+  - [挑水的人, 摩西你是不是算錯倍數，把水罐也算成鍋子了？, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: water, act: carry}
+  when: rehearsed
+  show:
+  - [挑水的人, 我本來就在挑水，這算處罰嗎？, {mood: shock, act: shrug}]
+  - [亞倫, 這就像罰我寫字一樣。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: water, act: spoons}
+  when: rehearsed
+  show:
+  - [挑水的人, 湯匙又不是我的，我兩手提著水呢！, {mood: shock, act: shrug}]
+  - [排隊的人, 硬要他交，他只能交出兩隻抽筋的手臂吧。, {crowd: laugh}]
+- match: {who: water, act: payWater}
+  when: rehearsed
+  show:
+  - [亞倫, 自己賠自己一口鍋，這筆錄太繞了。, {mood: shock, act: shrug}]
+  - [挑水的人, 那我從左手拿給右手，就算賠完了嗎？, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: ban, who: owner, act: payOwner}
+  when: rehearsed
+  show:
+  - [鍋主人, 我自己賠自己？那我幹嘛來告狀！, {mood: shock, act: shrug}]
+  - [亞倫, 省得你跑一趟啦，反正原本也是你的鍋。, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: ban, who: owner, act: carry}
+  when: rehearsed
+  show:
+  - [鍋主人, 我腰還在痛，走不動啦！, {mood: shock, act: shrug}]
+  - [排隊的人, 沒關係，挑不動水可以先幫忙坐平路上的坑！, {crowd: laugh}]
+- match: {law: ban, who: owner, act: spoons}
+  when: rehearsed
+  show:
+  - [排隊的人, 他應該先拿來挖一挖自己的良心！, {crowd: laugh}]
+  - [鍋主人, 湯匙又不在我身上，都在他們三個腰上啦！, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: ban, who: group, act: payOwner}
+  when: rehearsed
+  show:
+  - [三個見證人, 是他自己坐破的，還叫我們賠他？, {'on': [first, second, third], mood: shock, act: shrug}]
+  - [第三個人, 我們只是想喝碗湯，怎麼變成幫他換新鍋！, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: ban, who: group, act: spoons}
+  when: rehearsed
+  show:
+  - [三個見證人, 好啦我們承認，那真的不能挖耳朵！, {'on': [first, second, third], mood: shock, act: shrug}]
+  - [亞倫, 交出來就算了嗎？, {mood: tired, act: stare}]
+  - [亞倫, 挑水的人差點被他們害到賠一口鍋耶。, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: ban, who: group, act: carry}
+  when: rehearsed
+  show:
+  - [排隊的人, 他們連鍋子顏色都分不清，水會倒錯！, {crowd: laugh}]
+  - [亞倫, 別吧，, {mood: tired, act: stare}]
+  - [亞倫, 到時候大家連水缸裡裝的是湯還是水都搞混。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: all, act: ten}
+  when: rehearsed
+  show:
+  - [亞倫, 他們只害他賠一口，別判過頭了。, {mood: shock, act: shrug}]
+  - [亞倫, 想害人受什麼罰，就照樣待他。, {mood: tired, act: shake, crowd: laugh}]
+  - [亞倫, 不是買一送九。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: all, act: spoons}
+  when: rehearsed
+  show:
+  - [亞倫, 四個人分三支湯匙，不夠挖喔。, {mood: shock, act: shrug}]
+  - [排隊的人, 而且湯匙還回去了，那口破鍋算誰的啦？, {crowd: laugh}]
+- match: {who: all, act: carry}
+  when: rehearsed
+  show:
+  - [挑水的人, 別搶我生意啦，給我一口新鍋就好。, {mood: shock, act: shrug}]
+  - [挑水的人, 而且這四個人走一起，一定會偷把水罐坐破。, {mood: tired, act: shake, crowd: laugh}]
+- match: {law: borrowed, who: all, act: payWater}
+  when: rehearsed
+  show:
+  - [亞倫, 這口鍋不是借來的，借物條文不合用。, {mood: shock, act: shrug}]
+  - [亞倫, 先換成申 19:18–19，, {mood: tired, act: point}]
+  - [亞倫, 我們再決定誰該賠鍋。, {mood: tired, act: shake, crowd: laugh}]
+- match: {who: water, act: reflect}
+  when: rehearsed
+  show:
+  - [挑水的人, 我沒砸鍋也要反省？反省水挑太多嗎？, {mood: shock, act: shrug}]
+  - [排隊的人, 難道要反省「不該路過別人坐破鍋子的現場」？, {crowd: laugh}]
+- match: {law: ban, who: owner, act: ten}
+  when: rehearsed
+  show:
+  - [鍋主人, 我只有一個屁股，哪坐得了十口鍋！, {mood: shock, act: shrug}]
+  - [亞倫, 就算真的坐得下，, {mood: tired, act: stare}]
+  - [亞倫, 申 19:18–19 也不是這樣算的啦。, {mood: tired, act: shake, crowd: laugh}]

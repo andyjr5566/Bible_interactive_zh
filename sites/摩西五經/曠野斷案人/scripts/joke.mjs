@@ -11,12 +11,13 @@ mkdirSync(out,{recursive:true});
 // 用遊戲自己的規則，替每一個笑話找一種真的拼得到的判決。
 const engine=await import('data:text/javascript;base64,'+Buffer.from(stripTypeScriptTypes(readFileSync(new URL('../src/engine/game.ts',import.meta.url),'utf8').replace(/^const data = .+$/m,()=>'const data = '+all))).toString('base64'));
 const keys=c.slots.map(([k])=>k),law=c.solutions[0][0],facts=c.correct.map((read,i)=>Object.keys(c.cards).find(k=>c.cards[k].reads[String(i)]===read));
-const rows=c.slots.slice(1).reduce((all,[,options])=>all.flatMap(row=>Object.keys(options).map(o=>[...row,o])),[[law]]);
+const rows=c.slots.slice(1).reduce((all,[,options])=>all.flatMap(row=>Object.keys(options).map(o=>[...row,o])),[[]]);
 const list=(picked.length?picked:c.jokes.map((_,i)=>String(i+1))).flatMap(one=>{
-  if(one.includes('/'))return [{name:one.replaceAll('/','_'),row:[law,...one.split('/')]}];
-  const found=rows.find(r=>c.jokes.indexOf(engine.jokeFor(c,Object.fromEntries(keys.map((k,i)=>[k,r[i]])),c.correct))===one-1);
+  if(one.includes('/'))return [{name:law+'_'+one.replaceAll('/','_'),row:[law,...one.split('/')]}];
+  const laws=[c.jokes[one-1]?.match.law??law].flat();
+  const found=laws.flatMap(key=>rows.map(row=>[key,...row])).find(r=>c.jokes.indexOf(engine.jokeFor(c,Object.fromEntries(keys.map((k,i)=>[k,r[i]])),c.correct))===one-1);
   if(!found){console.log('!! 第',one,'個笑話拼不到');process.exitCode=1;return []}
-  return [{name:String(one).padStart(2,'0')+'-'+found.slice(1).join('_'),row:found}];
+  return [{name:String(one).padStart(2,'0')+'-'+found.join('_'),row:found}];
 });
 const progress=engine.fresh(c);
 if(c.id==='enemy-donkey'){

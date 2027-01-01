@@ -59,7 +59,11 @@ async function crawl(size){
     }
     await js('history.replaceState(null,"",location.pathname+location.search)')
     await js(`localStorage.clear();for(const [k,v] of Object.entries(${JSON.stringify(seeds[node.seed])}))localStorage.setItem(k,JSON.stringify(v))`)
-    await t.send('Page.reload');await sleep(80);await settle()
+    // 剛啟動時重新整理會慢：在舊畫面做記號，記號不見了才是新畫面。
+    await js('window.__old=true;0')
+    await t.send('Page.reload')
+    if(!await wait('!window.__old&&!!window.__game'))throw Error('重新整理後沒有載入')
+    await settle()
     for(const b of node.path){const before=await sig(),missed=await press(b);if(missed)throw Error(b.text+'：'+missed);await turned(before);await settle()}
   }
   const look=async node=>{

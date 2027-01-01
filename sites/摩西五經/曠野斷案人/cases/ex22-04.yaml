@@ -421,14 +421,14 @@ follow:
 cards:
   ropeCut: {text: 「拴牛的繩子被人解開了。」, reads: {0: stolen}, from: 養牛的人}
   four: {text: 「昨天夜裡牽驢的人來敲門，買了四隻鞋，每隻一樣大。」, reads: {0: stolen}, from: 賣鞋的大娘}
-  newShoe: {text: 腳上脫下來一隻新鞋, reads: {0: stolen}, from: 你}
+  newShoe: {text: 牛腳上穿著新鞋，有人想藏牠的腳印。, reads: {0: stolen}, from: 你}
   tracks: {text: 「……腳印太大了，我怕被看見。」, reads: {0: stolen}, from: 牽驢的人}
   walk: {text: 「可是牠自己走來的！」, reads: {0: lost}, from: 牽驢的人}
   door: {text: 「我開門，牠就進來了。」, reads: {0: lost}, from: 牽驢的人}
   moo: {text: 「哞。」, reads: {1: alive}, from: 驢？}
-  horns: {text: 耳朵底下是一對牛角, reads: {1: alive}, from: 你}
-  spot: {text: 身上有一大塊白斑。, reads: {1: alive}, from: 你}
-  beans: {text: 鍋裡只有豆子, reads: {1: alive}, from: 你}
+  horns: {text: 假耳朵底下是一對牛角，牛就站在這裡。, reads: {1: alive}, from: 你}
+  spot: {text: 「驢？」身上有一大塊白斑，牠就是那頭牛。, reads: {1: alive}, from: 你}
+  beans: {text: 鍋裡只有豆子，沒有牛肉。, reads: {1: alive}, from: 你}
   recognize: {text: 「是我的牛！」, reads: {1: alive}, from: 養牛的人}
   soup: {text: 「他把我的牛煮了！」, reads: {1: cooked}, from: 養牛的人}
   smell: {text: 「你聞這鍋湯，這就是牛的味道！」, reads: {1: cooked}, from: 養牛的人}
@@ -729,7 +729,7 @@ next:
       lines:
       - ['', 亞倫低頭看紀錄。, {mood: tired, 'on': aaron}]
       - [亞倫, 牛還活著，賠兩頭。宰了、賣了，才賠五頭。, {act: shake}]
-happened: 養牛的人昨晚丟了牛，懷疑被偷去煮了。
+happened: 養牛的人昨晚丟了牛，懷疑被偷去煮了
 lawAsk: 先查清牛怎麼來的，再查牛還活不活著。
 lawNote: 「在他手下存活」就是還活著，還在他那裡。
 account:

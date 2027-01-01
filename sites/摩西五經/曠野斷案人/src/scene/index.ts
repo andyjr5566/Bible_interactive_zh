@@ -1,5 +1,6 @@
 import * as T from 'three'
 import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract'
+import {PotteryStage} from './pottery'
 import {Mound} from './mound'
 import {Tug,clearCoats} from './garment'
 import { Actor, ease } from './actor'
@@ -26,6 +27,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
   renderer.setPixelRatio(Math.min(2,devicePixelRatio))
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(40,1,.04,100)
+  let pottery:PotteryStage|undefined
   let mound:Mound|undefined
   let tug:Tug|undefined
   const actors=new Map<string,Actor>()
@@ -516,6 +518,14 @@ export const createStage:CreateStage=(canvas,{base})=>{
       center=.5
       framingTurn=1
     }
+    const view=pottery?.view(selected,part,portrait)
+    if(view&&!crowdClose&&!over){
+      target.copy(view.target)
+      direction.copy(view.direction)
+      distance=Math.max(view.span*height/w,view.height*height/h)/.728
+      center=.5
+      framingTurn=1
+    }
     // Keep the camera inside the hills even when the dialogue leaves a narrow strip.
     let lens=framingTurn?Math.min(1,10/distance):1
     if(panorama||lift||expanded&&crowdClose) lens=Math.min(1,18/distance)
@@ -649,8 +659,9 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(hillView&&focus&&mound&&other!==mound.hill&&other!==mound.animal) other.rig.visible=false
       if(hillView&&part==='bread'&&mound) other.rig.visible=other===mound.hill
       if(mound&&turning===mound.right) other.rig.visible=other===turning
+      if(view&&!crowdClose&&!over) other.rig.visible=view.visible.has(other)
       if(detail) other.rig.visible=other===selected||other===holder||other===tug?.donkey&&selectedLook?.kind==='thing'&&selectedLook.model==='yarn'
-      if(sight&&!pair&&other!==close&&other!==holder&&other!==mound?.left&&other!==mound?.right) other.watch(sight)
+      if(sight&&!view&&!pair&&other!==close&&other!==holder&&other!==mound?.left&&other!==mound?.right) other.watch(sight)
       const cloakTarget=other.secondCloak?.visible&&highlighted.has(other.member.id+'.secondCloak')
       const bagTarget=highlighted.has(other.member.id+'.waistBag')&&!!other.rig.getObjectByName('waistBag')
       other.halo.visible=other.rig.visible&&!actor&&(highlighted.has(other.member.id)||!!cloakTarget||bagTarget)
@@ -784,7 +795,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     const obstacles=crowd.configured?[...actors.values()].filter(a=>a.root.visible&&a.member.look.kind!=='thing')
       .map(a=>({position:a.root.position,radius:a.member.look.kind==='animal'?1.15:a.member.look.kind==='person'&&a.member.look.body==='child'?.38:.59})):[]
     if(tug&&!playback&&!report) obstacles.push({position:vector(0,0,-2.1),radius:1.8})
-    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report,playback?.aisle??0,!!playback?.stones,mound?playback?.status.shot??'mound':undefined)
+    crowd.update(time,judge.root.position,portrait,gaze,dt,!!playback||report,obstacles,openingShot,!portrait&&height<=500&&insets.whole&&!focus&&!playback&&!report,playback?.aisle??0,!!playback?.stones,mound?playback?.status.shot??'mound':pottery&&playback?playback.status.shot:undefined)
     landscape.seat.position.copy(judge.root.position)
     landscape.seat.position.y=0
     const progress=transfer?.from.progress(time)
@@ -841,7 +852,10 @@ export const createStage:CreateStage=(canvas,{base})=>{
       mound?.update(time,actors.get('aaron')!,part==='bread',part==='waist')
     }
     if(playback||report) fixedFrame()
-    else compose(dt)
+    else {
+      compose(dt)
+      pottery?.update(camera,time,report)
+    }
     landscape.sky.position.copy(camera.position)
     renderer.render(scene,camera)
     callbacks.forEach(fn=>fn())
@@ -889,6 +903,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     weightParents.clear()
     panWeights.clear()
     weights.length=balances.length=0
+    pottery=undefined
     mound=undefined
     tug=undefined
     actors.clear()
@@ -932,6 +947,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
           opening.set(actor,actor.root.position.clone())
           scene.add(actor.root)
         }
+        const pot=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='brokenPot')
+        if(pot) pottery=new PotteryStage(pot,actors)
         const coat=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='tugCoat')
         if(coat) tug=new Tug(actors,coat)
         const hill=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='mound')
@@ -976,6 +993,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       })
     },
     skip(){
+      pottery?.finish()
       playback?.skip()
       if(division) division.start=time-8
       if(transfer){
@@ -986,6 +1004,9 @@ export const createStage:CreateStage=(canvas,{base})=>{
       elapsed=1
       if(!disposed&&width) update(0)
     },
+    setTruth(truth){pottery?.truth(truth)},
+    present(item){if(pottery) pottery.item=item},
+    endGesture(){pottery?.finish()},
     focus(id,view='face'){
       if((sideElder||focus==='alone'||focus==='over:jethro')&&focus!==id&&!report&&!playback) arrange()
       if(report&&id==='jethro'){
@@ -1022,6 +1043,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     act(id,gesture){
       const actor=actors.get(id)
       if(!actor) return Promise.resolve()
+      pottery?.act(actor,gesture)
       if(gesture==='chase'&&actor===tug?.donkey) tug.chase(time)
       if(gesture==='drink'||gesture==='worn'){
         part='face'
@@ -1159,7 +1181,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
           distance=garment.distance
         }
       }
-      return selected
+      return pottery?.target(selected)??selected
     },
     anchor(id){
       const bag=bagOwner(id)
@@ -1175,9 +1197,14 @@ export const createStage:CreateStage=(canvas,{base})=>{
         point.set(.6,.18,1.22)
       }
       if(actor===tug?.coat) point.copy(actor.hit.getWorldPosition(vector())).y+=.32
+      if(pottery?.group.includes(actor)){
+        point.copy(pottery.group[0].anchor())
+        for(const member of pottery.group) point.y=Math.max(point.y,member.anchor().y)
+      }
+      if(actor===pottery?.pot) point.y=.83
       point.project(camera)
       const mobile=width<700&&!focus
-      const drop=actor!==mound?.hill&&actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
+      const drop=actor!==pottery?.pot&&actor!==mound?.hill&&actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
       return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,
         visible:Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1}
     },

@@ -527,12 +527,12 @@ cards:
       0: borrowed
   shoePrint:
     from: 你
-    text: 驢肚子底下壓著一隻鞋，跟驢主人腳上那隻一樣
+    text: 驢肚子底下壓著驢主人的鞋。
     reads:
       1: present
   belt:
     from: 你
-    text: 綁糧袋的帶子，跟借驢的人腰上那條一樣
+    text: 驢載的糧袋，綁的是借驢的人的帶子。
     reads:
       0: borrowed
   counted:

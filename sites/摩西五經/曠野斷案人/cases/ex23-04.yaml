@@ -332,8 +332,8 @@ cards:
   hillLie: {from: 路過的人, text: 「我沒看見驢，只看見一座小山。」, reads: {0: unsaw}}
   napLie: {from: 路過的人, text: 「我以為牠在睡午覺，幫牠蓋個被子。」, reads: {1: free}}
   walkerSaw: {from: 後面的人, text: 「我看見這個人靠在小山旁邊吃餅，啃一半就繞開走了。」, reads: {0: saw}}
-  sashMatch: {from: 你, text: 他腰間的布條，花色跟大布一模一樣。, reads: {0: saw}}
-  foundBread: {from: 你, text: 驢旁邊有一塊咬了一半、還溫溫的餅。, reads: {0: saw}}
+  sashMatch: {from: 你, text: 他腰間的布條，花色跟驢身上的大布一模一樣。, reads: {0: saw}}
+  foundBread: {from: 你, text: 驢旁邊有一塊吃到一半的溫餅，有人剛停在這裡。, reads: {0: saw}}
   passerAdmit: {from: 路過的人, text: 「我的餅！原來掉在驢旁邊！」, reads: {0: saw}}
   mountain: {from: 你, text: 小山露出兩隻長耳朵，還會打噴嚏。, reads: {1: crushed}}
   underCloth: {from: 你, text: 大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。, reads: {1: crushed}}

@@ -12,7 +12,7 @@ story:
 - 昨天，有人付錢買了二十杯麥子，抱回家。
 - 他沒打開袋子，借鄰居的秤一秤，只有十五杯。
 - 賣糧的人歪歪地站著，說當場秤過，沒有少。
-- 麥子怎麼少的、該怎麼算？摩西，你來審。
+- 付了二十杯的錢，怎麼只拿到十五杯？摩西，你來審。
 intro:
 - [買糧的人, 二十杯少五杯，差太多了啦！, {act: point, mood: angry}]
 - [賣糧的人, 你自己看著秤的，怪我喔？, {act: [shrug, lookAway], mood: smug}]
@@ -174,7 +174,7 @@ scene:
       lines:
       - [賣糧的人, '好啦，買進用{大的|large}，賣出用{小的|small}。', {mood: cry}]
     buyer:
-    - cards: [sealed, honest]
+    - cards: [honest]
       lines:
       - [買糧的人, '昨天買了二十杯，錢也付清了。', {mood: angry, act: nod}]
       - [買糧的人, '借鄰居的秤一秤，只有{十五杯|fifteen}！', {act: point}]
@@ -237,6 +237,7 @@ scene:
     trader:
     - item: rock
       hide: [trader.waistBag]
+      cards: [hiddenRock, tent]
       lines:
       - ['', '你一摸他左腰布袋，沉甸甸又硬梆梆。', {'on': trader, frame: whole}]
       - [賣糧的人, '欸欸！摸我腰幹嘛，會癢！', {mood: shock, act: stepBack, frame: whole}]
@@ -279,7 +280,7 @@ scene:
     desk:
     - item: pebble
       hide: [pebble]
-      cards: [thin]
+      cards: [light, thin]
       lines:
       - ['', '你拿起小石頭掂一掂，覺得偏輕。', {'on': pebble}]
       - ['', '不像二十杯該有的份量。', {'on': desk}]
@@ -376,8 +377,7 @@ scene:
         - [大娘, '前天他買乾豆子，就用這顆。', {act: nod}]
         - [大娘, '我還誇它乾淨，氣死我了。', {act: stare}]
       aaron:
-      - cards: [pattern]
-        lines:
+      - lines:
         - [亞倫, '花紋一模一樣，硬是大了一圈。', {mood: shock}]
         - [亞倫, '快放上秤！我想看它翹起來！', {act: point}]
         - [排隊的人, '放上去！放上去！', {crowd: cheer, mood: calm}]
@@ -489,7 +489,7 @@ follow:
     - [大娘, '那天石頭放秤上，他腰間扁扁的。', {act: point}]
   twenty:
   - lines:
-    - [亞倫, '不用爭買沒買，爭五杯去哪了。', {mood: calm}]
+    - [亞倫, '不用爭買沒買，只爭怎麼才十五杯。', {mood: calm}]
   weight:
   - lines:
     - [亞倫, '去摸摸秤上那顆，手感對不對。', {act: nod}]
@@ -521,74 +521,74 @@ follow:
   - lines:
     - [賣糧的人, '小的只小一圈，我想沒人發現。', {mood: guilty, act: sweat}]
     - [賣糧的人, '這腰快斷了，快判一判啦！', {mood: cry}]
-happened: 買糧的人說少了五杯，賣糧的人說當場秤過。
-lawAsk: 先看是偷走的還是買賣時騙的，再看他知不知道。
+happened: 買糧的人付了二十杯的錢，只拿到十五杯。賣糧的人說當場秤過
+lawAsk: 先看是偷走的還是買賣時騙的，再看他是不是故意的。
 lawNote: 「法碼」是秤東西時放在另一邊的石頭。「如數」就是少多少還多少。
 account:
   events:
-  - [在吵什麼, 買糧的人說麥子少了五杯，賣糧的人說當場秤過，沒有少。]
+  - [在吵什麼, 買糧的人付了二十杯的錢，只拿到十五杯。賣糧的人說當場秤過，沒有少。]
   - [前天, 賣糧的人向大娘買豆子，用的是大的、準的那顆石頭。]
   - [昨天, 賣糧的人用小石頭秤麥子，二十杯只給了十五杯。]
   - [今天, 他把大石頭藏在腰間，先說麥子會縮，又說石頭是壓帳棚的。]
-  point: 五杯是不是秤的時候就少了？他知不知道？
-questions: [那五杯麥子怎麼少的？, 賣糧的人知道石頭不準嗎？]
+  point: 他是不是用輕的石頭來秤？是不是故意的？
+questions: [二十杯怎麼只有十五杯？, 賣糧的人是故意的嗎？]
 doubts:
-- [五杯去哪了？, 問問買糧的人，再摸摸麥袋。, sack]
-- [他知不知道？, 問問賣豆子的大娘。, witness]
+- [怎麼只有十五杯？, 摸摸秤，再問問賣豆子的大娘。, desk]
+- [他是故意的嗎？, 看看賣糧的人，再摸摸他。, trader]
 hints: {initial: 先點人或東西，再選動作, second: 也聽聽別人怎麼說, more: 還沒問清楚，可以問亞倫}
 heard: [ask/trader, ask/buyer, ask/witness]
 tips:
-- [card, sealed, 問問買糧的人。, buyer]
 - [card, bigger, 問問賣豆子的大娘。, witness]
 - [card, weigh, 問問賣糧的人。, trader]
 - [item, pebble, 摸摸秤。, desk]
 - [item, rock, 摸摸賣糧的人。, trader]
-- [card, pattern, 拿大石頭給亞倫看。, aaron]
 - [card, admission, 拿大石頭給秤看。, desk]
 - ['', '', 到〈查明〉寫下來吧。, folder]
 readings:
-  short: {slot: 0, text: 秤的時候就少給了}
-  road: {slot: 0, text: 帶回家的路上少掉的}
-  knew: {slot: 1, text: 知道，買的時候他用另一顆}
-  unaware: {slot: 1, text: 不知道，他以為只有一種}
+  short: {slot: 0, text: 賣糧的人用比較輕的石頭來秤}
+  road: {slot: 0, text: 秤的時候夠，是帶回家的路上才少的}
+  knew: {slot: 1, text: 賣糧的人是故意的}
+  unaware: {slot: 1, text: 賣糧的人不是故意的，他不知道石頭太輕}
+# 每張字卡都要能直接回答題目，不用再推一層（使用者 2027-01-01）
 cards:
-  sealed: {from: 買糧的人, text: 「袋子沒解開過，一路抱到家裡。」, reads: {0: short}}
+  light: {from: 你, text: 秤上的小石頭太輕，不像二十杯。, reads: {0: short}}
+  bigger: {from: 大娘, text: 「他跟我買的時候，石頭比較大顆。」, reads: {0: short, 1: knew}}
+  admission: {from: 賣糧的人, text: 「好啦，買進用大的，賣出用小的。」, reads: {0: short, 1: knew}}
   shrinkCard: {from: 賣糧的人, text: 「麥子路上會縮。」, reads: {0: road}}
   weigh: {from: 賣糧的人, text: 「昨天當場秤過，他看著我秤的。」, reads: {0: road}}
-  bigger: {from: 大娘, text: 「他跟我買的時候，石頭比較大顆。」, reads: {1: knew}}
-  pattern: {from: 亞倫, text: 「花紋一模一樣，硬是大了一圈。」, reads: {1: knew}}
-  admission: {from: 賣糧的人, text: 「好啦，買進用大的，賣出用小的。」, reads: {1: knew}}
-  thin: {from: 賣糧的人, text: 「石頭也會瘦。」, reads: {1: unaware}}
+  hiddenRock: {from: 你, text: 他把比較重的大石頭藏在腰間。, reads: {1: knew}}
   tent: {from: 賣糧的人, text: 「那是壓帳棚的。」, reads: {1: unaware}}
   one: {from: 賣糧的人, text: 「我只有這一顆，沒別的啦。」, reads: {1: unaware}}
+  thin: {from: 賣糧的人, text: 「石頭也會瘦。」, reads: {1: unaware}}
+  # 好笑的字卡要留（使用者 2027-01-01）：放進去亞倫會吐槽
   tilt: {from: 賣糧的人, text: 「我天生站歪，吹風吹的。」, reads: {}}
   honest: {from: 買糧的人, text: 「上次多一粒，我還走回去還。」, reads: {}}
 checks:
-- match: {0: [bigger, pattern, admission]}
+- match: {0: hiddenRock}
   again:
-  - [亞倫, 大娘說的是前天，不是這一袋。, {act: shake}]
-- match: {1: [shrinkCard, weigh]}
-  again:
-  - [亞倫, 麥子會縮，跟他知不知道沒關係。, {act: stare}]
-- match: {1: sealed}
-  again:
-  - [亞倫, 袋沒開是沒漏，沒說他知不知道。, {act: cough}]
-- match: {0: [one, tent, thin]}
-  again:
-  - [亞倫, 這句說的是石頭，沒講麥子怎麼少的。, {act: shake}]
+  - [亞倫, 大的藏在腰間，那秤上放的是哪一顆？, {act: shake}]
 - match: {0: tilt, 1: tilt}
   again:
   - [亞倫, 風吹歪人而已，又沒吹走麥子。, {act: shake, mood: smug}]
 - match: {0: honest, 1: honest}
   again:
-  - [亞倫, 他人老實，但沒講五杯去哪了。, {act: nod}]
+  - [亞倫, 他人老實，可是這句沒回答題目。, {act: nod}]
+- match: {0: [one, tent, thin]}
+  again:
+  - [亞倫, 這句沒說為什麼只有十五杯。, {act: shake}]
+- match: {1: [shrinkCard, weigh]}
+  again:
+  - [亞倫, 這句沒說他是不是故意的。, {act: stare}]
+- match: {1: light}
+  again:
+  - [亞倫, 石頭太輕，那他是故意的嗎？, {act: stare}]
 - match: {0: road, 1: knew}
   again:
-  - [亞倫, 說他換石頭，又說麥子路上少？, {act: [stare, shake]}]
+  - [亞倫, 說他故意，又說是路上才少的？, {act: [stare, shake]}]
 - match: {0: short, 1: unaware}
   when: fraud
   again:
-  - [亞倫, 少給了又不知道？再看看大娘怎麼說。, {act: sweat}]
+  - [亞倫, 他買進也用這顆石頭嗎？問問大娘。, {act: sweat}]
 correct: [short, knew]
 slots:
 - [law, {fraud: 利 6:2–5, fair: 利 19:35–36, alive: 出 22:4, sold: 出 22:1}]
@@ -641,19 +641,19 @@ rules:
   - [亞倫, 第一題說路上少的，怎麼又叫他補五杯？, {act: stare, review: 0}]
 - match: {law: fair, amount: [six, ten, twentyFive, water]}
   again:
-  - [亞倫, 第二題說他不知道，補足講好的數目就好。, {act: point, review: 1}]
+  - [亞倫, 第二題說他不是故意的，補足講好的數目就好。, {act: point, review: 1}]
 - match: {law: fraud, amount: [five, ten, twentyFive, water]}
   again:
-  - [亞倫, 第一題少了五杯，還五杯再加五分之一。, {act: point, review: 0}]
+  - [亞倫, 他少給了五杯，還五杯再加五分之一。, {act: point, review: 0}]
   - [亞倫, 五分之一就是一杯。你算算看。, {act: nod}]
 - match: {stone: [small, both, self]}
   again:
-  - [亞倫, 第二題說的是石頭準不準。哪顆才準？, {act: stare, review: 1}]
+  - [亞倫, 小石頭太輕，不準。哪顆才準？, {act: stare, review: 0}]
 solutions:
 - [fraud, six, large]
 next:
   missing:
-    hint: 第一題少了五杯，別漏了另外加的五分之一。
+    hint: 他少給了五杯，別漏了另外加的五分之一。
     news: 今天全營都在搶購小石頭，越小顆賣越貴。
     scenes:
     - steps: [{do: night}]
@@ -664,7 +664,7 @@ next:
       - [排隊的人, 被抓到才還，又不吃虧。, {mood: smug, crowd: laugh}]
       - [亞倫, 少了那五分之一，就有人想試試看。, {mood: tired, act: cough}]
   smaller:
-    hint: 第二題說他明知石頭不準，留著小的會怎樣？
+    hint: 他是故意用小石頭的，留著小的會怎樣？
     news: 今天全營的餅，只有一塊長得跟昨天一樣。
     scenes:
     - steps: [{do: night}]

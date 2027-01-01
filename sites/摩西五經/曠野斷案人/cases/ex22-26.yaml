@@ -346,14 +346,14 @@ cards:
   cheap: {from: 債主, text: 「跟一個很急的人買的。很便宜。」, reads: {0: purchase}}
   pledged: {from: 借麥子的人, text: 「三天前，我把外衣押給他借麥子。」, reads: {0: deposit}}
   fruit: {from: 借麥子的人, text: 「我這件外衣衣角縫著乾棗，留給女兒的。」, reads: {0: deposit}}
-  pocket: {from: 你, text: 小袋子裡有一顆乾棗, reads: {0: deposit}}
-  fit: {from: 你, text: 這件外衣不合他的身, reads: {0: deposit}}
+  pocket: {from: 你, text: 外衣裡有一顆乾棗，是借麥子的人縫的。, reads: {0: deposit}}
+  fit: {from: 你, text: 外衣對債主太長，本來不是他的。, reads: {0: deposit}}
   daughter: {from: 借麥子的人, text: 「那顆乾棗，是我縫著留給女兒的。」, reads: {0: deposit}}
   admitted: {from: 債主, text: 「……好啦，是他押給我的。」, reads: {0: deposit}}
   only: {from: 借麥子的人, text: 「我只有那一件。夜裡全家都蓋它。」, reads: {1: single}}
-  marks: {from: 你, text: 手臂上有粗布壓出來的印子, reads: {1: single}}
+  marks: {from: 你, text: 他手臂上有麥袋壓的印子，他蓋麥袋睡。, reads: {1: single}}
   walking: {from: 守夜的人, text: 「這三夜，我看見一個麥袋在走路。」, reads: {1: single}}
-  holes: {from: 你, text: 袋子上剪了頭和手的洞, reads: {1: single}}
+  holes: {from: 你, text: 麥袋剪了頭和手的洞，他夜裡拿來穿。, reads: {1: single}}
   realized: {from: 債主, text: 「……他這三夜，就穿這個睡？」, reads: {1: single}}
   many: {from: 債主, text: 「可是他家裡還有很多件！」, reads: {1: more}}
   guess: {from: 債主, text: 「我沒看過。可是一定有。」, reads: {1: more}}
@@ -398,7 +398,7 @@ checks:
   again:
   - [亞倫, 第一題，誰說他把外衣賣了？, {act: point}]
   - [亞倫, 第二題，誰親眼看過他家有別件？, {act: stare}]
-happened: 借麥子的人想拿回外衣，債主說是買的。
+happened: 借麥子的人想拿回外衣，債主說是買的
 lawAsk: 先查外衣怎麼來的，再查夜裡有別的蓋嗎。
 lawNote: 「當頭」就是借東西時先押給對方的東西，還清了再拿回來。
 account:

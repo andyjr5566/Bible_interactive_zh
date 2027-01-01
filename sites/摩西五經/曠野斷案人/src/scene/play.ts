@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import {potteryScene} from './pottery'
 import {moundScene} from './mound'
 import {coatScene,clearCoats,exchange} from './garment'
 import { Actor, clamp, ease } from './actor'
@@ -65,7 +66,17 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
-  if(shot.do==='liftTogether'||shot.do==='liftAlone'||shot.do==='wipeFaces'||shot.do==='detour'||shot.do==='doorPile'||shot.do==='relay'||shot.do==='handReins'){
+  if(shot.do==='carryPot'||shot.do==='serveSoup'||shot.do==='waitSoup'||shot.do==='inspectBreak'||shot.do==='cloudClaims'||shot.do==='rehearse'||shot.do==='checkMarks'){
+    const frame=potteryScene(shot,stand,tall)
+    span=frame.span
+    height=frame.height
+    level=frame.level
+    tilt=frame.tilt
+    center=frame.center
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>frame.contact(progress)
+  }else if(shot.do==='liftTogether'||shot.do==='liftAlone'||shot.do==='wipeFaces'||shot.do==='detour'||shot.do==='doorPile'||shot.do==='relay'||shot.do==='handReins'){
     const scene=moundScene(shot,actors,stand)
     center=scene.center
     span=scene.span

@@ -26,7 +26,7 @@ type Beat = Conditional & After & {
 type Rule = Conditional & {
   match?: MapOf<string | string[]>, needs?:MapOf<string>, again?: Line[], win?: boolean, next?: string
 }
-export interface Joke { match:MapOf<string | string[]>; show:Line[]; seat?:string }
+export interface Joke extends Conditional { match:MapOf<string | string[]>; show:Line[]; seat?:string }
 export interface JokeCommon { ask:string[]; after:string[]; repeat:string[]; tired:string[]; same:string[] }
 export interface Scene { lines?: Line[], steps: Step[], light?: Light }
 type Ending = After & { news: string, scenes: Scene[], hint?:string }
@@ -154,9 +154,11 @@ export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.tru
 export function jokeFor(c:Case, verdict:MapOf<string>, facts:string[], truth=c.truths[0]) {
   if(c.tone==='莊重') return undefined
   const result=judge(c,verdict,facts,truth)
-  if (!result.again || result.factFlags.length || result.flags.includes(c.slots[0][0])) return undefined
-  const values:MapOf<string>={...verdict}
-  return c.jokes?.find(joke=>Object.entries(joke.match).every(([key,allowed])=>[allowed].flat().includes(String(values[key]))))
+  if (!result.again || result.factFlags.length) return undefined
+  const wrongLaw = result.flags.includes(c.slots[0][0])
+  // A joke written for a particular law can answer that choice at sentencing.
+  if (wrongLaw && lawConflict(c,verdict.law,facts,truth)) return undefined
+  return c.jokes?.find(joke=>(!wrongLaw || joke.match.law) && match(joke,verdict,truth))
 }
 
 function base(c:Case, truth:string) {
@@ -644,7 +646,8 @@ export function jump(c:Case,position:string):State {
   const swap=kind==='trial'?c.swaps[+key]:undefined
   const rule=kind==='wrong'?c.rules.find(r=>r.next===key):undefined
   const law=rule?.match?.law
-  const alternate=law && law!==c.solutions[0][0] ? c.swaps.find(t=>t.solution?.[0]===law):undefined
+  const alternate=law && law!==c.solutions[0][0] && rule?.when!==s.truth
+    ? c.swaps.find(t=>t.solution?.[0]===law):undefined
   const facts=alternate?.facts??c.correct
   s.facts=facts.map((value,i)=>s.cards.find(id=>c.cards[id].reads[i]===value)!)
   file(c,s)

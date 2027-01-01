@@ -1,3 +1,4 @@
+import { potteryPose } from './pottery'
 import * as T from 'three'
 import { bake, ball, joint, model, sides, vector, type Models } from './models'
 import { secondCloak, seatedRobe, seatedShoulder, sizes, bucket, tether, bedding } from './handmade'
@@ -21,7 +22,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -333,6 +334,11 @@ export class Actor {
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
       }
+      if(look.model==='brokenPot'||look.model==='cookingPot'){
+        this.hit.scale.set(.68,.39,.68)
+        this.hit.position.y=.39
+        this.halo.scale.setScalar(.78)
+      }
       if(look.model==='mound'){
         this.hit.scale.set(1.04,.93,.86)
         this.hit.position.y=.93
@@ -389,7 +395,7 @@ export class Actor {
   }
 
   clearEndingProps(){
-    const props=['endingStone','endingScale','endingBeans','endingWeight','endingPour']
+    const props=['endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
     for(const name of props){
       const item=this.root.getObjectByName(name)
       if(!item) continue
@@ -440,6 +446,10 @@ export class Actor {
       joint(bag,'strap').visible=visible
       joint(bag,'openBag').visible=!visible
       for(const part of bag.children) if(part instanceof T.Mesh) part.visible=visible
+    }
+    if(name==='shard'||name==='spoon'){
+      const extra=this.rig.getObjectByName(name)
+      if(extra) extra.visible=visible
     }
     if(name==='mud') this.rig.traverse(part=>{if(part.name==='mud') part.visible=visible})
     if(['legs','cover','bread','purse','fakeEars','sandal'].includes(name)){
@@ -660,6 +670,7 @@ export class Actor {
       this.rig.position.set(0,this.baseY,0)
       this.rig.rotation.z=0
     }
+    if(this.gesture==='halfStep'||this.gesture==='guardSpoon') this.walk=0
     this.gesture='idle'
   }
   endTalk(){
@@ -940,6 +951,7 @@ export class Actor {
       }
       for(const sleeve of sleeves) sleeve.visible=cloak.visible
     }
+    potteryPose(this,g,p,t)
     const sweat=joint(this.head,'sweat')
     const drop=clamp((t-this.sweatAt)/1.13)
     sweat.visible=drop<1

@@ -386,8 +386,8 @@ doubts:
 - [井口真的蓋好了嗎？, 去摸摸那張桌子。, table]
 - [牛是什麼時候死的？, 問問驢主人。, donkeyOwner]
 cards:
-  dirt: {from: 你, text: 你摸到桌子底下有一整片濕泥。, reads: {0: open}}
-  track: {from: 你, text: 你看到沙地上有一道又直又長的溝。, reads: {0: open}}
+  dirt: {from: 你, text: 桌子底下全是濕泥，它本來蓋在井口上。, reads: {0: open}}
+  track: {from: 你, text: 沙地上一道長溝，從井口拖到井主的帳棚。, reads: {0: open}}
   fall: {from: 驢主人, text: 「我走著走著，地不見了。」, reads: {0: open}}
   claim: {from: 井主, text: 「我蓋得好好的。」, reads: {0: covered}}
   lift: {from: 井主, text: 「一定是牠自己掀開的。」, reads: {0: covered}}

@@ -360,15 +360,15 @@ follow:
     - [亞倫, 那我領過兩次。, {act: shrug}]
     cards: [meal]
 cards:
-  wraps: {text: 兩隻手纏著布條。, reads: {0: hired}, from: 你}
+  wraps: {text: 挖井的人兩手都挖傷了，纏著布條。, reads: {0: hired}, from: 你}
   dig: {text: 「我從天亮挖到日落。」, reads: {0: hired}, from: 挖井的人}
-  soft: {text: 井主的手又白又嫩, reads: {0: hired}, from: 你}
-  print: {text: 鏟柄上的手印比井主的手大, reads: {0: hired}, from: 你}
+  soft: {text: 井主的手又軟又嫩，沒碰過鏟子。, reads: {0: hired}, from: 你}
+  print: {text: 鏟柄上的手印比井主的手大，不是他的。, reads: {0: hired}, from: 你}
   alone: {text: 「井是我一個人挖的。」, reads: {0: self}, from: 井主}
   mind: {text: 「我先在心裡挖好了。」, reads: {0: self}, from: 井主}
   delay: {text: 「井主叫我明天再來拿。」, reads: {1: owed}, from: 挖井的人}
   sound: {text: 「整晚叮叮響。」, reads: {1: owed}, from: 客人}
-  silver: {text: 枕頭底下有一袋銀子。, reads: {1: owed}, from: 你}
+  silver: {text: 那袋銀子還在井主的枕頭底下。, reads: {1: owed}, from: 你}
   ringing: {text: 你拎起來一晃，叮叮響。, reads: {1: owed}, from: 你}
   admit: {text: 「……我怕錢弄丟，先讓它睡我家。」, reads: {1: owed}, from: 井主}
   claim: {text: 「工錢我早就給了！」, reads: {1: given}, from: 井主}
