@@ -300,10 +300,10 @@ scene:
         - [隔壁小孩, 就是這個木夾。, {act: nod}]
       - after: card/ground
         confess: b
-        cards: [clip, return, collect]
+        cards: [clip, pluck, return, collect]
         lines:
         - [隔壁小孩, 就是這個！本來夾在繩子上。, {act: nod}]
-        - [隔壁小孩, 他連夾子一起扯下來。, {act: nod}]
+        - [隔壁小孩, 他把外衣連木夾從曬衣繩扯下來啦！, {act: nod}]
         - [右邊的人, ……好啦好啦！我承認！, {act: [sweat, shrug], hide: [coat.pull4]}]
         - [右邊的人, 外衣還你，算我幫你收。, {mood: calm}]
         - [右邊的人, 我是好心幫你收衣服啦。, {mood: smug, act: sweat}]
@@ -473,11 +473,12 @@ cards:
   hang: {from: 左邊的人, text: 「夾著兩個木夾在繩子上曬。」, reads: {1: line}}
   drip: {from: 隔壁小孩, text: 「它早上還在滴水，滴到我頭上。」, reads: {1: line}}
   clip: {from: 隔壁小孩, text: 「就是這個！本來夾在繩子上。」, reads: {1: line}}
+  pluck: {from: 隔壁小孩, text: 「他把外衣連木夾從曬衣繩扯下來啦！」, reads: {1: line}}
   collect: {from: 右邊的人, text: 「我是好心幫你收衣服啦。」, reads: {1: line}}
   ground: {from: 右邊的人, text: 「……是我在地上撿的。」, reads: {1: floor}}
   wind: {from: 右邊的人, text: 「風一吹，它就趴地上了。」, reads: {1: floor}}
 checks:
-- match: {0: [hang, drip, clip, collect]}
+- match: {0: [hang, drip, clip, pluck, collect]}
   again:
   - [亞倫, 這句沒說外衣是誰的。, {act: shake}]
 - match: {1: [wash, wool, return, chewed]}

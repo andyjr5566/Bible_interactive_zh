@@ -22,6 +22,7 @@
 - `node scripts/live.mjs <放圖的資料夾>` 上線後用全新的瀏覽器打開正式站，走到第一案，看是不是立體畫面、有沒有抓不到的檔案。
 - `node scripts/which-cases.mjs [改到的東西]` 看這次改了什麼，挑出該重跑檢查的案子，不用每次全部重跑。
 - `node scripts/joke.mjs <輸出> <網址> <寬x高> <案子 id>` 把每一種離譜判決都演一遍。
+- `node scripts/blind-play.mjs 檢查` 列出還沒通過新手盲玩的新案；怎麼做見做案子的說明第 8 步。
 - `node scripts/walk-case.mjs ox-gores-ox .walk-tmp` 逐步操作第一案並輸出各尺寸截圖；結束碼 0 表示沒有檢查問題，1 表示至少一項問題。
 - 可在命令後加尺寸清單、網址或 `--plan`；檢查結果會列出步數、問題數與逐項問題，截圖存到指定輸出資料夾。
 - `node scripts/ending.mjs <輸出> <網址> <案子 id> [寬x高]` 用三個瀏覽器逐幕檢查。省略尺寸就跑 390×844、844×390、1440×900。每 0.3 秒拍一張，另存各結局的總覽、量測資料與 `errors.json`。需要 Chrome、Python 和 Pillow。

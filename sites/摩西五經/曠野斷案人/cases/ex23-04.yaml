@@ -244,7 +244,7 @@ scene:
     bread:
       passer:
       - confess: true
-        cards: [passerAdmit]
+        cards: [passerAdmit, knewDonkey]
         lines:
         - [路過的人, 我的餅！原來掉在驢旁邊！, {mood: shock, act: flinch, crowd: hush, judge: shock}]
         - [亞倫, 你自己說那是驢了。, {mood: smug, act: point, crowd: laugh}]
@@ -335,6 +335,7 @@ cards:
   sashMatch: {from: 你, text: 他腰間的布條，花色跟驢身上的大布一模一樣。, reads: {0: saw}}
   foundBread: {from: 你, text: 驢旁邊有一塊吃到一半的溫餅，有人剛停在這裡。, reads: {0: saw}}
   passerAdmit: {from: 路過的人, text: 「我的餅！原來掉在驢旁邊！」, reads: {0: saw}}
+  knewDonkey: {from: 路過的人, text: 「好啦！我一眼就認出是他的驢！」, reads: {0: saw}}
   mountain: {from: 你, text: 小山露出兩隻長耳朵，還會打噴嚏。, reads: {1: crushed}}
   underCloth: {from: 你, text: 大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。, reads: {1: crushed}}
   ownerClaim: {from: 驢主人, text: 「牠就倒在大路上，我只放了一點點東西。」, reads: {1: crushed}}
@@ -343,7 +344,7 @@ checks:
 - match: {0: [mountain, underCloth, ownerClaim, heavyLoad, napLie]}
   again:
   - [亞倫, 這句沒說路過的人有沒有看見驢。, {mood: tired, act: cough}]
-- match: {1: [walkerSaw, sashMatch, foundBread, passerAdmit, hillLie]}
+- match: {1: [walkerSaw, sashMatch, foundBread, passerAdmit, knewDonkey, hillLie]}
   again:
   - [亞倫, 這句沒說驢是被壓倒，還是走失。, {mood: tired, act: cough}]
 - match: {0: unsaw, 1: crushed}

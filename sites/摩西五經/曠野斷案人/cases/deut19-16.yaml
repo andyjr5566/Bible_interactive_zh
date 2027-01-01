@@ -345,11 +345,12 @@ scene:
         - [亞倫, 先問問三個見證人。, {mood: calm, act: point}]
       - after: [ask/first, item/spoon]
         confess: true
-        cards: [rehearsal]
+        cards: [unseen, rehearsal]
         lines:
         - ['', 你高高舉起新大湯匙，盯著三個人不講話。, {'on': [first, second, third], frame: whole}]
         - ['', 空氣安靜了三秒，第三個人的腿開始發抖。, {'on': third, act: tremble, mood: guilty, crowd: hush}]
         - [第三個人, 我受不了了啦！別再瞪我了！, {mood: cry, act: flinch}]
+        - [第三個人, 我們三個沒看見，鍋主人叫我們背的！, {mood: cry, act: shake}]
         - [第三個人, 他說新鍋煮好，請我們喝第一碗湯！, {mood: guilty, act: point}]
         - [第三個人, 先一人發一支新湯匙，叫我們照著他的話背！, {mood: guilty, act: sweat, judge: shock}]
         - [第三個人, 我連他咳的那一聲都背好了！, {mood: cry, act: cough}]
@@ -432,6 +433,7 @@ cards:
   chorus: {from: 三個見證人, text: 「他右手拿石頭，匡啷一聲，咳，鍋子就破了。」, reads: {0: seen}}
   colors: {from: 你, text: 三個人說黑的、紅的、跟他說的一樣。鍋子是土黃色的。, reads: {0: rehearsed}}
   spoons: {from: 你, text: 三個人各有一支一模一樣的新湯匙。, reads: {0: rehearsed}}
+  unseen: {from: 第三個人, text: 「我們三個沒看見，鍋主人叫我們背的！」, reads: {0: rehearsed}}
   rehearsal: {from: 第三個人, text: 「先一人發一支新湯匙，叫我們照著他的話背！」, reads: {0: rehearsed}}
   hands: {from: 你, text: 挑水的人兩手都提著水，沒有手可以拿石頭。, reads: {0: rehearsed}}
   rightHand: {from: 挑水的人, text: 「我兩隻手都提著水，哪一隻拿石頭？」, reads: {0: rehearsed}}
@@ -444,7 +446,7 @@ checks:
   again:
   - [亞倫, 這張字卡講的是鍋子怎麼破的，不是三個人有沒有串供。, {mood: tired, act: shake}]
   - [亞倫, 換一格放，兩題不要混成一鍋湯。, {mood: calm, act: point}]
-- match: {1: [chorus, colors, spoons, rehearsal, hands, rightHand]}
+- match: {1: [chorus, colors, spoons, unseen, rehearsal, hands, rightHand]}
   again:
   - [亞倫, 這張只說明他們說的話有問題，不能直接說鍋子是怎麼破的。, {mood: tired, act: shake}]
   - [亞倫, 把它移回第一題，這邊放跟破鍋本身有關的。, {mood: calm, act: point}]
@@ -568,9 +570,9 @@ success:
     - [挑水的人, 來吧！第一碗湯，大家一起喝！, {mood: calm, act: nod, crowd: cheer}]
   - steps: [{do: waitSoup, who: [first, second, third], what: newPot, moods: {first: guilty, second: guilty, third: guilty}}]
     lines:
-    - [第一個人, 借一下要還喔！, {mood: guilty, act: nod}]
-    - ['', 三個人紅著臉拿出三支新湯匙，排成一排等湯。]
-    - [排隊的人, 哇！這三支「挖耳朵的湯匙」總算用對地方了！, {crowd: laugh}]
+    - ['', 三個作假見證的人紅著臉，拿出人家送的新湯匙，排隊等湯。]
+    - [排隊的人, 剛剛硬說是挖耳朵的，這三支終於用對地方啦？, {crowd: laugh}]
+    - [第一個人, 別笑，這支大湯匙洗過了，沒耳屎味啦！, {mood: guilty, act: nod}]
   - steps: [{do: checkMarks, who: aaron}]
     lines:
     - ['', 亞倫在記事板上「勾、勾、勾」打了三個勾。]

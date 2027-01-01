@@ -699,8 +699,9 @@ success:
     - [買糧的人, 鄰居的秤終於可以還他了！, {mood: smug, act: nod, late: true, crowd: cheer}]
   - steps: [{do: give, from: trader, to: buyer, what: pebble}]
     lines:
-    - [賣糧的人, 欸！我原來這麼高喔？, {mood: shock, late: true, hide: [trader.waistBag, trader.lean]}]
-    - [排隊的人, 恭喜啊，今天風終於停了！, {crowd: cheer, mood: smug}]
+    - [買糧的人, 還天生站歪？腰間偷藏石頭呢！, {mood: smug}]
+    - [賣糧的人, 欸！我怎麼突然變高了？, {mood: shock, late: true, hide: [trader.waistBag, trader.lean]}]
+    - [排隊的人, 恭喜喔，吹歪你的風停啦！, {crowd: cheer, mood: smug}]
   - steps: [{do: weighBeans, who: [witness, trader], what: desk}]
     lines:
     - [大娘, 剛好。一粒不少。, {act: nod, mood: smug}]

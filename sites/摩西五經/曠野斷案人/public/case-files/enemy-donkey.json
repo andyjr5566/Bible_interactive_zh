@@ -1139,7 +1139,8 @@
           {
             "confess": true,
             "cards": [
-              "passerAdmit"
+              "passerAdmit",
+              "knewDonkey"
             ],
             "lines": [
               [
@@ -1597,6 +1598,13 @@
         "0": "saw"
       }
     },
+    "knewDonkey": {
+      "from": "路過的人",
+      "text": "「好啦！我一眼就認出是他的驢！」",
+      "reads": {
+        "0": "saw"
+      }
+    },
     "mountain": {
       "from": "你",
       "text": "小山露出兩隻長耳朵，還會打噴嚏。",
@@ -1655,6 +1663,7 @@
           "sashMatch",
           "foundBread",
           "passerAdmit",
+          "knewDonkey",
           "hillLie"
         ]
       },
@@ -3100,5 +3109,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "537e4ffc97bc"
+  "version": "3b0992343299"
 }
