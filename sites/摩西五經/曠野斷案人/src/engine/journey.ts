@@ -25,14 +25,19 @@ export function length(run:Run) {
 export function today(run:Run) {
   return run.reports.slice(run.mode==='days'?days.slice(0,run.day).reduce((sum,d)=>sum+d.waiting.length-1,0):0)
 }
-export function draw(run:Run,entries:Entry[],random=Math.random) {
+function casePool(mode:Mode,entries:Entry[]) {
   const all = entries.filter(c=>c.status==='ready' && !c.final)
-  const own = run.mode==='days'?all.filter(c=>plans.cases.includes(c.id)):[] // 三天只用固定的幾案，新案進無盡模式
-  const ready = own.length===plans.cases.length?own:all
-  if (run.first && !run.count) return plans.first
+  const own = all.filter(c=>plans.cases.includes(c.id)===(mode==='days'))
+  if (mode==='days') return own.length===plans.cases.length?own:all
+  // 沒有新案時先用舊案，第一件新案改成 ready 後只抽新案。
+  return own.length?own:all
+}
+export function draw(run:Run,entries:Entry[],random=Math.random) {
+  const ready = casePool(run.mode,entries)
+  if (run.mode==='days' && run.first && !run.count) return plans.first
   let pool = ready.filter(c=>!run.used.includes(c.id))
   if (!pool.length) pool = ready.filter(c=>c.id!==run.previous || ready.length===1)
-  const sequel = pool.filter(c=>c.follows===run.previous && !run.used.includes(c.id))
+  const sequel = ready.some(c=>c.id===run.previous)?pool.filter(c=>c.follows===run.previous && !run.used.includes(c.id)):[]
   const prefer = run.mode==='days'?days[run.day].prefer:''
   const preferred = pool.filter(c=>prefer==='short'?c.size==='short':prefer==='level'+c.level)
   if (sequel.length) pool=sequel
@@ -40,6 +45,7 @@ export function draw(run:Run,entries:Entry[],random=Math.random) {
   return pool[Math.floor(random()*pool.length)].id
 }
 export function beginCase(run:Run,entries:Entry[],random=Math.random) {
+  if (run.mode==='endless' && run.next && !casePool(run.mode,entries).some(c=>c.id===run.next)) run.next=''
   run.id=run.next || draw(run,entries,random)
   run.phase='case'
   run.next=''

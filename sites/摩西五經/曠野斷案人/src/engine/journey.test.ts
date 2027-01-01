@@ -67,18 +67,68 @@ test('兩案走完三天，第一件固定，隔天早上接總成績',()=>{
   expect(r.phase).toBe('total')
   expect(r.count).toBe(7)
 })
+const old=plans.cases.map(id=>({id,status:'ready',level:1,size:'normal'} as Entry))
+const extra:Entry[]=[{...old[0],id:'draft',status:'draft'},{...old[0],id:'last',final:true}]
+const fresh:Entry[]=Array.from({length:60},(_,i)=>({...old[0],id:'new'+i}))
+
 test('三天只抽固定的幾案，新案只進無盡模式',()=>{
-  const old=plans.cases.map(id=>({id,status:'ready',level:1,size:'normal'} as Entry))
-  const more=Array.from({length:60},(_,i)=>({id:'new'+i,status:i===59?'draft':'ready',level:1,size:'short'} as Entry))
-  const entries=[...old,...more]
-  const seen=(mode:'days'|'endless',n:number)=>{
-    const r=start(mode), ids:string[]=[]
-    for(let i=0;i<n;i++){const id=draw(r,entries);ids.push(id);r.used.push(id);r.count++;r.previous=id}
-    return ids
+  const entries=[...old,...extra,...fresh]
+  const r=start('days',true)
+  for(let i=0;i<old.length;i++){
+    advance(r,entries)
+    if(r.phase==='sunset'){
+      advance(r,entries)
+      advance(r,entries)
+    }
+    finish(r,report,entries)
   }
-  for(let i=0;i<20;i++) expect(seen('days',old.length).every(id=>plans.cases.includes(id))).toBe(true)
-  expect(new Set(seen('endless',old.length+59)).size).toBe(old.length+59)
-  expect(seen('endless',old.length+59)).not.toContain('new59')
+  expect(r.used.slice().sort()).toEqual([...plans.cases].sort())
+})
+
+for(const size of [0,1,2,60]) test('無盡輪抽，新增 '+size+' 案',()=>{
+  const expected=size?fresh.slice(0,size):old
+  const entries=[...old,...extra,...fresh.slice(0,size)]
+  const r=start('endless')
+  beginCase(r,entries)
+  for(let round=0;round<3;round++){
+    const ids:string[]=[]
+    for(let i=0;i<expected.length;i++){
+      ids.push(r.id)
+      finish(r,report,entries)
+      advance(r,entries)
+      if(r.phase==='sunset') advance(r,entries)
+      if(size!==1) expect(r.id).not.toBe(r.previous)
+    }
+    expect(ids.sort()).toEqual(expected.map(c=>c.id).sort())
+  }
+})
+
+test('無盡只接同一池的續集',()=>{
+  const r=start('endless')
+  const entries=[...old,fresh[0],{...fresh[1],follows:old[0].id},{...fresh[2],follows:fresh[0].id}]
+  r.previous=old[0].id
+  r.used=[r.previous]
+  expect(draw(r,entries,random)).toBe(fresh[0].id)
+  r.previous=fresh[0].id
+  r.used.push(r.previous)
+  expect(draw(r,entries,random)).toBe(fresh[2].id)
+})
+
+test('無盡舊存檔審完舊案，改抽新案並保留連對和件數',()=>{
+  const entries=[...old,...extra,fresh[0]]
+  const r=start('endless')
+  beginCase(r,old,random)
+  finish(r,report,old,random)
+  advance(r,old,random)
+  const current=loadRun(structuredClone(r),'endless',entries)!
+  expect(current).toEqual(r)
+  finish(current,report,entries)
+  expect(current.next).toBe(fresh[0].id)
+  finish(r,report,old,random)
+  expect(r.next).toBe(old[2].id)
+  const saved=loadRun(structuredClone(r),'endless',entries)!
+  advance(saved,entries)
+  expect(saved).toMatchObject({id:fresh[0].id,count:2,streak:2,peak:2,used:r.used,previous:r.previous})
 })
 test('壞檔不會進入遊戲',()=>{
   for(const raw of [null,{},[],{...start('days'),day:5},{...start('days'),reports:[null]},

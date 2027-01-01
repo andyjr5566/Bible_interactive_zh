@@ -6,7 +6,9 @@ home:
   - {"id": "aaron", "name": "亞倫", "spot": "judge", "look": {"kind": "person", "body": "slim", "robe": "#4a6382", "sash": "#f1c980", "skin": "#bd8357", "hair": "wrap", "hairColor": "#48372c", "beard": "long", "brows": "thick", "extras": ["board"]}, "evidence": false}
   - {"id": "ox", "name": "活牛", "spot": "leftBack", "look": {"kind": "animal", "model": "ox", "coat": "#966345", "dead": false, "hornCloth": true}, "evidence": false}
 first: ox-gores-ox
-# 三天只抽這幾案；之後做的新案不用寫進來，自動進無盡模式和試玩間
+# 三天固定審下面七案，再接 final: true 的最後一案。
+# 無盡只抽清單外、非 final 的 ready 新案。新案尚未就緒時暫用這七案。
+# 試玩間列出所有案子，包括 draft。
 cases: [ox-gores-ox, borrowed-donkey, open-well, dig-wage, stolen-ox, lying-man, pledged-cloak]
 verse: {ref: "出 22:26", chapter: 22, verses: [26]}
 days:

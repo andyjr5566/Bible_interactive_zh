@@ -32,12 +32,13 @@
 - 本機儲存鍵以 `wilderness-judge:` 開頭。days、endless 分別存整輪和當前案件，record 存解鎖與歷次章，單案用案件 id。案件版本有變時先驗證舊進度，無法還原才重開當前一件。試玩間的〈從頭〉會存單案進度和章，其他跳法只在該分頁的瀏覽紀錄中保留試玩狀態。
 - `journey.yaml` 定義主畫面人物、固定教學案、早晚故事、抽案偏好、人數、光線和隔天早上的十一拍。三天各審 2、2、3 件。葉忒羅、摩西的台詞和出 22:26 由資料腳本從知識庫抽出，原節和演出用的引句都在 `src/data/journey.json`。人數是遊戲設定。無盡模式每三件結算。
 - `src/engine/finale.ts` 記錄拍數、句序、答過的選項、候選人位置和選取結果。`src/ui/finale.ts` 用 `ending.ts` 的幕演出。略過會停在下一次操作，重新整理接著目前這一拍。試玩間可跳到第 1、2、6、7、9、11 拍。
-- 目前兩案有六位候選人，玩家選兩位。最後一案還沒做，摩西喝完水就接日落。日後有 `final: true` 的 `ready` 案子時，喝水途中會有人來請摩西審案，判完回到第 11 拍。總成績只算前三天。
+- 三天固定審 `journey.yaml` 的 `cases` 七案。葉忒羅來訪時，玩家從最多八位候選人中選出四位首領。摩西喝水後接最後一案 `ox-kills-man`（`final: true`），判完回到第 11 拍。總成績只算前三天。
+- 無盡模式只抽清單外、非 `final` 的 `ready` 新案。每輪隨機抽完才重洗，優先接同一池的續集。只有一案時才會連續重複。目前暫用原來七案，第一件新案就緒後就只抽新案。舊存檔可審完手上的案子，接案時重抽已退出輪替的預排案，保留件數和連對紀錄。
 - `#lab` 在 localhost、127.0.0.1 或含 `<meta name="lab" content="on">` 的試玩版開放。用 `node scripts/pack-artifact.mjs` 打包試玩版。可以搜尋、篩選或跳到指定情節，按清除並確認才會清除本站所有進度。
 
 ## 新增案件
 
-做法和標準看 [skill](.claude/skills/wilderness-judge-case/SKILL.md)，每一欄怎麼填看 [欄位說明](.claude/skills/wilderness-judge-case/references/欄位說明.md)。複製 `cases/ex22-14.yaml`，每案一檔。必填 `status: ready` 或 `draft`、`level: 1` 或 `2`。長度 `size` 預設 normal，短案填 short。續集用 `follows` 填前一案 id。草稿只在試玩版開放。number 供試玩間辨識。檔名排序較後的案子排在試玩間上方。
+做法和標準看 [skill](.claude/skills/wilderness-judge-case/SKILL.md)，每一欄怎麼填看 [欄位說明](.claude/skills/wilderness-judge-case/references/欄位說明.md)。複製 `cases/ex22-14.yaml`，每案一檔。必填 `status: ready` 或 `draft`、`level: 1` 或 `2`。長度 `size` 預設 normal，短案填 short。續集用 `follows` 填前一案 id。試玩間可單獨試玩所有案子，包括草稿。number 供試玩間辨識。檔名排序較後的案子排在試玩間上方。
 
 每個 `ready` 案子都要有 `leader`，草稿可以先省略。資料腳本會核對人物、引句和亮字。候選人的資料隨目錄載入，重複審過的案子只列一次。
 
