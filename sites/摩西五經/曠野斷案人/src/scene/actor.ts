@@ -21,7 +21,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -34,6 +34,7 @@ const invisible=new T.MeshBasicMaterial({visible:false})
 
 export class Actor {
   enabled=true
+  removed=false
   root=new T.Group()
   spacing=vector()
   rig:T.Object3D
@@ -331,6 +332,14 @@ export class Actor {
         this.hit.scale.set(radius,height/2,radius)
         this.hit.position.y=height/2
         this.halo.scale.setScalar(radius+.06)
+      }
+      if(look.model==='tugCoat'){
+        this.hit.position.y=.76
+        this.hit.scale.set(.62,.64,.12)
+      }
+      if(look.model==='peg'||look.model==='yarn'){
+        this.hit.scale.set(.14,.14,.1)
+        this.hit.position.y=0
       }
       if(look.model==='weightStone'){
         const r=stoneRadius(look.size)
@@ -902,6 +911,12 @@ export class Actor {
     if(this.outerFit){
       const {cloak,sleeves,shoulder}=this.outerFit
       cloak.scale.y=joint(this.rig,'upperArm_L').position.y/shoulder
+      if(this.seat){
+        // Keep the outer hem at ground level as the shoulders descend.
+        cloak.position.y=-this.baseY/this.rig.scale.y
+        cloak.scale.y-=cloak.position.y/shoulder
+        cloak.scale.z=1+.42*this.sitting
+      }
       for(const sleeve of sleeves) sleeve.visible=cloak.visible
     }
     const sweat=joint(this.head,'sweat')

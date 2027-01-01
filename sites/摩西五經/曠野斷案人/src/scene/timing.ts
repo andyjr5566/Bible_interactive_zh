@@ -10,7 +10,8 @@ export function pourDuration(shot:Extract<Shot,{do:'pour'}>){
 
 export function duration(shot:Shot,lines:EndingLine[]) {
   const motion = shot.do==='pour'?pourDuration(shot):{give:2.8,offer:2.8,take:3,feed:2.7,split:2.2,walk:3.6,
-    roll:4.2,sit:2.8,sitScale:2.6,weighBeans:1.3,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
+    passCoat:2.8,offerBread:1.6,pickPen:2.4,
+    chase:3.6,trail:3.6,release:2.4,halfCoat:1.3,laundry:2.4,roll:4.2,sit:2.8,sitScale:2.6,weighBeans:1.3,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
   let end=0
   const cues=lines.map(line=>{
     const [,text,cue]=line

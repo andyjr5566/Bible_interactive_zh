@@ -1,3 +1,6 @@
+import {act, fresh, restore, cases as games} from '../engine/game'
+import type {Shot} from './contract'
+
 import {it,expect,vi} from 'vitest'
 import { readFileSync } from 'node:fs'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
@@ -1141,5 +1144,110 @@ it('Heavy stone: framing, seated pose, spacing and the second scene cue across t
     expect(loaves[0].parent!.parent!.getObjectByName('board')?.visible).toBeFalsy()
     stage.dispose()
     await stage.ready
+  }
+})
+
+it('B44 coat interaction and saved evidence',async()=>{
+  const person=cast.find(m=>m.look.kind==='person'&&m.look.body==='slim')!
+  const other=cast.find(m=>m.look.kind==='person'&&m.look.body==='round')!
+  const game=structuredClone(games[0])
+  game.cast=[
+    {...person,id:'a',spot:'left'},{...other,id:'b',spot:'right'},
+    {id:'coat',name:'外衣',spot:'center',look:{kind:'thing',model:'tugCoat',left:'a',right:'b',donkey:'animal',level:0}},
+    {id:'animal',name:'驢',spot:'leftBack',look:{kind:'animal',model:'donkey',coat:'#865032'}},
+    {id:'thread',name:'毛線',spot:'leftBack',look:{kind:'thing',model:'yarn',under:'animal'}},
+    {id:'pin',name:'木夾',spot:'offstage',look:{kind:'thing',model:'peg',heldBy:'a'}}
+  ]
+  game.targets={coat:'外衣',animal:'驢',a:'甲',b:'乙',pin:'木夾'}
+  game.items={pin:'木夾',thread:'毛線'}
+  game.scene={
+    look:{coat:[{lines:[['','袖口']],hide:['coat.pull1']}]},
+    ask:{coat:[{lines:[['','拉長了']],hide:['coat.pull4']}]},
+    touch:{coat:[{lines:[['','木夾']],hide:['coat.clip1','coat.pull2'],item:'pin'}],
+      animal:[{lines:[['','毛線']],hide:['thread'],item:'thread'}]}
+  }
+  for(const [clientWidth,clientHeight] of [[390,844],[1440,900]]){
+    const stage=createStage({clientWidth,clientHeight} as HTMLCanvasElement,{base:'/'})
+    await stage.setCast(game.cast)
+    tick(100)
+    const {advance,manual}=windowMock.__scene
+    manual(true)
+    stage.setInsets({top:50,left:0,right:0,bottom:clientWidth===390?400:150})
+    advance(1)
+    let state=fresh(game)
+    state.phase='play'
+    const play=(verb:string,target:string)=>{
+      const beat=act(game,state,verb,target)
+      for(const id of [beat.hide].flat()) if(id) stage.show(id,false)
+      stage.focus(target)
+      advance(1)
+    }
+    const garment=()=>world.children.flatMap(o=>o.children).find(o=>o.userData.fabric)!
+    const floor=()=>new T.Box3().setFromObject(garment(),true).min.y
+    const center=new T.Vector3(0,.8,.3).project(camera)
+    expect(stage.pick((1+center.x)*clientWidth/2,(1-center.y)*clientHeight/2)).toBe('coat')
+    const initial=floor()
+    const gripPoints=()=>world.children.flatMap(o=>o.children)
+      .filter(o=>o.getObjectByName('hand_L')&&o.visible)
+      .flatMap(o=>['L','R'].map(side=>joint(o,'hand_'+side).getWorldPosition(new T.Vector3())))
+    const hands=gripPoints()
+    expect(hands).toHaveLength(4)
+    for(const hand of hands){
+      const p=hand.clone().project(camera)
+      expect(Math.abs(p.x)).toBeLessThan(1)
+      expect(Math.abs(p.y)).toBeLessThan(1)
+    }
+    stage.focus('coat','cuff')
+    advance(1)
+    const cuff=garment().userData.fabric.cuff.clone().project(camera)
+    expect(cuff.x).toBeCloseTo(0,1)
+    stage.focus('coat')
+    play('look','coat')
+    expect(floor()).toBeLessThan(initial)
+    stage.focus('a')
+    void stage.act('a','talk')
+    void stage.act('a','shake')
+    for(let i=0;i<6;i++){
+      advance(.1)
+      gripPoints().forEach((hand,j)=>expect(hand.distanceTo(hands[j])).toBeLessThan(.06))
+    }
+    stage.talkEnd('a')
+    play('ask','coat')
+    expect(floor()).toBeCloseTo(0,1)
+    play('touch','coat')
+    play('touch','animal')
+    stage.focus('pin')
+    advance(1)
+    expect(stage.anchor('pin').visible).toBe(true)
+    state=restore(game,JSON.stringify(state),true)!
+    expect(state.items).toEqual(['pin','thread'])
+    await stage.setCast(game.cast)
+    for(const id of state.hidden) stage.show(id,false)
+    stage.focus('a')
+    void stage.act('a','shake')
+    advance(1)
+    expect(floor()).toBeCloseTo(0,1)
+    expect(garment().getObjectByName('clip1')!.visible).toBe(false)
+    expect(stage.anchor('thread').visible).toBe(false)
+    for(const b of stage.probe!().bodies.filter(b=>['a','b'].includes(b.id))) expect(b.visible).toBe(true)
+    void stage.act('animal','chase')
+    advance(1)
+    expect(garment().getObjectByName('clip1')!.visible).toBe(false)
+    stage.skip()
+    const shots:Shot[]=[{do:'release',what:'coat'},{do:'solo',who:'a'},{do:'trail',what:'coat',who:'a'},
+      {do:'chase',what:'coat'},{do:'halfCoat',who:['a','b']},{do:'laundry',who:['a','b']}]
+    for(const [index,shot] of shots.entries()){
+      const current=stage.play([shot],{index,lines:[],say(){},react(){}})
+      advance(.65)
+      expect(garment().getObjectByName('clip1')!.visible).toBe(false)
+      expect(stage.anchor('thread').visible).toBe(false)
+      current.skip()
+      advance(.1)
+      if(shot.do==='release'){
+        const peg=garment().getObjectByName('clip2')!
+        expect(new T.Box3().setFromObject(peg,true).min.y).toBeCloseTo(0,4)
+      }
+    }
+    stage.dispose()
   }
 })

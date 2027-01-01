@@ -156,6 +156,8 @@ description: 為《曠野斷案人》（玩家演摩西審案的網頁遊戲）�
 
 ### 6. 程式檢查
 
+跑 `npm run table`，從 `cases/判決表/總表.md` 點進這一案。看最後的「要注意的」，逐一確認笑話能不能演、錯判有沒有專屬回話，以及哪些判法演出相同的內容。
+
 在網站資料夾跑（Windows 用 PowerShell，Git Bash 會被擋；Linux 和 macOS 把 `python` 換成 `python3`）：
 
 ```text

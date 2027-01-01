@@ -294,7 +294,7 @@ export function createCrowd(scene:T.Scene){
         return point.set(aisleX(x,expanded?aisle:0)+Math.sign(x||1)*(travel*.8+leave*2.1)+step*.18,
           0,z-travel*3.8-step*.59-leave*4.9)
       })
-      if(configured) separate(targets,obstacles)
+      if(configured||obstacles.length) separate(targets,obstacles)
       for(let i=0;i<remaining;i++){
         const {x,z}=targets[i]
         const rear=expanded&&i>=count

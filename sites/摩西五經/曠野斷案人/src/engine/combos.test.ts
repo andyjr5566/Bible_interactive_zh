@@ -11,7 +11,6 @@ const reading = (c:Case,id:string,slot:number) => c.cards[id]?.reads[String(slot
 const holding = (c:Case,truth:string) => Object.keys(c.cards).filter(id=>active(c.cards[id] as {when?:string},truth))
 const goalOf = (c:Case,truth:string) => truth===c.truths[0] ? c.correct : c.swaps.find(s=>s.truth===truth)!.facts
 const winsOf = (c:Case,truth:string) => truth===c.truths[0] ? c.solutions : [c.swaps.find(s=>s.truth===truth)!.solution!]
-const rulings = (c:Case,law:string) => [...c.solutions,...c.swaps.flatMap(s=>s.solution?[s.solution]:[])].filter(v=>v[0]===law)
 const asVerdict = (c:Case,choice:string[]) => Object.fromEntries(c.slots.map(([key],i)=>[key,choice[i]]))
 const choicesOf = (c:Case) => product(c.slots.map(([,options])=>Object.keys(options)))
 const cardFor = (c:Case,truth:string,read:string,slot:number) => holding(c,truth).find(id=>reading(c,id,slot)===read)!
@@ -71,7 +70,7 @@ for (const c of cases) for (const truth of c.truths) test(c.title+' '+truth+'：
       if (right && !same(result.factFlags,wrong)) throw Error('漏了寫錯的格子 '+where)
     } else for (const key of result.flags) {
       const i = c.slots.findIndex(([slot])=>slot===key)
-      const legal = rulings(c,choice[0])
+      const legal = game.lawSolutions(c,choice[0],truth)
       if (i ? legal.some(v=>v[i]===choice[i]) : legal.length && same(goal,reads) && winsOf(c,truth).some(v=>v[0]===choice[0]))
         throw Error('亮了本來就對的格子 '+key+' '+where)
     }

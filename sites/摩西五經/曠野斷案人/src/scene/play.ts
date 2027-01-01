@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import {coatScene,clearCoats,exchange} from './garment'
 import { Actor, clamp, ease } from './actor'
 import { joint, vector } from './models'
 import { drape, reach } from './props'
@@ -33,6 +34,7 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
     actor.rig.visible=true
     actor.halo.visible=false
     actor.root.position.set(10+Array.from(actors.values()).indexOf(actor)*3,0,-2)
+    clearCoats(actor)
     actor.clearEndingProps()
     actor.rig.getObjectByName('endingBag')?.removeFromParent()
     actor.rig.getObjectByName('endingBread')?.removeFromParent()
@@ -62,7 +64,27 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   }
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
-  if(shot.do==='sitScale'){
+  if(shot.do==='passCoat'||shot.do==='pickPen'||shot.do==='offerBread'){
+    const from=stand(shot.from,-.56,0,.69)
+    const to=stand(shot.to,.56,0,-.69)
+    const animate=exchange(shot.do,from,to)
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>animate(progress)
+    span=2.45
+    height=shot.do==='pickPen'?2.95:2.42
+    level=shot.do==='pickPen'?1.18:1.03
+  }else if(shot.do==='release'||shot.do==='trail'||shot.do==='chase'||shot.do==='halfCoat'||shot.do==='laundry'){
+    const scene=coatScene(shot,actors,stand,tall)
+    span=scene.span
+    height=shot.do==='release'?2.65:shot.do==='laundry'?3.18:2.55
+    if(shot.do==='trail'||shot.do==='chase') center=shot.do==='trail'?-.46:-.25
+    if(shot.do==='release') center=.18
+    level=height/2-.19
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>scene.contact(progress)
+  }else if(shot.do==='sitScale'){
     const seated=stand(shot.who,0)
     const animate=sitScale(seated)
     let progress=0

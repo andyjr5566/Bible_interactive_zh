@@ -1,0 +1,3025 @@
+{
+  "id": "enemy-donkey",
+  "status": "draft",
+  "level": 1,
+  "law": "ex23-04",
+  "title": "仇人的驢",
+  "number": "第十案",
+  "follows": "this-is-mine",
+  "tone": "輕鬆",
+  "crowdName": "排隊的人",
+  "truths": [
+    "seen",
+    "stray",
+    "unseen"
+  ],
+  "opening": "第十案：大路中間，多了一座會打噴嚏的小山",
+  "story": [
+    "兩個人有仇，三年沒講話。",
+    "一個說，他的驢倒在路上，仇人看見了也不幫忙。",
+    "另一個說他沒看見驢，只看見一座小山。",
+    "這件事怎麼判？摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "驢主人",
+      "摩西！你跟他說，我的驢就倒在他面前！",
+      {
+        "act": "wobble",
+        "mood": "angry"
+      }
+    ],
+    [
+      "路過的人",
+      "你跟他說，我沒看見驢，只看見一座小山。",
+      {
+        "mood": "smug",
+        "act": "shrug"
+      }
+    ],
+    [
+      "亞倫",
+      "兩位就站在隔壁，自己講就好。",
+      {
+        "mood": "tired",
+        "act": "point",
+        "crowd": "whisper"
+      }
+    ],
+    [
+      "排隊的人",
+      "那座山剛才是不是打噴嚏了？",
+      {
+        "mood": "shock",
+        "crowd": "hush"
+      }
+    ]
+  ],
+  "book": "出埃及記",
+  "openingVerse": {
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "down": {
+      "ref": "出 23:5",
+      "chapter": 23,
+      "verses": [
+        5
+      ],
+      "use": "看見仇人的驢被背上的東西壓倒",
+      "marks": [
+        "恨你人的驢",
+        "壓臥在重馱之下",
+        "一同抬開重馱"
+      ],
+      "text": "若看見恨你人的驢壓臥在重馱之下，不可走開，務要和驢主一同抬開重馱。"
+    },
+    "lost": {
+      "ref": "出 23:4",
+      "chapter": 23,
+      "verses": [
+        4
+      ],
+      "use": "遇見仇人的牛或驢走失迷路",
+      "marks": [
+        "仇敵的牛或驢",
+        "失迷了路",
+        "牽回來交給他"
+      ],
+      "text": "若遇見你仇敵的牛或驢失迷了路，總要牽回來交給他。"
+    },
+    "borrowed": {
+      "ref": "出 22:14",
+      "chapter": 22,
+      "verses": [
+        14
+      ],
+      "use": "向人借的牲畜受傷或死了，主人不在旁邊",
+      "marks": [
+        "向鄰舍借",
+        "總要賠還"
+      ],
+      "text": "人若向鄰舍借什麼，所借的或受傷，或死，本主沒有同在一處，借的人總要賠還；"
+    },
+    "pit": {
+      "ref": "出 21:33–34",
+      "chapter": 21,
+      "verses": [
+        33,
+        34
+      ],
+      "use": "井沒蓋好，讓別人的牛或驢掉進去",
+      "marks": [
+        "挖井不遮蓋",
+        "拿錢賠還"
+      ],
+      "text": "人若敞著井口，或挖井不遮蓋，有牛或驢掉在裡頭，井主要拿錢賠還本主人，死牲畜要歸自己。"
+    }
+  },
+  "happened": "仇人的驢倒在大路上，路過的人沒有幫忙",
+  "lawAsk": "先看驢是被壓倒還是走失，再看這一條要誰來幫。",
+  "lawNote": "「重馱」是牲畜背上馱著的重東西，「壓臥」是被壓得趴在地上起不來。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "驢倒在大路上，仇人路過沒有幫忙。兩個人三年沒講話，都叫亞倫傳話。"
+      ],
+      [
+        "一開始",
+        "驢主人把兩張桌子、鍋子和帳棚都放在驢背上，驢走到半路被壓倒了。"
+      ],
+      [
+        "後來",
+        "路過的人認出是仇人的驢，怕別人叫他幫忙，就拿大布把驢蓋起來。"
+      ],
+      [
+        "接著",
+        "他靠在旁邊吃餅，掉了半塊，再繞一大圈走開。"
+      ],
+      [
+        "現在",
+        "他先說只看見一座小山，又說以為驢在睡午覺。"
+      ]
+    ],
+    "point": "看見仇人的驢被壓倒，不可走開，要一同抬開。"
+  },
+  "cast": [
+    {
+      "id": "owner",
+      "name": "驢主人",
+      "spot": "left",
+      "mood": "angry",
+      "place": {
+        "wide": [
+          -1.9,
+          0,
+          0.1
+        ],
+        "tall": [
+          -1.32,
+          0,
+          -0.36
+        ]
+      },
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#786397",
+        "sash": "#dbc376",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy",
+        "extras": []
+      }
+    },
+    {
+      "id": "passer",
+      "name": "路過的人",
+      "spot": "right",
+      "mood": "smug",
+      "place": {
+        "wide": [
+          1.9,
+          0,
+          0.15
+        ],
+        "tall": [
+          1.15,
+          0,
+          -0.25
+        ]
+      },
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#567a6e",
+        "sash": "#8c3340",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#3a2d25",
+        "beard": "none",
+        "brows": "thin",
+        "extras": []
+      }
+    },
+    {
+      "id": "walker",
+      "name": "後面的人",
+      "spot": "queue",
+      "mood": "calm",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#a68d68",
+        "sash": "#6b5a45",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#443328",
+        "beard": "none",
+        "brows": "thick",
+        "extras": []
+      }
+    },
+    {
+      "id": "aaron",
+      "name": "亞倫",
+      "spot": "judge",
+      "mood": "tired",
+      "place": {
+        "wide": [
+          -3.45,
+          0,
+          0.55,
+          0.46
+        ],
+        "tall": [
+          -2.4,
+          0,
+          1.35,
+          0.46
+        ]
+      },
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#4a6382",
+        "sash": "#f1c980",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "donkey",
+      "name": "驢",
+      "spot": "leftBack",
+      "look": {
+        "kind": "animal",
+        "model": "donkey",
+        "coat": "#927d65"
+      }
+    },
+    {
+      "id": "load",
+      "name": "小山",
+      "spot": "center",
+      "evidence": true,
+      "look": {
+        "kind": "thing",
+        "model": "sacks",
+        "strap": "#8c3340"
+      }
+    },
+    {
+      "id": "bread",
+      "name": "半塊餅",
+      "spot": "offstage",
+      "look": {
+        "kind": "thing",
+        "model": "cloth"
+      }
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.85,
+          1.05
+        ],
+        "tall": [
+          -1.18,
+          0.43,
+          2.95,
+          0.45
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    }
+  ],
+  "targets": {
+    "owner": "驢主人",
+    "passer": "路過的人",
+    "walker": "後面的人",
+    "aaron": "亞倫",
+    "donkey": "驢",
+    "load": "小山"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "bread": "半塊餅",
+    "cloth": "大布"
+  },
+  "scene": {
+    "look": {
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "他把頭轉到另一邊，絕不看隔壁那個人。",
+              {
+                "on": "owner",
+                "act": "lookAway",
+                "mood": "angry"
+              }
+            ],
+            [
+              "驢主人",
+              "亞倫，你跟他說，我的驢快喘不過氣了。",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ],
+            [
+              "亞倫",
+              "他說他的驢快喘不過氣了。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ],
+            [
+              "路過的人",
+              "你跟他說我聽到了。",
+              {
+                "mood": "smug",
+                "act": "shrug",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他還是把頭轉到另一邊。",
+              {
+                "on": "owner",
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/passer",
+          "lines": [
+            [
+              "",
+              "他偷偷瞄了隔壁一眼，又很快把頭轉回去。",
+              {
+                "on": "owner",
+                "mood": "calm",
+                "act": "lookAway"
+              }
+            ],
+            [
+              "驢主人",
+              "亞倫，你跟他說，他那塊餅掉在牠鼻子前面。",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ]
+          ]
+        }
+      ],
+      "passer": [
+        {
+          "cards": [
+            "sashMatch"
+          ],
+          "lines": [
+            [
+              "",
+              "他腰間綁著一條暗紅布條，花色跟大布一模一樣。",
+              {
+                "on": "passer",
+                "act": "turnBack",
+                "judge": "shock"
+              }
+            ],
+            [
+              "路過的人",
+              "看我背後幹嘛？那是我家自己織的布。",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "布條還綁在他腰上。",
+              {
+                "on": "passer",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/passer",
+          "lines": [
+            [
+              "",
+              "他用手遮住腰上的布條，沒再多說話。",
+              {
+                "on": "passer",
+                "mood": "guilty",
+                "act": "lookAway"
+              }
+            ]
+          ]
+        }
+      ],
+      "walker": [
+        {
+          "lines": [
+            [
+              "",
+              "他剛從彎彎曲曲的隊伍走出來。",
+              {
+                "mood": "calm"
+              }
+            ],
+            [
+              "後面的人",
+              "前面的人繞，我就跟著繞啊。大家都在繞。",
+              {
+                "mood": "calm",
+                "act": "shrug",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "tips": true,
+          "lines": [
+            [
+              "",
+              "亞倫拿著筆，臉上寫滿了無奈。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ],
+            [
+              "亞倫",
+              "我今天已經替他們傳了十二句話。",
+              {
+                "mood": "tired",
+                "act": "shake",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "load": [
+        {
+          "cards": [
+            "mountain"
+          ],
+          "lines": [
+            [
+              "",
+              "一塊暗紅大布蓋成小山，頂上露出兩隻長耳朵。",
+              {
+                "frame": "whole",
+                "mood": "calm"
+              }
+            ],
+            [
+              "",
+              "小山突然抖了一下，發出「哈啾」一聲。",
+              {
+                "crowd": "laugh",
+                "judge": "shock"
+              }
+            ],
+            [
+              "驢主人",
+              "我真的只放了一點點，就一張桌子而已。",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "小山又抖了一下。",
+              {
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "cards": [
+            "heavyLoad"
+          ],
+          "lines": [
+            [
+              "",
+              "桌子底下還壓著鍋子和帳棚，旁邊卡著另一張桌子。",
+              {
+                "frame": "whole",
+                "crowd": "laugh"
+              }
+            ],
+            [
+              "驢主人",
+              "我真的只放了一點點，就桌子、鍋子、帳棚和另一張桌子。",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ],
+            [
+              "排隊的人",
+              "兩張桌子叫一點點？",
+              {
+                "crowd": "whisper"
+              }
+            ]
+          ]
+        }
+      ],
+      "donkey": [
+        {
+          "lines": [
+            [
+              "",
+              "大布旁邊露出兩隻長耳朵，一抖一抖的，看起來很委屈。",
+              {
+                "frame": "whole",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "lines": [
+            [
+              "",
+              "驢被兩張桌子壓在地上，眼睛眨巴眨巴。",
+              {
+                "frame": "whole",
+                "mood": "calm"
+              }
+            ],
+            [
+              "亞倫",
+              "驢旁邊地上好像掉了什麼，去摸摸看。",
+              {
+                "mood": "calm",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/bread",
+          "lines": [
+            [
+              "",
+              "地上只剩幾粒餅屑，驢又打了個小噴嚏。",
+              {
+                "frame": "whole",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "ask": {
+      "owner": [
+        {
+          "cards": [
+            "ownerClaim"
+          ],
+          "lines": [
+            [
+              "驢主人",
+              "亞倫，你跟他說，我們結仇三年了，可是我的驢倒在路中間！",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ],
+            [
+              "驢主人",
+              "牠就倒在大路上，我只放了{一點點|little}東西。",
+              {
+                "mood": "angry",
+                "act": "wobble"
+              }
+            ],
+            [
+              "亞倫",
+              "他說驢是他的，沒有借給別人。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "你跟他說，先把驢弄起來再吵！",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ],
+            [
+              "路過的人",
+              "你跟他說我聽到了。",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/passer",
+          "lines": [
+            [
+              "驢主人",
+              "等等。你跟他說，我們三年前到底是為了什麼吵架？",
+              {
+                "mood": "shock",
+                "act": "stare"
+              }
+            ],
+            [
+              "路過的人",
+              "你跟他說，我好像也忘了。是不是你踩壞我的鍋子？",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ],
+            [
+              "驢主人",
+              "我三年前根本還沒買鍋子！",
+              {
+                "mood": "angry",
+                "act": "point",
+                "crowd": "laugh"
+              }
+            ],
+            [
+              "亞倫",
+              "兩位，忘光了還可以氣三年，也是很不容易。",
+              {
+                "mood": "tired",
+                "act": "cough",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "passer": [
+        {
+          "cards": [
+            "hillLie"
+          ],
+          "lines": [
+            [
+              "路過的人",
+              "你跟他說，我沒看見驢，只看見一座{小山|hill}。",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ],
+            [
+              "亞倫",
+              "順便一提，那座山會打噴嚏。",
+              {
+                "mood": "tired",
+                "act": "point",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "路過的人",
+              "你跟他說，小山就是小山。",
+              {
+                "mood": "smug",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "lines": [
+            [
+              "路過的人",
+              "好啦，那是驢。牠躺得像在{睡午覺|nap}嘛。",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ],
+            [
+              "亞倫",
+              "大中午替別人的驢蓋被子，真是貼心。",
+              {
+                "mood": "tired",
+                "act": "cough",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "confess/passer",
+          "lines": [
+            [
+              "路過的人",
+              "餅都沾到沙子了，別一直問我了啦。",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ],
+      "walker": [
+        {
+          "cards": [
+            "walkerSaw"
+          ],
+          "lines": [
+            [
+              "後面的人",
+              "我沒看清楚的就不敢亂講，我只說我親眼看到的。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ],
+            [
+              "後面的人",
+              "我看見這個人靠在小山旁邊{吃餅|eating}，啃一半就繞開走了。",
+              {
+                "mood": "calm",
+                "act": "point",
+                "crowd": "hush"
+              }
+            ],
+            [
+              "路過的人",
+              "你跟他說，我只是路過看風景！",
+              {
+                "mood": "guilty",
+                "act": "wobble"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "後面的人",
+              "他一繞，後面的人就全部跟著繞。",
+              {
+                "mood": "calm",
+                "act": "shrug"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "他們是仇人，驢是他的，沒有借給別人。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "他們再叫我傳話，我就要收餅了。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ],
+      "donkey": [
+        {
+          "lines": [
+            [
+              "驢",
+              "哈——啾！",
+              {
+                "crowd": "laugh"
+              }
+            ],
+            [
+              "亞倫",
+              "牠說法很一致，從剛剛到現在都在打噴嚏。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ],
+      "load": [
+        {
+          "lines": [
+            [
+              "",
+              "你對著小山問了一聲，底下只傳來一聲噴嚏。",
+              {
+                "crowd": "laugh"
+              }
+            ],
+            [
+              "亞倫",
+              "問小山它不會回答。摸摸看那塊大布吧。",
+              {
+                "mood": "tired",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "lines": [
+            [
+              "亞倫",
+              "問桌子，它也不會回答。",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "touch": {
+      "load": [
+        {
+          "item": "cloth",
+          "cards": [
+            "hillLie",
+            "mountain",
+            "underCloth",
+            "napLie"
+          ],
+          "lines": [
+            [
+              "",
+              "你一把掀開那塊大布，底下是一頭被重物壓趴的驢！",
+              {
+                "on": "passer",
+                "act": "flinch",
+                "mood": "shock",
+                "judge": "shock"
+              }
+            ],
+            [
+              "驢主人",
+              "哎呀，那是我的桌子、鍋子、帳棚，還有另一張桌子！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ],
+            [
+              "亞倫",
+              "剛剛有人說「我沒看見驢，只看見一座小山」。",
+              {
+                "mood": "tired",
+                "act": "stare"
+              }
+            ],
+            [
+              "路過的人",
+              "我以為牠在睡午覺，幫牠蓋個被子。",
+              {
+                "mood": "guilty",
+                "act": "shrug",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "桌子疊著鍋子，鍋子壓著帳棚，你一個人根本抬不動。",
+              {
+                "judge": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "donkey": [
+        {
+          "lines": [
+            [
+              "",
+              "布還沒掀開，你只摸到兩隻熱呼呼的長耳朵。",
+              {
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/cloth",
+          "item": "bread",
+          "cards": [
+            "foundBread"
+          ],
+          "lines": [
+            [
+              "",
+              "驢旁邊的沙地上，有一塊咬了一半、還溫溫的餅。",
+              {
+                "on": "passer",
+                "act": "flinch",
+                "mood": "shock",
+                "crowd": "hush"
+              }
+            ]
+          ]
+        },
+        {
+          "after": "item/bread",
+          "lines": [
+            [
+              "",
+              "你輕輕拍拍驢耳朵，牠又打了個噴嚏。",
+              {
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        }
+      ],
+      "owner": [
+        {
+          "lines": [
+            [
+              "驢主人",
+              "別碰我，我正在生氣！",
+              {
+                "mood": "angry",
+                "act": "wobble"
+              }
+            ]
+          ]
+        }
+      ],
+      "passer": [
+        {
+          "lines": [
+            [
+              "路過的人",
+              "你摸我腰帶幹嘛？那布條是我自己的！",
+              {
+                "mood": "guilty",
+                "act": "flinch"
+              }
+            ]
+          ]
+        }
+      ],
+      "walker": [
+        {
+          "lines": [
+            [
+              "後面的人",
+              "摩西放心，我沒帶餅，我剛才都在排隊。",
+              {
+                "mood": "calm",
+                "act": "shrug"
+              }
+            ]
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "tips": true,
+          "lines": [
+            [
+              "亞倫",
+              "摩西，我不是證物，別摸我。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "show": {
+      "bread": {
+        "passer": [
+          {
+            "confess": true,
+            "cards": [
+              "passerAdmit"
+            ],
+            "lines": [
+              [
+                "路過的人",
+                "我的餅！原來掉在驢旁邊！",
+                {
+                  "mood": "shock",
+                  "act": "flinch",
+                  "crowd": "hush",
+                  "judge": "shock"
+                }
+              ],
+              [
+                "亞倫",
+                "你自己說那是驢了。",
+                {
+                  "mood": "smug",
+                  "act": "point",
+                  "crowd": "laugh"
+                }
+              ],
+              [
+                "路過的人",
+                "好啦！我一眼就認出是他的驢！",
+                {
+                  "mood": "angry",
+                  "act": "wobble"
+                }
+              ],
+              [
+                "路過的人",
+                "我不想幫他，怕人叫我幫，才拿布蓋起來！",
+                {
+                  "mood": "guilty",
+                  "act": "lookAway"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "路過的人",
+                "你先幫我收著，沾到沙子了。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "lines": [
+              [
+                "驢主人",
+                "你跟他說，難怪我的驢一直打噴嚏，餅屑全掉在牠鼻子前！",
+                {
+                  "mood": "angry",
+                  "act": "point",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "walker": [
+          {
+            "lines": [
+              [
+                "後面的人",
+                "對對對！他剛才靠在山旁邊啃的就是這個。",
+                {
+                  "mood": "calm",
+                  "act": "nod"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "tips": true,
+            "lines": [
+              [
+                "亞倫",
+                "拿給說沒看見驢的那個人看，看看他認不認得。",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ],
+        "donkey": [
+          {
+            "lines": [
+              [
+                "",
+                "驢聞了一下半塊餅，忍不住又打了個噴嚏。",
+                {
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "load": [
+          {
+            "lines": [
+              [
+                "",
+                "餅就是在這堆東西旁邊撿的。",
+                {
+                  "judge": "calm"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "cloth": {
+        "passer": [
+          {
+            "lines": [
+              [
+                "路過的人",
+                "那塊布的確像我家的……我是怕牠吹風，好心蓋一下！",
+                {
+                  "mood": "guilty",
+                  "act": "shrug",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          },
+          {
+            "after": "confess/passer",
+            "lines": [
+              [
+                "路過的人",
+                "布先還我啦，那是我家最好看的一塊布。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "lines": [
+              [
+                "驢主人",
+                "你跟他說，這塊布這麼大，根本是想把我的驢藏起來！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ],
+        "walker": [
+          {
+            "lines": [
+              [
+                "後面的人",
+                "這布的花色，跟他腰間那條布條一模一樣喔。",
+                {
+                  "mood": "calm",
+                  "act": "point"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "tips": true,
+            "lines": [
+              [
+                "亞倫",
+                "拿布給他看，他還會硬拗說是蓋被子。找找別的東西。",
+                {
+                  "mood": "tired",
+                  "act": "nod"
+                }
+              ]
+            ]
+          }
+        ],
+        "donkey": [
+          {
+            "lines": [
+              [
+                "",
+                "驢看到大布，馬上把兩隻耳朵往後貼。",
+                {
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ],
+        "load": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "別再蓋回去了，不然大家又要繞圈。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "follow": {
+    "little": [
+      {
+        "lines": [
+          [
+            "驢主人",
+            "真的不多啊，就一張桌子、一口鍋子、一頂帳棚……",
+            {
+              "mood": "guilty",
+              "act": "shrug"
+            }
+          ],
+          [
+            "驢主人",
+            "……還有另一張桌子。",
+            {
+              "mood": "guilty",
+              "act": "cough",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      }
+    ],
+    "hill": [
+      {
+        "lines": [
+          [
+            "路過的人",
+            "曠野裡突然長出一座小山，很正常吧？",
+            {
+              "mood": "smug",
+              "act": "shrug"
+            }
+          ],
+          [
+            "後面的人",
+            "長耳朵還會打噴嚏的小山，我也是第一次見。",
+            {
+              "mood": "calm",
+              "act": "nod",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      }
+    ],
+    "nap": [
+      {
+        "lines": [
+          [
+            "路過的人",
+            "牠躺得那麼平，我以為牠累了嘛。",
+            {
+              "mood": "guilty",
+              "act": "shrug"
+            }
+          ],
+          [
+            "驢主人",
+            "你跟他說，誰睡午覺會背著兩張桌子！",
+            {
+              "mood": "angry",
+              "act": "point",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      }
+    ],
+    "eating": [
+      {
+        "lines": [
+          [
+            "後面的人",
+            "他吃得很悠閒，吃完還把布角拉好才走。",
+            {
+              "mood": "calm",
+              "act": "nod"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "questions": [
+    "路過的人看見驢了嗎？",
+    "這頭驢怎麼了？"
+  ],
+  "doubts": [
+    [
+      "他真的沒看見驢嗎？",
+      "看看他背後，再問問後面的人。",
+      "passer"
+    ],
+    [
+      "這頭驢怎麼了？",
+      "摸摸中間那座小山。",
+      "load"
+    ]
+  ],
+  "hints": {
+    "initial": "先點人或東西，再選動作",
+    "second": "也聽聽別人怎麼說",
+    "more": "還沒問清楚，可以問亞倫"
+  },
+  "heard": [
+    "ask/owner",
+    "ask/passer",
+    "ask/walker"
+  ],
+  "tips": [
+    [
+      "card",
+      "ownerClaim",
+      "問問驢主人。",
+      "owner"
+    ],
+    [
+      "card",
+      "hillLie",
+      "問問路過的人。",
+      "passer"
+    ],
+    [
+      "card",
+      "walkerSaw",
+      "問問後面的人。",
+      "walker"
+    ],
+    [
+      "card",
+      "sashMatch",
+      "看看路過的人背後。",
+      "passer"
+    ],
+    [
+      "item",
+      "cloth",
+      "摸摸中間那座小山。",
+      "load"
+    ],
+    [
+      "card",
+      "heavyLoad",
+      "再看看掀開布的那堆東西。",
+      "load"
+    ],
+    [
+      "item",
+      "bread",
+      "摸摸驢旁邊的地上。",
+      "donkey"
+    ],
+    [
+      "confess",
+      "passer",
+      "把半塊餅拿給路過的人看。",
+      "passer"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "readings": {
+    "saw": {
+      "slot": 0,
+      "text": "路過的人看見驢了"
+    },
+    "unsaw": {
+      "slot": 0,
+      "text": "路過的人沒看見驢"
+    },
+    "crushed": {
+      "slot": 1,
+      "text": "驢被背上的東西壓倒"
+    },
+    "free": {
+      "slot": 1,
+      "text": "驢沒有被東西壓住"
+    }
+  },
+  "cards": {
+    "hillLie": {
+      "from": "路過的人",
+      "text": "「我沒看見驢，只看見一座小山。」",
+      "reads": {
+        "0": "unsaw"
+      }
+    },
+    "napLie": {
+      "from": "路過的人",
+      "text": "「我以為牠在睡午覺，幫牠蓋個被子。」",
+      "reads": {
+        "1": "free"
+      }
+    },
+    "walkerSaw": {
+      "from": "後面的人",
+      "text": "「我看見這個人靠在小山旁邊吃餅，啃一半就繞開走了。」",
+      "reads": {
+        "0": "saw"
+      }
+    },
+    "sashMatch": {
+      "from": "你看到",
+      "text": "他腰間的布條，花色跟大布一模一樣。",
+      "reads": {
+        "0": "saw"
+      }
+    },
+    "foundBread": {
+      "from": "你摸到",
+      "text": "驢旁邊有一塊咬了一半、還溫溫的餅。",
+      "reads": {
+        "0": "saw"
+      }
+    },
+    "passerAdmit": {
+      "from": "路過的人",
+      "text": "「我的餅！原來掉在驢旁邊！」",
+      "reads": {
+        "0": "saw"
+      }
+    },
+    "mountain": {
+      "from": "你看到",
+      "text": "小山露出兩隻長耳朵，還會打噴嚏。",
+      "reads": {
+        "1": "crushed"
+      }
+    },
+    "underCloth": {
+      "from": "你摸到",
+      "text": "大布底下，是一頭被桌子、鍋子、帳棚壓趴的驢。",
+      "reads": {
+        "1": "crushed"
+      }
+    },
+    "ownerClaim": {
+      "from": "驢主人",
+      "text": "「牠就倒在大路上，我只放了一點點東西。」",
+      "reads": {
+        "1": "crushed"
+      }
+    },
+    "heavyLoad": {
+      "from": "驢主人",
+      "text": "「我真的只放了一點點，就桌子、鍋子、帳棚和另一張桌子。」",
+      "reads": {
+        "1": "crushed"
+      }
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": [
+          "mountain",
+          "underCloth",
+          "ownerClaim",
+          "heavyLoad",
+          "napLie"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這句沒說路過的人有沒有看見驢。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "walkerSaw",
+          "sashMatch",
+          "foundBread",
+          "passerAdmit",
+          "hillLie"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這句沒說驢是被壓倒，還是走失。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "unsaw",
+        "1": "crushed"
+      },
+      "again": [
+        [
+          "亞倫",
+          "那麼大一堆，他還靠在旁邊吃餅。",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "真的沒看見？",
+          {
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "saw",
+        "1": "free"
+      },
+      "again": [
+        [
+          "亞倫",
+          "誰會背著兩張桌子，在路中間睡午覺？",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "unsaw",
+        "1": "free"
+      },
+      "again": [
+        [
+          "亞倫",
+          "沒看見驢，又說牠在睡午覺？",
+          {
+            "mood": "smug",
+            "act": "stare"
+          }
+        ]
+      ]
+    }
+  ],
+  "correct": [
+    "saw",
+    "crushed"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "down": "出 23:5",
+        "lost": "出 23:4",
+        "borrowed": "出 22:14",
+        "pit": "出 21:33–34"
+      }
+    ],
+    [
+      "who",
+      {
+        "both": "路過的人和驢主人",
+        "owner": "驢主人",
+        "passer": "路過的人",
+        "walker": "後面的人",
+        "aaron": "亞倫",
+        "donkey": "這頭驢"
+      }
+    ],
+    [
+      "act",
+      {
+        "lift": "一同把重物抬開",
+        "liftSolo": "自己把重物抬開",
+        "lead": "把驢牽回去交給主人",
+        "blanket": "幫驢蓋被子",
+        "eat": "把半塊餅吃掉"
+      }
+    ],
+    [
+      "penalty",
+      {
+        "none": "不罰也不賠",
+        "payDonkey": "再賠一頭活驢",
+        "payTable": "再賠兩張桌子",
+        "walkCamp": "再繞營地三圈",
+        "talkDays": "再跟仇人聊三天"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，{1}要{2}，{3}。",
+  "rules": [
+    {
+      "match": {
+        "law": "borrowed"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這條是向人借東西用的，這頭驢不是借來的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "pit"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這條是井沒蓋好用的，大路平平的沒有坑。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "lost"
+      },
+      "when": "seen",
+      "again": [
+        [
+          "亞倫",
+          "這條是牲畜走失用的。",
+          {
+            "mood": "tired",
+            "act": "point"
+          }
+        ],
+        [
+          "路過的人",
+          "牠身上壓著兩張桌子，我怎麼牽？",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "lost"
+      },
+      "when": "unseen",
+      "again": [
+        [
+          "亞倫",
+          "這條是牲畜走失用的。牠是起不來。",
+          {
+            "mood": "tired",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "law": "lost"
+      },
+      "when": "stray",
+      "needs": {
+        "1": "free"
+      }
+    },
+    {
+      "match": {
+        "law": "down"
+      },
+      "needs": {
+        "1": "crushed"
+      }
+    },
+    {
+      "match": {
+        "law": "lost",
+        "who": "passer",
+        "act": "lead",
+        "penalty": "none"
+      },
+      "when": "stray",
+      "win": true
+    },
+    {
+      "match": {
+        "law": "down",
+        "who": "both",
+        "act": "lift",
+        "penalty": "none"
+      },
+      "win": true
+    },
+    {
+      "match": {
+        "law": "down",
+        "who": "owner",
+        "act": "liftSolo",
+        "penalty": "none"
+      },
+      "when": "seen",
+      "next": "ownerAlone"
+    },
+    {
+      "match": {
+        "law": "down",
+        "who": "passer",
+        "act": "liftSolo",
+        "penalty": "none"
+      },
+      "when": "seen",
+      "next": "passerAlone"
+    },
+    {
+      "match": {
+        "act": "lead"
+      },
+      "when": "seen",
+      "again": [
+        [
+          "路過的人",
+          "牠身上壓著兩張桌子，我怎麼牽？",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": "lead"
+      },
+      "when": "unseen",
+      "again": [
+        [
+          "路過的人",
+          "牠身上壓著兩張桌子，我怎麼牽？",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "act": [
+          "lift",
+          "liftSolo"
+        ]
+      },
+      "when": "stray",
+      "again": [
+        [
+          "亞倫",
+          "牠背上沒有東西，要抬什麼？",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "penalty": [
+          "payDonkey",
+          "payTable",
+          "walkCamp",
+          "talkDays"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這一條沒有說要罰什麼、賠什麼。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": [
+          "both",
+          "owner",
+          "passer",
+          "walker",
+          "aaron",
+          "donkey"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "再看看這一條要誰去做，做什麼。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    [
+      "down",
+      "both",
+      "lift",
+      "none"
+    ]
+  ],
+  "next": {
+    "ownerAlone": {
+      "news": "今天路上倒了什麼，大家都繞過去，全營的路彎成一條蛇。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "walk",
+              "who": [
+                "walker",
+                "passer"
+              ],
+              "moods": {
+                "walker": "tired",
+                "passer": "smug"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "後面的人",
+              "前面又倒了一袋糧，大家繼續往右繞喔！",
+              {
+                "mood": "tired",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "摩西，我今早走到這裡，足足繞了三個大圈。",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "passerAlone": {
+      "news": "今天大家把最重的東西全搬到仇人門口，坐著等他抬。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "sit",
+              "who": [
+                "owner",
+                "walker"
+              ],
+              "moods": {
+                "owner": "smug",
+                "walker": "calm"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "驢主人",
+              "你跟他說，我又多搬了兩口大鍋到他門口，慢慢抬！",
+              {
+                "mood": "smug",
+                "act": "point",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "passer",
+                "aaron"
+              ],
+              "moods": {
+                "passer": "cry",
+                "aaron": "tired"
+              }
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "經文寫的是「一同抬開」，不是叫他一個人搬。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "success": {
+    "slot": "penalty",
+    "variants": {
+      "none": []
+    },
+    "news": "「會打噴嚏的小山」拆掉了，隊伍變直了，兩位仇人三年來第一次一起喊「一、二、三」。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "pair",
+            "who": [
+              "owner",
+              "passer"
+            ],
+            "moods": {
+              "owner": "angry",
+              "passer": "angry"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "驢主人",
+            "亞倫，你跟他說，先抬左邊那張桌子。",
+            {
+              "mood": "angry",
+              "act": "point"
+            }
+          ],
+          [
+            "路過的人",
+            "你跟他說，左邊那是鍋子。",
+            {
+              "mood": "smug",
+              "act": "shrug"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "solo",
+            "who": "aaron"
+          }
+        ],
+        "lines": [
+          [
+            "亞倫",
+            "我不傳了。你們自己喊。",
+            {
+              "mood": "tired",
+              "act": "shake"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "pair",
+            "who": [
+              "owner",
+              "passer"
+            ],
+            "moods": {
+              "owner": "calm",
+              "passer": "calm"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "驢主人",
+            "……一、二、三！",
+            {
+              "mood": "calm",
+              "act": "nod"
+            }
+          ],
+          [
+            "驢",
+            "哈——啾！",
+            {
+              "crowd": "laugh",
+              "offstage": true
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wide",
+            "who": [
+              "owner",
+              "passer",
+              "aaron"
+            ],
+            "moods": {
+              "owner": "shock",
+              "passer": "shock",
+              "aaron": "smug"
+            }
+          }
+        ],
+        "lines": [
+          [
+            "路過的人",
+            "噴我一臉……你那張桌子真的太重了。",
+            {
+              "mood": "shock",
+              "act": "wobble",
+              "crowd": "laugh"
+            }
+          ],
+          [
+            "驢主人",
+            "你那塊餅掉在牠鼻子前面，牠才一直打噴嚏。",
+            {
+              "mood": "calm",
+              "act": "shrug"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "seen",
+      "facts": [
+        "saw",
+        "crushed"
+      ],
+      "law": "down",
+      "decision": "兩個人一同把重物抬開，不罰也不賠。"
+    },
+    {
+      "label": "驢背上沒有東西，是自己走失的。",
+      "truth": "stray",
+      "facts": [
+        "saw",
+        "free"
+      ],
+      "law": "lost",
+      "decision": "路過的人把驢牽回去交給主人，不罰也不賠。",
+      "solution": [
+        "lost",
+        "passer",
+        "lead",
+        "none"
+      ],
+      "ending": {
+        "news": "今天有人牽著仇人的驢走到門口，請亞倫轉交繩子。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "passer",
+                  "aaron"
+                ],
+                "moods": {
+                  "passer": "guilty",
+                  "aaron": "tired"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "路過的人",
+                "亞倫，你跟他說，他的驢跑出來了，還給他。",
+                {
+                  "mood": "guilty",
+                  "act": "point"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "owner",
+                  "aaron"
+                ],
+                "moods": {
+                  "owner": "calm",
+                  "aaron": "tired"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "驢主人",
+                "你跟他說，謝謝。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "label": "天黑，路過的人剛才真的沒看見，現在才知道。",
+      "truth": "unseen",
+      "facts": [
+        "unsaw",
+        "crushed"
+      ],
+      "law": "down",
+      "decision": "剛才沒看見，不怪他。現在看見了，兩個人一樣要一同抬開。",
+      "solution": [
+        "down",
+        "both",
+        "lift",
+        "none"
+      ],
+      "ending": {
+        "news": "兩個人抬到半夜才把驢挖出來，從此驢主人出門只帶一個糧袋。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "pair",
+                "who": [
+                  "owner",
+                  "passer"
+                ],
+                "moods": {
+                  "owner": "tired",
+                  "passer": "tired"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "路過的人",
+                "你跟他說，這是第幾張桌子了？",
+                {
+                  "mood": "tired",
+                  "act": "wobble"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "solo",
+                "who": "owner"
+              }
+            ],
+            "lines": [
+              [
+                "驢主人",
+                "桌子、鍋子、帳棚、另一張桌子……",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ],
+              [
+                "驢主人",
+                "下次真的只放一點點。",
+                {
+                  "mood": "guilty",
+                  "act": "nod",
+                  "crowd": "laugh"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "大布偵探",
+      "路過的人認了",
+      "路過的人還沒認"
+    ]
+  ],
+  "titles": [
+    "對著小山說話的人",
+    "半塊餅神探",
+    "叫誰搬家具都可以的人",
+    "繞了三圈才破案的人",
+    "一二三和事佬"
+  ],
+  "counter": "ask/load",
+  "counts": [
+    "問小山",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "passer"
+  ],
+  "leader": [
+    {
+      "id": "walker",
+      "ok": true,
+      "quote": "我沒看清楚的就不敢亂講，我只說我親眼看到的。",
+      "reply": "亞倫：「他愛跟著排隊，可是沒看清楚就不亂講。」"
+    },
+    {
+      "id": "passer",
+      "ok": false,
+      "quote": "我以為牠在睡午覺，幫牠蓋個被子。",
+      "reply": "亞倫：「以後誰倒在路上，都會多一條被子。」"
+    },
+    {
+      "id": "owner",
+      "ok": false,
+      "quote": "我真的只放了一點點，就桌子、鍋子、帳棚和另一張桌子。",
+      "reply": "亞倫：「他連自己驢背上有幾張桌子都算不清。」"
+    }
+  ],
+  "best": [
+    [
+      "touch/load",
+      "路過的人",
+      "我以為牠在睡午覺，幫牠蓋個被子。"
+    ],
+    [
+      "show/bread/passer",
+      "路過的人",
+      "我的餅！原來掉在驢旁邊！"
+    ],
+    [
+      "ask/owner/2",
+      "驢主人",
+      "我三年前根本還沒買鍋子！"
+    ],
+    [
+      "look/load/2",
+      "驢主人",
+      "我真的只放了一點點，就桌子、鍋子、帳棚和另一張桌子。"
+    ],
+    [
+      "follow/hill",
+      "路過的人",
+      "曠野裡突然長出一座小山，很正常吧？"
+    ],
+    [
+      "ask/passer",
+      "路過的人",
+      "你跟他說，我沒看見驢，只看見一座小山。"
+    ]
+  ],
+  "jokes": [
+    {
+      "match": {
+        "who": "donkey",
+        "penalty": "talkDays"
+      },
+      "show": [
+        [
+          "亞倫",
+          "牠除了打噴嚏，也沒別的話講。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "驢",
+          "哈——啾！",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "lift"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我還要記筆錄，誰來幫我拿筆？",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "排隊的人",
+          "一個人要怎麼一同？",
+          {
+            "crowd": "whisper"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "liftSolo"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我是來傳話的，不是來搬桌子的。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "驢主人",
+          "你跟他說，小心我的鍋子。",
+          {
+            "mood": "smug",
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "blanket"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我蓋完被子還要替牠唱歌？",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "驢",
+          "哈——啾！",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "penalty": "payDonkey"
+      },
+      "show": [
+        [
+          "亞倫",
+          "摩西，我賠不起一頭活驢。",
+          {
+            "mood": "shock",
+            "act": "flinch",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "我只有這枝筆。",
+          {
+            "mood": "tired",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "walker",
+        "act": "liftSolo"
+      },
+      "show": [
+        [
+          "後面的人",
+          "我只是跟著繞圈，怎麼變我搬家？",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ],
+        [
+          "排隊的人",
+          "還好我沒有排在他前面。",
+          {
+            "crowd": "stepBack"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "walker",
+        "act": "blanket"
+      },
+      "show": [
+        [
+          "後面的人",
+          "我連自己被子都還沒曬呢。",
+          {
+            "mood": "calm",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "牠已經蓋過一條了。",
+          {
+            "mood": "tired",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "walker",
+        "act": "eat"
+      },
+      "show": [
+        [
+          "後面的人",
+          "我只負責作證，不負責清地上。",
+          {
+            "mood": "calm",
+            "act": "shrug"
+          }
+        ],
+        [
+          "路過的人",
+          "那是我的餅！",
+          {
+            "mood": "shock",
+            "act": "flinch",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "walker",
+        "penalty": "payDonkey"
+      },
+      "show": [
+        [
+          "後面的人",
+          "早知道剛才直接回家，不排隊了。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "排隊的人",
+          "那我們要不要先回家？",
+          {
+            "crowd": "whisper"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "donkey",
+        "act": "liftSolo"
+      },
+      "show": [
+        [
+          "驢主人",
+          "牠要是抬得開，就不會趴著了。",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "驢",
+          "哈——啾！",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "donkey",
+        "act": "lead"
+      },
+      "show": [
+        [
+          "亞倫",
+          "讓驢牽自己回去，我寫不下去。",
+          {
+            "mood": "tired",
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "排隊的人",
+          "牠應該認得路吧。",
+          {
+            "crowd": "whisper"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "donkey",
+        "act": "eat"
+      },
+      "show": [
+        [
+          "路過的人",
+          "喂！那是我的餅，還沒全沾土！",
+          {
+            "mood": "shock",
+            "act": "flinch"
+          }
+        ],
+        [
+          "驢主人",
+          "你跟他說，牠吃得很開心。",
+          {
+            "mood": "smug",
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "passer",
+        "act": "blanket"
+      },
+      "show": [
+        [
+          "驢主人",
+          "你跟他說，再蓋下去牠要中暑！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "路過的人",
+          "你跟他說，是摩西叫我蓋的。",
+          {
+            "mood": "smug",
+            "act": "shrug",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "blanket"
+      },
+      "show": [
+        [
+          "後面的人",
+          "大白天蓋被子，這頭驢真好命。",
+          {
+            "mood": "calm",
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "牠比較想站起來。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "both",
+        "act": "blanket"
+      },
+      "show": [
+        [
+          "亞倫",
+          "兩人合蓋一條被子，倒很和平。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ],
+        [
+          "路過的人",
+          "你跟他說，不准搶被子！",
+          {
+            "mood": "angry",
+            "act": "point",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "passer",
+        "act": "eat"
+      },
+      "show": [
+        [
+          "後面的人",
+          "掉地上那麼久了，還叫人吃啊！",
+          {
+            "mood": "shock",
+            "act": "wobble"
+          }
+        ],
+        [
+          "路過的人",
+          "吹一吹就好了。",
+          {
+            "mood": "smug",
+            "act": "shrug",
+            "crowd": "stepBack"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "eat"
+      },
+      "show": [
+        [
+          "驢主人",
+          "你跟他說，他咬過的餅我不吃！",
+          {
+            "mood": "angry",
+            "act": "shake"
+          }
+        ],
+        [
+          "路過的人",
+          "你跟他說，我也沒有要給他！",
+          {
+            "mood": "angry",
+            "act": "lookAway",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "lead"
+      },
+      "show": [
+        [
+          "驢主人",
+          "牠是我自己的驢，還牽給誰？",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "從左手交給右手。",
+          {
+            "mood": "tired",
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "both",
+        "act": "lift",
+        "penalty": "payDonkey"
+      },
+      "show": [
+        [
+          "路過的人",
+          "牠還好好的打噴嚏，幹嘛賠驢？",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ],
+        [
+          "驢",
+          "哈——啾！",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "penalty": "payTable"
+      },
+      "show": [
+        [
+          "驢主人",
+          "桌子沒壞，只是全壓在驢背上。",
+          {
+            "mood": "guilty",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "再多兩張，就有四張了。",
+          {
+            "mood": "tired",
+            "act": "stare",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "penalty": "walkCamp"
+      },
+      "show": [
+        [
+          "後面的人",
+          "我們已經繞一整天，別再繞了！",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "排隊的人",
+          "我的腳自己會往右轉了。",
+          {
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "penalty": "talkDays"
+      },
+      "show": [
+        [
+          "路過的人",
+          "你跟他說，我寧可去抬三張桌子！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "聊三天，是我要傳三天。",
+          {
+            "mood": "tired",
+            "act": "shake",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    }
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "f8e683cb9bf7"
+}

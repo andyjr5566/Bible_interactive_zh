@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { garment } from './garment'
 import { handmade, dress, spots, wornNeck, wraps, disguise } from './handmade'
 import type { Look, PersonLook } from './contract'
 
@@ -275,6 +276,7 @@ export function person(models:Models,look:PersonLook) {
 export function model(models:Models,look:Look) {
   if (look.kind==='person') return person(models,look)
   if (look.kind==='thing') {
+    if(['tugCoat','peg','yarn'].includes(look.model)) return garment(look)
     const built=handmade(look)
     if(built) return built
     const root=look.model==='shoe'?sandal():joint(look.model==='sacks'?models.details:models.props,look.model).clone()

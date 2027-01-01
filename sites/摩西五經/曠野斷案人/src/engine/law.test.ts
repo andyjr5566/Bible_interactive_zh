@@ -25,7 +25,7 @@ for (const c of cases) for (const truth of c.truths) {
         expect(revised.verdictSaid).toEqual(s.verdictSaid)
         expect(revised.flags).toEqual(s.flags)
         expect(revised.factFlags).toEqual(s.factFlags)
-        const needs = c.rules.find(r=>r.match?.law===id && r.needs)?.needs
+        const needs = c.rules.find(r=>active(r,truth) && r.match?.law===id && r.needs)?.needs
         const mismatch = needs && Object.keys(needs).some(i=>facts[+i]!==needs[i])
         const blocked = mismatch || c.rules.some(r=>r.match?.law===id && Object.keys(r.match).length===1 && r.again)
         if (!blocked) {

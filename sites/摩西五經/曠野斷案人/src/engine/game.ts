@@ -3,7 +3,7 @@ const data = import.meta.env.MODE==='test' ? (await import('../data/cases.json')
 
 type MapOf<T> = Record<string, T>
 export interface Cue {
-  frame?: 'feet'|'waist'|'whole'
+  frame?: 'cuff'|'feet'|'waist'|'whole'
   crowd?: Crowd
   on?: string | string[]
   mood?: Mood | Mood[]
@@ -21,7 +21,7 @@ type Conditional = { when?: string }
 type After = { after?: string | string[] }
 type Beat = Conditional & After & {
   lines: Line[], cards?: string[], item?: string, confess?: boolean | string,
-  tips?: boolean, hide?: string | string[], leadIn?: {pause:number; crowd:Crowd}
+  once?: boolean, tips?: boolean, hide?: string | string[], leadIn?: {pause:number; crowd:Crowd}
 }
 type Rule = Conditional & {
   match?: MapOf<string | string[]>, needs?:MapOf<string>, again?: Line[], win?: boolean, next?: string
@@ -125,6 +125,13 @@ function lawConflict(c:Case, law:string, facts:string[], truth:string) {
   return {again,flags:factFlags.length?[]:[c.slots[0][0]],factFlags}
 }
 
+export function lawSolutions(c:Case,law:string,truth:string){
+  const rows=[...c.solutions,...c.swaps.flatMap(s=>s.solution?[s.solution]:[])].filter(row=>row[0]===law)
+  if(!c.rules.some(rule=>rule.match?.law===law && rule.needs && rule.when)) return rows
+  const solution=c.swaps.find(s=>s.truth===truth)?.solution
+  return truth===c.truths[0]?c.solutions.filter(row=>row[0]===law):solution?.[0]===law?[solution]:rows
+}
+
 export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.truths[0]):{again?:Line[],flags:string[],factFlags:number[],win?:boolean,next?:string} {
   const conflict = lawConflict(c,verdict.law,facts,truth)
   if (conflict) return conflict
@@ -132,8 +139,8 @@ export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.tru
   const rule = c.rules.find(r => !r.needs && match(r, values, truth))
   if (!rule&&c.tone!=='莊重') throw Error('判決缺少規則')
   if (!rule||rule.again) {
-    const lawSolutions=[...c.solutions,...c.swaps.flatMap(s=>s.solution?[s.solution]:[])].filter(row=>row[0]===verdict.law)
-    const index=lawSolutions.length?c.slots.findIndex(([key],i)=>!lawSolutions.some(row=>row[i]===verdict[key])):0
+    const solutions=lawSolutions(c,verdict.law,truth)
+    const index=solutions.length?c.slots.findIndex(([key],i)=>!solutions.some(row=>row[i]===verdict[key])):0
     const flags=index>=0?[c.slots[index][0]]:[c.slots[0][0]]
     if(!rule) return {again:calmResponse(c),flags,factFlags:[]}
     return {again:rule.again!.map(([speaker,text,cue]):Line => {
@@ -161,7 +168,7 @@ function base(c:Case, truth:string) {
     factSaid:null as Line[] | null, verdict:{} as MapOf<string>, slotOn:0,
     verdictSaid:null as Line[] | null, stuck:0, retrials:0, next:'', swap:0,
     completed:[] as string[], factFlags:[] as number[], flags:[] as string[],
-    dialogue:c.intro, got:[] as string[], words:[] as string[], leads:{} as MapOf<string[]>, jokePending:'', jokeSeen:[] as string[],
+    used:[] as string[], dialogue:c.intro, got:[] as string[], words:[] as string[], leads:{} as MapOf<string[]>, jokePending:'', jokeSeen:[] as string[],
     jokeShow:[] as Line[], jokeAfter:'', jokeCurrent:'', jokeAskIndex:0, jokeAfterIndex:0, lastWrong:'', wrongRun:0, sameIndex:0
   }
 }
@@ -211,7 +218,7 @@ function readState(c:Case,saved:string|null,strict:boolean):State|null {
     }
 
     const strings = (value:unknown) => Array.isArray(value) && value.every(v=>typeof v==='string')
-    if (!strings(s.confess) || !strings(s.testimony)) return null
+    if (!strings(s.used) || !strings(s.confess) || !strings(s.testimony)) return null
     if (!c.truths.includes(s.truth) || !['story','play','acting','result'].includes(s.phase) ||
         !['','facts','law','verdict'].includes(s.tab) || (s.tab && !['play','story'].includes(s.phase)) ||
         (s.target && !Object.hasOwn(c.targets,s.target)) || (s.next && !Object.hasOwn(c.next,s.next)) ||
@@ -313,6 +320,8 @@ export function itemName(c:Case,id:string) {
 function matchesAfter(s:State, entry:After) {
   return !!entry.after && [entry.after].flat().every(condition=>{
     const [kind,id] = condition.split('/')
+    if (kind==='card') return s.cards.includes(id)
+    if (kind==='follow') return s.asked.includes(id)
     if (kind==='item') return s.items.includes(id)
     if (kind==='confess') return s.confess.includes(id)
     return kind==='ask' && !!s.times[condition]
@@ -320,15 +329,20 @@ function matchesAfter(s:State, entry:After) {
 }
 
 function selectBeat(s:State,options:Beat[],key:string) {
+  const trigger = options.find(entry=>entry.once && matchesAfter(s,entry) && !s.used.includes(key+'/'+options.indexOf(entry)))
+  if (trigger) {
+    s.used.push(key+'/'+options.indexOf(trigger))
+    return trigger
+  }
   const ordinary = options.filter(entry=>!entry.after)
   const index = Math.min(s.times[key] ?? 0,ordinary.length-1)
   s.times[key] = (s.times[key] ?? 0)+1
+  const alternative = options.filter(entry=>!entry.once && matchesAfter(s,entry)).at(-1)
   const pending = ordinary.slice(index).some(entry=>
-    entry.cards?.some(id=>!s.cards.includes(id)) ||
+    entry.cards?.some(id=>!s.cards.includes(id) && !alternative?.cards?.includes(id)) ||
     (entry.item && !s.items.includes(entry.item)) ||
     (entry.confess && !s.confess.includes(s.target)))
-  const alternative = pending ? undefined : options.filter(entry=>matchesAfter(s,entry)).at(-1)
-  return alternative ?? ordinary[index]
+  return pending ? ordinary[index] : alternative ?? ordinary[index]
 }
 
 export function recordTestimony(c:Case,s:State,who:string,text:string) {
@@ -348,7 +362,7 @@ function give(c:Case,s:State,beat:Beat) {
     s.items.push(beat.item)
     s.got.push(itemName(c,beat.item))
   }
-  for (const id of [beat.hide].flat()) if (id && !s.hidden.includes(id)) s.hidden.push(id)
+  for (const id of [beat.hide,...beat.lines.flatMap(([, ,cue])=>cue?.hide??[])].flat()) if (id && !s.hidden.includes(id)) s.hidden.push(id)
   const confession = beat.confess===true ? s.target : beat.confess
   if (confession && !s.confess.includes(confession)) s.confess.push(confession)
   s.dialogue = [...beat.lines]
@@ -579,7 +593,9 @@ export function endingFor(c:Case,s:State) {
 export function scenesFor(c:Case,s:State) {
   if (s.jokeShow.length) {
     const seat=c.jokes?.find(joke=>JSON.stringify(joke.match)===s.jokeCurrent)?.seat
-    const steps:Step[]=seat?[{do:'sitScale',who:seat}]:[]
+    const chase=s.jokeShow[0]?.[2]?.then
+    const coat=chase?.act==='chase' && c.cast.find(m=>m.look.kind==='thing' && m.look.model==='tugCoat' && m.look.donkey===chase.on)
+    const steps:Step[]=coat?[{do:'chase',what:coat.id}]:seat?[{do:'sitScale',who:seat}]:[]
     return [{steps,lines:s.jokeShow}]
   }
   if (s.next) return endingFor(c,s).scenes
@@ -628,7 +644,7 @@ export function jump(c:Case,position:string):State {
   const swap=kind==='trial'?c.swaps[+key]:undefined
   const rule=kind==='wrong'?c.rules.find(r=>r.next===key):undefined
   const law=rule?.match?.law
-  const alternate=law ? c.swaps.find(t=>t.solution?.[0]===law):undefined
+  const alternate=law && law!==c.solutions[0][0] ? c.swaps.find(t=>t.solution?.[0]===law):undefined
   const facts=alternate?.facts??c.correct
   s.facts=facts.map((value,i)=>s.cards.find(id=>c.cards[id].reads[i]===value)!)
   file(c,s)

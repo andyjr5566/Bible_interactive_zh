@@ -24,11 +24,11 @@ const dialogue = {
 const lookFields = {
   person: 'kind body pose robe sash skin hair hairColor beard brows extras cloak2',
   animal: 'kind model coat dead hornCloth patch wornNeck tethered fakeEars sandals',
-  thing: 'kind model knots legs cover bread from to heldBy under strap purse color left right tilt size'
+  thing: 'kind model knots legs cover bread from to heldBy under strap purse color left right tilt size level donkey'
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn'
 }
 const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag'.split(' ')
 
@@ -47,13 +47,15 @@ function validateLook({id,look},file){
     return
   }
   assert(models[kind].split(' ').includes(look.model),where+'model '+look.model)
+  if('level' in look) assert(look.model==='tugCoat'&&Number.isInteger(look.level)&&look.level>=0&&look.level<=4,where+'level')
+  if('donkey' in look) assert(look.model==='tugCoat'&&typeof look.donkey==='string',where+'donkey')
   if('size' in look) assert(look.model==='weightStone'&&['small','large'].includes(look.size),where+'size')
   if('tilt' in look) assert(look.model==='scale'&&['left','right','level'].includes(look.tilt),where+'tilt')
   for(const side of ['left','right']){
-    if(side in look) assert(look.model==='scale'&&typeof look[side]==='string'&&look[side],where+side)
+    if(side in look) assert(['scale','tugCoat'].includes(look.model)&&typeof look[side]==='string'&&look[side],where+side)
   }
   if('purse' in look) assert(look.model==='pillow'&&typeof look.purse==='boolean',where+'purse')
-  if('color' in look) assert(look.model==='folded'&&typeof look.color==='string',where+'color')
+  if('color' in look) assert(['folded','tugCoat','yarn'].includes(look.model)&&typeof look.color==='string',where+'color')
   for(const key of ['wornNeck','tethered','fakeEars','sandals']){
     if(key in look) assert(look.model==='ox'&&typeof look[key]==='boolean',where+key)
   }
@@ -61,6 +63,8 @@ function validateLook({id,look},file){
 
 function validateEndings(data,file){
   const required = {
+    passCoat:['from','to'],offerBread:['from','to'],pickPen:['from','to'],
+    release:['what'],chase:['what'],trail:['what','who'],halfCoat:['who'],laundry:['who'],
     pour:['who','cups'],give:['from','to','what'],offer:['from','to','what'],take:['who','what'],
     feed:['who','what'],split:['who','what'],pair:['who'],weighBeans:['who','what'],sit:['who'],roll:['who','what','to'],solo:['who'],walk:['who'],wide:[],night:[]
   }
@@ -84,9 +88,15 @@ function validateEndings(data,file){
       const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
+      const group=['halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
+      if(['release','chase','trail'].includes(kind)){
+        const coat=cast.get(shot.what)?.look
+        assert(coat?.model==='tugCoat'&&(kind==='release'||coat.donkey),where+' 外衣與驢')
+        if(kind==='trail') assert(shot.who===coat.left||shot.who===coat.right,where+' 穿衣人')
+        else roles.push(coat.left,coat.right)
+      }
       if(kind==='pour'){
         assert(Number.isInteger(shot.cups)&&shot.cups>0,where+' cups')
         if('pauseAfter' in shot) assert(Number.isInteger(shot.pauseAfter)&&shot.pauseAfter>0&&shot.pauseAfter<shot.cups,where+' pauseAfter')
@@ -101,11 +111,11 @@ function validateEndings(data,file){
       if(shot.bread) assert(shot.stones&&shot.who.includes(shot.bread),where+' 乾餅')
       if('stones' in shot) assert(typeof shot.stones==='boolean'&&(!shot.stones||!shot.leave&&!shot.show),where+' stones')
       assert(new Set(roles).size===roles.length&&roles.every(id=>cast.get(id)?.look.kind==='person'),where+' 人物')
-      if(group) assert(kind==='walk'||kind==='wide'?roles.length>0:roles.length===2,where+' 人數')
+      if(group) assert(['halfCoat','laundry','walk','wide'].includes(kind)?roles.length>0:roles.length===2,where+' 人數')
       const item=cast.get(shot.what)?.look
       if(kind==='roll'){
         assert(item?.model==='table'&&cast.get(shot.to)?.look.model==='well',where+' 圓桌和井')
-      }else if(shot.what&&kind!=='weighBeans'){
+      }else if(shot.what&&!['weighBeans','release','trail','chase'].includes(kind)){
         assert(item?.kind==='animal'||kind==='give'&&['purse','weightStone'].includes(item?.model),where+' 交付物 '+shot.what)
       }
       if(shot.show) assert(Array.isArray(shot.show)&&shot.show.every(id=>cast.get(id)?.look.kind==='thing'||cast.get(id)?.look.pose==='lie'),where+' show 只能放東西或躺著的人')
@@ -189,9 +199,32 @@ const cases = files.map(file => {
   function validateCueFields(value) {
     if (Array.isArray(value)) return value.forEach(validateCueFields)
     if (!value || typeof value !== 'object') return
-    if (Object.hasOwn(value, 'frame')) assert(['feet','waist','whole'].includes(value.frame), file+' frame')
+    for(const key of [value.hide].flat()){
+      if(typeof key!=='string'||!/^.+\.(pull|clip)/.test(key)) continue
+      const [id,part]=key.split('.')
+      if(data.cast.some(m=>m.id===id&&m.look?.model==='tugCoat')){
+        assert(key===id+'.'+part&&/^(pull[0-4]|clip[12])$/.test(part),file+' '+key)
+      }
+    }
+    if([value.act].flat().includes('chase')) assert(data.cast.some(m=>m.look?.model==='tugCoat'&&m.look.donkey===value.on),file+' chase')
+    if (Object.hasOwn(value, 'frame')) assert(['feet','waist','whole','cuff'].includes(value.frame), file+' frame')
     if (Object.hasOwn(value, 'wet')) assert(typeof value.wet === 'boolean' && Object.hasOwn(value, 'judge'), file+' wet')
     Object.values(value).forEach(validateCueFields)
+  }
+  const members=new Map(data.cast.map(m=>[m.id,m]))
+  const coats=data.cast.filter(m=>m.look?.model==='tugCoat')
+  assert(coats.length<=1,file+' 同時只能拉一件外衣')
+  for(const {id,look} of coats){
+    for(const side of ['left','right']){
+      const person=members.get(look[side])
+      assert(person?.spot===side&&person.look?.kind==='person'&&person.look.body!=='child'&&!person.look.pose,file+' '+id+' '+side)
+    }
+    const donkey=members.get(look.donkey)
+    if(look.donkey!==undefined) assert(donkey?.look.model==='donkey'&&!donkey.look.dead&&donkey.spot==='leftBack',file+' '+id+' donkey')
+  }
+  for(const {id,look} of data.cast){
+    if(look?.model==='yarn'&&look.under) assert(coats[0]?.look.donkey===look.under,file+' '+id+' under')
+    if(look?.model==='peg'&&look.heldBy) assert(members.get(look.heldBy)?.look.kind==='person',file+' '+id+' heldBy')
   }
   validateCueFields(data)
   validateEndings(data,file)
@@ -281,12 +314,15 @@ const cases = files.map(file => {
   }
   for (const [id, verse] of Object.entries(data.laws)) extract(verse, saved?.laws[id])
   function validateAfter(entry) {
+    if ('once' in entry) assert(entry.once===true && entry.after && !entry.cards && !entry.item && !entry.confess,file+' once')
     if (!Object.hasOwn(entry,'after')) return
     const conditions = [entry.after].flat()
     assert(conditions.length, file+' after')
     for (const condition of conditions) {
       const [kind,id,extra] = String(condition).split('/')
-      const valid = kind==='item' ? Object.hasOwn(data.items,id) :
+      const valid = kind==='card' ? Object.hasOwn(data.cards,id) :
+        kind==='follow' ? Object.hasOwn(data.follow,id) :
+        kind==='item' ? Object.hasOwn(data.items,id) :
         ['ask','confess'].includes(kind) && data.cast.some(member=>member.id===id && member.look.kind==='person')
       assert(valid && extra===undefined, file+' after '+condition)
     }

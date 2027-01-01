@@ -80,6 +80,29 @@
       2
     ]
   },
+  "this-is-mine": {
+    "endings": [
+      {
+        "key": "split",
+        "index": 0,
+        "label": "今天全營流行只穿"
+      },
+      {
+        "key": "free",
+        "index": 0,
+        "label": "今天曬衣繩前面大"
+      },
+      {
+        "key": "excess",
+        "index": 0,
+        "label": "今天有人挨家挨戶"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "borrowed-donkey": {
     "endings": [
       {
@@ -114,6 +137,24 @@
         "key": "forgiven",
         "index": 0,
         "label": "今天全營沒人肯借"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
+  "enemy-donkey": {
+    "endings": [
+      {
+        "key": "ownerAlone",
+        "index": 0,
+        "label": "今天路上倒了什麼"
+      },
+      {
+        "key": "passerAlone",
+        "index": 0,
+        "label": "今天大家把最重的"
       }
     ],
     "trials": [

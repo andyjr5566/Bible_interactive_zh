@@ -11,6 +11,8 @@
 在本站目錄執行。Windows 用 PowerShell。新電腦（Linux、macOS）先跑 `bash scripts/setup.sh`，它會裝套件並抓經文和註釋。
 
 - `npm run data` 讀案子和經文，產生案件資料、旅程資料和公開索引。
+- `npm run table` 從最新案子檔產生作者用的判決表，含草稿，從 `cases/判決表/總表.md` 點案名查看。經文沿用已抽出的文字，新增經節時先跑 `npm run data`。
+- `node scripts/verdict-table.mjs --check` 只比對表格，`node scripts/verdict-table.mjs --test` 驗證每種拼法恰好列一次。
 - `node scripts/build-data.mjs --check` 比對產生檔。有知識庫時逐節核對，離線時沿用已存經文。知識庫位置由專案的 `tools/vault.mjs` 決定。
 - `npm test` 檢查反應、線索、判決、存檔和真相分支。
 - `npm run dev` 開發，`npm run build` 驗證並建置，`npm run preview` 用 HTTP 開啟 dist。
