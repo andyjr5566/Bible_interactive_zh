@@ -732,3 +732,43 @@ best:
 - [touch/owner.secondCloak, 債主, ……送的。買一件，送一顆。]
 - [ask/sack, 守夜的人, 它白天都裝作不會動。]
 - [ask/owner.secondCloak, 亞倫, 它哭了。]
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "cloak"
+  when: bowl
+  facts: [deposit, more]
+  again:
+  - [亞倫, "這條說的是拿鄰舍的衣服作當頭，日落前要還。", {act: point}]
+  - [亞倫, "因為他只有這件蓋身，沒了拿什麼睡覺呢。", {act: stare}]
+  - [亞倫, "可這次他有被子，押的是裝飾用銅碗，用不上。", {act: shake}]
+- law: "mill"
+  when: bowl
+  facts: [deposit, more]
+  again:
+  - [亞倫, "這條說不可拿人的全盤磨石或上磨石作當頭。", {act: point}]
+  - [亞倫, "經文說，這樣就是拿人的命來作當頭。", {act: stare}]
+  - [亞倫, "這次押的是裝飾用銅碗，不是磨石，套不上啦！", {act: shake}]
+- law: "cloak"
+  when: mill
+  facts: [deposit, covered]
+  again:
+  - [亞倫, "這條講的是拿鄰舍的衣服作當頭，日落前要還。", {act: point}]
+  - [亞倫, "因他只有這件蓋身，沒衣服晚上拿什麼睡覺。", {act: stare}]
+  - [亞倫, "這次押的是磨麥子維生的磨石，不是衣服啦！", {act: shake}]
+- law: "bowl"
+  when: mill
+  facts: [deposit, covered]
+  again:
+  - [亞倫, "這條說借給鄰舍不拘什麼，不可進他家拿當頭。", {act: point}]
+  - [亞倫, "要站在外面，等借貸的人拿出來交給你。", {act: stare}]
+  - [亞倫, "這次押的是磨石，要看能不能拿它來押。", {act: shake}]
+- law: "bowl"
+  facts: [deposit, single]
+  again:
+  - [亞倫, 這一條寫的是收抵押的時候，要站在外面等。]
+  - [亞倫, 這一案吵的不是怎麼收，是外衣該不該還。]
+- law: "mill"
+  facts: [deposit, single]
+  again:
+  - [亞倫, 這一條寫的是不可以拿磨石作抵押。]
+  - [亞倫, 這一案押的是外衣，不是磨石。]

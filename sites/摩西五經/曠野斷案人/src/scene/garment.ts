@@ -449,11 +449,11 @@ export function coatScene(shot:CoatShot,actors:Map<string,Actor>,stand:(id:strin
   const {left,right,donkey,fabric}=holders(actors,coat)
   const color=(coat.member.look as ThingLook).color??wool
   if(shot.do==='trail'){
-    const person=stand(shot.who,.52,0,.85)
+    const person=stand(shot.who,.52,0,.72)
     stand(donkey!.member.id,-1.48,-.42,1.34)
     const sleeve=wear(person,color,false)!
     return {span:tall?3.85:4.9,contact:(p:number)=>{
-      person.root.position.x=.37+(tall?.42:1.32)*p
+      person.root.position.x=.37+(tall?.3:.7)*p
       donkey!.root.position.x=person.root.position.x-2.06
       person.walk=donkey!.walk=8*p
       donkey!.head.rotation.x=.51

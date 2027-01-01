@@ -600,3 +600,12 @@ jokes:
   show:
   - [路過的人, 你跟他說，我寧可去抬三張桌子！, {mood: angry, act: point}]
   - [亞倫, 聊三天，是我要傳三天。, {mood: tired, act: shake, crowd: laugh}]
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "down"
+  when: stray
+  facts: [saw, free]
+  again:
+  - [亞倫, "這條說的是仇人的驢被重馱壓倒，要一起抬。", {act: point}]
+  - [亞倫, "可這回驢背上空空的，牠是自己走失的啊！", {act: stare}]
+  - [亞倫, "沒有東西要抬開，這條用不上，換一條吧。", {act: shake}]

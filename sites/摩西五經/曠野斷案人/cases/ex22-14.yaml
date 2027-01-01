@@ -933,3 +933,69 @@ leader:
   - {id: owner, ok: false, quote: 驢出事的時候，我一直在帳棚裡。, reply: 亞倫：「他說這句話的時候，鞋在驢底下。」}
   - {id: borrower, ok: false, quote: 我沒借！我是好心幫他看驢！, reply: 亞倫：「他很好心。驢是借的。」}
   - {id: child, ok: false, quote: 我看到八隻腳走過去。, reply: 亞倫：「他很誠實。可是他中午要睡覺。」}
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "10"
+  facts: [borrowed, present]
+  again:
+  - [亞倫, "這條講託鄰舍看守，而且沒人看見啦。", {act: point}]
+  - [亞倫, "啊這頭驢是借來載糧的，主人也在旁邊喔。", {act: stare}]
+  - [亞倫, "情況完全不一樣，這條套不上啦。", {act: shake}]
+- law: "10"
+  facts: [borrowed, away]
+  again:
+  - [亞倫, "這條寫託鄰舍看守，還要起誓沒拿東西。", {act: point}]
+  - [亞倫, "你寫的是借來載糧，不是託人看守耶。", {act: stare}]
+  - [亞倫, "性質差那麼多，這條律法用不上啦。", {act: shake}]
+- law: "14"
+  facts: [borrowed, present]
+  again:
+  - [亞倫, "這條講主人沒跟在一處，借的出事才要賠。", {act: point}]
+  - [亞倫, "啊你自己都寫了，主人就在旁邊耶！", {act: stare}]
+  - [亞倫, "條件剛好顛倒，這條用不上啦。", {act: shake}]
+- law: "14"
+  facts: [guarded, away]
+  again:
+  - [亞倫, "你寫驢是託他看守的，他說你就信喔？", {act: stare}]
+  - [亞倫, "只是幫忙看驢，怎麼還載著兩袋糧？", {act: point}]
+  - [亞倫, "回〈查明〉，摸摸那兩袋糧再說。", {act: shake}]
+- law: "15"
+  facts: [borrowed, away]
+  again:
+  - [亞倫, "主人說他一直在帳棚裡，你就信喔？", {act: stare}]
+  - [亞倫, "去看看驢肚子底下壓著什麼。", {act: point}]
+  - [亞倫, "回〈查明〉再查一次吧。", {act: shake}]
+- law: "15"
+  facts: [guarded, away]
+  again:
+  - [亞倫, "這兩題都怪怪的，他們說什麼你都信喔？", {act: stare}]
+  - [亞倫, "摸摸那兩袋糧，再看看驢肚子底下。", {act: point}]
+  - [亞倫, "回〈查明〉再查一次吧。", {act: shake}]
+- law: "10"
+  when: away
+  facts: [borrowed, away]
+  again:
+  - [亞倫, "這條講託人看守、無人看見，起誓就好。", {act: point}]
+  - [亞倫, "就算主人真的在帳棚，驢還是借來載糧的。", {act: stare}]
+  - [亞倫, "不是託他看守，這條用不上啦。", {act: shake}]
+- law: "15"
+  when: away
+  facts: [borrowed, away]
+  again:
+  - [亞倫, "這條免賠：要嘛主人同在，要嘛是雇的。", {act: point}]
+  - [亞倫, "假設主人在帳棚裡，就沒跟驢在一起耶。", {act: stare}]
+  - [亞倫, "驢也是借的，不是花錢雇來的喔。", {act: shake}]
+- law: "14"
+  when: guarded
+  facts: [guarded, away]
+  again:
+  - [亞倫, "這條講向鄰舍「借」的，本主不在才賠。", {act: point}]
+  - [亞倫, "但假設是託人看守，又沒有人看見耶。", {act: stare}]
+  - [亞倫, "不是借的，不能拿這條叫他賠啦。", {act: shake}]
+- law: "15"
+  when: guarded
+  facts: [guarded, away]
+  again:
+  - [亞倫, "這條說本主同在一處，或雇的才不必賠。", {act: point}]
+  - [亞倫, "但假設是託人看守，而且沒有人看見耶。", {act: stare}]
+  - [亞倫, "既沒同在，也不是雇來的，用不上啦。", {act: shake}]

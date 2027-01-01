@@ -36,6 +36,9 @@ for (const c of cases) for (const truth of c.truths) {
         expect(s.tab).toBe('law')
         expect(s.stuck).toBe(1)
         expect(s.verdictSaid?.length).toBeGreaterThan(0)
+        // 對不上的每一種都要有自己的回話，不可以落到通用的那一句。〈如果當時〉的經過是固定的，只會有那一種
+        if (mismatch && (truth===c.truths[0] || facts.join()===swap.facts.join()) && !c.rules.some(r=>active(r,truth) && r.match?.law===id && Object.keys(r.match).length===1 && r.again))
+          expect(c.replies?.some(r=>r.law===id && (r.when??c.truths[0])===truth && r.facts.join()===facts.join()),truth+' '+id+' '+facts.join('、')+' 缺回話').toBe(true)
         expect(Boolean(s.flags.length)).not.toBe(Boolean(s.factFlags.length))
         if (s.flags.length) {
           expect(s.flags).toEqual([c.slots[0][0]])
@@ -46,7 +49,6 @@ for (const c of cases) for (const truth of c.truths) {
           }
         } else {
           expect(s.factFlags.every(i=>facts[i]!==swap.facts[i] && needs?.[i]!==facts[i])).toBe(true)
-          expect(s.verdictSaid?.at(-1)?.[1]).toBe('先回〈查明〉再看一次。')
           s.tab='facts'
           s.facts=swap.facts.map((reading,i)=>cards.find(card=>c.cards[card].reads[i]===reading)!)
           file(c,s)

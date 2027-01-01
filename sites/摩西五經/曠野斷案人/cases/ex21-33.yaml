@@ -798,3 +798,19 @@ jokes:
   - [亞倫, 它沒有腳，怎麼收這口井？, {act: stare}]
   - [井主, 我們把井搬過來就好。, {mood: calm}]
   - [驢主人, 那你要先挖出來。, {mood: tired}]
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "33"
+  when: gored
+  facts: [open, gored]
+  again:
+  - [亞倫, "這條說的是敞著井口不蓋，牛或驢掉在裡頭。", {act: point}]
+  - [亞倫, "這次牛先被頂死才掉井，主人還早知卻沒拴。", {act: stare}]
+  - [亞倫, "牠掉下去以前就死了，這條用不上。", {act: shake}]
+- law: "35"
+  when: gored
+  facts: [open, gored]
+  again:
+  - [亞倫, "這條只寫這人的牛傷了那人的牛，以至於死。", {act: point}]
+  - [亞倫, "照這條是賣活牛、平分價值，也平分死牛。", {act: stare}]
+  - [亞倫, "早就知道卻不拴，這條沒說怎麼辦。", {act: shake}]

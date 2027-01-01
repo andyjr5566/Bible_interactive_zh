@@ -745,3 +745,25 @@ best:
 - [ask/mat, 躺著的人, 它說是。]
 - [look/owner, 打人的, ……手在休息。]
 - [intro, 躺著的人, 可以幫我翻個身嗎？]
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "falsehood"
+  facts: [struck, walking]
+  again:
+  - [亞倫, "這條說的是凶惡的見證人，作假見證陷害弟兄。", {act: point}]
+  - [亞倫, "但你寫他真的被石頭打傷，現在也能扶杖走路。", {act: stare}]
+  - [亞倫, "他的傷是真的，這條用不上啦。", {act: shake}]
+- law: "injury"
+  when: fell
+  facts: [fallen, walking]
+  again:
+  - [亞倫, "這條講的是相爭時，用石頭或拳頭打傷對方。", {act: point}]
+  - [亞倫, "但這次假設他自己跌倒，卻賴人想討四天工錢。", {act: stare}]
+  - [亞倫, "根本沒人打傷他，這條哪能拿出來用啦！", {act: shake}]
+- law: "falsehood"
+  when: paid
+  facts: [struck, walking]
+  again:
+  - [亞倫, "這條說的是凶惡的見證人，作假見證陷害弟兄。", {act: point}]
+  - [亞倫, "這次假設打人的賠了工錢，但他的腿還沒好。", {act: stare}]
+  - [亞倫, "沒有人作假見證，這條管不到他的腿啦！", {act: shake}]

@@ -767,3 +767,47 @@ jokes:
   - [鍋主人, 我只有一個屁股，哪坐得了十口鍋！, {mood: shock, act: shrug}]
   - [亞倫, 就算真的坐得下，, {mood: tired, act: stare}]
   - [亞倫, 申 19:18–19 也不是這樣算的啦。, {mood: tired, act: shake, crowd: laugh}]
+# 選的律法和〈查明〉對不上時亞倫說的話。每一種都要寫，只說經文真的有寫的；when 沒寫就是原本的案情。
+replies:
+- law: "falsehood"
+  when: seen
+  facts: [seen, hit]
+  again:
+  - [亞倫, "這條是在罰作假見證、想陷害弟兄的人。", {act: point}]
+  - [亞倫, "但這次假設三個人真的看見，沒說謊耶。", {act: stare}]
+  - [亞倫, "人家沒作假，哪能拿這條去罰他們啦。", {act: shake}]
+- law: "ban"
+  when: seen
+  facts: [seen, hit]
+  again:
+  - [亞倫, "這條講不可隨夥散謠言、連手妄作見證。", {act: point}]
+  - [亞倫, "但這次假設他們真的各自看見，不是亂講。", {act: stare}]
+  - [亞倫, "沒作假也沒散謠言，這條套不上啦。", {act: shake}]
+- law: "borrowed"
+  when: seen
+  facts: [seen, hit]
+  again:
+  - [亞倫, "這條講跟鄰舍借東西，本主不在場出事才賠。", {act: point}]
+  - [亞倫, "啊這鍋子是被水罐撞破的，又不是借來的！", {act: stare}]
+  - [亞倫, "根本沒借東西這回事，這條套不上啦。", {act: shake}]
+- law: "falsehood"
+  when: lone
+  facts: [lone, unknown]
+  again:
+  - [亞倫, "這條罰的是查出作假見證、陷害弟兄的人。", {act: point}]
+  - [亞倫, "但這次只有一個人說看見，沒查出在作假。", {act: stare}]
+  - [亞倫, "只有一個人看見，不等於他說謊啊。", {act: shake}]
+- law: "ban"
+  when: lone
+  facts: [lone, unknown]
+  again:
+  - [亞倫, "這條講不可隨夥散謠言、跟惡人連手亂作證。", {act: point}]
+  - [亞倫, "這次就只有一個人，沒隨夥也沒連手耶。", {act: stare}]
+  - [亞倫, "況且也沒說他在撒謊，這條套不上啦。", {act: shake}]
+- law: "borrowed"
+  when: lone
+  facts: [lone, unknown]
+  again:
+  - [亞倫, "這條寫向鄰舍借東西，本主不在場壞掉要賠。", {act: point}]
+  - [亞倫, "這案是有人說水罐撞破鍋，又不是借鍋子。", {act: stare}]
+  - [亞倫, "跟借東西完全無關，這條派不上用場啦。", {act: shake}]

@@ -48,4 +48,8 @@ test('同一條律法依案情判給不同的人',()=>{
   expect(judge(c,verdict,['right','line'],'reverse').win).toBe(true)
   expect(jokeFor(c,verdict,c.correct)).toBeDefined()
   expect(judge(c,verdict,['left','floor']).factFlags).toEqual([1])
+  // 經文沒有提到繩子，亞倫不可以說經文講的是繩子
+  const said=judge(c,verdict,['left','floor']).again!.map(line=>line[1]).join('')
+  expect(said).toContain('撿的')
+  expect(said).not.toContain('繩子')
 })

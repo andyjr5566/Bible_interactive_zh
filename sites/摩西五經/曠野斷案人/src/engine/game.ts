@@ -82,6 +82,8 @@ export interface Case {
   counts: string[]
   jokes?: Joke[]
   jokeCommon?: JokeCommon
+  /** 選的律法和〈查明〉對不上時亞倫說的話；每一種都要有，測試會查。when 沒寫就是原本的案情。 */
+  replies?: {law:string, facts:string[], when?:string, again:Line[]}[]
 }
 export const cases = data as unknown as Case[]
 export const active = (entry: Conditional, truth:string) => !entry.when || entry.when === truth
@@ -115,13 +117,9 @@ function lawConflict(c:Case, law:string, facts:string[], truth:string) {
   if (!wrong.length) return
   const goal = c.swaps.find(swap=>swap.truth===truth)?.facts ?? c.correct
   const factFlags = truth===c.truths[0] ? wrong.filter(i=>needs[i]===goal[i]) : []
-  const needed = wrong.map(i=>c.readings[needs[i]].text).join('、')
-  const current = wrong.map(i=>c.readings[facts[i]].text).join('、')
-  const again:Line[] = [
-    ['亞倫', '你引的這一條，說的是'+needed+'。'],
-    ['亞倫', (truth===c.truths[0]?'〈查明〉寫的':'這次')+'是'+current+'。兩邊對不上。'],
-    ['亞倫', factFlags.length?'先回〈查明〉再看一次。':'換一條看看。']
-  ]
+  // 每一種對不上都由案子自己寫回話，不可以用條件拼句子：拼出來會變成「經文說的是繩子」這種沒有的事。
+  const reply = c.replies?.find(r=>r.law===law && (r.when??c.truths[0])===truth && r.facts.every((id,i)=>id===facts[i]))
+  const again:Line[] = reply?.again ?? calmResponse(c)
   return {again,flags:factFlags.length?[]:[c.slots[0][0]],factFlags}
 }
 
