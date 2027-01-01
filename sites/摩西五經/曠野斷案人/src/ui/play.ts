@@ -1,9 +1,9 @@
 import { play as playEnding } from './ending'
 import { updateMusic } from '../music'
 import { createBackMenu } from '@shared/backMenu'
-import { itemName, recordTestimony, startTrial, returnToReport, act, follow, fresh, chooseLaw, fill, file, fillFact, decide, confirmJoke, cancelJoke, endJoke, ready, retry, clues, openLeads, type Case, type State, type Cue } from '../engine/game'
+import { tip, itemName, recordTestimony, startTrial, returnToReport, act, follow, fresh, chooseLaw, fill, file, fillFact, decide, confirmJoke, cancelJoke, endJoke, ready, retry, clues, openLeads, type Case, type State, type Cue } from '../engine/game'
 import type { Mood, Stage } from '../scene/contract'
-import { crowdSound, effect, murmur, startSound, toggleSound, soundOn } from '../sound'
+import { rumble, crowdSound, effect, murmur, startSound, toggleSound, soundOn } from '../sound'
 import { about, account, actor, button, folder, lines, options, result, words } from './pages'
 import { storyPaper, tellStory } from './story'
 import { createGuide } from './guide'
@@ -124,6 +124,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       if (!gesture) continue
       if (paused) await paused
       if (token!==generation || skipped) return
+      if (gesture==='rumble'||gesture==='pressGaze') rumble()
       if (gesture==='talk') {
         speaker = ids[0]
         if (speaker) void stage.act(speaker,gesture)
@@ -190,7 +191,10 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       }
       if (s.phase==='play' && !s.tab && token===generation) {
         if (camera!==(s.target||'')) await delay(700)
-        if (token===generation && !skipped) settle(token)
+        if (token===generation && !skipped) {
+          if (s.verb==='show' && watchingOx) stage.present?.('')
+          settle(token)
+        }
       }
     } finally {
       if (token===generation) {
@@ -207,8 +211,10 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     save()
     renderDialogue()
   }
+  const watchingOx=c.cast.some(m=>m.look?.kind==='animal'&&m.look.muzzle)
   function hint(){
     if (!Object.keys(s.times).length) return c.hints.initial
+    if (watchingOx && !s.filed.length && !s.original && !ready(c,s)) return tip(c,s)[2]
     if ((s.words.length || openLeads(c,s).length) && s.asked.length<2) return '金色的字可以點'
     if (s.items.length && !s.shown) return '可以把東西拿給他們看'
     if (ready(c,s) && !s.filed.length) return '字卡夠了，去〈查明〉'

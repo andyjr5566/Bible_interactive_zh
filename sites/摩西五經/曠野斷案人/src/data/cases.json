@@ -4133,6 +4133,3737 @@
     }
   },
   {
+    "id": "muzzled-ox",
+    "status": "draft",
+    "level": 1,
+    "law": "deut25-04",
+    "title": "牛為什麼一直盯著我看？",
+    "number": "第十三案",
+    "follows": "thief-looks-like-you",
+    "tone": "輕鬆",
+    "crowdName": "排隊的人",
+    "truths": [
+      "threshing",
+      "walking",
+      "sabbath"
+    ],
+    "opening": "第十三案：牛為什麼一直盯著我看？",
+    "story": [
+      "牛主人拿三層布袋，把大牛的嘴綁成死結。",
+      "鄰居見牛盯著主人不放，跑來替牛告狀。",
+      "牛主人硬說牛只是散步，綁嘴是怕胃痛。",
+      "這牛嘴該不該解開？摩西，你來審。"
+    ],
+    "intro": [
+      [
+        "熱心鄰居",
+        "摩西！他把大牛的嘴綁成死結！",
+        {
+          "act": "point",
+          "mood": "angry",
+          "frame": "whole"
+        }
+      ],
+      [
+        "熱心鄰居",
+        "我看牛一直盯著他，臉都餓瘦了！",
+        {
+          "act": "wobble",
+          "mood": "angry"
+        }
+      ],
+      [
+        "牛主人",
+        "我是怕牠亂吃胃痛，今天只是帶牠散步！",
+        {
+          "act": "shrug",
+          "mood": "smug"
+        }
+      ],
+      [
+        "亞倫",
+        "散步散到盯你不放，牠眼珠都快瞪乾了。",
+        {
+          "crowd": "laugh",
+          "act": "stare",
+          "mood": "tired"
+        }
+      ]
+    ],
+    "book": "申命記",
+    "openingVerse": {
+      "ref": "出 18:16",
+      "chapter": 18,
+      "verses": [
+        16
+      ],
+      "book": "出埃及記",
+      "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+    },
+    "laws": {
+      "4": {
+        "ref": "申 25:4",
+        "use": "牛在場上踹穀的時候，能不能籠住牠的嘴",
+        "marks": [
+          "在場上踹穀的時候",
+          "不可籠住他的嘴"
+        ],
+        "chapter": 25,
+        "verses": [
+          4
+        ],
+        "text": "牛在場上踹穀的時候，不可籠住他的嘴。"
+      },
+      "14": {
+        "ref": "申 5:14",
+        "use": "到了第七日安息日，能不能叫牛驢做工",
+        "marks": [
+          "第七日",
+          "牛、驢",
+          "無論何工都不可做"
+        ],
+        "chapter": 5,
+        "verses": [
+          14
+        ],
+        "text": "但第七日是向耶和華─你神當守的安息日。這一日，你和你的兒女、僕婢、牛、驢、牲畜，並在你城裡寄居的客旅，無論何工都不可做，使你的僕婢可以和你一樣安息。"
+      },
+      "15": {
+        "ref": "申 24:15",
+        "use": "雇來的工人做完工，工價什麼時候要給",
+        "marks": [
+          "當日給他工價",
+          "不可等到日落"
+        ],
+        "chapter": 24,
+        "verses": [
+          15
+        ],
+        "text": "要當日給他工價，不可等到日落─因為他窮苦，把心放在工價上─恐怕他因你求告耶和華，罪便歸你了。"
+      },
+      "22": {
+        "ref": "申 22:4",
+        "use": "看見弟兄的牛或驢跌倒在路上，該怎麼辦",
+        "marks": [
+          "弟兄的牛或驢",
+          "跌倒在路上",
+          "幫助他拉起來"
+        ],
+        "chapter": 22,
+        "verses": [
+          4
+        ],
+        "text": "你若看見弟兄的牛或驢跌倒在路上，不可佯為不見，總要幫助他拉起來。"
+      }
+    },
+    "happened": "大牛的嘴被三層布袋綁住，鄰居替牛抱不平，牛主人說牠只是散步。",
+    "lawAsk": "先看今天是哪一天，牛在做什麼，再看哪條律法合用。",
+    "lawNote": "「踹穀」是叫牛在空地上反覆踩麥穗，把麥粒踩出來。「籠住牠的嘴」是把牛嘴綁起來，讓牠張不開嘴、吃不到東西。",
+    "account": {
+      "events": [
+        [
+          "在吵什麼",
+          "鄰居看見大牛的嘴被綁住，一直盯著主人，就跑來替牛告狀。"
+        ],
+        [
+          "買麥鋪地",
+          "牛主人向路過商隊買了帶穗麥子，鋪在營邊空地上。"
+        ],
+        [
+          "綁嘴踹穀",
+          "怕牛偷吃麥子，主人先拿三層布袋綁死牛嘴，再叫牛踩麥穗脫粒，就是踹穀。"
+        ],
+        [
+          "主人說謊",
+          "牛主人捨不得麥子又怕人笑，硬說牛只是在散步，綁嘴是怕牠胃痛。"
+        ],
+        [
+          "查明真相",
+          "牛蹄縫裡有溫熱新麥殼，糧袋還熱，工人也親眼見牠繞圈踩麥，戳破了謊話。"
+        ]
+      ],
+      "point": "要看牛是不是正在場上踹穀；是，就不可籠住牠的嘴。"
+    },
+    "cast": [
+      {
+        "id": "owner",
+        "mood": "smug",
+        "place": {
+          "wide": [
+            1.4,
+            0,
+            0.19,
+            -0.4
+          ],
+          "tall": [
+            1.4,
+            0,
+            0.19,
+            -0.4
+          ]
+        },
+        "name": "牛主人",
+        "spot": "right",
+        "look": {
+          "kind": "person",
+          "body": "round",
+          "robe": "#8a6d48",
+          "sash": "#dbc376",
+          "skin": "#bd8357",
+          "hair": "wrap",
+          "hairColor": "#48372c",
+          "beard": "mustache",
+          "brows": "bushy"
+        },
+        "evidence": false
+      },
+      {
+        "id": "neighbor",
+        "mood": "angry",
+        "place": {
+          "wide": [
+            -2.12,
+            0,
+            0.14,
+            0.34
+          ],
+          "tall": [
+            -1.86,
+            0,
+            0.62,
+            0.34
+          ]
+        },
+        "name": "熱心鄰居",
+        "spot": "left",
+        "look": {
+          "kind": "person",
+          "body": "slim",
+          "robe": "#5d7a6c",
+          "sash": "#c9a66b",
+          "skin": "#c48f65",
+          "hair": "short",
+          "hairColor": "#3a2d25",
+          "beard": "none",
+          "brows": "thick"
+        },
+        "evidence": false
+      },
+      {
+        "id": "worker",
+        "mood": "calm",
+        "place": {
+          "wide": [
+            2.86,
+            0,
+            -0.65,
+            -0.38
+          ],
+          "tall": [
+            2.72,
+            0,
+            -0.84,
+            -0.38
+          ]
+        },
+        "name": "搬糧工人",
+        "spot": "rightBack",
+        "look": {
+          "kind": "person",
+          "body": "slim",
+          "robe": "#a68f70",
+          "sash": "#6b5a45",
+          "skin": "#b87d52",
+          "hair": "curly",
+          "hairColor": "#443328",
+          "beard": "none",
+          "brows": "thick"
+        },
+        "evidence": false
+      },
+      {
+        "id": "aaron",
+        "mood": "tired",
+        "place": {
+          "wide": [
+            -3.32,
+            0,
+            0.31,
+            0.42
+          ],
+          "tall": [
+            -2.82,
+            0,
+            -0.78,
+            0.38
+          ]
+        },
+        "name": "亞倫",
+        "spot": "leftBack",
+        "look": {
+          "kind": "person",
+          "body": "slim",
+          "robe": "#d6cbb8",
+          "sash": "#465d82",
+          "skin": "#b9825a",
+          "hair": "wrap",
+          "hairColor": "#69625b",
+          "beard": "long",
+          "brows": "thick",
+          "extras": [
+            "board",
+            "pen"
+          ]
+        },
+        "evidence": false
+      },
+      {
+        "id": "ox",
+        "place": {
+          "wide": [
+            -0.81,
+            0,
+            -0.83,
+            0.42
+          ],
+          "tall": [
+            -0.81,
+            0,
+            -0.83,
+            0.42
+          ]
+        },
+        "name": "大牛",
+        "spot": "rightBack",
+        "look": {
+          "kind": "animal",
+          "model": "ox",
+          "coat": "#8a6648",
+          "dead": false,
+          "muzzle": true,
+          "watch": "owner"
+        },
+        "evidence": false
+      },
+      {
+        "id": "sacks",
+        "place": {
+          "wide": [
+            2.37,
+            0,
+            1.52,
+            0
+          ],
+          "tall": [
+            2.23,
+            0,
+            1.57,
+            0
+          ]
+        },
+        "name": "糧袋",
+        "spot": "center",
+        "look": {
+          "kind": "thing",
+          "model": "wheatSacks"
+        },
+        "evidence": true
+      },
+      {
+        "id": "judge",
+        "place": {
+          "wide": [
+            -3.65,
+            0.43,
+            1.65,
+            1.05
+          ],
+          "tall": [
+            -3.65,
+            0.43,
+            1.65,
+            1.05
+          ]
+        },
+        "name": "",
+        "spot": "judge",
+        "look": {
+          "kind": "person",
+          "body": "old",
+          "robe": "#bb793d",
+          "sash": "#396b82",
+          "hair": "short",
+          "hairColor": "#e6d9bd",
+          "skin": "#bd8357",
+          "beard": "long",
+          "brows": "bushy"
+        }
+      },
+      {
+        "id": "chaff",
+        "name": "新麥殼",
+        "spot": "offstage",
+        "look": {
+          "kind": "thing",
+          "model": "chaff"
+        }
+      }
+    ],
+    "targets": {
+      "owner": "牛主人",
+      "neighbor": "熱心鄰居",
+      "worker": "搬糧工人",
+      "aaron": "亞倫",
+      "ox": "大牛",
+      "sacks": "糧袋"
+    },
+    "verbs": {
+      "look": "看",
+      "ask": "問",
+      "touch": "摸",
+      "show": "拿給他看"
+    },
+    "items": {
+      "chaff": "新麥殼"
+    },
+    "scene": {
+      "look": {
+        "ox": [
+          {
+            "lines": [
+              [
+                "",
+                "大牛嘴上綁著三層布袋死結，眼睛直盯著牛主人。",
+                {
+                  "frame": "whole",
+                  "on": "ox"
+                }
+              ],
+              [
+                "",
+                "牠肚子突然「咕嚕嚕——」響了一聲。",
+                {
+                  "crowd": "laugh",
+                  "on": "ox",
+                  "act": "rumble",
+                  "frame": "whole"
+                }
+              ]
+            ],
+            "cards": [
+              "muzzledLook"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "大牛鼻孔噴出兩口粗氣，耳朵卻一直朝糧袋轉。",
+                {
+                  "on": "ox",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "眼神還是沒離開牛主人，半步都沒挪開。",
+                {
+                  "on": "ox",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "大牛還盯著主人，兩隻耳朵往前豎。",
+                {
+                  "frame": "whole",
+                  "on": "ox"
+                }
+              ],
+              [
+                "",
+                "嘴套還沒解，牠只好等著。",
+                {
+                  "frame": "whole",
+                  "on": "ox"
+                }
+              ]
+            ],
+            "after": "confess/owner"
+          }
+        ],
+        "sacks": [
+          {
+            "lines": [
+              [
+                "",
+                "三大袋新麥裝得滿滿的，袋口還冒著熱氣。",
+                {
+                  "frame": "whole",
+                  "on": "sacks"
+                }
+              ],
+              [
+                "搬糧工人",
+                "我剛把三袋新麥裝滿搬來，裡頭還是熱的。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "cards": [
+              "fullSacks"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "三個袋口都敞著，麥粒堆得像小土丘。",
+                {
+                  "on": "sacks",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "袋口露出幾根淺黃的麥芒。",
+                {
+                  "on": "sacks",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "lines": [
+              [
+                "",
+                "牛主人不敢跟大牛對眼，眼睛一直往旁邊瞄。",
+                {
+                  "mood": "guilty",
+                  "act": "wobble",
+                  "frame": "whole",
+                  "on": "owner"
+                }
+              ],
+              [
+                "牛主人",
+                "你看我做什麼？看牛啊！",
+                {
+                  "act": "sweat",
+                  "mood": "guilty"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "他額頭冒著汗，偷瞄大牛的腳邊。",
+                {
+                  "on": "owner",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "一跟大牛對上眼，他馬上把頭轉向別處。",
+                {
+                  "on": "owner",
+                  "frame": "whole",
+                  "act": "lookAway"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "他低頭望著糧袋，眉頭都皺在一起了。",
+                {
+                  "on": "owner",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "偶爾抬頭偷看大牛一眼，又趕緊縮回去。",
+                {
+                  "on": "owner",
+                  "frame": "whole"
+                }
+              ]
+            ],
+            "after": "confess/owner"
+          }
+        ],
+        "neighbor": [
+          {
+            "lines": [
+              [
+                "",
+                "熱心鄰居瞪著牛主人，看起來比大牛還要餓。",
+                {
+                  "mood": "angry",
+                  "act": "point",
+                  "frame": "whole",
+                  "on": "neighbor"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "我一看牠那雙眼睛就餓了！",
+                {
+                  "act": "point",
+                  "mood": "angry"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "他盯著牛嘴上的死結，越看越生氣。",
+                {
+                  "on": "neighbor",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "嘴裡還在小聲替大牛唸著不平。",
+                {
+                  "on": "neighbor",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ],
+        "worker": [
+          {
+            "lines": [
+              [
+                "",
+                "搬糧工人肩上還沾著麥芒，表情老實又誠懇。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "frame": "whole",
+                  "on": "worker"
+                }
+              ],
+              [
+                "搬糧工人",
+                "我剛搬完糧，肩膀還酸呢。",
+                {
+                  "act": "shake",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "他袖口上沾著細細的麥塵。",
+                {
+                  "on": "worker",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "眼神時不時飄向大牛，好像很替牠難過。",
+                {
+                  "on": "worker",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "",
+                "亞倫正在簿子上畫一頭被綁住嘴的牛。",
+                {
+                  "mood": "tired",
+                  "act": "stare",
+                  "crowd": "laugh",
+                  "on": "aaron"
+                }
+              ],
+              [
+                "亞倫",
+                "這雙眼睛得畫大一點。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "",
+                "他在簿子上添了三條橫線，說是牛嘴上的布袋。",
+                {
+                  "on": "aaron",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "又點上兩顆大圓點，畫出牠死盯主人的眼睛。",
+                {
+                  "on": "aaron",
+                  "frame": "whole"
+                }
+              ]
+            ],
+            "tips": true
+          }
+        ]
+      },
+      "ask": {
+        "owner": [
+          {
+            "lines": [
+              [
+                "牛主人",
+                "我綁牠的嘴是怕牠邊走邊吃會{胃痛|stomach}！我是為牠好！",
+                {
+                  "mood": "smug",
+                  "act": "point"
+                }
+              ],
+              [
+                "牛主人",
+                "而且牠今天只是在{散步|walk}！",
+                {
+                  "mood": "smug",
+                  "act": "shrug"
+                }
+              ],
+              [
+                "排隊的人",
+                "……",
+                {
+                  "crowd": "hush",
+                  "judge": "tired"
+                }
+              ],
+              [
+                "亞倫",
+                "嘴綁三層布散步，牠連嘆口氣都得憋著。",
+                {
+                  "crowd": "laugh",
+                  "act": "shrug",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "cards": [
+              "ownerLie"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牛主人",
+                "你別老問我，有本事去問那三……不，問牛去！",
+                {
+                  "act": "lookAway",
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "牛主人",
+                "怕牠像上次一口吃我兩大把麥，我到現在都記得！",
+                {
+                  "act": "sweat",
+                  "mood": "guilty"
+                }
+              ]
+            ],
+            "cards": [
+              "slip"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牛主人",
+                "怕牠像上次一口吃我兩大把麥，我到現在都記得！",
+                {
+                  "act": "sweat",
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "牛主人",
+                "你說我能不心疼嗎？",
+                {
+                  "act": "shake",
+                  "mood": "guilty"
+                }
+              ]
+            ],
+            "after": "confess/owner",
+            "cards": [
+              "ownerLie",
+              "slip"
+            ]
+          }
+        ],
+        "neighbor": [
+          {
+            "lines": [
+              [
+                "熱心鄰居",
+                "牛是他自己的，今天也不是安息日，這沒錯。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "可我路過時，牠一直站著盯他，嘴綁了三層布。",
+                {
+                  "act": "point",
+                  "mood": "angry"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "我沒看見牠在做什麼，但看那眼神就替牠委屈！",
+                {
+                  "act": "sweat",
+                  "mood": "angry"
+                }
+              ]
+            ],
+            "cards": [
+              "neighborSeen"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "熱心鄰居",
+                "我就只看到牛嘴綁著、眼睛瞪人，別的真沒瞧見。",
+                {
+                  "act": "shrug",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "再不去查清楚，牠都要用眼神把主人燒穿了。",
+                {
+                  "act": "point",
+                  "mood": "angry"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "熱心鄰居",
+                "我沒看見牠在做什麼，但看那眼神就替牠委屈！",
+                {
+                  "act": "point",
+                  "mood": "smug"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "今天又不是安息日，快讓牠吃兩口吧！",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "after": "confess/owner",
+            "cards": [
+              "neighborSeen"
+            ]
+          }
+        ],
+        "worker": [
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "牛主人在空地鋪滿麥穗，叫大牛拉木橇繞圈踩。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "搬糧工人",
+                "我數了快一百圈，數到都頭暈，共裝了三袋{新麥|wheat}。",
+                {
+                  "act": "shake",
+                  "mood": "tired"
+                }
+              ],
+              [
+                "搬糧工人",
+                "牠繞到後來不看路了，就一邊走一邊盯著主人。",
+                {
+                  "crowd": "laugh",
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "cards": [
+              "workerCount"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "我還得數下一批麥袋呢，數錯主人會扣我餅吃。",
+                {
+                  "act": "sweat",
+                  "mood": "tired"
+                }
+              ],
+              [
+                "搬糧工人",
+                "大牛踩了一早上，你快幫牠說句公道話吧。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "牛主人在空地鋪滿麥穗，叫大牛拉木橇繞圈踩。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "搬糧工人",
+                "我親眼看著牠繞了快一百圈。",
+                {
+                  "act": "shrug",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "after": "confess/owner",
+            "cards": [
+              "workerCount"
+            ]
+          }
+        ],
+        "ox": [
+          {
+            "lines": [
+              [
+                "大牛",
+                "唔——唔——！",
+                {
+                  "crowd": "laugh",
+                  "act": "moo"
+                }
+              ],
+              [
+                "亞倫",
+                "嘴被綁成這樣，牠連「哞」都發不出來。",
+                {
+                  "mood": "tired",
+                  "act": "nod"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "大牛",
+                "唔——唔——！",
+                {
+                  "act": "moo",
+                  "mood": "angry"
+                }
+              ],
+              [
+                "",
+                "牠耳朵朝糧袋轉，眼睛還盯著主人。",
+                {
+                  "crowd": "laugh",
+                  "on": "ox",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ],
+        "sacks": [
+          {
+            "lines": [
+              [
+                "",
+                "你問糧袋：「你們三個從哪裡來的？」",
+                {
+                  "mood": "calm",
+                  "on": "sacks"
+                }
+              ],
+              [
+                "亞倫",
+                "摩西，這三個都沒長嘴。",
+                {
+                  "act": "shrug",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "糧袋靜靜靠在地上，袋口散出一股新麥的香氣。",
+                {
+                  "on": "sacks",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "只有袋口的熱氣往上飄。",
+                {
+                  "frame": "whole",
+                  "on": "sacks"
+                }
+              ]
+            ]
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "先聽聽大家怎麼說。",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "亞倫",
+                "你去問，我來記。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "還有誰沒問過？",
+                {
+                  "act": "stare",
+                  "mood": "tired"
+                }
+              ],
+              [
+                "亞倫",
+                "要是有人嘴硬，就拿東西給他看。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "牛主人已經認了，我把兩句話都記下了。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "亞倫",
+                "你看看他前後說的有什麼不同。",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "after": "confess/owner",
+            "tips": true
+          }
+        ]
+      },
+      "touch": {
+        "ox": [
+          {
+            "lines": [
+              [
+                "",
+                "你摸到大牛的前蹄，蹄縫裡卡著溫熱的新麥殼！",
+                {
+                  "frame": "feet",
+                  "crowd": "hush",
+                  "on": "ox",
+                  "act": "pickChaff"
+                }
+              ],
+              [
+                "",
+                "你刮了一小把下來。",
+                {
+                  "judge": "shock"
+                }
+              ]
+            ],
+            "item": "chaff",
+            "hide": [
+              "ox.chaff"
+            ],
+            "cards": [
+              "hoofChaff"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "牛蹄縫裡剛刮乾淨，摸起來還有一點餘溫。",
+                {
+                  "on": "ox",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "牠蹭了蹭你的手，又轉頭盯著主人。",
+                {
+                  "crowd": "laugh",
+                  "act": "petOx",
+                  "on": "ox",
+                  "frame": "whole"
+                }
+              ]
+            ],
+            "after": "item/chaff"
+          },
+          {
+            "lines": [
+              [
+                "",
+                "大牛嘴套還綁著，牠低下頭靠在你掌心。",
+                {
+                  "frame": "whole",
+                  "on": "ox",
+                  "act": "petOx"
+                }
+              ],
+              [
+                "",
+                "你一鬆手，牠又望向主人。",
+                {
+                  "frame": "whole",
+                  "on": "ox"
+                }
+              ]
+            ],
+            "after": "confess/owner"
+          }
+        ],
+        "sacks": [
+          {
+            "lines": [
+              [
+                "",
+                "袋子裡的新麥還熱呼呼的，剛脫完殼不久。",
+                {
+                  "mood": "calm",
+                  "on": "sacks"
+                }
+              ],
+              [
+                "",
+                "你隔著袋子摸到一粒粒飽滿的麥子。",
+                {}
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "你隔著麻布按了按，麥粒又飽滿又燙手。",
+                {
+                  "on": "sacks",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "你一鬆手，袋口的麥粒又堆成一個小丘。",
+                {
+                  "on": "sacks",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ],
+        "owner": [
+          {
+            "lines": [
+              [
+                "牛主人",
+                "你摸我做什麼？我又沒胃痛！",
+                {
+                  "mood": "guilty",
+                  "act": "flinch"
+                }
+              ],
+              [
+                "牛主人",
+                "我可是替牠著想！",
+                {
+                  "act": "shrug",
+                  "mood": "smug"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牛主人",
+                "別碰我袖子！我心口正慌得厲害！",
+                {
+                  "act": "flinch",
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "你摸摸看，他袖子都濕了。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牛主人",
+                "我的手還在抖呢。",
+                {
+                  "act": "sweat",
+                  "mood": "guilty"
+                }
+              ],
+              [
+                "牛主人",
+                "牠一口能吃多少，你看我這兩隻手就知道了。",
+                {
+                  "act": "shrug",
+                  "mood": "cry"
+                }
+              ]
+            ],
+            "after": "confess/owner"
+          }
+        ],
+        "neighbor": [
+          {
+            "lines": [
+              [
+                "熱心鄰居",
+                "摩西，快幫牠把嘴套解開吧！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "你摸摸那個結，看有多緊！",
+                {
+                  "act": "point",
+                  "mood": "angry"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "熱心鄰居",
+                "摩西，摸我沒用啦，去摸牛主人綁的死結！",
+                {
+                  "act": "shake",
+                  "mood": "angry"
+                }
+              ],
+              [
+                "熱心鄰居",
+                "我替牠急得手心都出汗了。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          }
+        ],
+        "worker": [
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "我身上全是麥殼，摸了會癢喔。",
+                {
+                  "mood": "calm",
+                  "act": "shrug"
+                }
+              ],
+              [
+                "搬糧工人",
+                "你看，袖口還沾著麥芒呢。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "別拍我，麥芒鑽進衣領裡可扎人了。",
+                {
+                  "act": "flinch",
+                  "mood": "tired"
+                }
+              ],
+              [
+                "搬糧工人",
+                "你摸摸看，這幾根還黏在袖口。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "搬糧工人",
+                "這下我可以放心去搬麥了。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "",
+                "他拍掉袖口的碎屑，大大鬆了一口氣。",
+                {
+                  "on": "worker",
+                  "frame": "whole"
+                }
+              ]
+            ],
+            "after": "confess/owner"
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "摩西，你摸到我的筆了。",
+                {
+                  "mood": "tired",
+                  "act": "cough"
+                }
+              ],
+              [
+                "亞倫",
+                "我剛寫到第三層布。",
+                {
+                  "act": "shake",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "摩西，我臉上沒沾麥殼，不用再找了。",
+                {
+                  "act": "flinch",
+                  "mood": "tired"
+                }
+              ],
+              [
+                "亞倫",
+                "筆倒是快被你碰掉了。",
+                {
+                  "act": "nod",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          }
+        ]
+      },
+      "show": {
+        "chaff": {
+          "owner": [
+            {
+              "lines": [
+                [
+                  "",
+                  "你把濕熱的新麥殼舉到牛主人眼前。",
+                  {
+                    "on": "owner",
+                    "frame": "whole",
+                    "crowd": "hush"
+                  }
+                ],
+                [
+                  "牛主人",
+                  "這、這是……牛散步時路上隨便踩到的吧？",
+                  {
+                    "act": "sweat",
+                    "mood": "guilty",
+                    "frame": "whole"
+                  }
+                ],
+                [
+                  "",
+                  "大牛慢慢湊近，盯住他。肚子咕嚕一響。",
+                  {
+                    "crowd": "laugh",
+                    "on": "ox",
+                    "act": "pressGaze",
+                    "frame": "whole"
+                  }
+                ],
+                [
+                  "牛主人",
+                  "你別盯我了！好啦！牠今早都在場上踹穀！",
+                  {
+                    "act": "flinch",
+                    "mood": "cry",
+                    "frame": "whole"
+                  }
+                ],
+                [
+                  "牛主人",
+                  "是我捨不得麥子被牠偷吃，才綁住牠的嘴！",
+                  {
+                    "act": "wobble",
+                    "mood": "cry",
+                    "frame": "whole"
+                  }
+                ]
+              ],
+              "cards": [
+                "ownerAdmit"
+              ],
+              "confess": true
+            },
+            {
+              "lines": [
+                [
+                  "牛主人",
+                  "別再拿出來晃啦，我聽見大牛肚子在響了……",
+                  {
+                    "act": "lookAway",
+                    "mood": "cry",
+                    "frame": "whole"
+                  }
+                ]
+              ],
+              "after": "confess/owner"
+            }
+          ],
+          "neighbor": [
+            {
+              "lines": [
+                [
+                  "熱心鄰居",
+                  "這是從牠腳上刮下來的？我還以為是沙子！",
+                  {
+                    "mood": "angry",
+                    "act": "point"
+                  }
+                ]
+              ]
+            }
+          ],
+          "worker": [
+            {
+              "lines": [
+                [
+                  "搬糧工人",
+                  "對，這是剛碎下來的麥殼，還溫溫的。",
+                  {
+                    "mood": "calm",
+                    "act": "nod"
+                  }
+                ]
+              ]
+            }
+          ],
+          "ox": [
+            {
+              "lines": [
+                [
+                  "",
+                  "大牛鼻孔一張一合，眼睛還盯著主人。",
+                  {
+                    "crowd": "laugh"
+                  }
+                ]
+              ]
+            }
+          ],
+          "sacks": [
+            {
+              "lines": [
+                [
+                  "",
+                  "跟糧袋裡的麥子一模一樣。",
+                  {
+                    "mood": "calm"
+                  }
+                ]
+              ]
+            }
+          ],
+          "aaron": [
+            {
+              "lines": [
+                [
+                  "亞倫",
+                  "拿給說牠在散步的牛主人看吧。",
+                  {
+                    "mood": "smug",
+                    "act": "point"
+                  }
+                ]
+              ],
+              "tips": true
+            },
+            {
+              "lines": [
+                [
+                  "亞倫",
+                  "這把麥殼讓他開了口。",
+                  {
+                    "act": "nod",
+                    "mood": "calm"
+                  }
+                ]
+              ],
+              "after": "confess/owner",
+              "tips": true
+            }
+          ]
+        }
+      }
+    },
+    "follow": {
+      "stomach": [
+        {
+          "lines": [
+            [
+              "牛主人",
+              "怕牠像上次一口吃我兩大把麥，我到現在都記得！",
+              {
+                "act": "sweat",
+                "mood": "guilty"
+              }
+            ]
+          ],
+          "cards": [
+            "slip"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牛主人",
+              "怕牠像上次一口吃我兩大把麥，我到現在都記得！",
+              {
+                "act": "shrug",
+                "mood": "cry"
+              }
+            ]
+          ],
+          "after": "confess/owner",
+          "cards": [
+            "slip"
+          ]
+        }
+      ],
+      "walk": [
+        {
+          "lines": [
+            [
+              "牛主人",
+              "散步嘛，走幾圈有助消化！",
+              {
+                "act": "shrug",
+                "mood": "smug"
+              }
+            ],
+            [
+              "亞倫",
+              "你倒是很替牠的肚子操心。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ],
+      "wheat": [
+        {
+          "lines": [
+            [
+              "搬糧工人",
+              "三袋都裝得滿滿的，一粒都沒掉進牠嘴裡。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "這頭牛今天有在場上踹穀嗎？",
+      "牛主人為什麼綁住牠的嘴？"
+    ],
+    "doubts": [
+      [
+        "這頭牛真的只是在散步嗎？",
+        "去摸摸大牛的蹄子，再問問搬糧工人。",
+        "ox"
+      ],
+      [
+        "牛主人真的是怕牠胃痛嗎？",
+        "把新麥殼拿給牛主人看。",
+        "owner"
+      ]
+    ],
+    "hints": {
+      "initial": "去看看大牛的樣子。",
+      "second": "去問問牛主人。",
+      "more": "還沒問清楚，可以問亞倫"
+    },
+    "heard": [
+      "ask/neighbor",
+      "ask/owner",
+      "ask/worker"
+    ],
+    "tips": [
+      [
+        "card",
+        "muzzledLook",
+        "去看看大牛的樣子。",
+        "ox"
+      ],
+      [
+        "item",
+        "chaff",
+        "去摸摸大牛的蹄子。",
+        "ox"
+      ],
+      [
+        "card",
+        "fullSacks",
+        "去看看旁邊的糧袋。",
+        "sacks"
+      ],
+      [
+        "card",
+        "workerCount",
+        "去問問搬糧工人。",
+        "worker"
+      ],
+      [
+        "card",
+        "ownerLie",
+        "去問問牛主人。",
+        "owner"
+      ],
+      [
+        "card",
+        "slip",
+        "追問「胃痛」，或再問牛主人。",
+        "owner"
+      ],
+      [
+        "card",
+        "neighborSeen",
+        "去問問熱心鄰居。",
+        "neighbor"
+      ],
+      [
+        "confess",
+        "owner",
+        "線索都齊了，就差拿新麥殼給牛主人看。",
+        "owner"
+      ],
+      [
+        "",
+        "",
+        "到〈查明〉寫下來吧。",
+        "folder"
+      ]
+    ],
+    "readings": {
+      "working": {
+        "slot": 0,
+        "text": "有，牠在場上踹穀踩了三袋麥"
+      },
+      "strolling": {
+        "slot": 0,
+        "text": "沒有，牠只是在散步"
+      },
+      "stingy": {
+        "slot": 1,
+        "text": "怕牠邊踹穀邊吃麥子"
+      },
+      "health": {
+        "slot": 1,
+        "text": "怕牠胃痛"
+      },
+      "passing": {
+        "slot": 0,
+        "text": "沒有，牠只是被牽著走過營地"
+      },
+      "protect": {
+        "slot": 1,
+        "text": "怕牠路過時亂啃別人家的東西"
+      }
+    },
+    "cards": {
+      "ownerLie": {
+        "from": "牛主人",
+        "text": "「我是怕牠亂吃胃痛，今天只是帶牠散步！」",
+        "reads": {
+          "0": "strolling",
+          "1": "health"
+        }
+      },
+      "muzzledLook": {
+        "from": "大牛",
+        "text": "牛嘴綁三層布、肚子咕嚕叫",
+        "reads": {}
+      },
+      "fullSacks": {
+        "from": "糧袋",
+        "text": "三袋新麥裝得滿滿的，袋口還冒著熱氣。",
+        "reads": {}
+      },
+      "workerCount": {
+        "from": "搬糧工人",
+        "text": "「牛主人在空地鋪滿麥穗，叫大牛拉木橇繞圈踩。」",
+        "reads": {
+          "0": "working"
+        }
+      },
+      "hoofChaff": {
+        "from": "大牛",
+        "text": "牛蹄縫裡卡著溫熱的新麥殼。",
+        "reads": {
+          "0": "working"
+        }
+      },
+      "ownerAdmit": {
+        "from": "牛主人",
+        "text": "「你別盯我了！好啦！牠今早都在場上踹穀！」",
+        "reads": {
+          "0": "working"
+        }
+      },
+      "slip": {
+        "text": "「怕牠像上次一口吃我兩大把麥，我到現在都記得！」",
+        "reads": {
+          "1": "stingy"
+        },
+        "from": "牛主人"
+      },
+      "neighborSeen": {
+        "text": "「我沒看見牠在做什麼，但看那眼神就替牠委屈！」",
+        "reads": {},
+        "from": "熱心鄰居"
+      },
+      "walkOnly": {
+        "text": "沒有，牠只是被牽著走過營地",
+        "reads": {
+          "0": "passing"
+        },
+        "when": "walking",
+        "from": "牛主人"
+      },
+      "protectOnly": {
+        "text": "怕牠路過時亂啃別人家的東西",
+        "reads": {
+          "1": "protect"
+        },
+        "when": "walking",
+        "from": "牛主人"
+      }
+    },
+    "checks": [
+      {
+        "match": {
+          "0": "protectOnly"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這張說的是綁嘴的理由，先看牛在做什麼。",
+            {
+              "mood": "tired",
+              "act": "shake"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "1": "walkOnly"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這張說的是牛去哪裡，還沒說主人為什麼綁嘴。",
+            {
+              "mood": "tired",
+              "act": "shake"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "0": "passing"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這回先問問工人，牛今天到底在哪裡走？",
+            {
+              "mood": "calm",
+              "act": "point"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "1": "protect"
+        },
+        "again": [
+          [
+            "亞倫",
+            "再聽聽牛主人提起上次那兩把麥的話。",
+            {
+              "mood": "calm",
+              "act": "point"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": "muzzledLook"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這是牛很餓，還沒說牠今天有沒有在踹穀啦。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "1": "muzzledLook"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這是牛很餓，還沒說主人為什麼綁牠的嘴。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": "slip"
+        },
+        "again": [
+          [
+            "亞倫",
+            "這是他怕牛吃麥子，牠今天在做什麼呢？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "1": [
+            "workerCount",
+            "hoofChaff",
+            "ownerAdmit"
+          ]
+        },
+        "again": [
+          [
+            "亞倫",
+            "這是牛有在做工，還沒回答主人為什麼綁牠嘴喔。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": [
+            "fullSacks",
+            "neighborSeen"
+          ]
+        },
+        "again": [
+          [
+            "亞倫",
+            "這張沒說牛在做什麼，去問問搬糧工人。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "1": [
+            "fullSacks",
+            "neighborSeen"
+          ]
+        },
+        "again": [
+          [
+            "亞倫",
+            "這張沒說為什麼綁嘴，去問問牛主人。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": "strolling",
+          "1": "health"
+        },
+        "again": [
+          [
+            "亞倫",
+            "兩題你都信牛主人了？先別急著相信他。",
+            {
+              "act": "shake",
+              "mood": "calm"
+            }
+          ],
+          [
+            "亞倫",
+            "去摸牛蹄、問工人，再把麥殼拿給牛主人看。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": "working",
+          "1": "health"
+        },
+        "again": [
+          [
+            "亞倫",
+            "第一題對了，但第二題你還信他說是怕胃痛？",
+            {
+              "act": "shake",
+              "mood": "smug"
+            }
+          ],
+          [
+            "亞倫",
+            "再把牛蹄的麥殼拿給牛主人看，聽他怎麼說。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "0": "strolling",
+          "1": "stingy"
+        },
+        "again": [
+          [
+            "亞倫",
+            "第二題對了，但第一題你還信牠只是在散步？",
+            {
+              "act": "shake",
+              "mood": "smug"
+            }
+          ],
+          [
+            "亞倫",
+            "去摸大牛的蹄子，再看看糧袋和問搬糧工人。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      }
+    ],
+    "correct": [
+      "working",
+      "stingy"
+    ],
+    "slots": [
+      [
+        "law",
+        {
+          "4": "申 25:4",
+          "14": "申 5:14",
+          "15": "申 24:15",
+          "22": "申 22:4"
+        }
+      ],
+      [
+        "who",
+        {
+          "owner": "牛主人",
+          "neighbor": "熱心鄰居",
+          "worker": "搬糧工人",
+          "aaron": "亞倫",
+          "ox": "大牛"
+        }
+      ],
+      [
+        "act",
+        {
+          "unmuzzle": "要解開嘴套，讓牛邊踹穀邊吃",
+          "keepTied": "可以照常綁著嘴套",
+          "rest": "要讓牛停工歇息",
+          "payWage": "要當天發工錢給牛",
+          "tieOwner": "要把牛主人的嘴綁起來"
+        }
+      ]
+    ],
+    "verdictSentence": "根據{0}，{1}{2}。",
+    "rules": [
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "14"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "15"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "22"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "unmuzzle"
+        },
+        "win": true
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "4"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "14"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "15"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "22"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "keepTied"
+        },
+        "win": true
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "4"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "14"
+        },
+        "needs": {
+          "0": "working",
+          "1": "stingy"
+        }
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "15"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "22"
+        },
+        "needs": {
+          "0": "passing",
+          "1": "protect"
+        }
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "14",
+          "who": "owner",
+          "act": "rest"
+        },
+        "win": true
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "keepTied"
+        },
+        "next": "oxStrike"
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "15",
+          "who": "owner",
+          "act": "payWage"
+        },
+        "next": "payOx"
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "rest"
+        },
+        "again": [
+          [
+            "亞倫",
+            "經文和人都對了，但今天不用停工歇息。",
+            {
+              "act": "shake",
+              "mood": "calm"
+            }
+          ],
+          [
+            "亞倫",
+            "這條經文不是叫牛歇著，是不准綁牠的嘴。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "payWage"
+        },
+        "again": [
+          [
+            "亞倫",
+            "經文和人都對了，但不用發工錢給牛啦。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ],
+          [
+            "亞倫",
+            "這條經文講的是嘴巴，讓牠邊踹穀邊吃。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "tieOwner"
+        },
+        "again": [
+          [
+            "牛主人",
+            "摩西！綁我的嘴，大牛也吃不到麥子呀！",
+            {
+              "act": "flinch",
+              "mood": "shock"
+            }
+          ],
+          [
+            "亞倫",
+            "經文沒叫人綁自己的嘴，解開牛嘴就好。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "4",
+          "who": "owner",
+          "act": "unmuzzle"
+        },
+        "again": [
+          [
+            "亞倫",
+            "經文只管場上踹穀的時候，牠今天沒在踹穀。",
+            {
+              "act": "shake",
+              "mood": "calm"
+            }
+          ],
+          [
+            "亞倫",
+            "先綁著走過營地，才不會啃壞別人家的東西。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "walking",
+        "match": {
+          "law": "4",
+          "who": "owner"
+        },
+        "again": [
+          [
+            "亞倫",
+            "牠只是走過營地，這條只管在場上踹穀的時候。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "sabbath",
+        "match": {
+          "law": "14",
+          "who": "owner"
+        },
+        "again": [
+          [
+            "亞倫",
+            "今天是安息日，牛也得停工歇息。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "15",
+          "who": "owner"
+        },
+        "again": [
+          [
+            "亞倫",
+            "雇工領工錢，牛嘴綁著，給牠銀子怎麼吃？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": "owner"
+        },
+        "again": [
+          [
+            "亞倫",
+            "看清楚，這條說的是牛的嘴。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "law": "4",
+          "who": [
+            "neighbor",
+            "worker",
+            "aaron",
+            "ox"
+          ]
+        },
+        "again": [
+          [
+            "亞倫",
+            "經文選對了，但你找錯對象、做法也不通。",
+            {
+              "act": "shake",
+              "mood": "calm"
+            }
+          ],
+          [
+            "亞倫",
+            "誰綁的嘴、誰是牛主人，就該叫誰動手。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "match": {
+          "who": [
+            "neighbor",
+            "worker",
+            "aaron",
+            "ox"
+          ]
+        },
+        "again": [
+          [
+            "亞倫",
+            "這頭牛歸誰管？你得找牛主人。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      },
+      {
+        "again": [
+          [
+            "亞倫",
+            "再看看今天是誰綁了牛嘴。",
+            {
+              "act": "point",
+              "mood": "calm"
+            }
+          ]
+        ]
+      }
+    ],
+    "solutions": [
+      [
+        "4",
+        "owner",
+        "unmuzzle"
+      ]
+    ],
+    "success": {
+      "slot": "act",
+      "variants": {
+        "unmuzzle": []
+      },
+      "news": "嘴套一解開，大牛吃了幾口新麥，踩起穀來比早上還賣力。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "untieOx",
+              "who": "owner"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "牛主人咬著牙，解開了三層布袋死結。",
+              {
+                "mood": "guilty"
+              }
+            ],
+            [
+              "牛主人",
+              "我解開了……你慢點吃啊。",
+              {
+                "act": "sweat",
+                "mood": "cry",
+                "late": true
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "eatWheat",
+              "who": "owner"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "大牛一頭埋進麥堆裡，大口嚼了起來。",
+              {}
+            ],
+            [
+              "牛主人",
+              "我的新麥啊，一口一口全沒了……",
+              {
+                "act": "flinch",
+                "mood": "cry"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "thresh",
+              "who": "worker"
+            }
+          ],
+          "lines": [
+            [
+              "搬糧工人",
+              "牠吃飽又自己去繞圈了，比早上還快！",
+              {
+                "act": "point",
+                "mood": "smug"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "satisfied",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "好啦，牠終於不盯著主人看了。下一案。",
+              {
+                "crowd": "laugh",
+                "act": "nod",
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "next": {
+      "oxStrike": {
+        "news": "昨天判牛嘴照常綁著。隔天全營的牛停下腳步，排成一排盯著主人。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "night"
+              }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "oxLine",
+                "who": [
+                  "neighbor",
+                  "owner"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "隔天一早，營邊的空地安靜得出奇。",
+                {}
+              ],
+              [
+                "熱心鄰居",
+                "摩西！全營的牛都不踩麥了，全排隊盯著主人！",
+                {
+                  "crowd": "laugh",
+                  "act": "point",
+                  "mood": "shock"
+                }
+              ],
+              [
+                "牛主人",
+                "大牛一動也不動，眼睛瞪得比昨天還要大！",
+                {
+                  "act": "sweat",
+                  "mood": "cry"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "solo",
+                "who": "aaron"
+              }
+            ],
+            "lines": [
+              [
+                "亞倫",
+                "牛在場上踹穀不可籠嘴，再不解開全營沒餅吃。",
+                {
+                  "act": "shake",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          }
+        ],
+        "hint": "再看看牛在場上做什麼，律法說牠的嘴該怎麼辦？"
+      },
+      "payOx": {
+        "news": "昨天判當日發工錢給牛。隔天牛蹄前擺了銀子，大牛看都不看。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "night"
+              }
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "oxCoins",
+                "who": [
+                  "owner"
+                ]
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "隔天早上，牛主人愁眉苦臉又跑來了。",
+                {}
+              ],
+              [
+                "牛主人",
+                "摩西，我把銀子放地上了，牠連聞都不聞！",
+                {
+                  "act": "wobble",
+                  "mood": "cry"
+                }
+              ],
+              [
+                "牛主人",
+                "牠的嘴還綁著，拿著銀子也不知道怎麼吃麥！",
+                {
+                  "act": "sweat",
+                  "mood": "cry"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "solo",
+                "who": "aaron"
+              }
+            ],
+            "lines": [
+              [
+                "亞倫",
+                "那是給雇工人的工錢，牛只要解開嘴套。重審吧。",
+                {
+                  "act": "shake",
+                  "mood": "tired"
+                }
+              ]
+            ]
+          }
+        ],
+        "hint": "再看看牛在場上做什麼，律法說牠的嘴該怎麼辦？"
+      }
+    },
+    "swaps": [
+      {
+        "label": "跟今天一樣",
+        "truth": "threshing",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "law": "4",
+        "decision": "牛主人要解開嘴套，讓牛邊踹穀邊吃。"
+      },
+      {
+        "label": "牛只是走過營地，主人怕牠亂啃別人的東西",
+        "truth": "walking",
+        "facts": [
+          "passing",
+          "protect"
+        ],
+        "law": "4",
+        "decision": "經文只管在場上踹穀的時候，牛主人可以照常綁著嘴套。",
+        "ending": {
+          "news": "牛只是走過營地，沒有踹穀。這次牛主人可以先綁著嘴套。",
+          "scenes": [
+            {
+              "steps": [
+                {
+                  "do": "leadOx",
+                  "who": "owner"
+                }
+              ],
+              "lines": [
+                [
+                  "",
+                  "營地兩旁堆著別家的帳棚布和草蓆。",
+                  {}
+                ],
+                [
+                  "牛主人",
+                  "我只怕牠路過時亂啃別人的東西，等走過就解。",
+                  {
+                    "act": "shrug",
+                    "mood": "calm"
+                  }
+                ]
+              ]
+            },
+            {
+              "steps": [
+                {
+                  "do": "passCamp",
+                  "who": [
+                    "neighbor",
+                    "aaron"
+                  ]
+                }
+              ],
+              "lines": [
+                [
+                  "熱心鄰居",
+                  "原來牠今天真沒踩麥子，是我看錯誤會你了。",
+                  {
+                    "act": "shake",
+                    "mood": "guilty"
+                  }
+                ],
+                [
+                  "亞倫",
+                  "沒在場上踹穀，這條律法管不著，先綁著也行。",
+                  {
+                    "act": "nod",
+                    "mood": "calm"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        "solution": [
+          "4",
+          "owner",
+          "keepTied"
+        ]
+      },
+      {
+        "label": "今天剛好是第七日安息日",
+        "truth": "sabbath",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "law": "14",
+        "decision": "安息日不可叫牛做工，要立刻停工歇息。",
+        "solution": [
+          "14",
+          "owner",
+          "rest"
+        ],
+        "ending": {
+          "news": "第七日安息日停工，大牛解開嘴套在帳棚下打盹，主人也歇了一天。",
+          "scenes": [
+            {
+              "steps": [
+                {
+                  "do": "restOx",
+                  "who": "owner"
+                }
+              ],
+              "lines": [
+                [
+                  "",
+                  "今天是第七日安息日，禾場上的麥子先收起來。",
+                  {}
+                ],
+                [
+                  "牛主人",
+                  "好吧，解開嘴套，今天不踩了，你也歇著。",
+                  {
+                    "act": "nod",
+                    "mood": "calm"
+                  }
+                ]
+              ]
+            },
+            {
+              "steps": [
+                {
+                  "do": "napOx",
+                  "who": [
+                    "worker",
+                    "aaron"
+                  ]
+                }
+              ],
+              "lines": [
+                [
+                  "搬糧工人",
+                  "大牛趴在帳棚邊乘涼，眼皮都快合起來了。",
+                  {
+                    "act": "point",
+                    "mood": "calm"
+                  }
+                ],
+                [
+                  "亞倫",
+                  "牠總算不盯著主人，改去盯著太陽睡覺了。",
+                  {
+                    "crowd": "laugh",
+                    "act": "shrug",
+                    "mood": "tired"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "stamps": [
+      [
+        "明察秋毫",
+        "線索全找到"
+      ],
+      [
+        "按律公斷",
+        "一次就判對"
+      ],
+      [
+        "替牛申冤",
+        "讓牛主人承認怕牠吃麥",
+        "他還沒承認怕牛吃麥"
+      ]
+    ],
+    "titles": [
+      "聽得懂牛咕嚕叫的人",
+      "麥殼偵探",
+      "幫牛發薪水的人",
+      "慣老闆剋星",
+      "解開死結專家"
+    ],
+    "counter": "ask/ox",
+    "counts": [
+      "問大牛",
+      "亞倫聽不下去"
+    ],
+    "confess": [
+      "owner"
+    ],
+    "leader": [
+      {
+        "id": "worker",
+        "ok": true,
+        "quote": "牛主人在空地鋪滿麥穗，叫大牛拉木橇繞圈踩。",
+        "reply": "亞倫：「做事實在又替不會說話的講公道話，靠得住。」"
+      },
+      {
+        "id": "owner",
+        "ok": false,
+        "quote": "我綁牠的嘴是怕牠邊走邊吃會胃痛！我是為牠好！",
+        "reply": "亞倫：「叫他管十戶，大家吃午飯前都要先問他會不會胃痛。」"
+      },
+      {
+        "id": "neighbor",
+        "ok": false,
+        "quote": "我沒看見牠在做什麼，但看那眼神就替牠委屈！",
+        "reply": "亞倫：「很有愛心，就是還沒查證就先拉著牛吵起來。」"
+      }
+    ],
+    "best": [
+      [
+        "ask/owner",
+        "牛主人",
+        "而且牠今天只是在散步！"
+      ],
+      [
+        "ask/ox",
+        "大牛",
+        "唔——唔——！"
+      ],
+      [
+        "stomach",
+        "牛主人",
+        "怕牠像上次一口吃我兩大把麥，我到現在都記得！"
+      ],
+      [
+        "ask/worker",
+        "搬糧工人",
+        "牛主人在空地鋪滿麥穗，叫大牛拉木橇繞圈踩。"
+      ]
+    ],
+    "jokes": [
+      {
+        "match": {
+          "who": "aaron",
+          "act": "unmuzzle"
+        },
+        "show": [
+          [
+            "亞倫",
+            "嘴套是他綁的死結，讓他自己解。",
+            {
+              "mood": "tired",
+              "act": "point"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "aaron",
+          "act": "payWage"
+        },
+        "show": [
+          [
+            "亞倫",
+            "我還要自掏銀子，替別人的牛發工錢喔？",
+            {
+              "act": "shake",
+              "mood": "shock"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "aaron",
+          "act": "tieOwner"
+        },
+        "show": [
+          [
+            "亞倫",
+            "我只是書記官，不負責綁人的嘴。",
+            {
+              "mood": "tired",
+              "act": "cough"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "ox",
+          "act": "unmuzzle"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "牠有蹄沒手指，怎麼解死結啦！",
+            {
+              "mood": "angry",
+              "act": "wobble",
+              "crowd": "laugh"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "ox",
+          "act": "payWage"
+        },
+        "show": [
+          [
+            "亞倫",
+            "叫大牛自己發工錢給自己？",
+            {
+              "mood": "tired",
+              "act": "shrug"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "ox",
+          "act": "tieOwner"
+        },
+        "show": [
+          [
+            "大牛",
+            "唔——唔——！",
+            {
+              "crowd": "laugh",
+              "act": "moo"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "owner",
+          "act": "tieOwner"
+        },
+        "show": [
+          [
+            "牛主人",
+            "喂！綁我的嘴我怎麼喊牛走路！",
+            {
+              "mood": "shock",
+              "act": "wobble",
+              "crowd": "laugh"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "neighbor",
+          "act": "unmuzzle"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "好啊我來解，順便多餵牠兩把麥！",
+            {
+              "mood": "smug",
+              "act": "nod"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "neighbor",
+          "act": "keepTied"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "我是替牛告狀的，幹嘛叫我綁牠！",
+            {
+              "mood": "angry",
+              "act": "shake"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "neighbor",
+          "act": "payWage"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "牛又不是幫我踩麥，怎麼我發錢！",
+            {
+              "mood": "shock",
+              "act": "point"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "worker",
+          "act": "payWage"
+        },
+        "show": [
+          [
+            "搬糧工人",
+            "我自己都還沒領工錢呢！",
+            {
+              "mood": "shock",
+              "act": "shrug",
+              "crowd": "laugh"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "worker",
+          "act": "keepTied"
+        },
+        "show": [
+          [
+            "搬糧工人",
+            "我才捨不得綁牠嘴，牠很乖的。",
+            {
+              "mood": "calm",
+              "act": "shake"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "worker",
+          "act": "tieOwner"
+        },
+        "show": [
+          [
+            "搬糧工人",
+            "摩西，這樣他明天就不雇我了啦。",
+            {
+              "mood": "shock",
+              "act": "wobble"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "aaron",
+          "act": "rest"
+        },
+        "show": [
+          [
+            "亞倫",
+            "真的嗎？那我先把簿子收起來歇著囉。",
+            {
+              "crowd": "laugh",
+              "act": "nod",
+              "mood": "smug"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "neighbor",
+          "act": "rest"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "嘴套還沒解開，我歇不下來啦！",
+            {
+              "mood": "angry",
+              "act": "point"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "worker",
+          "act": "rest"
+        },
+        "show": [
+          [
+            "搬糧工人",
+            "那這三袋麥子先放這裡囉？",
+            {
+              "mood": "calm",
+              "act": "shrug"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "ox",
+          "act": "keepTied"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "牠自己怎麼可能想照常綁著！",
+            {
+              "mood": "angry",
+              "act": "wobble"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "neighbor",
+          "act": "tieOwner"
+        },
+        "show": [
+          [
+            "熱心鄰居",
+            "聽起來很解氣，但律法沒這樣寫。",
+            {
+              "mood": "smug",
+              "act": "cough"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "aaron",
+          "act": "keepTied"
+        },
+        "show": [
+          [
+            "亞倫",
+            "我沒綁牛嘴，別算我頭上。",
+            {
+              "mood": "tired",
+              "act": "shake"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "match": {
+          "who": "ox",
+          "act": "rest"
+        },
+        "show": [
+          [
+            "亞倫",
+            "嘴套沒解開，歇息也吃不到東西。",
+            {
+              "mood": "tired",
+              "act": "point"
+            }
+          ],
+          [
+            "排隊的人",
+            "……",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ],
+        "when": "threshing"
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "who": "worker",
+          "act": "unmuzzle"
+        },
+        "show": [
+          [
+            "搬糧工人",
+            "我的手全是麥香，牠連我的手也吃了怎麼辦？",
+            {
+              "act": "flinch",
+              "mood": "shock"
+            }
+          ],
+          [
+            "熱心鄰居",
+            "你先把手洗乾淨啦！",
+            {
+              "crowd": "laugh",
+              "act": "point",
+              "mood": "angry"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "who": "owner",
+          "act": "unmuzzle",
+          "law": "15"
+        },
+        "show": [
+          [
+            "牛主人",
+            "解個死結也有工錢領嗎？",
+            {
+              "act": "shrug",
+              "mood": "smug"
+            }
+          ],
+          [
+            "亞倫",
+            "先把那一卷收起來。",
+            {
+              "crowd": "laugh",
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "match": {
+          "who": "owner",
+          "act": "keepTied",
+          "law": "15"
+        },
+        "show": [
+          [
+            "牛主人",
+            "那我把銀子塞在布袋裡？",
+            {
+              "act": "shrug",
+              "mood": "smug"
+            }
+          ],
+          [
+            "亞倫",
+            "你還想再綁第四層？",
+            {
+              "crowd": "laugh",
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      }
+    ],
+    "replies": [
+      {
+        "when": "threshing",
+        "law": "14",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "今天不是安息日，先看牛在做什麼。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "threshing",
+        "law": "22",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "牛好端端站著，哪裡跌倒了？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "walking",
+        "law": "14",
+        "facts": [
+          "passing",
+          "protect"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "今天不是安息日，先看牛在做什麼。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "walking",
+        "law": "15",
+        "facts": [
+          "passing",
+          "protect"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "這條講雇工的工錢，牛走過營地哪來的工錢？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "walking",
+        "law": "22",
+        "facts": [
+          "passing",
+          "protect"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "牛好端端站著，哪裡跌倒了？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "sabbath",
+        "law": "4",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "今天是第七日，連牛都要歇息。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "sabbath",
+        "law": "15",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "這條講雇工的工錢，今天連牛都得歇息。",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      },
+      {
+        "when": "sabbath",
+        "law": "22",
+        "facts": [
+          "working",
+          "stingy"
+        ],
+        "again": [
+          [
+            "亞倫",
+            "牛好端端站著，哪裡跌倒了？",
+            {
+              "act": "shake",
+              "mood": "tired"
+            }
+          ]
+        ]
+      }
+    ],
+    "size": "normal",
+    "jokeCommon": {
+      "ask": [
+        "真的要這樣判？百姓會服嗎？",
+        "我照念了。你要不要再想一下？",
+        "外面那麼多人在聽。確定嗎？",
+        "這句寫下去，就是你判的囉？",
+        "我念得對嗎？你真的是這個意思？",
+        "你先看看他們的臉，再決定。",
+        "我的筆停住了。真的要寫？",
+        "好。你說真的？"
+      ],
+      "after": [
+        "我當作沒聽到。",
+        "這句我沒寫進去。",
+        "百姓不服。我們重來。",
+        "剛才風很大，你再說一次。",
+        "我把那一塊擦掉了。",
+        "大家都還在，你慢慢想。",
+        "算是暖身。現在認真判一次。",
+        "沒有人記得剛才的事。"
+      ],
+      "repeat": [
+        "你剛才就是這樣判的。",
+        "我抄第二遍了，還是不對。",
+        "再念一次，也不會變對。",
+        "你很堅持。可是不對。"
+      ],
+      "tired": [
+        "我們早上就在這裡了。",
+        "我先回去吃飯，等一下再來。",
+        "早知道就帶條毯子。",
+        "明天還要再排一次嗎？"
+      ],
+      "same": [
+        "你很喜歡這張。可是每一格問的事不一樣。",
+        "我看了好幾遍，都是同一張。",
+        "每一格都靠它，它會累。"
+      ]
+    }
+  },
+  {
     "id": "lying-man",
     "status": "ready",
     "level": 1,

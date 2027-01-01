@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import {oxScene} from './oxStage'
 import {basinScene} from './basin'
 import {potteryScene} from './pottery'
 import {moundScene} from './mound'
@@ -68,7 +69,13 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   const stride=(p:number,count:number)=>p===1?0:p*count
   const item='what' in shot?get(shot.what).member.look:undefined
   const basin=actors.has('tent')?basinScene(shot,actors,stand,rope):undefined
-  if(basin){
+  const ox=oxScene(shot,actors,stand,rope,tall)
+  if(ox){
+    ;({span,height,level,center,tilt}=ox)
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>ox.contact(progress)
+  }else if(basin){
     ;({span,height,level,center,tilt}=basin)
     let progress=0
     move=p=>{progress=p}

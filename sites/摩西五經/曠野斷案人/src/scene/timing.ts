@@ -10,6 +10,7 @@ export function pourDuration(shot:Extract<Shot,{do:'pour'}>){
 
 export function duration(shot:Shot,lines:EndingLine[]) {
   const motion = shot.do==='pour'?pourDuration(shot):{give:2.8,offer:2.8,take:3,feed:2.7,split:2.2,walk:3.6,
+    untieOx:3.6,eatWheat:4.4,thresh:6.6,satisfied:2.6,oxLine:1.6,oxCoins:1.6,leadOx:3.8,passCamp:3.6,restOx:3.6,napOx:2.8,
     passBasins:3.6,carryTent:3.6,patchTent:1.3,moreHoles:1.3,borrowedGoods:1.3,catchThief:2.4,payDonkey:3.4,
     carryPot:4.6,serveSoup:2,waitSoup:2.8,inspectBreak:1.4,cloudClaims:3,rehearse:3,checkMarks:3.6,
     passCoat:2.8,offerBread:1.6,pickPen:2.4,

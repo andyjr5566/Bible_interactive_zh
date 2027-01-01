@@ -17,6 +17,24 @@
       2
     ]
   },
+  "muzzled-ox": {
+    "endings": [
+      {
+        "key": "oxStrike",
+        "index": 0,
+        "label": "昨天判牛嘴照常綁"
+      },
+      {
+        "key": "payOx",
+        "index": 0,
+        "label": "昨天判當日發工錢"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "lying-man": {
     "endings": [
       {

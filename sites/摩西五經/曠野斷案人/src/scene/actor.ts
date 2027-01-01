@@ -22,7 +22,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={fitTent:4.4,clang:1.3,pickHandle:1.7,guardBasin:1.2,revealBasin:3.3,veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={pickChaff:2.7,pressGaze:2.8,rumble:1.6,petOx:2.5,fitTent:4.4,clang:1.3,pickHandle:1.7,guardBasin:1.2,revealBasin:3.3,veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -388,6 +388,11 @@ export class Actor {
         this.hit.position.y=.07
         this.halo.scale.setScalar(.22)
       }
+      if(look.model==='wheatSacks'){
+        this.hit.scale.set(.77,.52,.52)
+        this.hit.position.y=.48
+        this.halo.scale.set(.82,.59,1)
+      }
       if(look.model==='sacks'){
         for(const side of sides) this.bags.set(side,joint(this.rig,'bag_'+side))
         this.hit.scale.set(.68,.49,.34)
@@ -400,7 +405,7 @@ export class Actor {
   }
 
   clearEndingProps(){
-    const props=['endingBasin','endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
+    const props=['endingOx','endingBasin','endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
     for(const name of props){
       const item=this.root.getObjectByName(name)
       if(!item) continue
@@ -409,7 +414,7 @@ export class Actor {
       item.traverse(part=>{
         if(part instanceof T.Mesh){
           geometries.add(part.geometry)
-          materials.add(part.material)
+          if(name!=='endingOx'||!part.material.vertexColors) materials.add(part.material)
         }
       })
       for(const geometry of geometries) geometry.dispose()
@@ -420,6 +425,10 @@ export class Actor {
 
   showExtra(name:string,visible:boolean,time=0){
     const look=this.member.look
+    if(look.kind==='animal'&&look.muzzle&&name==='chaff'){
+      joint(this.rig,'hoofChaff').visible=visible
+      return
+    }
     if(look.kind==='thing'&&look.model==='scale'){
       if(name==='left'||name==='right') this.panOverrides.set(name,visible)
       if(name==='compare'){
@@ -709,6 +718,9 @@ export class Actor {
         joint(this.rig,'beam').rotation.z=angle
         for(const side of panSides) joint(this.rig,side).rotation.z=-angle
       }
+      if(look.model==='wheatSacks') this.rig.children.forEach((part,i)=>{
+        if(part.name==='steam') part.position.y=.92+.055*Math.sin(t*1.8+i)
+      })
       if(look.model==='pot') this.rig.children.forEach((part,i)=>{
         if(part.name==='steam') part.rotation.z=.12*sin(t*1.6+i)
       })

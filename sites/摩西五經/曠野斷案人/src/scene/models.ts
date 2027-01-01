@@ -2,6 +2,7 @@ import * as T from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { brassHandle,tornTent } from './basinModels'
+import { wheatSacks,chaff,maskOx } from './oxModels'
 import { mound } from './mound'
 import { garment } from './garment'
 import { pottery, potteryExtras } from './pottery'
@@ -284,6 +285,8 @@ export function model(models:Models,look:Look) {
     if(look.model==='brokenPot'||look.model==='cookingPot') return pottery(look.model==='brokenPot')
     if(look.model==='tornTent')return tornTent()
     if(look.model==='brassHandle')return brassHandle()
+    if(look.model==='wheatSacks') return wheatSacks()
+    if(look.model==='chaff') return chaff()
     if(look.model==='mound') return mound()
     const built=handmade(look)
     if(built) return built
@@ -350,6 +353,7 @@ export function model(models:Models,look:Look) {
     root.rotation.set(donkey?0:.025,0,-Math.PI/2)
   }
   bake(root,{coat:look.coat},name=>!look.dead && /^(head|ear_|tail|jaw|tongue|lid_|pupil_|hornCloth|front_|back_)/.test(name))
+  if(!donkey&&look.muzzle) maskOx(root)
   if(!donkey&&look.wornNeck) wornNeck(root,look.coat)
   if(!donkey&&look.patch) spots(root)
   if(!donkey&&(look.fakeEars||look.sandals)) disguise(root,look)

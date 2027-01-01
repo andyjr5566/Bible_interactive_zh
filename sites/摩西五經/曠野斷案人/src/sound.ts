@@ -50,6 +50,11 @@ export function murmur(index:number,text:string,moo:boolean){
     voice.stop(time+length)
   }
   const now = audio.currentTime
+  if (moo && text.startsWith('唔')) {
+    note(now,.57,104,75,.6)
+    note(now+.65,.52,97,63,.45)
+    return
+  }
   if (moo) {
     note(now,1.26,155,69,1)
     note(now,1.26,162,73,.7)
@@ -63,6 +68,30 @@ export function murmur(index:number,text:string,moo:boolean){
     const rising = /？[」』]?$/.test(text) && (i===count-1 || offset+length>1.72)
     note(now+offset,length,pitch,pitch*(rising?1.38:.94),1)
     offset += length
+  }
+}
+
+export function rumble(){
+  if (!context || !enabled) return
+  const voice=context.createOscillator()
+  const pulse=context.createOscillator()
+  const depth=context.createGain()
+  const envelope=context.createGain()
+  const now=context.currentTime
+  voice.type='triangle'
+  voice.frequency.setValueAtTime(88,now)
+  voice.frequency.exponentialRampToValueAtTime(49,now+1.15)
+  pulse.frequency.setValueAtTime(13,now)
+  pulse.frequency.linearRampToValueAtTime(6,now+1.15)
+  depth.gain.value=17
+  pulse.connect(depth).connect(voice.frequency)
+  envelope.gain.setValueAtTime(0,now)
+  envelope.gain.linearRampToValueAtTime(1.25,now+.2)
+  envelope.gain.exponentialRampToValueAtTime(.001,now+1.25)
+  voice.connect(envelope).connect(gain)
+  for(const oscillator of [voice,pulse]){
+    oscillator.start(now)
+    oscillator.stop(now+1.25)
   }
 }
 
