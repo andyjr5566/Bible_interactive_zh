@@ -38,6 +38,7 @@ def when(f):
     ids = [w.value] if isinstance(w, yaml.ScalarNode) else [x.value for x in w.value]
     return '' if main in ids else '（假設情況：' + '／'.join(swaps.get(i, i) for i in ids) + '）'
 def words(f, asked):
+    if 'match' not in f: return '其他情形'
     m = {k.value: v for k, v in f['match'].value}
     pick = []
     for k, v in m.items():
