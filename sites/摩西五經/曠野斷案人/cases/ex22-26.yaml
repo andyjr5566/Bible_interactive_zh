@@ -654,9 +654,9 @@ success:
   scenes:
   - steps: [{do: pair, who: [owner, borrower]}]
     lines:
-    - [債主, 外衣還你。, {act: nod, hide: [owner.secondCloak]}]
-    - [債主, ……好涼。, {mood: shock}]
-    - [債主, 好舒服。, {mood: calm, crowd: laugh}]
+    - [債主, 外衣還你，我穿兩件快熱壞了。, {act: nod, hide: [owner.secondCloak]}]
+    - [債主, ……脫掉一件，好涼快喔。, {mood: shock}]
+    - [債主, 這樣涼爽多了，真的好舒服。, {mood: calm, crowd: laugh}]
   - steps: [{do: pair, who: [wearer, owner]}]
     lines:
     - [借麥子的人, 這顆乾棗，我分成兩半。, {mood: calm}]
@@ -665,11 +665,11 @@ success:
   - steps: [{do: night}]
   - steps: [{do: solo, who: watch}]
     lines:
-    - [守夜的人, 今晚沒有麥袋在走路了。, {mood: calm}]
-    - [守夜的人, 我有一點想它。, {mood: tired, crowd: laugh}]
+    - [守夜的人, 今晚他拿回外衣，沒再套麥袋走來走去了。, {mood: calm}]
+    - [守夜的人, 沒看到那個會走路的麥袋，我居然有點想它。, {mood: tired, crowd: laugh}]
   - steps: [{do: wide, who: [watch, wearer, owner, aaron]}]
     lines:
-    - [排隊的人, 我也趕在天黑以前把東西還了！, {act: nod, crowd: cheer}]
+    - [排隊的人, 聽完判決，我也趕在天黑前把扣著的外衣還了！, {act: nod, crowd: cheer}]
 solutions:
 - [cloak, sunset, cloak, owe]
 swaps:

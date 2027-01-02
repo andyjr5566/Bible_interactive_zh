@@ -1,6 +1,6 @@
 {
   "id": "muzzled-ox",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "deut25-04",
   "title": "牛為什麼一直盯著我看？",
@@ -3728,5 +3728,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "9459e8ce632f"
+  "version": "38cba60e3b97"
 }

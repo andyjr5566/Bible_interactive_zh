@@ -421,7 +421,7 @@ follow:
 cards:
   ropeCut: {text: 「拴牛的繩子被人解開了。」, reads: {0: stolen}, from: 養牛的人}
   four: {text: 「昨天夜裡牽驢的人來敲門，買了四隻鞋，每隻一樣大。」, reads: {0: stolen}, from: 賣鞋的大娘}
-  newShoe: {text: 牛腳上穿著新鞋，有人想藏牠的腳印。, reads: {0: stolen}, from: 你}
+  newShoe: {text: 是牽驢的人夜裡偷牽走的，還給牛穿新鞋藏腳印。, reads: {0: stolen}, from: 你}
   tracks: {text: 「……腳印太大了，我怕被看見。」, reads: {0: stolen}, from: 牽驢的人}
   walk: {text: 「可是牠自己走來的！」, reads: {0: lost}, from: 牽驢的人}
   door: {text: 「我開門，牠就進來了。」, reads: {0: lost}, from: 牽驢的人}
@@ -858,9 +858,9 @@ replies:
 - law: "1"
   facts: [stolen, alive]
   again:
-  - [亞倫, "這條講偷牛羊，得是宰了或賣了才這樣賠。", {act: point}]
-  - [亞倫, "可鍋裡只有豆子，牛還活著在他手上耶！", {act: stare}]
-  - [亞倫, "沒宰也沒賣，這條不合用，換一條看看吧。", {act: shake}]
+  - [亞倫, "這條律法，得把牛羊宰了或賣了才算。", {act: point}]
+  - [亞倫, "可眼前這賊，鍋裡只有豆子，牛還活著！", {act: stare}]
+  - [亞倫, "牛沒宰也沒賣，這條不合用，快換一條！", {act: shake}]
 - law: "lost"
   facts: [stolen, alive]
   again:

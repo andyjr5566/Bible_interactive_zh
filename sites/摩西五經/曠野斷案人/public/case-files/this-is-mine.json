@@ -1,6 +1,6 @@
 {
   "id": "this-is-mine",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "ex22-09",
   "title": "這件是我的",
@@ -3678,5 +3678,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "f569f728580d"
+  "version": "260dfb5c722e"
 }

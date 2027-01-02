@@ -1,6 +1,6 @@
 {
   "id": "sewing-wolf",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "ex22-12",
   "title": "會縫針線的野狼",
@@ -4467,5 +4467,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "a82a6cb0ddf9"
+  "version": "fd5d642a70bc"
 }

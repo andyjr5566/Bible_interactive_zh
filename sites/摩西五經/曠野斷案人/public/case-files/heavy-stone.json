@@ -1,6 +1,6 @@
 {
   "id": "heavy-stone",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "lev06-02",
   "title": "會變重的石頭",
@@ -4540,5 +4540,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "7be7047c8fc6"
+  "version": "9d848c14ff42"
 }

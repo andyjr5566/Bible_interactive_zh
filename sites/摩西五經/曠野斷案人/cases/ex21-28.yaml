@@ -185,7 +185,7 @@ scene:
       - [傳話的人, 沒有。我是聽來的。, {act: lookAway, mood: guilty}]
     - after: confess/messenger
       lines:
-      - [傳話的人, 我……沒查證，傳錯了人。, {mood: guilty}]
+      - [傳話的人, 沒人告訴過婦人，老先生提醒的是別人，我……傳錯人了。, {mood: guilty}]
     elder:
     - cards: [pointed]
       lines:
@@ -341,7 +341,7 @@ cards:
   rumor: {from: 傳話的人, text: 「大家都這樣說。」, reads: {0: known}}
   pointed: {from: 老先生, text: 「我告訴的是他。」, reads: {0: never}}
   me: {from: 牛主人, text: 「老先生提醒的人，是我。」, reads: {0: never}}
-  mistake: {from: 傳話的人, text: 「我……沒查證，傳錯了人。」, reads: {0: never}}
+  mistake: {from: 傳話的人, text: 「沒人告訴過婦人，老先生提醒的是別人，我……傳錯人了。」, reads: {0: never}}
   daily: {from: 婦人, text: 「我每天晚上都拴牠。」, reads: {1: tied}}
   repair: {from: 婦人, text: 「斷了我就再接。」, reads: {1: tied}}
   dailyWitness: {from: 牛主人, text: 「她每天都拴。」, reads: {1: tied}}
@@ -407,7 +407,10 @@ success:
   - steps: [{do: pair, who: [woman, father], moods: {woman: cry, father: tired}}]
     lines:
     - [婦人, …… , {mood: cry}]
+    - ['', 她站在年輕人的父親身旁，哭得說不出話。]
   - steps: [{do: sit, who: [woman, father], moods: {woman: tired, father: tired}}]
+    lines:
+    - ['', 兩人默默地並肩坐下，誰也沒有開口。]
   - steps: [{do: wide, leave: messenger, moods: {messenger: guilty}}]
     lines:
     - ['', 傳話的人低著頭，第一個離開。]

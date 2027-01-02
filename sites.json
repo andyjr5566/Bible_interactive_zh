@@ -681,19 +681,23 @@
         "出埃及記/第18章",
         "出埃及記/第21章",
         "出埃及記/第22章",
+        "出埃及記/第23章",
+        "利未記/第6章",
         "利未記/第19章"
       ],
       "appendixChapters": [
         "出埃及記/第18章",
         "出埃及記/第21章",
         "出埃及記/第22章",
+        "出埃及記/第23章",
+        "利未記/第6章",
         "利未記/第19章"
       ],
       "url": "https://andyjr5566.github.io/Bible_interactive_zh/%E6%91%A9%E8%A5%BF%E4%BA%94%E7%B6%93/%E6%9B%A0%E9%87%8E%E6%96%B7%E6%A1%88%E4%BA%BA/",
       "cover": "https://andyjr5566.github.io/Bible_interactive_zh/covers/%E6%91%A9%E8%A5%BF%E4%BA%94%E7%B6%93-%E6%9B%A0%E9%87%8E%E6%96%B7%E6%A1%88%E4%BA%BA.webp",
       "readAt": {
         "出埃及記": 18,
-        "利未記": 19
+        "利未記": 6
       }
     }
   ]

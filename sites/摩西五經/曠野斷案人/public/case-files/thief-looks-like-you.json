@@ -1,6 +1,6 @@
 {
   "id": "thief-looks-like-you",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "ex22-07",
   "title": "小偷長得好像你",
@@ -4023,5 +4023,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "5b2002aafb15"
+  "version": "7737ca5e5f4e"
 }

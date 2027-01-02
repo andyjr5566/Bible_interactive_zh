@@ -101,7 +101,7 @@ async function write(id, out, path) {
     json('{"R1":{"錯在哪":["第1題"],"清楚":3,"亂講":"","不清楚":""},…}'))
 
   // 四、判對以後的演出，知道真相以後再回頭看題目
-  const scenes = [...Object.values(c.success.variants)[0], ...c.success.scenes]
+  const scenes = [...Object.values(c.success.variants)[0], ...c.success.scenes].filter(scene => scene.steps[0].do !== 'night') // 全黑的轉場規定不能有字，不考
   answers.scenes = scenes.map((scene, i) => ({ id: 'S' + (i + 1), does: scene.steps.map(step => step.do), lines: say(scene.lines ?? []) }))
   save(out, '4結尾', intro + `\n案情：${c.story.join('')}\n審案時你已經看過、聽過這些：\n${names.map(name => from(name) + '：' + c.cards[name].text).join('\n')}\n\n你判對了：${c.swaps.find(swap => swap.truth === truth)?.decision ?? ''}\n接著播一段演出。附圖依序是每一幕（從上到下是同一幕裡先後的畫面），字幕也抄在這裡：\n\n` +
     scenes.map((scene, i) => `S${i + 1}\n${say(scene.lines ?? [])}`).join('\n\n') +

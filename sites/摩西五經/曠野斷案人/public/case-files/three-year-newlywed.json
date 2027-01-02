@@ -1,6 +1,6 @@
 {
   "id": "three-year-newlywed",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "deut24-05",
   "title": "結婚三天，小孩三歲？",
@@ -3798,5 +3798,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "d04237b50a78"
+  "version": "53324552dcf3"
 }

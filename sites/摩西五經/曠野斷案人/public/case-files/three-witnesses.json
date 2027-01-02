@@ -1,6 +1,6 @@
 {
   "id": "three-witnesses",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "deut19-16",
   "title": "三個人都看見了",
@@ -4130,5 +4130,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "e65d4d3909dd"
+  "version": "d2b7415bc9db"
 }

@@ -19,7 +19,7 @@ const ids = new Set()
 // Keep the approved dialogue independent of the generated data.
 const dialogue = {
   'ox-gores-ox':'be36f3acfc4d4d7d32e5f43c220542643b091a5e4482e6c2c41eb46b37ee1be2',
-  'borrowed-donkey':'0dd1ec990f6eb7067c4588ee1915fccfd06de847991ee67c9b4c3b0b52558101'
+  'borrowed-donkey':'b1822aaab94b3a325e42f0dcca71d8d0f576806af8cc107863ecc744de82410e'
 }
 const lookFields = {
   person: 'kind body pose robe sash skin hair hairColor beard brows extras cloak2 group',

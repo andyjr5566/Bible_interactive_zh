@@ -1,5 +1,26 @@
 [
   {
+    "id": "three-witnesses",
+    "law": "deut19-16",
+    "title": "三個人都看見了",
+    "number": "第十一案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "three-year-newlywed",
+    "law": "deut24-05",
+    "title": "結婚三天，小孩三歲？",
+    "number": "第十四案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "muzzled-ox",
+    "law": "deut25-04",
+    "title": "牛為什麼一直盯著我看？",
+    "number": "第十三案",
+    "tone": "輕鬆"
+  },
+  {
     "id": "lying-man",
     "law": "ex21-18",
     "title": "躺著不起來的人",
@@ -35,6 +56,27 @@
     "tone": "輕鬆"
   },
   {
+    "id": "thief-looks-like-you",
+    "law": "ex22-07",
+    "title": "小偷長得好像你",
+    "number": "第十二案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "this-is-mine",
+    "law": "ex22-09",
+    "title": "這件是我的",
+    "number": "第九案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "sewing-wolf",
+    "law": "ex22-12",
+    "title": "會縫針線的野狼",
+    "number": "第十五案",
+    "tone": "輕鬆"
+  },
+  {
     "id": "borrowed-donkey",
     "law": "ex22-14",
     "title": "借來的驢死了",
@@ -46,6 +88,20 @@
     "law": "ex22-26",
     "title": "天黑以前的外衣",
     "number": "第七案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "enemy-donkey",
+    "law": "ex23-04",
+    "title": "仇人的驢",
+    "number": "第十案",
+    "tone": "輕鬆"
+  },
+  {
+    "id": "heavy-stone",
+    "law": "lev06-02",
+    "title": "會變重的石頭",
+    "number": "第八案",
     "tone": "輕鬆"
   },
   {

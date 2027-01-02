@@ -1,6 +1,6 @@
 {
   "id": "enemy-donkey",
-  "status": "draft",
+  "status": "ready",
   "level": 1,
   "law": "ex23-04",
   "title": "仇人的驢",
@@ -3109,5 +3109,5 @@
       "每一格都靠它，它會累。"
     ]
   },
-  "version": "3b0992343299"
+  "version": "dc7b7f2069e7"
 }

@@ -187,7 +187,7 @@ scene:
     - lines:
       - [驢主人, 我今天沒力氣說謊了。, {mood: tired, act: wobble}]
       - [驢主人, '{我走著走著，地不見了。|fall}', {mood: calm, act: shrug}]
-      - [驢主人, 我掉下去時，牛已經冷了。, {mood: tired, act: nod}]
+      - [驢主人, 牛是比我先掉進井裡死的，我掉下去時牠早冷了！, {mood: tired, act: nod}]
       - [驢主人, 我在井底撿到這個牛鈴。, {mood: calm, act: point}]
       item: bell
       hide: [bell]
@@ -386,14 +386,14 @@ doubts:
 - [井口真的蓋好了嗎？, 去摸摸那張桌子。, table]
 - [牛是什麼時候死的？, 問問驢主人。, donkeyOwner]
 cards:
-  dirt: {from: 你, text: 桌子底下全是濕泥，它本來蓋在井口上。, reads: {0: open}}
+  dirt: {from: 你, text: 沒有蓋，井蓋被井主拿去當桌子，底下全是濕泥。, reads: {0: open}}
   track: {from: 你, text: 沙地上一道長溝，從井口拖到井主的帳棚。, reads: {0: open}}
   fall: {from: 驢主人, text: 「我走著走著，地不見了。」, reads: {0: open}}
   claim: {from: 井主, text: 「我蓋得好好的。」, reads: {0: covered}}
   lift: {from: 井主, text: 「一定是牠自己掀開的。」, reads: {0: covered}}
   years: {from: 井主, text: 「這張桌子我用很多年了。」, reads: {0: covered}}
   guest: {from: 井主, text: 「客人來了，總不能用手端著盤子。」, reads: {0: open}}
-  cold: {from: 驢主人, text: 「我掉下去時，牛已經冷了。」, reads: {1: night}}
+  cold: {from: 驢主人, text: 「牛是比我先掉進井裡死的，我掉下去時牠早冷了！」, reads: {1: night}}
   sorry: {from: 驢主人, text: 「底下軟軟的，我說對不起，牠沒有回答。」, reads: {1: night}}
   silence: {from: 大嬸, text: 「牛鈴昨天夜裡就停了。」, reads: {1: night}}
   last: {from: 大嬸, text: 「昨天夜裡，最後一聲就在這附近。」, reads: {1: night}}
@@ -546,7 +546,7 @@ success:
     lines:
     - ['', 大嬸數完賠款，還了一塊給井主。]
     - [大嬸, 你多給了。, {mood: calm, act: nod, crowd: hush}]
-    - [大嬸, 我的聲音回來了！, {mood: smug, act: point, crowd: stepBack}]
+    - [大嬸, 哎呀，剛才喊到燒聲，聲音終於回來了！, {mood: smug, act: point, crowd: stepBack}]
   - steps: [{do: roll, who: owner, what: table, to: well}]
     lines:
     - ['', 牛拉上來以後，井主把圓桌滾回井口。]
