@@ -22,7 +22,7 @@ export const places:Record<Spot,[number,number,number]> = {
   queue:[2.43,0,-2.12],offstage:[6,0,-1]
 }
 const retreatDuration=2.65
-const duration:Partial<Record<Gesture,number>>={pickChaff:2.7,pressGaze:2.8,rumble:1.6,petOx:2.5,fitTent:4.4,clang:1.3,pickHandle:1.7,guardBasin:1.2,revealBasin:3.3,veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
+const duration:Partial<Record<Gesture,number>>={pullRibbon:1.8,takeShoe:3.3,callDad:1.8,avoidEyes:2.7,raiseShoe:3,tugHem:2.4,dropBow:1.95,pickChaff:2.7,pressGaze:2.8,rumble:1.6,petOx:2.5,fitTent:4.4,clang:1.3,pickHandle:1.7,guardBasin:1.2,revealBasin:3.3,veil:1.55,answer:.84,unveil:1.4,fitShard:2.7,tapPot:1.4,guardBack:1.65,guardSpoon:1.62,hideSpoon:1.65,tremble:3,bowTogether:1.75,halfStep:1.6,sneeze:1.22,pinEars:1.65,chase:3.6,sitUp:2.3,yawn:1.6,doze:2,drink:2.15,worn:1.65,drape:2.4,wobble:1.2,oath:3.5,stepBack:retreatDuration,turnBack:2.2,lick:1.45,lookAway:1.65,sweat:1.15}
 const {sin,PI}=Math
 export const clamp=(x:number)=>Math.min(1,Math.max(0,x))
 export const ease=(x:number)=>1-(1-clamp(x))**3
@@ -405,21 +405,23 @@ export class Actor {
   }
 
   clearEndingProps(){
-    const props=['endingOx','endingBasin','endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
+    const props=['endingWedding','endingOx','endingBasin','endingPottery','endingStone','endingScale','endingBeans','endingWeight','endingPour']
     for(const name of props){
-      const item=this.root.getObjectByName(name)
-      if(!item) continue
-      const geometries=new Set<T.BufferGeometry>()
-      const materials=new Set<T.Material>()
-      item.traverse(part=>{
-        if(part instanceof T.Mesh){
-          geometries.add(part.geometry)
-          if(name!=='endingOx'||!part.material.vertexColors) materials.add(part.material)
-        }
-      })
-      for(const geometry of geometries) geometry.dispose()
-      for(const material of materials) material.dispose()
-      item.removeFromParent()
+      const items=name==='endingWedding'?this.root.getObjectsByProperty('name',name):[this.root.getObjectByName(name)]
+      for(const item of items){
+        if(!item) continue
+        const geometries=new Set<T.BufferGeometry>()
+        const materials=new Set<T.Material>()
+        item.traverse(part=>{
+          if(part instanceof T.Mesh){
+            geometries.add(part.geometry)
+            if(name!=='endingOx'||!part.material.vertexColors) materials.add(part.material)
+          }
+        })
+        for(const geometry of geometries) geometry.dispose()
+        for(const material of materials) material.dispose()
+        item.removeFromParent()
+      }
     }
   }
 
@@ -673,7 +675,7 @@ export class Actor {
       this.retreat.applyAxisAngle(vector(0,1,0),-this.yaw)
     }
     this.start=t
-    if(gesture==='sweat') this.sweatAt=t
+    if(gesture==='sweat'||gesture==='avoidEyes') this.sweatAt=t+(gesture==='avoidEyes'?1.1:0)
     if(gesture==='idle') return Promise.resolve()
     return new Promise<void>(resolve=>this.finish=resolve)
   }

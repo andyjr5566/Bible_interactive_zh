@@ -33,6 +33,9 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   let clueCount = clues(c,s).found
   let folderOpened = !!s.tab
   const targets = Object.keys(c.targets)
+  const trial=()=>s.original && c.swaps[s.swap]
+  const wedding=c.cast.some(m=>m.look?.kind==='thing'&&m.look.model==='tornShoe')
+  const confessed=()=>s.confess.includes(wedding?'groom':'keeper')
   const hill=c.cast.find(m=>m.look?.kind==='thing'&&m.look.model==='mound')
   const covered=()=>hill&&!s.hidden.includes(hill.id+'.cover')
   const people = c.cast.filter(m=>m.name?.trim() && m.spot!=='offstage' &&
@@ -82,7 +85,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function stop(){
     stage.endGesture?.()
-    if (c.id==='thief-looks-like-you') stage.setTruth?.(s.truth,s.confess.includes('keeper'))
+    if (c.id==='thief-looks-like-you'||wedding) stage.setTruth?.(s.truth,confessed())
     stage.present?.('')
     generation++
     finishLine?.()
@@ -156,7 +159,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
         if (member && plain!=='……' && cue.crowd!=='hush') murmur(c.cast.indexOf(member),plain,cue.act==='moo')
         const duration = cue.pause ?? (plain==='……'?1600:reading(plain)*1000+(s.jokeAfter?500:0))
         const queuedSpeaker = who===c.crowdName
-        const delayedCrowd = shouldDelayCrowd(cue.crowd,queuedSpeaker,!!s.tab,camera!=='',s.phase==='acting') && (s.phase!=='acting' || index===dialogue.length-1)
+        const keepPair = wedding && cue.crowd==='hush'
+        const delayedCrowd = !keepPair && shouldDelayCrowd(cue.crowd,queuedSpeaker,!!s.tab,camera!=='',s.phase==='acting') && (s.phase!=='acting' || index===dialogue.length-1)
         const reactionCamera = camera
         const lineCue = delayedCrowd ? {...cue,crowd:undefined} : cue
         const line = Promise.all([animate(lineCue,member?.id??s.target,token),delay(duration)])
@@ -192,7 +196,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       if (s.phase==='play' && !s.tab && token===generation) {
         if (camera!==(s.target||'')) await delay(700)
         if (token===generation && !skipped) {
-          if (s.verb==='show' && watchingOx) stage.present?.('')
+          if (s.verb==='show' && (watchingOx||wedding)) stage.present?.('')
+          if(wedding) stage.setTruth?.(s.truth,confessed())
           settle(token)
         }
       }
@@ -281,7 +286,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     guide.reposition()
   }
   function render(){
-    stage.setTruth?.(s.truth, !playingLines && s.confess.includes('keeper'))
+    stage.setTruth?.(s.truth, !playingLines && confessed())
     syncMusic()
     const newTitle=save()
     const story = s.phase==='story'
@@ -308,9 +313,10 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       const portraitVerdict=portrait && main.className==='play' && s.tab==='verdict'
       names.hidden = !!s.tab && (!ids.length || portraitVerdict)
       if (portraitVerdict) names.classList.remove('dock')
-      names.innerHTML = targets.filter(id=>!s.tab || ids.includes(id))
+      const swap=trial()
+      names.innerHTML = targets.filter(id=>!swap||!swap.omit?.includes(id)).filter(id=>!s.tab || ids.includes(id))
         .filter(id=>!hill||id!==(hill.look.kind==='thing'?hill.look.donkey:undefined)||!covered())
-        .map(id=>button('target',hill&&id===hill.id&&!covered()?'\u5bb6\u5177':c.targets[id],id,ids.includes(id)||s.target===id)).join('')
+        .map(id=>button('target',hill&&id===hill.id&&!covered()?'\u5bb6\u5177':(swap && swap.names?.[id])||c.targets[id],id,ids.includes(id)||s.target===id)).join('')
       const actions = s.target ? Object.entries(c.verbs).filter(([id])=>id!=='show'||s.items.length)
         .map(([id,label])=>button('verb',icon(id)+label,id,s.verb===id)).join('') : ''
       const wide = camera && s.target ? button('wide',icon('panorama'))
@@ -392,7 +398,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
     flow.light()
     void stage.setCast(c.cast).then(()=>{
       if (signal.aborted) return
-      stage.setTruth?.(s.truth, !playingLines && s.confess.includes('keeper'))
+      stage.setTruth?.(s.truth, !playingLines && confessed())
       for (const id of s.hidden) stage.show(id,false)
       for (const member of people) {
         const mood = s.moods[member.id] ?? member.mood ?? c.intro.find(([who])=>who===member.name)?.[2]?.mood ?? 'calm'

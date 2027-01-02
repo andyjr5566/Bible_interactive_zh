@@ -17,6 +17,24 @@
       2
     ]
   },
+  "three-year-newlywed": {
+    "endings": [
+      {
+        "key": "oldNewlyweds",
+        "index": 0,
+        "label": "昨天判他也算新婚"
+      },
+      {
+        "key": "wifeGoes",
+        "index": 0,
+        "label": "昨天判妻子替他出"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "muzzled-ox": {
     "endings": [
       {

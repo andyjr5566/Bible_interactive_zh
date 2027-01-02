@@ -556,6 +556,54 @@ function stain(parent:T.Object3D,x:number,y:number,r:number){
   lump(mud,earth,point.x+r*.67,point.y+r*.65,point.z,r*.46,r*.37,r*.23)
 }
 
+function standingVeil(root:T.Group,head:T.Object3D,look:PersonLook){
+  const veil=group(head,'veil')
+  // Open the front below the crown. Each row follows the face or flares over the shoulders.
+  const rows=[
+    [.575,.01,.01,0,0],[.55,.17,.17,0,0],[.48,.266,.245,0,.48],
+    [.39,.318,.295,0,.85],[.25,.36,.334,0,1.01],[.06,.374,.35,-.025,1.04],
+    [-.12,.42,.38,-.05,1.15],[-.31,.49,.436,-.075,1.46],[-.48,.51,.44,-.09,1.68]
+  ]
+  const vertices:number[]=[]
+  const indices:number[]=[]
+  const steps=40
+  for(const [y,width,depth,offset,opening] of rows){
+    for(let i=0;i<=steps;i++){
+      const a=opening+(2*Math.PI-2*opening)*i/steps
+      const fold=1+.035*Math.cos(9*a)
+      vertices.push(width*Math.sin(a)*fold,y,offset+depth*Math.cos(a)*fold)
+      const k=vertices.length/3-1
+      if(k>steps&&i) indices.push(k-steps-2,k-1,k,k-steps-2,k,k-steps-1)
+    }
+  }
+  const cloth=new T.BufferGeometry()
+  cloth.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+  cloth.setIndex(indices)
+  cloth.computeVertexNormals()
+  const fabric=shape(veil,cloth,look.sash,0,0,0)
+  fabric.material.side=T.DoubleSide
+  const shawl=group(root,'shawl')
+  const gold='#e6b971'
+  for(const s of [-1,1]){
+    const side=s===1?'L':'R'
+    const path=(points:number[][],radius:number)=>rope(veil,
+      points.map(([x,y,z])=>new T.Vector3(s*x,y,z)),look.hairColor,radius)
+    path([[.008,.47,.181],[.104,.429,.204],[.198,.353,.19],[.246,.24,.145],
+      [.256,.09,.134],[.231,-.066,.19],[.26,-.24,.28],[.235,-.36,.31]],.057)
+    path([[.22,.29,.165],[.252,.15,.148],[.223,.015,.158],[.204,-.13,.195]],.034)
+    const eye=head.getObjectByName('eye_'+side)!
+    for(let i=0;i<3;i++){
+      const lash=lump(eye,look.hairColor,s*(.061+i*.016),.073-i*.011,.049,.009,.031,.009)
+      lash.rotation.z=-s*(.55+i*.3)
+    }
+    const fold=lump(shawl,gold,s*.164,1.21,0,.16,.106,.209)
+    fold.rotation.z=-s*.32
+    const tail=lump(shawl,gold,s*.134,1.03,.146,.078,.221,.045)
+    tail.rotation.z=s*.15
+  }
+  lump(shawl,gold,0,1.235,-.12,.245,.098,.095)
+}
+
 export function dress(root:T.Group,look:PersonLook){
   const head=root.getObjectByName('head')!
   const style=look.body==='child'?'slim':look.body
@@ -571,6 +619,7 @@ export function dress(root:T.Group,look:PersonLook){
     }
     for(const side of ['L','R']) stain(root.getObjectByName('forearm_'+side)!,0,-.12,.061)
   }
+  if(look.hair==='veil'&&style==='slim') standingVeil(root,head,look)
   if(look.hair!=='scarf') return
   const scarf=group(head,'scarf')
   const color=look.hairColor

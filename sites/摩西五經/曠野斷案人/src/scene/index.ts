@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract'
 import {PotteryStage} from './pottery'
+import {Wedding} from './wedding'
 import {OxStage} from './oxStage'
 import {BasinStage} from './basin'
 import {Mound} from './mound'
@@ -29,6 +30,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
   renderer.setPixelRatio(Math.min(2,devicePixelRatio))
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(40,1,.04,100)
+  let wedding:Wedding|undefined
   let oxStage:OxStage|undefined
   let basin:BasinStage|undefined
   let pottery:PotteryStage|undefined
@@ -522,7 +524,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       center=.5
       framingTurn=1
     }
-    const view=oxStage?.view(selected,part,portrait)??basin?.view(selected,part,portrait)??pottery?.view(selected,part,portrait)
+    const view=wedding?.view(selected,part,portrait)??oxStage?.view(selected,part,portrait)??basin?.view(selected,part,portrait)??pottery?.view(selected,part,portrait)
     if(view&&!crowdClose&&!over){
       target.copy(view.target)
       direction.copy(view.direction)
@@ -677,12 +679,13 @@ export const createStage:CreateStage=(canvas,{base})=>{
         const parent=weightParents.get(other)
         if(parent) other.rig.visible=parent.rig.visible||other===actor
         if(other===actor&&parent) parent.rig.visible=true
-      }else if(look.kind==='thing'&&look.heldBy) other.rig.visible=!!actors.get(look.heldBy)?.rig.visible
+      }else if(look.kind==='thing'&&look.heldBy&&look.model!=='tornShoe') other.rig.visible=!!actors.get(look.heldBy)?.rig.visible
       if(look.kind==='thing'&&look.under){
         const animal=actors.get(look.under)
         if(animal&&actor===other) animal.rig.visible=true
         if(animal) other.rig.visible=animal.rig.visible
       }
+      if(look.kind==='thing'&&look.model==='tornShoe') other.rig.visible=!!view?.visible.has(other)||!!actors.get('groom')?.rig.visible
       if(look.kind==='person'){
         for(const part of other.root.children){
           if(part.name.startsWith('planted')||['feet','crossed','stones','restingLegs'].includes(part.name)) part.traverse(o=>o.layers.set(other.rig.visible?0:1))
@@ -825,7 +828,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
         continue
       }
-      if(!look.heldBy||look.model==='peg') continue
+      if(!look.heldBy||look.model==='peg'||look.model==='tornShoe') continue
       const holder=actors.get(look.heldBy)
       if(!holder) continue
       const hand=joint(holder.rig,'hand_R')
@@ -858,6 +861,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     }
     if(playback||report) fixedFrame()
     else {
+      wedding?.update(time)
       oxStage?.update(time,selected)
       basin?.update(time,selected)
       compose(dt)
@@ -910,6 +914,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     weightParents.clear()
     panWeights.clear()
     weights.length=balances.length=0
+    wedding=undefined
     oxStage=undefined
     basin=undefined
     pottery=undefined
@@ -958,6 +963,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
         const pot=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='brokenPot')
         const ox=[...actors.values()].find(a=>a.member.look.kind==='animal'&&a.member.look.muzzle)
+        if([...actors.values()].some(a=>a.member.look.kind==='thing'&&a.member.look.model==='tornShoe')) wedding=new Wedding(actors)
         if(ox) oxStage=new OxStage(ox,actors)
         const tent=actors.get('tent')
         if(tent?.member.look.kind==='thing'&&tent.member.look.model==='tornTent')basin=new BasinStage(tent,actors)
@@ -1006,6 +1012,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       })
     },
     skip(){
+      wedding?.finish()
       oxStage?.finish()
       basin?.finish()
       pottery?.finish()
@@ -1019,9 +1026,24 @@ export const createStage:CreateStage=(canvas,{base})=>{
       elapsed=1
       if(!disposed&&width) update(0)
     },
-    setTruth(truth,confessed){oxStage?.truth(truth);basin?.truth(truth,confessed);pottery?.truth(truth)},
-    present(item){oxStage?.present(item);basin?.present(item);if(pottery) pottery.item=item},
-    endGesture(){oxStage?.finish();basin?.finish();pottery?.finish()},
+    setTruth(truth,confessed){
+      wedding?.setTruth(truth,!!confessed)
+      oxStage?.truth(truth)
+      basin?.truth(truth,confessed)
+      pottery?.truth(truth)
+    },
+    present(item){
+      wedding?.present(item)
+      oxStage?.present(item)
+      basin?.present(item)
+      if(pottery) pottery.item=item
+    },
+    endGesture(){
+      wedding?.finish()
+      oxStage?.finish()
+      basin?.finish()
+      pottery?.finish()
+    },
     focus(id,view='face'){
       if((sideElder||focus==='alone'||focus==='over:jethro')&&focus!==id&&!report&&!playback) arrange()
       if(report&&id==='jethro'){
@@ -1058,6 +1080,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     act(id,gesture){
       const actor=actors.get(id)
       if(!actor) return Promise.resolve()
+      wedding?.act(actor,gesture,time)
       oxStage?.act(actor,gesture)
       basin?.act(actor,gesture)
       pottery?.act(actor,gesture)
@@ -1132,7 +1155,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
           for(const id of line[2]?.hide??[]) stage.show(id,false)
           options.say(line,pause)
         }
-      },()=>time,width<height)
+      },()=>time,width<height,wedding)
       shotInsets={...insets}
       playback=current
       if(!disposed&&width) update(0)
@@ -1164,6 +1187,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
         actor.stand(1)
         actor.setMood(actor.member.id==='aaron'?'tired':'calm',time)
       })
+      wedding?.showReport()
       if(!disposed&&width) update(0)
     },
     pick(x,y){
@@ -1198,6 +1222,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
           distance=garment.distance
         }
       }
+      if(wedding&&selected==='kidShoe') return 'groom'
       return pottery?.target(selected)??selected
     },
     anchor(id){

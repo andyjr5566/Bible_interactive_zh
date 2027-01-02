@@ -151,6 +151,12 @@ export const createStage:CreateStage = canvas => {
       })
     },
     talkEnd(id){talking.delete(id); draw()},
+    setTruth(truth){
+      if(!cast.some(m=>m.look?.kind==='thing'&&m.look.model==='tornShoe')) return
+      if(truth==='married') hidden.delete('child')
+      else hidden.add('child')
+      draw()
+    },
     show(id,visible){if (visible) hidden.delete(id); else hidden.add(id); draw()},
     play([shot],options){
       roles='from' in shot?[shot.from,shot.to]:'who' in shot?[shot.who??[]].flat():[]

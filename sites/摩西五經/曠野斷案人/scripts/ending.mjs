@@ -74,6 +74,7 @@ async function run(size){
         for(const [i,a] of p.bodies.entries()){
           for(const b of p.bodies.slice(i+1)){
             const distance=Math.hypot(a.feet[0]-b.feet[0],a.feet[2]-b.feet[2])
+            if(p.shot==='carryChild'&&[a.id,b.id].includes('child')) continue // 抱在懷裡，本來就疊在一起
             const linked=p.linked.some(pair=>pair.includes(a.id)&&pair.includes(b.id))
             if(distance<(linked?.58:.85)*(a.radius+b.radius)) fail('overlap',[a.id,b.id,distance])
           }

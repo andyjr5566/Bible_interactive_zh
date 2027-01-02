@@ -2,6 +2,7 @@
 export type Mood = 'calm' | 'smug' | 'guilty' | 'angry' | 'cry' | 'shock' | 'tired';
 /** 人和牲畜共用一份名單；做不到的動作就當 'idle' */
 export type Gesture =
+  | 'pullRibbon' | 'takeShoe' | 'callDad' | 'avoidEyes' | 'raiseShoe' | 'tugHem' | 'dropBow'
   | 'pickChaff' | 'pressGaze' | 'rumble' | 'petOx'
   | 'clang' | 'fitTent' | 'pickHandle' | 'guardBasin' | 'revealBasin'
   | 'veil' | 'answer' | 'unveil' | 'fitShard' | 'tapPot' | 'guardBack' | 'guardSpoon' | 'hideSpoon' | 'tremble' | 'bowTogether' | 'halfStep'
@@ -20,14 +21,14 @@ export interface PersonLook {
   body: 'slim' | 'round' | 'old' | 'child';
   pose?: 'sit' | 'huddle' | 'lie' | 'lean';
   robe: string; cloak2?: string; sash: string; skin: string;
-  hair: 'short' | 'curly' | 'bald' | 'wrap' | 'scarf'; hairColor: string;
+  hair: 'short' | 'curly' | 'bald' | 'wrap' | 'scarf' | 'veil'; hairColor: string;
   beard: 'none' | 'short' | 'long' | 'mustache';
   brows: 'thin' | 'thick' | 'bushy';
   /** patches＝背後三個補丁、grass＝手裡一把草、board＝寫字板和蘆葦筆、staff＝杖 */
-  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak' | 'waistBag' | 'spoon' | 'waterJars' | 'clayMark')[];
+  extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak' | 'waistBag' | 'spoon' | 'waterJars' | 'clayMark' | 'ribbon')[];
 }
 export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean; fakeEars?: boolean; sandals?: boolean; muzzle?:boolean; watch?:string }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot' | 'tornTent' | 'brassHandle' | 'chaff' | 'wheatSacks'
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot' | 'tornTent' | 'brassHandle' | 'chaff' | 'wheatSacks' | 'tornShoe'
   impactTruth?:string | string[];
   level?:number; donkey?:string
   size?: 'small'|'large'; left?:string; right?:string; tilt?:'left'|'right'|'level'
@@ -70,6 +71,8 @@ export type Shot = { moods?:Faces; turns?:Faces } & (
   | { do:'cloudClaims'|'rehearse'|'checkMarks'; who:string }
   | { do:'passBasins'|'borrowedGoods'|'payDonkey'; who:string[] }
   | { do:'carryTent'|'patchTent'|'moreHoles'|'catchThief'; who:string }
+  | { do:'untieRibbon'; who:string }
+  | { do:'tieShoes'|'farewell'|'newLaces'|'ribbonLine'|'carryChild'|'weddingPair'|'betrothed'; who:string[] }
   | { do:'untieOx'|'eatWheat'|'thresh'|'satisfied'|'leadOx'|'restOx'; who:string }
   | { do:'oxLine'|'oxCoins'|'passCamp'|'napOx'; who:string[] }
   | { do:'night' }

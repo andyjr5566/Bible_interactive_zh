@@ -1,0 +1,3802 @@
+{
+  "id": "three-year-newlywed",
+  "status": "draft",
+  "level": 1,
+  "law": "deut24-05",
+  "title": "結婚三天，小孩三歲？",
+  "number": "第十四案",
+  "follows": "muzzled-ox",
+  "tone": "輕鬆",
+  "crowdName": "排隊的人",
+  "truths": [
+    "married",
+    "newlywed",
+    "engaged"
+  ],
+  "opening": "第十四案：結婚三天，小孩三歲？",
+  "story": [
+    "營裡點名出征，輪到一名男子。",
+    "他披著紅布帶，喊自己三天前剛新婚。",
+    "妻子在旁嘆氣不說話，他卻堅稱要留在家。",
+    "該准他清閒一年，還是照常出征？摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "新郎",
+      "摩西！我三天前才新婚，照律法能在家清閒一年！",
+      {
+        "act": "pullRibbon",
+        "mood": "smug",
+        "frame": "whole"
+      }
+    ],
+    [
+      "妻子",
+      "……唉。",
+      {
+        "act": "shake",
+        "mood": "tired"
+      }
+    ],
+    [
+      "三歲小孩",
+      "……",
+      {
+        "act": "flinch",
+        "mood": "calm",
+        "frame": "whole"
+      }
+    ],
+    [
+      "亞倫",
+      "你披這麼紅，是怕敵人找不到你嗎？",
+      {
+        "act": "cough",
+        "mood": "tired",
+        "crowd": "laugh"
+      }
+    ]
+  ],
+  "book": "申命記",
+  "openingVerse": {
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "book": "出埃及記",
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "5": {
+      "ref": "申 24:5",
+      "use": "已經娶妻，要看成親有沒有滿一年",
+      "marks": [
+        "新娶妻之人",
+        "不可從軍出征",
+        "在家清閒一年"
+      ],
+      "chapter": 24,
+      "verses": [
+        5
+      ],
+      "text": "新娶妻之人不可從軍出征，也不可託他辦理什麼公事，可以在家清閒一年，使他所娶的妻快活。"
+    },
+    "7": {
+      "ref": "申 20:7",
+      "use": "只訂了親，還沒迎娶，能不能先回家",
+      "marks": [
+        "聘定了妻",
+        "尚未迎娶",
+        "可以回家去"
+      ],
+      "chapter": 20,
+      "verses": [
+        7
+      ],
+      "text": "誰聘定了妻，尚未迎娶，他可以回家去，恐怕他陣亡，別人去娶。"
+    },
+    "8": {
+      "ref": "申 20:8",
+      "use": "上陣前真的懼怕膽怯，能不能回家",
+      "marks": [
+        "懼怕膽怯",
+        "可以回家去"
+      ],
+      "chapter": 20,
+      "verses": [
+        8
+      ],
+      "text": "官長又要對百姓宣告說：誰懼怕膽怯，他可以回家去，恐怕他弟兄的心消化，和他一樣。"
+    },
+    "20": {
+      "ref": "申 20:5",
+      "use": "建造了新房屋還沒奉獻，能不能回家",
+      "marks": [
+        "建造房屋",
+        "尚未奉獻",
+        "可以回家去"
+      ],
+      "chapter": 20,
+      "verses": [
+        5
+      ],
+      "text": "官長也要對百姓宣告說：誰建造房屋，尚未奉獻，他可以回家去，恐怕他陣亡，別人去奉獻。"
+    }
+  },
+  "happened": "點名出征輪到他，他披著紅布帶，說自己三天前才新婚。",
+  "lawAsk": "先看他有沒有迎娶，再看成親多久了。",
+  "lawNote": "清閒一年是娶妻一年內免去出征和公差，在家陪妻子。聘定是已經訂好親事，但還沒正式把人娶回家。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "輪到男子出征，他披紅布帶自稱新婚三天，要求清閒一年。"
+      ],
+      [
+        "四年前",
+        "兩人早已成親，後來生了兒子，如今孩子都三歲了。"
+      ],
+      [
+        "出門前",
+        "他怕走遠路腳痠，在舊衣外披新紅布帶，腰後塞著破小鞋。"
+      ],
+      [
+        "點名時",
+        "他堅持自己是新婚，說不怕打仗。妻子嘆氣，小孩躲在她身後。"
+      ],
+      [
+        "怎麼知道",
+        "腰後摸出破小鞋，妻子說已結婚四年。男子招認怕走遠路，才裝新婚。"
+      ]
+    ],
+    "point": "要看他是不是這一年內才娶妻。"
+  },
+  "cast": [
+    {
+      "id": "groom",
+      "mood": "smug",
+      "place": {
+        "wide": [
+          0.87,
+          0,
+          0,
+          -0.12
+        ],
+        "tall": [
+          0.87,
+          0,
+          0,
+          -0.12
+        ]
+      },
+      "name": "新郎",
+      "spot": "right",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#667689",
+        "sash": "#75472e",
+        "skin": "#bd8357",
+        "hair": "short",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy",
+        "extras": [
+          "ribbon"
+        ]
+      }
+    },
+    {
+      "id": "wife",
+      "mood": "tired",
+      "place": {
+        "wide": [
+          -0.91,
+          0,
+          0,
+          0.08
+        ],
+        "tall": [
+          -0.91,
+          0,
+          0,
+          0.08
+        ]
+      },
+      "name": "妻子",
+      "spot": "left",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#824361",
+        "sash": "#247d82",
+        "skin": "#c48f65",
+        "hair": "veil",
+        "hairColor": "#3a2d25",
+        "beard": "none",
+        "brows": "thin"
+      }
+    },
+    {
+      "id": "child",
+      "mood": "calm",
+      "place": {
+        "wide": [
+          -0.47,
+          0,
+          -0.57,
+          0
+        ],
+        "tall": [
+          -0.47,
+          0,
+          -0.57,
+          0
+        ]
+      },
+      "name": "三歲小孩",
+      "spot": "leftBack",
+      "look": {
+        "kind": "person",
+        "body": "child",
+        "robe": "#b09164",
+        "sash": "#6b5a45",
+        "skin": "#b87d52",
+        "hair": "curly",
+        "hairColor": "#443328",
+        "beard": "none",
+        "brows": "thin",
+        "extras": [
+          "bareFoot"
+        ]
+      }
+    },
+    {
+      "id": "aaron",
+      "mood": "tired",
+      "place": {
+        "wide": [
+          -2.3,
+          0,
+          0.15,
+          0.36
+        ],
+        "tall": [
+          -2.05,
+          0,
+          -0.3,
+          0.36
+        ]
+      },
+      "name": "亞倫",
+      "spot": "left",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#d6cbb8",
+        "sash": "#465d82",
+        "skin": "#b9825a",
+        "hair": "wrap",
+        "hairColor": "#69625b",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "kidShoe",
+      "name": "破小鞋",
+      "spot": "offstage",
+      "look": {
+        "kind": "thing",
+        "model": "tornShoe",
+        "heldBy": "groom",
+        "left": "wife",
+        "right": "child",
+        "impactTruth": [
+          "newlywed",
+          "engaged"
+        ]
+      },
+      "evidence": true
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.28,
+          1.05
+        ],
+        "tall": [
+          -2.8,
+          0.43,
+          1.5,
+          0.75
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    },
+    {
+      "id": "elder1",
+      "name": "老伯伯",
+      "spot": "offstage",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#4b7068",
+        "sash": "#6e442c",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#fff7ea",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "ribbon"
+        ]
+      }
+    },
+    {
+      "id": "elder2",
+      "name": "老伯伯",
+      "spot": "offstage",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#8c6346",
+        "sash": "#6e442c",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#fff7ea",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "ribbon"
+        ]
+      }
+    },
+    {
+      "id": "elder3",
+      "name": "老伯伯",
+      "spot": "offstage",
+      "mood": "smug",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#535f78",
+        "sash": "#6e442c",
+        "skin": "#bd8357",
+        "hair": "curly",
+        "hairColor": "#fff7ea",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "ribbon"
+        ]
+      }
+    }
+  ],
+  "targets": {
+    "groom": "新郎",
+    "wife": "妻子",
+    "child": "三歲小孩",
+    "aaron": "亞倫"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "kidShoe": "破小鞋"
+  },
+  "scene": {
+    "look": {
+      "groom": [
+        {
+          "lines": [
+            [
+              "",
+              "他裡面衣服又皺又舊，肩上紅布帶卻挺得像新的。",
+              {
+                "act": "stare",
+                "mood": "calm",
+                "on": "groom",
+                "frame": "whole",
+                "judge": "tired"
+              }
+            ],
+            [
+              "新郎",
+              "紅布帶剛買的，配我這三天新郎正好！",
+              {
+                "act": "pullRibbon",
+                "mood": "smug",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "cards": [
+            "ribbon"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "紅布帶折痕挺新，裡面的舊衣服卻起皺發毛。",
+              {
+                "act": "stare",
+                "mood": "calm",
+                "on": "groom",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他垂下頭，胸前的花結也跟著垮了。",
+              {
+                "act": "lookAway",
+                "mood": "tired",
+                "on": "groom",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/groom",
+          "cards": [
+            "ribbon"
+          ]
+        }
+      ],
+      "wife": [
+        {
+          "lines": [
+            [
+              "",
+              "妻子站在旁邊低頭搓袖子，只輕輕嘆了口氣。",
+              {
+                "act": "shake",
+                "mood": "tired",
+                "on": "wife",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "她安靜站在原地，沒替新郎說一句好話。",
+              {
+                "act": "stare",
+                "mood": "calm",
+                "on": "wife",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "她鬆開了搓得皺巴巴的袖口。",
+              {
+                "act": "nod",
+                "mood": "calm",
+                "on": "wife",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "child": [
+        {
+          "lines": [
+            [
+              "",
+              "小孩躲在妻子裙邊，露出一雙眼睛望著新郎。",
+              {
+                "act": "flinch",
+                "mood": "calm",
+                "on": "child",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他縮在妻子腳邊，光著一隻小腳輕輕點地。",
+              {
+                "act": "flinch",
+                "mood": "calm",
+                "on": "child",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他低頭瞧瞧腳，又抬頭瞧瞧新郎。",
+              {
+                "act": "nod",
+                "mood": "calm",
+                "on": "child",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我正記案子呢。這一頁才寫了個開頭。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "這幾行我得再看一遍。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我把他招認的話也記下了。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true,
+          "after": "confess/groom"
+        }
+      ]
+    },
+    "ask": {
+      "groom": [
+        {
+          "lines": [
+            [
+              "新郎",
+              "我們三天前才成親，還沒滿一年！",
+              {
+                "act": "point",
+                "mood": "smug"
+              }
+            ],
+            [
+              "新郎",
+              "我才不怕打仗！我是要在家陪妻子快活！",
+              {
+                "act": "shrug",
+                "mood": "smug",
+                "frame": "whole"
+              }
+            ],
+            [
+              "排隊的人",
+              "……",
+              {
+                "crowd": "hush",
+                "judge": "tired"
+              }
+            ],
+            [
+              "亞倫",
+              "講得這麼響，倒沒聽你妻子哼一聲。",
+              {
+                "act": "cough",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "cards": [
+            "days",
+            "stay"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "新郎",
+              "別再問了，我三天前真的剛新婚！",
+              {
+                "act": "sweat",
+                "mood": "guilty"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "新郎",
+              "我說新婚三天、想陪妻子，都是騙你的。",
+              {
+                "act": "shake",
+                "mood": "cry"
+              }
+            ],
+            [
+              "新郎",
+              "我怕走遠路，才想出這個主意。",
+              {
+                "act": "lookAway",
+                "mood": "cry"
+              }
+            ]
+          ],
+          "cards": [
+            "days",
+            "stay"
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "wife": [
+        {
+          "lines": [
+            [
+              "妻子",
+              "我不說謊，他今早才突然叫我新娘子。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ],
+            [
+              "妻子",
+              "還叫我從今天算起，就當剛娶進門。",
+              {
+                "act": "shake",
+                "mood": "tired"
+              }
+            ],
+            [
+              "妻子",
+              "昨天他還嫌我湯煮淡了呢。",
+              {
+                "act": "lookAway",
+                "mood": "calm",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "妻子",
+              "一聽要走遠路，他就披紅布帶想躲。",
+              {
+                "act": "lookAway",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "cards": [
+            "road"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "妻子",
+              "早說清楚不就好了，省得大家站這麼久。",
+              {
+                "act": "shake",
+                "mood": "tired"
+              }
+            ],
+            [
+              "妻子",
+              "他一聽要走遠路，就披紅布帶想躲。",
+              {
+                "act": "lookAway",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "cards": [
+            "road"
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "child": [
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "爸！我三歲了，我的破鞋何時補？",
+              {
+                "act": "callDad",
+                "mood": "calm",
+                "frame": "whole",
+                "pause": 2300
+              }
+            ],
+            [
+              "",
+              "……",
+              {
+                "on": "child",
+                "frame": "whole",
+                "crowd": "hush",
+                "pause": 1600
+              }
+            ],
+            [
+              "",
+              "停了好半晌，新郎的額頭冒出一層汗。",
+              {
+                "act": "avoidEyes",
+                "mood": "guilty",
+                "on": "groom",
+                "frame": "whole"
+              }
+            ],
+            [
+              "新郎",
+              "……這、這是隔壁帳棚的小孩啦！",
+              {
+                "act": "sweat",
+                "mood": "guilty",
+                "frame": "whole"
+              }
+            ],
+            [
+              "亞倫",
+              "成親三天，先多出一個三歲兒子？",
+              {
+                "act": "cough",
+                "mood": "tired",
+                "crowd": "laugh"
+              }
+            ]
+          ],
+          "cards": [
+            "dad"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "鞋破了走不遠，要等他幫我縫啊。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "爸！你這次真的會補嗎？",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "cards": [
+            "dad"
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "摩西，我幫你記案子。你想先問誰？",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "還有哪一個人沒問過？",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "他總算說了實話，我記下來了。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "tips": true,
+          "after": "confess/groom"
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "手上的東西和人話都齊了，接下來你來審。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "after": [
+            "card/ribbon",
+            "card/days",
+            "card/dad",
+            "card/road",
+            "card/four",
+            "confess/groom"
+          ],
+          "tips": true
+        }
+      ]
+    },
+    "touch": {
+      "groom": [
+        {
+          "lines": [
+            [
+              "",
+              "你往他腰後一摸，掏出一隻磨破底的小鞋。",
+              {
+                "act": "takeShoe",
+                "mood": "calm",
+                "on": "groom",
+                "frame": "whole",
+                "crowd": "whisper"
+              }
+            ],
+            [
+              "新郎",
+              "那、那是路上撿的，我想留著……擋風！",
+              {
+                "act": "flinch",
+                "mood": "guilty"
+              }
+            ],
+            [
+              "亞倫",
+              "拿小孩破鞋擋風，你腰倒是挺講究。",
+              {
+                "act": "cough",
+                "mood": "tired",
+                "crowd": "laugh"
+              }
+            ]
+          ],
+          "item": "kidShoe",
+          "hide": [
+            "kidShoe"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "新郎",
+              "別再扯我衣帶了，紅布帶要皺掉了！",
+              {
+                "act": "flinch",
+                "mood": "guilty"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "新郎",
+              "腰帶裡空了。鞋還在你手上呢。",
+              {
+                "act": "lookAway",
+                "mood": "cry"
+              }
+            ]
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "wife": [
+        {
+          "lines": [
+            [
+              "妻子",
+              "摩西，你有話就直接問我，我照實答你。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "妻子",
+              "我身上沒藏東西，別翻我袖子了。",
+              {
+                "act": "shake",
+                "mood": "tired"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "妻子",
+              "我這就去找針線。",
+              {
+                "act": "nod",
+                "mood": "calm"
+              }
+            ]
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "child": [
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "別碰我……我還在等鞋補好呢。",
+              {
+                "act": "flinch",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "癢癢的，摩西你別再摸我的頭啦。",
+              {
+                "act": "flinch",
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "三歲小孩",
+              "耶！我的鞋快要有人幫忙補囉！",
+              {
+                "act": "nod",
+                "mood": "smug"
+              }
+            ]
+          ],
+          "after": "confess/groom"
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "小心，筆尖還沾著墨呢。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "別摸我了，我手上只有這支記案子的筆。",
+              {
+                "act": "shrug",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "墨還沒乾，別把這兩句抹掉了。",
+              {
+                "act": "stare",
+                "mood": "tired"
+              }
+            ]
+          ],
+          "tips": true,
+          "after": "confess/groom"
+        }
+      ]
+    },
+    "show": {
+      "kidShoe": {
+        "groom": [
+          {
+            "lines": [
+              [
+                "",
+                "你一言不發，直接舉起那隻破小鞋。",
+                {
+                  "act": "raiseShoe",
+                  "mood": "calm",
+                  "on": "groom",
+                  "frame": "whole",
+                  "pause": 3000,
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "新郎",
+                "這、這破鞋哪來的？跟我沒關係！",
+                {
+                  "act": "flinch",
+                  "mood": "guilty",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "小孩拉住他的衣角，默默指著自己的腳。",
+                {
+                  "act": "tugHem",
+                  "mood": "calm",
+                  "on": "child",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "新郎",
+                "好啦！我們早就結婚四年了！",
+                {
+                  "act": "dropBow",
+                  "mood": "cry",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "新郎",
+                "我怕走遠路腳痠，才披紅布帶裝新郎！",
+                {
+                  "act": "sweat",
+                  "mood": "cry",
+                  "judge": "shock"
+                }
+              ]
+            ],
+            "confess": true,
+            "cards": [
+              "admit",
+              "escape"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "你舉起破小鞋，場上靜了整整三秒。",
+                {
+                  "act": "raiseShoe",
+                  "mood": "calm",
+                  "on": "groom",
+                  "frame": "whole",
+                  "pause": 3000,
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "",
+                "小孩悄悄拉住他的衣角，抬頭看著他。",
+                {
+                  "act": "tugHem",
+                  "mood": "calm",
+                  "on": "child",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "新郎",
+                "好啦！我們早就結婚四年了！",
+                {
+                  "act": "dropBow",
+                  "mood": "cry",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "新郎",
+                "我怕走遠路腳痠，才披紅布帶裝新郎！",
+                {
+                  "act": "sweat",
+                  "mood": "cry",
+                  "crowd": "whisper"
+                }
+              ],
+              [
+                "亞倫",
+                "結婚四年、怕腳痠，這下終於記清楚了。",
+                {
+                  "act": "nod",
+                  "mood": "tired",
+                  "judge": "shock"
+                }
+              ]
+            ],
+            "confess": true,
+            "cards": [
+              "admit",
+              "escape"
+            ],
+            "after": "ask/groom"
+          },
+          {
+            "lines": [
+              [
+                "新郎",
+                "別再舉著啦，我已經認了，我補就是了！",
+                {
+                  "act": "flinch",
+                  "mood": "cry"
+                }
+              ]
+            ],
+            "after": "confess/groom"
+          }
+        ],
+        "wife": [
+          {
+            "lines": [
+              [
+                "妻子",
+                "我們結婚四年了，這是我三歲兒子的鞋。",
+                {
+                  "act": "nod",
+                  "mood": "calm",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "妻子",
+                "他答應要補，拖到現在還塞在腰後。",
+                {
+                  "act": "point",
+                  "mood": "angry",
+                  "judge": "shock"
+                }
+              ]
+            ],
+            "cards": [
+              "four"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "妻子",
+                "你看看，連大拇趾那裡也破了。",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "妻子",
+                "這是我三歲兒子的鞋。這回可別再拖了。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "cards": [
+              "four"
+            ],
+            "after": "confess/groom"
+          }
+        ],
+        "child": [
+          {
+            "lines": [
+              [
+                "三歲小孩",
+                "我的鞋！這裡有個洞。",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "三歲小孩",
+                "我兩隻鞋都破了。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "三歲小孩",
+                "爸，這隻也要補喔！",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ]
+            ],
+            "after": "confess/groom"
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "拿近一點，讓我看看鞋底。",
+                {
+                  "act": "stare",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "這個洞連大拇趾都鑽得過去。",
+                {
+                  "act": "stare",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "他答應要補，我也記下了。",
+                {
+                  "act": "stare",
+                  "mood": "tired"
+                }
+              ]
+            ],
+            "tips": true,
+            "after": "confess/groom"
+          }
+        ]
+      }
+    }
+  },
+  "follow": {},
+  "questions": [
+    "他們真的三天前才成親嗎？",
+    "他為什麼披著紅布帶來？"
+  ],
+  "doubts": [
+    [
+      "他們真的三天前才成親嗎？",
+      "去問問妻子和小孩。",
+      "wife"
+    ],
+    [
+      "他為什麼披著紅布帶來？",
+      "把破小鞋拿給新郎看。",
+      "groom"
+    ]
+  ],
+  "hints": {
+    "initial": "看一看新郎的穿著。",
+    "second": "問問旁邊的妻子。",
+    "more": "問問妻子背後的小孩。"
+  },
+  "heard": [
+    "ask/groom",
+    "ask/wife",
+    "ask/child"
+  ],
+  "tips": [
+    [
+      "card",
+      "ribbon",
+      "看一看新郎的穿著。",
+      "groom"
+    ],
+    [
+      "card",
+      "days",
+      "問新郎他怎麼說的。",
+      "groom"
+    ],
+    [
+      "card",
+      "road",
+      "問問旁邊的妻子。",
+      "wife"
+    ],
+    [
+      "card",
+      "dad",
+      "問問妻子背後的小孩。",
+      "child"
+    ],
+    [
+      "item",
+      "kidShoe",
+      "摸一摸新郎的身上。",
+      "groom"
+    ],
+    [
+      "confess",
+      "groom",
+      "把小鞋拿給新郎看。",
+      "groom"
+    ],
+    [
+      "card",
+      "four",
+      "把小鞋拿給妻子看。",
+      "wife"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "readings": {
+    "fourYears": {
+      "slot": 0,
+      "text": "不是，已經結婚四年了"
+    },
+    "dodge": {
+      "slot": 1,
+      "text": "怕走遠路，想躲出征"
+    },
+    "justWed": {
+      "slot": 0,
+      "text": "是，三天前才成親"
+    },
+    "stayHome": {
+      "slot": 1,
+      "text": "要在家陪妻子"
+    },
+    "new": {
+      "slot": 0,
+      "text": "是的，才剛新娶妻不到一年"
+    },
+    "home": {
+      "slot": 1,
+      "text": "照律法在家清閒一年陪妻子"
+    },
+    "promised": {
+      "slot": 0,
+      "text": "還沒成親，只是剛聘定"
+    },
+    "wedding": {
+      "slot": 1,
+      "text": "依律法先回家正式迎娶"
+    }
+  },
+  "cards": {
+    "ribbon": {
+      "from": "你",
+      "text": "舊衣起皺發舊，外頭卻披著全新紅布帶。",
+      "reads": {}
+    },
+    "days": {
+      "from": "新郎",
+      "text": "我們三天前才成親，還沒滿一年！",
+      "reads": {
+        "0": "justWed"
+      }
+    },
+    "stay": {
+      "from": "新郎",
+      "text": "我才不怕打仗！我是要在家陪妻子快活！",
+      "reads": {
+        "1": "stayHome"
+      }
+    },
+    "dad": {
+      "from": "三歲小孩",
+      "text": "三歲小孩喊他「爸」，要他補破鞋。",
+      "reads": {
+        "0": "fourYears"
+      }
+    },
+    "four": {
+      "from": "妻子",
+      "text": "妻子說已結婚四年，破鞋是三歲兒子的。",
+      "reads": {
+        "0": "fourYears"
+      }
+    },
+    "road": {
+      "from": "妻子",
+      "text": "一聽要走遠路，他就披紅布帶想躲。",
+      "reads": {
+        "1": "dodge"
+      }
+    },
+    "admit": {
+      "from": "新郎",
+      "text": "好啦！我們早就結婚四年了！",
+      "reads": {
+        "0": "fourYears"
+      }
+    },
+    "escape": {
+      "from": "新郎",
+      "text": "我怕走遠路腳痠，才披紅布帶裝新郎！",
+      "reads": {
+        "1": "dodge"
+      }
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": [
+          "ribbon",
+          "stay",
+          "escape",
+          "road"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張只說他怪怪的，沒證明結婚幾年。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "第一題要問幾年，去問妻子、小孩或拿鞋給他看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "ribbon",
+          "days",
+          "dad",
+          "four",
+          "admit"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張在講結婚幾年，放不到第二題。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "第二題問他為什麼披紅布帶，再去問妻子，或拿鞋給他看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "justWed",
+        "1": "stayHome"
+      },
+      "again": [
+        [
+          "亞倫",
+          "兩題都照他的話填，你還沒拆穿他呢。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "再去問妻子和小孩，順便摸一摸新郎腰後。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "fourYears",
+        "1": "stayHome"
+      },
+      "again": [
+        [
+          "亞倫",
+          "第一題答對了，可他真是為了陪妻子嗎？",
+          {
+            "act": "nod",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "去摸新郎腰後，找到東西再拿給他看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "justWed",
+        "1": "dodge"
+      },
+      "again": [
+        [
+          "亞倫",
+          "第二題抓對了，但第一題還沒問出年分。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "真新婚哪用躲？再去問問妻子和小孩。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    }
+  ],
+  "correct": [
+    "fourYears",
+    "dodge"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "5": "申 24:5",
+        "7": "申 20:7",
+        "8": "申 20:8",
+        "20": "申 20:5"
+      }
+    ],
+    [
+      "who",
+      {
+        "groom": "新郎",
+        "wife": "妻子",
+        "child": "三歲小孩",
+        "aaron": "亞倫"
+      }
+    ],
+    [
+      "act",
+      {
+        "report": "要照常出征",
+        "restYear": "可以在家清閒一年",
+        "goMarry": "可以先回家迎娶",
+        "washHome": "要留在家洗衣服帶小孩"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，{1}{2}。",
+  "rules": [
+    {
+      "when": "married",
+      "match": {
+        "law": "5"
+      },
+      "needs": {
+        "0": "fourYears",
+        "1": "dodge"
+      }
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "7"
+      },
+      "needs": {
+        "0": "promised",
+        "1": "wedding"
+      }
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "8"
+      },
+      "needs": {
+        "0": "new",
+        "1": "home"
+      }
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20"
+      },
+      "needs": {
+        "0": "fourYears",
+        "1": "dodge"
+      }
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "report"
+      },
+      "win": true
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "restYear"
+      },
+      "next": "oldNewlyweds"
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "wife",
+        "act": "report"
+      },
+      "next": "wifeGoes"
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "goMarry"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這條律法只有「出征」和「清閒一年」兩種。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "新郎已經娶妻四年了，不用再選迎娶。",
+          {
+            "act": "point",
+            "mood": "tired"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "washHome"
+      },
+      "again": [
+        [
+          "亞倫",
+          "留下來洗衣服不是這條律法寫的做法。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "既然超過一年，就該決定他要不要出征。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": [
+          "groom",
+          "wife",
+          "child",
+          "aaron"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房，這條用不上。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "看看哪一條提到娶妻。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom"
+      },
+      "again": [
+        [
+          "亞倫",
+          "新婚一年早過了，輪到他就得出征。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": [
+          "wife",
+          "child",
+          "aaron"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "申 24:5 講的是被點名的人，對象選錯囉。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "這回該換哪個人去，你再看清楚名單。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "5"
+      },
+      "needs": {
+        "0": "new",
+        "1": "home"
+      }
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "7"
+      },
+      "needs": {
+        "0": "promised",
+        "1": "wedding"
+      }
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "8"
+      },
+      "needs": {
+        "0": "fourYears",
+        "1": "dodge"
+      }
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "20"
+      },
+      "needs": {
+        "0": "fourYears",
+        "1": "dodge"
+      }
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "restYear"
+      },
+      "win": true
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "5",
+        "who": "groom"
+      },
+      "again": [
+        [
+          "亞倫",
+          "他才成親三天，這一年可以在家陪妻子。",
+          {
+            "act": "nod",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "newlywed",
+      "match": {
+        "law": "5",
+        "who": [
+          "wife",
+          "child",
+          "aaron"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "點名點到的是新郎。你要判誰回家？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "5"
+      },
+      "needs": {
+        "0": "new",
+        "1": "home"
+      }
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "7"
+      },
+      "needs": {
+        "0": "promised",
+        "1": "wedding"
+      }
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "8"
+      },
+      "needs": {
+        "0": "new",
+        "1": "home"
+      }
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "20"
+      },
+      "needs": {
+        "0": "new",
+        "1": "home"
+      }
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "7",
+        "who": "groom",
+        "act": "goMarry"
+      },
+      "win": true
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "7",
+        "who": "groom"
+      },
+      "again": [
+        [
+          "亞倫",
+          "他只訂了親，先讓他回家迎娶。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "engaged",
+      "match": {
+        "law": "7",
+        "who": [
+          "wife",
+          "child",
+          "aaron"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "點名點到的是新郎。你要判誰回家？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "again": [
+        [
+          "亞倫",
+          "再看看點名的是誰，哪一條說到他的親事？",
+          {
+            "act": "stare",
+            "mood": "calm"
+          }
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    [
+      "5",
+      "groom",
+      "report"
+    ]
+  ],
+  "success": {
+    "slot": "act",
+    "variants": {
+      "report": []
+    },
+    "news": "假新郎乖乖出征，紅布帶改綁兒子破鞋。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "untieRibbon",
+            "who": "groom"
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "裝不了新郎了，他默默解下那條紅布帶。",
+            {
+              "act": "nod",
+              "mood": "tired",
+              "on": "groom",
+              "frame": "whole"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "tieShoes",
+            "who": [
+              "groom",
+              "child"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "布帶撕成兩條，替兒子綁好破鞋。",
+            {
+              "act": "stare",
+              "mood": "calm",
+              "on": "groom",
+              "frame": "whole"
+            }
+          ],
+          [
+            "新郎",
+            "答應幫你補破鞋，先用紅布帶綁緊！",
+            {
+              "act": "nod",
+              "mood": "tired"
+            }
+          ],
+          [
+            "三歲小孩",
+            "紅鞋帶真好看！",
+            {
+              "act": "nod",
+              "mood": "smug",
+              "crowd": "cheer"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "farewell",
+            "who": [
+              "groom",
+              "wife",
+              "child"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "新郎背起行囊，妻子和小孩揮手。",
+            {
+              "act": "stepBack",
+              "mood": "calm",
+              "on": "groom",
+              "frame": "whole"
+            }
+          ],
+          [
+            "妻子",
+            "路上走穩點，別喊腳痠囉！",
+            {
+              "act": "point",
+              "mood": "smug",
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "newLaces",
+            "who": [
+              "aaron",
+              "child"
+            ]
+          }
+        ],
+        "lines": [
+          [
+            "亞倫",
+            "紅帶總算用對地方。下一案！",
+            {
+              "act": "cough",
+              "mood": "tired"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "next": {
+    "oldNewlyweds": {
+      "news": "昨天判他也算新婚，今早全營白髮老伯都披著紅布帶，排隊喊新婚。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "ribbonLine",
+              "who": [
+                "elder1",
+                "elder2",
+                "elder3"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "隔天一早，帳棚外排滿了白髮老伯伯。",
+              {
+                "act": "stare",
+                "mood": "calm",
+                "on": "elder1",
+                "frame": "whole"
+              }
+            ],
+            [
+              "排隊的人",
+              "摩西！我也剛新婚，准我在家清閒一年！",
+              {
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "pair",
+              "who": [
+                "wife",
+                "aaron"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "妻子",
+              "連成親三十年的老伯都披著紅布帶了！",
+              {
+                "act": "point",
+                "mood": "shock"
+              }
+            ],
+            [
+              "亞倫",
+              "律法只限娶妻一年內，再不重審沒人出征。",
+              {
+                "act": "shake",
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "wifeGoes": {
+      "news": "昨天判妻子替他出征，今早新郎抱著哭個不停的兒子，直喊救命。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "night"
+            }
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "carryChild",
+              "who": [
+                "wife",
+                "groom",
+                "child"
+              ]
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "隔天一早，妻子背起行囊爽快出門了。",
+              {
+                "act": "nod",
+                "mood": "calm",
+                "on": "wife",
+                "frame": "whole"
+              }
+            ],
+            [
+              "三歲小孩",
+              "爸！我餓了！鞋也破了！快抱我嘛！",
+              {
+                "act": "point",
+                "mood": "cry"
+              }
+            ],
+            [
+              "新郎",
+              "摩西救命！顧小孩比走遠路還累啊！",
+              {
+                "act": "wobble",
+                "mood": "cry",
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "solo",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "早知如此就該自己去，這案子重審吧。",
+              {
+                "act": "shake",
+                "mood": "tired"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "married",
+      "facts": [
+        "fourYears",
+        "dodge"
+      ],
+      "law": "5",
+      "decision": "已經結婚四年，新郎要照常出征。"
+    },
+    {
+      "label": "他真的三天前才娶妻",
+      "truth": "newlywed",
+      "facts": [
+        "new",
+        "home"
+      ],
+      "law": "5",
+      "decision": "新娶妻一年內不可從軍，准他在家清閒一年。",
+      "solution": [
+        "5",
+        "groom",
+        "restYear"
+      ],
+      "ending": {
+        "news": "男子確實剛新婚三天，依法在家清閒一年陪伴新娘。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "weddingPair",
+                "who": [
+                  "groom",
+                  "wife"
+                ],
+                "moods": {
+                  "groom": "calm",
+                  "wife": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "男子紅布帶還是新的，兩人並肩站著。",
+                {
+                  "act": "nod",
+                  "mood": "calm",
+                  "on": "groom",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "妻子",
+                "謝謝摩西！我們真的剛成親三天。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "weddingPair",
+                "who": [
+                  "groom",
+                  "wife",
+                  "aaron"
+                ],
+                "moods": {
+                  "groom": "smug",
+                  "wife": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "新郎",
+                "我一定好好陪妻子，讓她這一年開心。",
+                {
+                  "act": "nod",
+                  "mood": "smug"
+                }
+              ],
+              [
+                "亞倫",
+                "一年內不可出征，你們安心回家吧。",
+                {
+                  "act": "point",
+                  "mood": "calm",
+                  "crowd": "cheer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "omit": [
+        "child"
+      ],
+      "happened": "點名出征輪到他，兩人披著紅布帶，才成親三天。"
+    },
+    {
+      "label": "他只訂了親，還沒迎娶",
+      "truth": "engaged",
+      "facts": [
+        "promised",
+        "wedding"
+      ],
+      "law": "7",
+      "decision": "剛訂親，還沒迎娶，可以先回家迎娶。",
+      "solution": [
+        "7",
+        "groom",
+        "goMarry"
+      ],
+      "ending": {
+        "news": "男子剛訂親尚未迎娶，摩西依律法准他先回家成親。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "betrothed",
+                "who": [
+                  "groom",
+                  "wife"
+                ],
+                "moods": {
+                  "groom": "calm",
+                  "wife": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "兩人隔著一小段距離，他抱著摺好的紅布帶。",
+                {
+                  "act": "stare",
+                  "mood": "calm",
+                  "on": "groom",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "新郎",
+                "摩西，我們剛聘定，還沒正式迎娶。",
+                {
+                  "act": "nod",
+                  "mood": "calm"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "betrothed",
+                "who": [
+                  "groom",
+                  "wife",
+                  "aaron"
+                ],
+                "moods": {
+                  "groom": "smug",
+                  "wife": "calm"
+                }
+              }
+            ],
+            "lines": [
+              [
+                "亞倫",
+                "律法說，訂了親還沒迎娶，可以先回家迎娶。",
+                {
+                  "act": "point",
+                  "mood": "calm"
+                }
+              ],
+              [
+                "排隊的人",
+                "喜事辦完，到時紅布帶就不用害羞了！",
+                {
+                  "crowd": "cheer"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "happened": "點名出征輪到他，他抱著紅布帶，說自己剛訂親。",
+      "names": {
+        "wife": "未婚妻"
+      },
+      "omit": [
+        "child"
+      ]
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "新婚鑑定師",
+      "讓新郎承認說謊",
+      "他還沒親口承認"
+    ]
+  ],
+  "titles": [
+    "紅布帶看了又看",
+    "明察秋毫",
+    "還在算年分",
+    "幫小孩找鞋的人",
+    "新婚年分計算機"
+  ],
+  "counter": "look/groom",
+  "counts": [
+    "看紅布帶",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "groom"
+  ],
+  "leader": [
+    {
+      "id": "wife",
+      "ok": true,
+      "quote": "我不說謊，他今早才突然叫我新娘子。",
+      "reply": "亞倫：「她肯照實說，靠得住。」"
+    },
+    {
+      "id": "groom",
+      "ok": false,
+      "quote": "我們三天前才成親，還沒滿一年！",
+      "reply": "亞倫：「叫他管十戶，明天全營都會多出十個新郎。」"
+    },
+    {
+      "id": "child",
+      "ok": false,
+      "quote": "爸！我三歲了，我的破鞋何時補？",
+      "reply": "亞倫：「很誠實，可是他連自己鞋帶都還沒學會綁。」"
+    }
+  ],
+  "best": [
+    [
+      "ask/groom",
+      "新郎",
+      "我們三天前才成親，還沒滿一年！"
+    ],
+    [
+      "ask/wife",
+      "妻子",
+      "我不說謊，他今早才突然叫我新娘子。"
+    ],
+    [
+      "ask/child",
+      "三歲小孩",
+      "爸！我三歲了，我的破鞋何時補？"
+    ],
+    [
+      "show/kidShoe/groom",
+      "新郎",
+      "我怕走遠路腳痠，才披紅布帶裝新郎！"
+    ]
+  ],
+  "jokes": [
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "aaron",
+        "act": "report"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我去出征，那誰幫你記案子？",
+          {
+            "act": "point",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "你要我把案子寫在盾牌上嗎？",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "aaron",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我也想在家歇一年，可是不行。",
+          {
+            "act": "shrug",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "這一頁還沒寫完呢！",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "aaron",
+        "act": "goMarry"
+      },
+      "show": [
+        [
+          "亞倫",
+          "摩西，我早就成親了。",
+          {
+            "act": "shake",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "我回去問問她肯不肯再嫁我一次。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "aaron",
+        "act": "washHome"
+      },
+      "show": [
+        [
+          "亞倫",
+          "叫我洗衣服哄小孩？別鬧了。",
+          {
+            "act": "cough",
+            "mood": "tired"
+          }
+        ],
+        [
+          "亞倫",
+          "我才寫兩個字，衣服就濕了。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "child",
+        "act": "report"
+      },
+      "show": [
+        [
+          "三歲小孩",
+          "我才三歲，鞋子還破著呢！",
+          {
+            "act": "flinch",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "隊伍走到哪裡了？他還在找鞋。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "child",
+        "act": "goMarry"
+      },
+      "show": [
+        [
+          "妻子",
+          "他才三歲，迎娶什麼啦！",
+          {
+            "act": "shake",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "他連新娘的手都搆不到。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "child",
+        "act": "washHome"
+      },
+      "show": [
+        [
+          "三歲小孩",
+          "我連水盆都抱不動喔！",
+          {
+            "act": "shake",
+            "mood": "cry"
+          }
+        ],
+        [
+          "亞倫",
+          "你得先找個人抱他。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "child",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "三歲小孩",
+          "那我明天可以出去玩嗎？",
+          {
+            "act": "nod",
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "他本來就在家呀。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "wife",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "妻子",
+          "我在家歇一年，誰來煮湯？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "新郎，你先把火生起來。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "wife",
+        "act": "goMarry"
+      },
+      "show": [
+        [
+          "妻子",
+          "我已經是他妻子了，還迎娶什麼！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "你打算去迎娶誰呀？",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "wife",
+        "act": "washHome"
+      },
+      "show": [
+        [
+          "妻子",
+          "我每天都在做了，換他去出征！",
+          {
+            "act": "point",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "這一條倒是天天都在用。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "washHome"
+      },
+      "show": [
+        [
+          "新郎",
+          "只要不出門，洗衣服我也可以！",
+          {
+            "act": "shrug",
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "你連一隻鞋都拖到今天。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "5",
+        "who": "groom",
+        "act": "goMarry"
+      },
+      "show": [
+        [
+          "妻子",
+          "人都在這了，還迎娶什麼！",
+          {
+            "act": "point",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "他還要回家找誰？",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "groom",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "新郎",
+          "我家帳棚也算新房嗎？",
+          {
+            "act": "shrug",
+            "mood": "smug"
+          }
+        ],
+        [
+          "亞倫",
+          "你先把漏風的地方補起來。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "wife",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "妻子",
+          "我們家帳棚舊得很，哪來的新房！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "連門簾都補了三次。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "child",
+        "act": "restYear"
+      },
+      "show": [
+        [
+          "三歲小孩",
+          "我只會堆沙子，不會蓋新房喔。",
+          {
+            "act": "flinch",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "一陣風就吹沒了。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "aaron",
+        "act": "report"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我才剛把房子畫在簿子上。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "現在要我背著它出征？",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "groom",
+        "act": "goMarry"
+      },
+      "show": [
+        [
+          "新郎",
+          "我去哪間新房迎娶？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你先告訴我房子在哪兒。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "wife",
+        "act": "report"
+      },
+      "show": [
+        [
+          "妻子",
+          "我出征，誰來看帳棚？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "你還得先找一間新房。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "match": {
+        "law": "20",
+        "who": "child",
+        "act": "washHome"
+      },
+      "show": [
+        [
+          "三歲小孩",
+          "我把沙子洗掉了！",
+          {
+            "act": "point",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "糟了，新房也洗掉了。",
+          {
+            "act": "cough",
+            "mood": "tired",
+            "crowd": "laugh"
+          }
+        ]
+      ]
+    }
+  ],
+  "replies": [
+    {
+      "when": "married",
+      "law": "5",
+      "facts": [
+        "justWed",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這一條要先看娶妻多久了。",
+          {
+            "act": "stare",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "再問問妻子，把小鞋拿給新郎看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "5",
+      "facts": [
+        "fourYears",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這一條要先看娶妻多久了。",
+          {
+            "act": "stare",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "再問問妻子，把小鞋拿給新郎看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "5",
+      "facts": [
+        "justWed",
+        "dodge"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這一條要先看娶妻多久了。",
+          {
+            "act": "stare",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "再問問妻子，把小鞋拿給新郎看。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "7",
+      "facts": [
+        "fourYears",
+        "dodge"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是訂了親，還沒迎娶。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他跟妻子都來了，哪一步還沒辦？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "7",
+      "facts": [
+        "justWed",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是訂了親，還沒迎娶。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他跟妻子都來了，哪一步還沒辦？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "7",
+      "facts": [
+        "fourYears",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是訂了親，還沒迎娶。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他跟妻子都來了，哪一步還沒辦？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "7",
+      "facts": [
+        "justWed",
+        "dodge"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是訂了親，還沒迎娶。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他跟妻子都來了，哪一步還沒辦？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "fourYears",
+        "dodge"
+      ],
+      "again": [
+        [
+          "新郎",
+          "我才不怕打仗！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "這條說的是上陣前害怕打仗的人。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "fourYears",
+        "dodge"
+      ],
+      "after": "confess/groom",
+      "again": [
+        [
+          "新郎",
+          "我不膽怯！我只是腳容易痠！",
+          {
+            "act": "wobble",
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "他怕走遠路，這條說的是怕打仗。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "justWed",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "新郎",
+          "我才不怕打仗！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "這條說的是上陣前害怕打仗的人。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "justWed",
+        "stayHome"
+      ],
+      "after": "confess/groom",
+      "again": [
+        [
+          "新郎",
+          "我不膽怯！我只是腳容易痠！",
+          {
+            "act": "wobble",
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "他怕走遠路，這條說的是怕打仗。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "fourYears",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "新郎",
+          "我才不怕打仗！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "這條說的是上陣前害怕打仗的人。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "fourYears",
+        "stayHome"
+      ],
+      "after": "confess/groom",
+      "again": [
+        [
+          "新郎",
+          "我不膽怯！我只是腳容易痠！",
+          {
+            "act": "wobble",
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "他怕走遠路，這條說的是怕打仗。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "justWed",
+        "dodge"
+      ],
+      "again": [
+        [
+          "新郎",
+          "我才不怕打仗！",
+          {
+            "act": "shake",
+            "mood": "angry"
+          }
+        ],
+        [
+          "亞倫",
+          "這條說的是上陣前害怕打仗的人。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "8",
+      "facts": [
+        "justWed",
+        "dodge"
+      ],
+      "after": "confess/groom",
+      "again": [
+        [
+          "新郎",
+          "我不膽怯！我只是腳容易痠！",
+          {
+            "act": "wobble",
+            "mood": "guilty"
+          }
+        ],
+        [
+          "亞倫",
+          "他怕走遠路，這條說的是怕打仗。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "20",
+      "facts": [
+        "justWed",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房。你要查的是他的親事。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "20",
+      "facts": [
+        "fourYears",
+        "stayHome"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房。你要查的是他的親事。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "married",
+      "law": "20",
+      "facts": [
+        "justWed",
+        "dodge"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房。你要查的是他的親事。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "newlywed",
+      "law": "7",
+      "facts": [
+        "new",
+        "home"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是訂了親，還沒迎娶。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他說已經成親了，該看娶妻那條。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "newlywed",
+      "law": "8",
+      "facts": [
+        "new",
+        "home"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這是怕打仗的人回家用的。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他要回家是為了親事。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "newlywed",
+      "law": "20",
+      "facts": [
+        "new",
+        "home"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房。你要查的是他的親事。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "engaged",
+      "law": "5",
+      "facts": [
+        "promised",
+        "wedding"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他還沒迎娶，哪來的新婚一年？",
+          {
+            "act": "shrug",
+            "mood": "shock"
+          }
+        ],
+        [
+          "亞倫",
+          "找找只訂了親的那一條。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "engaged",
+      "law": "8",
+      "facts": [
+        "promised",
+        "wedding"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這是怕打仗的人回家用的。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ],
+        [
+          "亞倫",
+          "他要回家是為了親事。",
+          {
+            "act": "point",
+            "mood": "calm"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "engaged",
+      "law": "20",
+      "facts": [
+        "promised",
+        "wedding"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "他沒蓋新房。你要查的是他的親事。",
+          {
+            "act": "shake",
+            "mood": "calm"
+          }
+        ]
+      ]
+    }
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "d04237b50a78"
+}

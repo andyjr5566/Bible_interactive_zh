@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {tornShoe} from './weddingProps'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { brassHandle,tornTent } from './basinModels'
@@ -194,6 +195,27 @@ export function person(models:Models,look:PersonLook) {
   }
   const extras=look.extras??[]
   const body=joint(root,'body_'+style)
+  if(look.hair==='veil'&&style==='slim'){
+    root.scale.setScalar(.85)
+    head.scale.setScalar(.86)
+    for(const side of sides){
+      joint(head,'brows_'+look.brows+'_'+side).scale.set(.84,.8,.65)
+    }
+    // Shape only this actor's robe and trim. The other actors share the original mesh.
+    body.traverse(part=>{
+      if(!(part instanceof T.Mesh)||!['robe','sash','leather'].includes(part.material.name)) return
+      part.geometry=part.geometry.clone()
+      const pos=part.geometry.attributes.position
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i)
+        const flare=1-T.MathUtils.smoothstep(y,.1,.81)
+        const waist=1-T.MathUtils.smoothstep(Math.abs(y-.81),0,.28)
+        pos.setX(i,pos.getX(i)*(1+.54*flare-.16*waist))
+        pos.setZ(i,pos.getZ(i)*(1+.28*flare-.08*waist))
+      }
+      part.geometry.computeVertexNormals()
+    })
+  }
   const changeFeet=extras.includes('bareFoot')||!!look.pose||look.hair==='scarf'
   const detail=(name:string)=>joint(models.details,name).clone()
   // Replace the sculpted soles while preserving the skin and the leather belt.
@@ -287,6 +309,7 @@ export function model(models:Models,look:Look) {
     if(look.model==='brassHandle')return brassHandle()
     if(look.model==='wheatSacks') return wheatSacks()
     if(look.model==='chaff') return chaff()
+    if(look.model==='tornShoe') return tornShoe()
     if(look.model==='mound') return mound()
     const built=handmade(look)
     if(built) return built

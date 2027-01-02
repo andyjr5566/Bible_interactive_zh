@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { lidHeight, tabletop } from './handmade'
+import type {Wedding} from './wedding'
 import {oxScene} from './oxStage'
 import {basinScene} from './basin'
 import {potteryScene} from './pottery'
@@ -16,7 +17,7 @@ import type { Shot, ShotOptions, Probe } from './contract'
 
 const mix=T.MathUtils.lerp
 const pi=Math.PI
-export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,options:ShotOptions,now:()=>number,tall=false){
+export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,options:ShotOptions,now:()=>number,tall=false,wedding?:Wedding){
   const subjects:Actor[]=[]
   const covered=shot.do==='sit'?[...actors.values()].find(actor=>
     actor.root.visible&&actor.member.look.kind==='thing'&&actor.member.look.model==='well'&&
@@ -70,7 +71,14 @@ export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,op
   const item='what' in shot?get(shot.what).member.look:undefined
   const basin=actors.has('tent')?basinScene(shot,actors,stand,rope):undefined
   const ox=oxScene(shot,actors,stand,rope,tall)
-  if(ox){
+  const weddingFrame=wedding?.ending(shot,stand)
+  if(weddingFrame){
+    ;({span,height,level,center,tilt}=weddingFrame)
+    if(shot.do==='carryChild') linked.push(['groom','child'])
+    let progress=0
+    move=p=>{progress=p}
+    contact=()=>weddingFrame.contact(progress)
+  }else if(ox){
     ;({span,height,level,center,tilt}=ox)
     let progress=0
     move=p=>{progress=p}

@@ -28,9 +28,9 @@ const lookFields = {
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot tornTent brassHandle wheatSacks chaff'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot tornTent brassHandle wheatSacks chaff tornShoe'
 }
-const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag spoon waterJars clayMark'.split(' ')
+const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag spoon waterJars clayMark ribbon'.split(' ')
 
 function validateLook({id,look},file){
   if(id==='judge'&&look===undefined) return
@@ -52,7 +52,7 @@ function validateLook({id,look},file){
   if('size' in look) assert(look.model==='weightStone'&&['small','large'].includes(look.size),where+'size')
   if('tilt' in look) assert(look.model==='scale'&&['left','right','level'].includes(look.tilt),where+'tilt')
   for(const side of ['left','right']){
-    if(side in look) assert(['scale','tugCoat','mound'].includes(look.model)&&typeof look[side]==='string'&&look[side],where+side)
+    if(side in look) assert(['scale','tugCoat','mound','tornShoe'].includes(look.model)&&typeof look[side]==='string'&&look[side],where+side)
   }
   if('purse' in look) assert(look.model==='pillow'&&typeof look.purse==='boolean',where+'purse')
   if('color' in look) assert(['folded','tugCoat','yarn'].includes(look.model)&&typeof look.color==='string',where+'color')
@@ -63,6 +63,7 @@ function validateLook({id,look},file){
 
 function validateEndings(data,file){
   const required = {
+    untieRibbon:['who'],tieShoes:['who'],farewell:['who'],newLaces:['who'],ribbonLine:['who'],carryChild:['who'],weddingPair:['who'],betrothed:['who'],
     untieOx:['who'],eatWheat:['who'],thresh:['who'],satisfied:['who'],oxLine:['who'],oxCoins:['who'],leadOx:['who'],passCamp:['who'],restOx:['who'],napOx:['who'],
     passBasins:['who'],carryTent:['who'],patchTent:['who'],moreHoles:['who'],borrowedGoods:['who'],catchThief:['who'],payDonkey:['who'],
     passCoat:['from','to'],offerBread:['from','to'],pickPen:['from','to'],
@@ -93,7 +94,7 @@ function validateEndings(data,file){
       const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
-      const group=['oxLine','oxCoins','passCamp','napOx','passBasins','borrowedGoods','payDonkey','carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
+      const group=['tieShoes','farewell','newLaces','ribbonLine','carryChild','weddingPair','betrothed','oxLine','oxCoins','passCamp','napOx','passBasins','borrowedGoods','payDonkey','carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
       assert(Array.isArray(people)=== (group||!shot.who),where+' who 格式')
       const roles=[people].flat()
       if(['release','chase','trail'].includes(kind)){
@@ -130,6 +131,9 @@ function validateEndings(data,file){
       }else if(['passBasins','borrowedGoods','payDonkey','carryTent','patchTent','moreHoles','catchThief'].includes(kind)){
         assert(cast.get('tent')?.look.model==='tornTent',where+' 破帳棚布')
         assert(roles.length===(kind==='passBasins'&&roles[0]==='thief'||kind==='borrowedGoods'||kind==='payDonkey'?3:kind==='passBasins'?2:1),where+' 人數')
+      }else if(['tieShoes','farewell','newLaces','ribbonLine','carryChild','weddingPair','betrothed'].includes(kind)){
+        assert(roles.length===3 || roles.length===2 && ['tieShoes','newLaces','weddingPair','betrothed'].includes(kind),where+' 人數')
+        assert(roles.every(id=>cast.get(id)?.look.kind==='person'),where+' 人物')
       }else if(group&&!(kind in potRoles)) assert(['halfCoat','laundry','walk','wide'].includes(kind)?roles.length>0:roles.length===2,where+' 人數')
       const item=cast.get(shot.what)?.look
       if(kind==='roll'){
@@ -182,7 +186,7 @@ const cases = files.map(file => {
     if(look?.muzzle || look?.watch) assert(look.model==='ox' && !look.dead && look.muzzle===true &&
       data.cast.some(m=>m.id===look.watch && m.look?.kind==='person'),file+' '+member.id+' muzzle')
     if(look?.group) assert(data.cast.some(m=>m.id===look.group&&m.look?.group===look.group),file+' '+member.id+' group')
-    if(look?.impactTruth) assert(look.model==='brokenPot'&&[look.impactTruth].flat().every(truth=>data.truths.includes(truth)),file+' '+member.id+' impactTruth')
+    if(look?.impactTruth) assert(['brokenPot','tornShoe'].includes(look.model)&&[look.impactTruth].flat().every(truth=>data.truths.includes(truth)),file+' '+member.id+' impactTruth')
     if(look?.model==='scale'){
       for(const id of [look.left,look.right]){
         if(!id) continue
@@ -247,6 +251,9 @@ const cases = files.map(file => {
   }
   for(const {id,look} of data.cast){
     if(look?.model==='yarn'&&look.under) assert(coats[0]?.look.donkey===look.under,file+' '+id+' under')
+    if(look?.model==='tornShoe'){
+      for(const person of [look.left,look.right,look.heldBy]) assert(members.get(person)?.look.kind==='person',file+' '+id+' '+person)
+    }
     if(look?.model==='peg'&&look.heldBy) assert(members.get(look.heldBy)?.look.kind==='person',file+' '+id+' heldBy')
   }
   validateCueFields(data)
@@ -351,7 +358,7 @@ const cases = files.map(file => {
     }
   }
   const reactions = [...Object.values(data.scene).flatMap(group=>Object.values(group)), ...Object.values(data.follow)]
-  for (const entry of [...reactions,...Object.values(data.next)].flat(2)) validateAfter(entry)
+  for (const entry of [...reactions,...Object.values(data.next),...data.replies??[]].flat(2)) validateAfter(entry)
   for (const item of Object.values(data.items)) if (item.show) validateAfter(item.show)
   if (data.readings) {
     const readingIds = Object.keys(data.readings)

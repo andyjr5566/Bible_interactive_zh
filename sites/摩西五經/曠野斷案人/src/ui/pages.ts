@@ -37,7 +37,11 @@ export function lines(c:Case,s:State,dialogue:State['dialogue']) {
   return dialogue.map(([who,text])=>`<p>${ribbon(c,who)}${words(s,text)}</p>`).join('')
 }
 export function options(c:Case,s:State) {
-  return c.slots[s.slotOn][1]
+  const [slot,choices]=c.slots[s.slotOn]
+  const swap=s.original && c.swaps[s.swap]
+  if(slot!=='who'||!swap||!swap.names&&!swap.omit) return choices
+  return Object.fromEntries(Object.entries(choices).filter(([id])=>!swap.omit?.includes(id))
+    .map(([id,label])=>[id,swap.names?.[id]??label]))
 }
 function sentence(template:string,values:string[],index:number,action:string,wrong:string[] = []) {
   return '<div class="sentence">'+template.replace(/([^{}，。！？、；：」』]*)\{(\d+)\}([，。！？、；：」』]*)/g,(_,before,id,after)=>
@@ -46,7 +50,8 @@ function sentence(template:string,values:string[],index:number,action:string,wro
 function summary(c:Case,s:State) {
   const changed = s.filed.filter((id,i)=>id!==c.correct[i]).length
   const count = ['零','一','兩','三'][changed] ?? changed
-  const opening = c.happened+'。'+(s.original ? '這次換了'+count+'件事：' : '亞倫寫好了：')
+  const happened=s.original && c.swaps[s.swap].happened
+  const opening = (happened || c.happened+'。')+(s.original ? '這次換了'+count+'件事：' : '亞倫寫好了：')
   const facts = s.filed.map((id,i)=>{
     const text = c.readings[id].text
     return s.original && id!==c.correct[i] ? '<strong class="difference">'+text+'</strong>' : text
@@ -93,7 +98,7 @@ export function folder(c:Case,s:State) {
     content = '<p>先寫下事情經過，才能判。</p>'+button('goFacts','去查明','facts')
   } else {
     const law = c.laws[s.verdict[c.slots[0][0]]]
-    content = sentence(c.verdictSentence,c.slots.map(([key,names])=>names[s.verdict[key]]),s.slotOn,'slot',s.flags.map(key=>String(c.slots.findIndex(([slot])=>slot===key))))+
+    content = sentence(c.verdictSentence,c.slots.map(([key,names])=>key==='who' && s.original && c.swaps[s.swap].names?.[s.verdict[key]] || names[s.verdict[key]]),s.slotOn,'slot',s.flags.map(key=>String(c.slots.findIndex(([slot])=>slot===key))))+
       '<div class="tray">'+Object.entries(options(c,s)).map(([id,label])=>
         button('fill',label+(s.slotOn===0?'<small>'+c.laws[id].use+'</small>':''),id,s.verdict[c.slots[s.slotOn][0]]===id)).join('')+'</div>' 
     footer = s.jokePending ? '<div class="joke-choice">'+button('confirmJoke','就這樣判！','',true)+button('cancelJoke','我再想想')+'</div>' : button('judge','宣判','',true,c.slots.some(([key])=>!s.verdict[key]))

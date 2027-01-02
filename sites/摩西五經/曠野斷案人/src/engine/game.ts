@@ -74,7 +74,7 @@ export interface Case {
   solutions: string[][]
   next: MapOf<Ending | Ending[]>
   success: Ending & { slot:string, variants:MapOf<Scene[]> }
-  swaps: {label:string, truth:string, facts:string[], law:string, link?:string, decision:string, solution?:string[], ending?:Ending}[]
+  swaps: {label:string, truth:string, facts:string[], law:string, link?:string, decision:string, solution?:string[], ending?:Ending, names?:MapOf<string>, omit?:string[], happened?:string}[]
   stamps: [string,string,string?][]
   titles: string[]
   best: [string,string,string][]
@@ -83,7 +83,7 @@ export interface Case {
   jokes?: Joke[]
   jokeCommon?: JokeCommon
   /** 選的律法和〈查明〉對不上時亞倫說的話；每一種都要有，測試會查。when 沒寫就是原本的案情。 */
-  replies?: {law:string, facts:string[], when?:string, again:Line[]}[]
+  replies?: (After & {law:string, facts:string[], when?:string, again:Line[]})[]
 }
 export const cases = data as unknown as Case[]
 export const active = (entry: Conditional, truth:string) => !entry.when || entry.when === truth
@@ -108,7 +108,7 @@ export function checkFacts(c:Case, facts:string[], truth=c.truths[0]) {
 function calmResponse(c:Case):Line[]{
   return [['亞倫',c.calm??'這一案，請再想一想。']]
 }
-function lawConflict(c:Case, law:string, facts:string[], truth:string) {
+function lawConflict(c:Case, law:string, facts:string[], truth:string, state?:State) {
   const rule = c.rules.find(r => Object.keys(r.match ?? {}).length===1 && r.match?.law && match(r,{law},truth))
   if (rule?.again) return {again:c.tone==='莊重'?calmResponse(c):rule.again,flags:[c.slots[0][0]],factFlags:[]}
   if (!rule?.needs) return
@@ -118,7 +118,11 @@ function lawConflict(c:Case, law:string, facts:string[], truth:string) {
   const goal = c.swaps.find(swap=>swap.truth===truth)?.facts ?? c.correct
   const factFlags = truth===c.truths[0] ? wrong.filter(i=>needs[i]===goal[i]) : []
   // 每一種對不上都由案子自己寫回話，不可以用條件拼句子：拼出來會變成「經文說的是繩子」這種沒有的事。
-  const reply = c.replies?.find(r=>r.law===law && (r.when??c.truths[0])===truth && r.facts.every((id,i)=>id===facts[i]))
+  const matches = (r:NonNullable<Case['replies']>[number]) =>
+    r.law===law && (r.when??c.truths[0])===truth && r.facts.every((id,i)=>id===facts[i])
+  // 舊案沿用第一則相符的回話。只有明確符合條件時才優先使用另一則。
+  const conditional = state && c.replies?.find(r=>r.after && matches(r) && matchesAfter(state,r))
+  const reply = conditional ?? c.replies?.find(r=>!r.after && matches(r))
   const again:Line[] = reply?.again ?? calmResponse(c)
   return {again,flags:factFlags.length?[]:[c.slots[0][0]],factFlags}
 }
@@ -130,8 +134,8 @@ export function lawSolutions(c:Case,law:string,truth:string){
   return truth===c.truths[0]?c.solutions.filter(row=>row[0]===law):solution?.[0]===law?[solution]:rows
 }
 
-export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.truths[0]):{again?:Line[],flags:string[],factFlags:number[],win?:boolean,next?:string} {
-  const conflict = lawConflict(c,verdict.law,facts,truth)
+export function judge(c:Case, verdict:MapOf<string>, facts:string[], truth=c.truths[0], state?:State):{again?:Line[],flags:string[],factFlags:number[],win?:boolean,next?:string} {
+  const conflict = lawConflict(c,verdict.law,facts,truth,state)
   if (conflict) return conflict
   const values:MapOf<unknown>={...facts,...verdict}
   const rule = c.rules.find(r => !r.needs && match(r, values, truth))
@@ -251,7 +255,7 @@ function readState(c:Case,saved:string|null,strict:boolean):State|null {
     if (['acting','result'].includes(s.phase) && (!s.filed.length ||
         c.slots.some(([key])=>!s.verdict[key]) || (!s.original && !s.next && !c.success.variants[s.verdict[c.success.slot]]))) return null
     if (s.tab==='verdict' && s.filed.length && !s.verdict[c.slots[0][0]]) return null
-    if (s.original && s.phase==='acting' && !judge(c,s.verdict,s.filed,s.truth).win) return null
+    if (s.original && s.phase==='acting' && !judge(c,s.verdict,s.filed,s.truth,s).win) return null
     s.completed = s.completed.filter(truth=>c.swaps.some(swap=>swap.truth===truth && swap.ending))
     return s
   } catch { return null }
@@ -440,7 +444,7 @@ export function chooseLaw(c:Case,s:State,id:string) {
   if (s.verdict[key]!==id) s.flags = []
   s.verdict[key] = id
   s.jokePending=''
-  const conflict = lawConflict(c,id,s.filed,s.truth)
+  const conflict = lawConflict(c,id,s.filed,s.truth,s)
   s.verdictSaid = conflict?.again ?? null
   s.factFlags = conflict?.factFlags ?? []
   s.flags = conflict?.flags ?? s.flags.filter(flag=>flag!==key)
@@ -468,7 +472,7 @@ export function fill(c:Case,s:State,id:string) {
 }
 const wrongKey=(c:Case,s:State) => JSON.stringify([s.truth,c.slots.map(([key])=>s.verdict[key])])
 export function decide(c:Case,s:State,allowJoke=false) {
-  const result = judge(c,s.verdict,s.filed,s.truth)
+  const result = judge(c,s.verdict,s.filed,s.truth,s)
   if(c.tone==='莊重'&&allowJoke&&!result.factFlags.length){
     s.jokePending='confirm'
     s.verdictSaid=null
@@ -536,7 +540,7 @@ export function endJoke(c:Case,s:State,store=true) {
     localStorage.setItem(key,JSON.stringify(records))
   } catch { /* local storage may be unavailable */ }
   s.phase='play'; s.tab='verdict'; s.jokeAfter=''; s.jokeShow=[]; s.jokeCurrent=''
-  const result=judge(c,s.verdict,s.filed,s.truth)
+  const result=judge(c,s.verdict,s.filed,s.truth,s)
   s.verdictSaid=[['亞倫',after],...(result.again??[])]
   s.dialogue=[...s.verdictSaid]
   s.lastWrong=wrongKey(c,s)

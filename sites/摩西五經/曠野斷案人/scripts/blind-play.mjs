@@ -74,7 +74,8 @@ async function write(id, out, path) {
     const wrong = game.checkFacts(c, facts, truth)
     if (wrong) { lines = wrong.again; where = wrong.slots.map(i => '第' + (i + 1) + '題') }
     else {
-      const state = { phase: 'play', tab: 'law', filed: facts.map((name, i) => c.cards[name].reads[i]), truth, verdict: {}, flags: [], factFlags: [], stuck: 0 }
+      const state = { phase: 'play', tab: 'law', filed: facts.map((name, i) => c.cards[name].reads[i]), truth, verdict: {}, flags: [], factFlags: [], stuck: 0,
+        cards: names, asked: [], items: [], confess: c.cast.map(m => m.id), times: {} }
       game.chooseLaw(c, state, law)
       const only = { again: state.verdictSaid, factFlags: state.factFlags }
       if (!only?.again) return
