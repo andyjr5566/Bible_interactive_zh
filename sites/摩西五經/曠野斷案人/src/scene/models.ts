@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {wolfProp} from './wolf'
 import {tornShoe} from './weddingProps'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
@@ -309,6 +310,7 @@ export function model(models:Models,look:Look) {
     if(look.model==='brassHandle')return brassHandle()
     if(look.model==='wheatSacks') return wheatSacks()
     if(look.model==='chaff') return chaff()
+    if(look.model==='wolfPad'||look.model==='wolfCloth')return wolfProp(look.model==='wolfPad')
     if(look.model==='tornShoe') return tornShoe()
     if(look.model==='mound') return mound()
     const built=handmade(look)

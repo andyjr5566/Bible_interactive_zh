@@ -17,7 +17,7 @@ import type { Shot, ShotOptions, Probe } from './contract'
 
 const mix=T.MathUtils.lerp
 const pi=Math.PI
-export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,options:ShotOptions,now:()=>number,tall=false,wedding?:Wedding){
+export function performanceFor(actors:Map<string,Actor>,rope:T.Mesh,shot:Shot,options:ShotOptions,now:()=>number,tall=false,wedding?:Wedding|import('./wolf').Wolf){
   const subjects:Actor[]=[]
   const covered=shot.do==='sit'?[...actors.values()].find(actor=>
     actor.root.visible&&actor.member.look.kind==='thing'&&actor.member.look.model==='well'&&

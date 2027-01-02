@@ -34,7 +34,8 @@ async function write(id, out, path) {
   const game = await engine()
   mkdirSync(out, { recursive: true })
   const answers = { id, title: c.title, version: hash(c), questions: c.questions, cards: {}, replies: [], scenes: [] }
-  const names = Object.keys(c.cards).sort((x, y) => hash(x).localeCompare(hash(y))) // 打散，不讓順序洩漏答案
+  const names = Object.keys(c.cards).filter(x => !c.cards[x].when || c.cards[x].when === c.truths[0]) // 假設情況才有的字卡，審這一案時拿不到
+    .sort((x, y) => hash(x).localeCompare(hash(y))) // 打散，不讓順序洩漏答案
   const number = Object.fromEntries(names.map((name, i) => [name, 'K' + (i + 1)]))
   const from = card => c.cards[card].from === '你' ? '你看到的' : c.cards[card].from + '說'
   const cards = names.map(name => `${number[name]}（${from(name)}）${c.cards[name].text}`).join('\n')

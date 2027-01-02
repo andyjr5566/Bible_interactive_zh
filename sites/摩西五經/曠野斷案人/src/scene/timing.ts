@@ -16,7 +16,7 @@ export function duration(shot:Shot,lines:EndingLine[]) {
     carryPot:4.6,serveSoup:2,waitSoup:2.8,inspectBreak:1.4,cloudClaims:3,rehearse:3,checkMarks:3.6,
     passCoat:2.8,offerBread:1.6,pickPen:2.4,
     liftTogether:4.8,liftAlone:3.8,wipeFaces:1.8,detour:3.6,doorPile:1.8,handReins:3.4,relay:1.3,
-    chase:3.6,trail:3.6,release:2.4,halfCoat:1.3,laundry:2.4,roll:4.2,sit:2.8,sitScale:2.6,weighBeans:1.3,pair:1.3,solo:1.3,wide:1.3,night:1.4}[shot.do]
+    chase:3.6,trail:3.6,release:2.4,halfCoat:1.3,laundry:2.4,roll:4.2,sit:2.8,sitScale:2.6,weighBeans:1.3,pair:1.3,solo:1.3,wide:1.3,night:1.4,wolfLead:3.8,wolfSew:4.3,wolfWake:4.2,wolfEnd:2.6,wolfRags:2.3,wolfSleep:2.3,wolfProof:2.4}[shot.do]
   let end=0
   const cues=lines.map(line=>{
     const [,text,cue]=line

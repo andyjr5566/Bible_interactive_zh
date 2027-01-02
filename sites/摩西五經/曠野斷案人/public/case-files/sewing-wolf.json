@@ -1,0 +1,4471 @@
+{
+  "id": "sewing-wolf",
+  "status": "draft",
+  "level": 1,
+  "law": "ex22-12",
+  "title": "會縫針線的野狼",
+  "number": "第十五案",
+  "follows": "three-year-newlywed",
+  "tone": "輕鬆",
+  "crowdName": "排隊的人",
+  "truths": [
+    "stolen",
+    "torn",
+    "dead"
+  ],
+  "opening": "第十五案：會縫針線的野狼",
+  "story": [
+    "驢主人免費把灰驢託給看守的人看著。",
+    "昨天下午，灰驢不見了，只剩一塊灰布。",
+    "看守的人說驢被野狼吃了，驢主人不信。",
+    "看守的人該不該賠這頭驢？摩西，你來審。"
+  ],
+  "intro": [
+    [
+      "驢主人",
+      "摩西！我託他的灰驢不見了，他只還我破布！",
+      {
+        "mood": "angry",
+        "act": "wobble",
+        "frame": "whole"
+      }
+    ],
+    [
+      "看守的人",
+      "昨天下午大野狼衝來，一口吞下，只剩這塊皮！",
+      {
+        "mood": "smug",
+        "act": "shrug"
+      }
+    ],
+    [
+      "亞倫",
+      "連一根骨頭都沒剩？牠吃得真乾淨。",
+      {
+        "mood": "tired",
+        "act": "cough"
+      }
+    ],
+    [
+      "排隊的人",
+      "連毛都舔光了？",
+      {
+        "crowd": "laugh"
+      }
+    ]
+  ],
+  "book": "出埃及記",
+  "openingVerse": {
+    "ref": "出 18:16",
+    "chapter": 18,
+    "verses": [
+      16
+    ],
+    "text": "他們有事的時候就到我這裡來，我便在兩造之間施行審判；我又叫他們知道神的律例和法度。"
+  },
+  "laws": {
+    "10": {
+      "ref": "出 22:10–11",
+      "use": "託人看守的牲畜死了，沒有人看見",
+      "marks": [
+        "交付鄰舍看守",
+        "無人看見"
+      ],
+      "chapter": 22,
+      "verses": [
+        10,
+        11
+      ],
+      "text": "人若將驢，或牛，或羊，或別的牲畜，交付鄰舍看守，牲畜或死，或受傷，或被趕去，無人看見，那看守的人要憑著耶和華起誓，手裡未曾拿鄰舍的物，本主就要罷休，看守的人不必賠還。"
+    },
+    "12": {
+      "ref": "出 22:12",
+      "use": "託人看守的牲畜被偷了",
+      "marks": [
+        "從看守的那裡被偷去",
+        "賠還本主"
+      ],
+      "chapter": 22,
+      "verses": [
+        12
+      ],
+      "text": "牲畜若從看守的那裡被偷去，他就要賠還本主；"
+    },
+    "13": {
+      "ref": "出 22:13",
+      "use": "託人看守的牲畜被野獸撕碎，帶來證據",
+      "marks": [
+        "被野獸撕碎",
+        "帶來當作證據",
+        "不必賠還"
+      ],
+      "chapter": 22,
+      "verses": [
+        13
+      ],
+      "text": "若被野獸撕碎，看守的要帶來當作證據，所撕的不必賠還。"
+    },
+    "14": {
+      "ref": "出 22:14",
+      "use": "向人借的牲畜死了，主人不在旁邊",
+      "marks": [
+        "向鄰舍借",
+        "總要賠還"
+      ],
+      "chapter": 22,
+      "verses": [
+        14
+      ],
+      "text": "人若向鄰舍借什麼，所借的或受傷，或死，本主沒有同在一處，借的人總要賠還；"
+    }
+  },
+  "happened": "免費託人看守的灰驢不見了，看守的人拿出一塊灰布，說驢被野狼吃了。",
+  "lawAsk": "先看灰布是什麼，再查驢怎麼不見的。",
+  "lawNote": "「所撕的不必賠還」指真的被野獸咬死，帶回證明就不用賠。",
+  "account": {
+    "events": [
+      [
+        "在吵什麼",
+        "驢主人免費託看守的人顧灰驢，昨天下午驢不見了，他拿灰布說被狼吃了。"
+      ],
+      [
+        "昨天下午",
+        "看守的人坐在灰墊子上靠樹睡著、大聲打呼，陌生人牽走了白耳尖的灰驢。"
+      ],
+      [
+        "醒來之後",
+        "他知道驢被偷要賠，就從灰墊子割下一塊布，想假裝是被野獸撕碎的驢皮。"
+      ],
+      [
+        "怎麼查出來",
+        "布邊平整、背面有補丁針線，和墊子缺口相同。牧童聽見打呼，也看見有人牽走驢。"
+      ],
+      [
+        "為何說謊",
+        "他怕賠還灰驢，就想靠「被野獸撕碎有證據就不必賠」那條混過去。"
+      ]
+    ],
+    "point": "要查清牲畜是被人偷走，還是真的被野獸撕碎。"
+  },
+  "cast": [
+    {
+      "id": "keeper",
+      "mood": "smug",
+      "place": {
+        "wide": [
+          0.65,
+          0,
+          0,
+          0
+        ],
+        "tall": [
+          0.65,
+          0,
+          0,
+          0
+        ]
+      },
+      "name": "看守的人",
+      "spot": "right",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#6a7459",
+        "sash": "#c9a66b",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy"
+      },
+      "evidence": false
+    },
+    {
+      "id": "owner",
+      "mood": "angry",
+      "place": {
+        "wide": [
+          -1.06,
+          0,
+          0,
+          0
+        ],
+        "tall": [
+          -1.06,
+          0,
+          0,
+          0
+        ]
+      },
+      "name": "驢主人",
+      "spot": "left",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#7a5c85",
+        "sash": "#dbc376",
+        "skin": "#c48f65",
+        "hair": "short",
+        "hairColor": "#3a2d25",
+        "beard": "none",
+        "brows": "thick"
+      },
+      "evidence": false
+    },
+    {
+      "id": "boy",
+      "mood": "calm",
+      "place": {
+        "wide": [
+          2.26,
+          0,
+          -0.45,
+          0
+        ],
+        "tall": [
+          2.26,
+          0,
+          -0.45,
+          0
+        ]
+      },
+      "name": "牧童",
+      "spot": "rightBack",
+      "look": {
+        "kind": "person",
+        "body": "child",
+        "robe": "#b09164",
+        "sash": "#6b5a45",
+        "skin": "#b87d52",
+        "hair": "curly",
+        "hairColor": "#443328",
+        "beard": "none",
+        "brows": "thin"
+      },
+      "evidence": false
+    },
+    {
+      "id": "aaron",
+      "mood": "tired",
+      "place": {
+        "wide": [
+          -2.44,
+          0,
+          -0.45,
+          0
+        ],
+        "tall": [
+          -2.44,
+          0,
+          -0.45,
+          0
+        ]
+      },
+      "name": "亞倫",
+      "spot": "leftBack",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#d6cbb8",
+        "sash": "#465d82",
+        "skin": "#b9825a",
+        "hair": "wrap",
+        "hairColor": "#69625b",
+        "beard": "long",
+        "brows": "thick",
+        "extras": [
+          "pen"
+        ]
+      },
+      "evidence": false
+    },
+    {
+      "id": "scrap",
+      "place": {
+        "wide": [
+          -0.5,
+          0,
+          1.15,
+          0
+        ],
+        "tall": [
+          -0.5,
+          0,
+          1.15,
+          0
+        ]
+      },
+      "name": "灰布",
+      "spot": "center",
+      "look": {
+        "kind": "thing",
+        "model": "wolfCloth"
+      },
+      "evidence": true
+    },
+    {
+      "id": "pad",
+      "name": "灰墊子",
+      "spot": "right",
+      "look": {
+        "kind": "thing",
+        "model": "wolfPad"
+      },
+      "place": {
+        "wide": [
+          0.65,
+          0,
+          0,
+          0
+        ],
+        "tall": [
+          0.65,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "other",
+      "name": "新驢",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "donkey",
+        "coat": "#927d65",
+        "dead": false
+      },
+      "evidence": false
+    },
+    {
+      "id": "body",
+      "name": "灰驢",
+      "spot": "offstage",
+      "look": {
+        "kind": "animal",
+        "model": "donkey",
+        "coat": "#807f78",
+        "dead": true
+      }
+    },
+    {
+      "id": "judge",
+      "place": {
+        "wide": [
+          -3.65,
+          0.43,
+          1.28,
+          1.05
+        ],
+        "tall": [
+          -1.18,
+          0.43,
+          2.95,
+          0.45
+        ]
+      },
+      "name": "",
+      "spot": "judge",
+      "look": {
+        "kind": "person",
+        "body": "old",
+        "robe": "#bb793d",
+        "sash": "#396b82",
+        "hair": "short",
+        "hairColor": "#e6d9bd",
+        "skin": "#bd8357",
+        "beard": "long",
+        "brows": "bushy"
+      }
+    },
+    {
+      "id": "queue0",
+      "mood": "calm",
+      "name": "排隊的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#927640",
+        "sash": "#c9a66b",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy"
+      },
+      "evidence": false
+    },
+    {
+      "id": "queue1",
+      "mood": "calm",
+      "name": "排隊的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#795849",
+        "sash": "#dbc376",
+        "skin": "#c48f65",
+        "hair": "short",
+        "hairColor": "#3a2d25",
+        "beard": "none",
+        "brows": "thick"
+      },
+      "evidence": false
+    },
+    {
+      "id": "queue2",
+      "mood": "calm",
+      "name": "排隊的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#587071",
+        "sash": "#c9a66b",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy"
+      },
+      "evidence": false
+    },
+    {
+      "id": "queue3",
+      "mood": "calm",
+      "name": "排隊的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "slim",
+        "robe": "#a1543c",
+        "sash": "#dbc376",
+        "skin": "#c48f65",
+        "hair": "short",
+        "hairColor": "#3a2d25",
+        "beard": "none",
+        "brows": "thick"
+      },
+      "evidence": false
+    },
+    {
+      "id": "queue4",
+      "mood": "calm",
+      "name": "排隊的人",
+      "spot": "offstage",
+      "look": {
+        "kind": "person",
+        "body": "round",
+        "robe": "#747a4b",
+        "sash": "#c9a66b",
+        "skin": "#bd8357",
+        "hair": "wrap",
+        "hairColor": "#48372c",
+        "beard": "mustache",
+        "brows": "bushy"
+      },
+      "evidence": false
+    }
+  ],
+  "targets": {
+    "keeper": "看守的人",
+    "owner": "驢主人",
+    "boy": "牧童",
+    "aaron": "亞倫",
+    "scrap": "灰布",
+    "pad": "灰墊子"
+  },
+  "verbs": {
+    "look": "看",
+    "ask": "問",
+    "touch": "摸",
+    "show": "拿給他看"
+  },
+  "items": {
+    "scrap": "灰布"
+  },
+  "scene": {
+    "look": {
+      "keeper": [
+        {
+          "lines": [
+            [
+              "",
+              "他坐在墊子上眼皮打架，又打了個哈欠。",
+              {
+                "mood": "tired",
+                "act": "shake",
+                "on": "keeper",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "我昨天下午追那隻野狼追太累啦！",
+              {
+                "mood": "guilty",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他偷偷把腳往墊子裡面縮了一點。",
+              {
+                "mood": "guilty",
+                "act": "flinch",
+                "on": "keeper",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "別一直看我，我看著灰布就想睡覺。",
+              {
+                "mood": "tired",
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他還抱著破墊子，這回不敢打呼了。",
+              {
+                "mood": "tired",
+                "act": "flinch",
+                "on": "keeper",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "owner": [
+        {
+          "lines": [
+            [
+              "",
+              "驢主人紅著眼眶，手裡攥著空繩子。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "owner",
+                "frame": "whole"
+              }
+            ],
+            [
+              "驢主人",
+              "我只看了一眼就快哭了，沒敢把那塊布翻過來。",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他攥緊空繩子，越看那塊灰布越生氣。",
+              {
+                "mood": "angry",
+                "act": "stare",
+                "on": "owner",
+                "frame": "whole"
+              }
+            ],
+            [
+              "驢主人",
+              "這布舊成這樣，哪像我的灰驢！",
+              {
+                "mood": "angry",
+                "act": "shake"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "氣死我了，早知道我自己牽著顧！",
+              {
+                "mood": "angry",
+                "act": "shake"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "boy": [
+        {
+          "lines": [
+            [
+              "",
+              "小牧童眨著眼，一臉有話想說的樣子。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "boy",
+                "frame": "whole"
+              }
+            ],
+            [
+              "牧童",
+              "摩西！我昨天下午看得很清楚喔！",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "牧童站得直直的，一雙眼睛亮晶晶的。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "boy",
+                "frame": "whole"
+              }
+            ],
+            [
+              "牧童",
+              "有什麼想知道的，你再問我就是了。",
+              {
+                "mood": "calm",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "牧童鬆了一口氣，露出大大的笑容。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "boy",
+                "frame": "whole"
+              }
+            ],
+            [
+              "牧童",
+              "我就說我聽見的是打呼，不是狼叫！",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我正記著呢，這一筆還沒寫完。",
+              {
+                "mood": "tired",
+                "act": "stare"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "我只是在記案子，你去看看人跟東西吧。",
+              {
+                "mood": "tired",
+                "act": "nod"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "差點就把「野狼會縫布」記下來了。",
+              {
+                "mood": "tired",
+                "act": "sweat"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "scrap": [
+        {
+          "lines": [
+            [
+              "",
+              "灰布邊緣切得平平整整，不像牙齒咬的。",
+              {
+                "mood": "shock",
+                "act": "stare",
+                "on": "scrap",
+                "frame": "whole",
+                "judge": "shock"
+              }
+            ],
+            [
+              "看守的人",
+              "那隻狼的牙齒長得比較齊嘛！",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ]
+          ],
+          "cards": [
+            "cut"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "灰布攤在木架上，邊緣沒有一根毛。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "木架上空空的，那塊灰布已經在你手上了。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "item/scrap",
+          "cards": [
+            "cut"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "看守的人",
+              "那塊灰布還在你手裡。",
+              {
+                "mood": "cry",
+                "act": "lookAway"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "pad": [
+        {
+          "lines": [
+            [
+              "",
+              "看守的人緊緊坐在灰墊子上，怎麼都不起來。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "別盯著我，地上好燙，我坐著就好！",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他還死死壓著墊子，不敢站起身。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "我腳痠啦，讓我多坐一會兒不行嗎！",
+              {
+                "mood": "guilty",
+                "act": "flinch"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "他低著頭，還坐在灰墊子上。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ]
+    },
+    "ask": {
+      "keeper": [
+        {
+          "lines": [
+            [
+              "看守的人",
+              "這塊是真驢皮，野狼咬剩的！",
+              {
+                "mood": "smug",
+                "act": "point"
+              }
+            ],
+            [
+              "",
+              "他講到一半打起哈欠，眼皮掉了又彈開。",
+              {
+                "mood": "calm",
+                "act": "nap",
+                "pause": 2400,
+                "on": "keeper",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "哈啊……昨天下午那狼，一口把驢吃光！",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ],
+          "cards": [
+            "hide",
+            "wolf"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "看守的人",
+              "我說過了嘛，這塊布真是驢皮！",
+              {
+                "mood": "guilty",
+                "act": "shake"
+              }
+            ],
+            [
+              "看守的人",
+              "快判不用賠，我還要回去補眠呢！",
+              {
+                "mood": "smug",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "看守的人",
+              "我醒來時，驢已經不見了。",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ],
+            [
+              "看守的人",
+              "我先前那番話全是瞎編的。",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ]
+          ],
+          "after": "confess/keeper",
+          "cards": [
+            "hide",
+            "wolf"
+          ]
+        }
+      ],
+      "owner": [
+        {
+          "lines": [
+            [
+              "驢主人",
+              "我是免費託他看著的，不是借他騎去用的。",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ],
+            [
+              "驢主人",
+              "他當時答應會幫我看好這頭灰驢。",
+              {
+                "mood": "angry",
+                "act": "shake"
+              }
+            ],
+            [
+              "亞倫",
+              "不是借的，是託他看守。我記清楚了。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "我家那頭灰驢真好認……",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ],
+            [
+              "驢主人",
+              "牠一隻耳朵尖上，有一撮白毛呢！",
+              {
+                "mood": "cry",
+                "act": "nod"
+              }
+            ]
+          ],
+          "cards": [
+            "ear"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "竟然敢拿破墊子騙我，氣死我了！",
+              {
+                "mood": "angry",
+                "act": "shake"
+              }
+            ],
+            [
+              "驢主人",
+              "摩西，快按律法判他怎麼賠吧！",
+              {
+                "mood": "angry",
+                "act": "point"
+              }
+            ],
+            [
+              "驢主人",
+              "我家那頭灰驢真好認……",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ],
+            [
+              "驢主人",
+              "牠一隻耳朵尖上，有一撮白毛呢！",
+              {
+                "mood": "cry",
+                "act": "nod"
+              }
+            ]
+          ],
+          "after": "confess/keeper",
+          "cards": [
+            "ear"
+          ]
+        }
+      ],
+      "boy": [
+        {
+          "lines": [
+            [
+              "牧童",
+              "昨天下午，我聽見樹下有人大聲打呼。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ],
+            [
+              "牧童",
+              "還遠遠看見陌生人牽走一頭灰驢，耳朵尖白的。",
+              {
+                "mood": "calm",
+                "act": "point"
+              }
+            ],
+            [
+              "牧童",
+              "我沒聽見狼叫，也不認得那是誰家的驢。",
+              {
+                "mood": "calm",
+                "act": "shake"
+              }
+            ],
+            [
+              "看守的人",
+              "小孩別亂講，我那是裝睡等野狼上鉤！",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ],
+          "cards": [
+            "saw"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牧童",
+              "我只看見灰驢耳朵尖白的，不認識主人。",
+              {
+                "mood": "calm",
+                "act": "shake"
+              }
+            ],
+            [
+              "牧童",
+              "對了，那人往山谷走了，我哪敢追嘛。",
+              {
+                "mood": "guilty",
+                "act": "flinch"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牧童",
+              "昨天下午，我聽見樹下有人大聲打呼。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ],
+            [
+              "牧童",
+              "還遠遠看見陌生人牽走一頭灰驢，耳朵尖白的。",
+              {
+                "mood": "calm",
+                "act": "point"
+              }
+            ],
+            [
+              "牧童",
+              "我沒聽見狼叫，也不認得那是誰家的驢。",
+              {
+                "mood": "calm",
+                "act": "shake"
+              }
+            ]
+          ],
+          "after": "confess/keeper",
+          "cards": [
+            "saw"
+          ]
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "灰布、灰墊子、牧童和驢主人，還有沒查的喔。",
+              {
+                "mood": "calm",
+                "act": "point"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "還有哪一樣沒查過？",
+              {
+                "mood": "tired",
+                "act": "stare"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "能看的都看過了，拿那塊布去問看守的人吧。",
+              {
+                "mood": "smug",
+                "act": "nod"
+              }
+            ]
+          ],
+          "after": [
+            "card/cut",
+            "card/thread",
+            "card/ear",
+            "card/saw",
+            "card/pad"
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "事情都清楚了，摩西，現在可以斷案了。",
+              {
+                "mood": "calm",
+                "act": "nod"
+              }
+            ]
+          ],
+          "after": "confess/keeper",
+          "tips": true
+        }
+      ],
+      "scrap": [
+        {
+          "lines": [
+            [
+              "",
+              "灰布一動也不動，當然不會回答。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "你等了一會兒，灰布還是沒出聲。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "灰布在你手裡，還是不會說話。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "item/scrap"
+        }
+      ],
+      "pad": [
+        {
+          "lines": [
+            [
+              "",
+              "灰墊子厚厚軟軟的，一句話也不會說。",
+              {
+                "mood": "calm",
+                "act": "shake",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "墊子還是安安靜靜，倒是他又打了個哈欠。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "灰墊子靜靜托著看守的人。",
+              {
+                "mood": "calm",
+                "act": "stare",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ]
+    },
+    "touch": {
+      "keeper": [
+        {
+          "lines": [
+            [
+              "看守的人",
+              "別推我，一晃動我身下就露風啦！",
+              {
+                "mood": "guilty",
+                "act": "flinch"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "看守的人",
+              "別碰了，我腳痠，真的不想站起來！",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "看守的人",
+              "別碰我啦，我承認了，不要再逼我了！",
+              {
+                "mood": "cry",
+                "act": "flinch"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "owner": [
+        {
+          "lines": [
+            [
+              "驢主人",
+              "我家那頭灰驢真好認……",
+              {
+                "mood": "cry",
+                "act": "shake"
+              }
+            ],
+            [
+              "驢主人",
+              "牠一隻耳朵尖上，有一撮白毛呢！",
+              {
+                "mood": "cry",
+                "act": "nod"
+              }
+            ]
+          ],
+          "cards": [
+            "ear"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "別拍我肩啦，快幫我問清楚驢去哪了！",
+              {
+                "mood": "cry",
+                "act": "stepBack"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "驢主人",
+              "別摸我啦，我又不是那頭灰驢！",
+              {
+                "mood": "angry",
+                "act": "flinch"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "boy": [
+        {
+          "lines": [
+            [
+              "牧童",
+              "我身上只有一點草屑。",
+              {
+                "mood": "calm",
+                "act": "shrug"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牧童",
+              "別揉我頭啦，我都沒有亂講話喔！",
+              {
+                "mood": "calm",
+                "act": "flinch"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "牧童",
+              "喂，癢死了！我又沒打呼睡覺！",
+              {
+                "mood": "shock",
+                "act": "sweat"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "aaron": [
+        {
+          "lines": [
+            [
+              "亞倫",
+              "別摸我，我這件袍子可不是驢皮。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "再摸我也不會變成灰驢喔。",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ],
+          "tips": true
+        },
+        {
+          "lines": [
+            [
+              "亞倫",
+              "別戳我啦，我的筆要掉地上了！",
+              {
+                "mood": "shock",
+                "act": "flinch"
+              }
+            ]
+          ],
+          "after": "confess/keeper"
+        }
+      ],
+      "scrap": [
+        {
+          "lines": [
+            [
+              "",
+              "你拿起灰布翻面，背面有一排補丁針線。",
+              {
+                "mood": "shock",
+                "act": "flip",
+                "on": "scrap",
+                "frame": "whole",
+                "pause": 3100
+              }
+            ],
+            [
+              "排隊的人",
+              "……",
+              {
+                "crowd": "hush"
+              }
+            ],
+            [
+              "看守的人",
+              "那是……野狼吃飽順手縫的！",
+              {
+                "mood": "guilty",
+                "act": "flinch"
+              }
+            ],
+            [
+              "亞倫",
+              "會做針線的野狼，我記下來了。",
+              {
+                "mood": "tired",
+                "act": "cough"
+              }
+            ]
+          ],
+          "item": "scrap",
+          "cards": [
+            "thread"
+          ],
+          "hide": [
+            "scrap"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "你摸了摸手裡的灰布，針腳硬硬的。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "手指順著那排針腳摸到布邊。",
+              {
+                "mood": "calm",
+                "act": "nod",
+                "on": "scrap",
+                "frame": "whole"
+              }
+            ]
+          ]
+        }
+      ],
+      "pad": [
+        {
+          "lines": [
+            [
+              "",
+              "你拉開一角，墊子缺一塊，形狀像極灰布。",
+              {
+                "mood": "shock",
+                "act": "liftPad",
+                "on": "pad",
+                "frame": "whole",
+                "pause": 3000
+              }
+            ],
+            [
+              "",
+              "缺口旁邊，還有跟灰布一樣的補丁針線。",
+              {
+                "mood": "shock",
+                "act": "point",
+                "on": "pad",
+                "frame": "whole"
+              }
+            ],
+            [
+              "看守的人",
+              "那也是野狼啃的，順便啃了我墊子！",
+              {
+                "mood": "guilty",
+                "act": "sweat"
+              }
+            ]
+          ],
+          "cards": [
+            "pad"
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "缺口和針線就在眼前，他不敢再往那邊看。",
+              {
+                "mood": "calm",
+                "act": "liftPad",
+                "on": "pad",
+                "frame": "whole",
+                "pause": 3000
+              }
+            ],
+            [
+              "看守的人",
+              "別再掀了，墊子吹風會冷啦！",
+              {
+                "mood": "guilty",
+                "act": "lookAway"
+              }
+            ]
+          ]
+        },
+        {
+          "lines": [
+            [
+              "",
+              "缺了一角的灰墊子還在那兒，沒人再遮它了。",
+              {
+                "mood": "calm",
+                "act": "liftPad",
+                "on": "pad",
+                "frame": "whole",
+                "pause": 3000
+              }
+            ]
+          ],
+          "after": "confess/keeper",
+          "cards": [
+            "pad"
+          ]
+        }
+      ]
+    },
+    "show": {
+      "scrap": {
+        "boy": [
+          {
+            "lines": [
+              [
+                "牧童",
+                "我沒看過這塊布。",
+                {
+                  "mood": "calm",
+                  "act": "nod"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牧童",
+                "這排針腳好整齊。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "牧童",
+                "這塊布跟墊子一模一樣，難怪我覺得眼熟！",
+                {
+                  "mood": "calm",
+                  "act": "nod"
+                }
+              ]
+            ],
+            "after": "confess/keeper"
+          }
+        ],
+        "owner": [
+          {
+            "lines": [
+              [
+                "驢主人",
+                "這布摸起來粗粗的。",
+                {
+                  "mood": "calm",
+                  "act": "nod"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "驢主人",
+                "我想看的是我家的驢啊！",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "驢主人",
+                "這破布還給他，我要的是我的灰驢！",
+                {
+                  "mood": "angry",
+                  "act": "point"
+                }
+              ]
+            ],
+            "after": "confess/keeper"
+          }
+        ],
+        "aaron": [
+          {
+            "lines": [
+              [
+                "亞倫",
+                "讓我看看背面。",
+                {
+                  "mood": "calm",
+                  "act": "nod"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "我把這排針腳畫下來了。",
+                {
+                  "mood": "tired",
+                  "act": "shake"
+                }
+              ]
+            ],
+            "tips": true
+          },
+          {
+            "lines": [
+              [
+                "亞倫",
+                "留著吧，斷完案讓他自己拿回去補墊子。",
+                {
+                  "mood": "tired",
+                  "act": "cough"
+                }
+              ]
+            ],
+            "after": "confess/keeper",
+            "tips": true
+          }
+        ],
+        "keeper": [
+          {
+            "lines": [
+              [
+                "",
+                "你把有針線的灰布舉到他眼前。",
+                {
+                  "mood": "calm",
+                  "act": "raiseCloth",
+                  "on": "keeper",
+                  "frame": "whole",
+                  "pause": 1200
+                }
+              ],
+              [
+                "看守的人",
+                "咦？這塊……誰掉了破布呀？",
+                {
+                  "mood": "guilty",
+                  "act": "lookAway"
+                }
+              ],
+              [
+                "排隊的人",
+                "剛才不是說是野狼的嗎？",
+                {
+                  "crowd": "whisper"
+                }
+              ],
+              [
+                "看守的人",
+                "哈啊……我睏死了，撐不住啦！",
+                {
+                  "mood": "tired",
+                  "act": "fakeSleep",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "……",
+                {
+                  "mood": "calm",
+                  "act": "peek",
+                  "on": "keeper",
+                  "frame": "whole",
+                  "crowd": "hush",
+                  "pause": 1900
+                }
+              ],
+              [
+                "排隊的人",
+                "別裝睡了，快說吧！",
+                {
+                  "crowd": "whisper"
+                }
+              ],
+              [
+                "看守的人",
+                "好啦！我承認，根本沒有什麼大野狼！",
+                {
+                  "mood": "cry",
+                  "act": "flinch",
+                  "judge": "shock"
+                }
+              ],
+              [
+                "看守的人",
+                "昨天下午我睡著，灰驢被人牽走了！",
+                {
+                  "mood": "cry",
+                  "act": "shake"
+                }
+              ],
+              [
+                "看守的人",
+                "這塊布是我從灰墊子割下來充數的！",
+                {
+                  "mood": "cry",
+                  "act": "sweat"
+                }
+              ]
+            ],
+            "confess": true,
+            "cards": [
+              "admit",
+              "lost"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "你舉起那塊有針線的灰布，四周靜了三秒。",
+                {
+                  "mood": "calm",
+                  "act": "raiseCloth",
+                  "on": "keeper",
+                  "frame": "whole",
+                  "pause": 1200
+                }
+              ],
+              [
+                "看守的人",
+                "哈啊……我好睏，先瞇一下下喔……",
+                {
+                  "mood": "tired",
+                  "act": "fakeSleep",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "",
+                "……",
+                {
+                  "mood": "calm",
+                  "act": "peek",
+                  "on": "keeper",
+                  "frame": "whole",
+                  "crowd": "hush",
+                  "pause": 1900
+                }
+              ],
+              [
+                "排隊的人",
+                "別裝睡了，快說吧！",
+                {
+                  "crowd": "whisper"
+                }
+              ],
+              [
+                "看守的人",
+                "好啦！我承認，根本沒有什麼大野狼！",
+                {
+                  "mood": "cry",
+                  "act": "flinch",
+                  "judge": "shock"
+                }
+              ],
+              [
+                "看守的人",
+                "昨天下午我睡著，灰驢被人牽走了！",
+                {
+                  "mood": "cry",
+                  "act": "shake"
+                }
+              ],
+              [
+                "看守的人",
+                "這塊布是我從灰墊子割下來充數的！",
+                {
+                  "mood": "cry",
+                  "act": "sweat"
+                }
+              ]
+            ],
+            "confess": true,
+            "cards": [
+              "admit",
+              "lost"
+            ],
+            "after": "ask/keeper"
+          },
+          {
+            "lines": [
+              [
+                "看守的人",
+                "別再舉起來啦，我的墊子都丟臉死了！",
+                {
+                  "mood": "cry",
+                  "act": "lookAway"
+                }
+              ]
+            ],
+            "after": "confess/keeper"
+          }
+        ],
+        "pad": [
+          {
+            "lines": [
+              [
+                "",
+                "灰布往缺角一放，不多不少剛剛好！",
+                {
+                  "mood": "smug",
+                  "act": "point",
+                  "on": "pad",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "看守的人",
+                "巧合！野狼照著缺角啃的，不行喔？",
+                {
+                  "mood": "guilty",
+                  "act": "sweat"
+                }
+              ]
+            ],
+            "cards": [
+              "pad"
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "你又比了一次，連邊邊都對得死死的。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "on": "pad",
+                  "frame": "whole"
+                }
+              ],
+              [
+                "亞倫",
+                "這隻狼手真巧，還會量尺寸才下嘴。",
+                {
+                  "mood": "tired",
+                  "act": "shrug"
+                }
+              ]
+            ]
+          }
+        ],
+        "scrap": [
+          {
+            "lines": [
+              [
+                "",
+                "你把證物拿給它自己看，它沒認出來。",
+                {
+                  "mood": "calm",
+                  "act": "stare",
+                  "on": "scrap",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          },
+          {
+            "lines": [
+              [
+                "",
+                "再逼問也沒用，它是不會舉報自己的。",
+                {
+                  "mood": "calm",
+                  "act": "stare",
+                  "on": "scrap",
+                  "frame": "whole"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "follow": {},
+  "questions": [
+    "這塊灰布是驢皮嗎？",
+    "驢是怎麼不見的？"
+  ],
+  "doubts": [
+    [
+      "這塊灰布是驢皮嗎？",
+      "去摸灰布和灰墊子。",
+      "scrap"
+    ],
+    [
+      "驢是怎麼不見的？",
+      "去問牧童和看守的人。",
+      "boy"
+    ]
+  ],
+  "hints": {
+    "initial": "看看地上那塊破灰布。",
+    "second": "伸手摸摸看那塊破灰布。",
+    "more": "去問問旁邊的牧童。"
+  },
+  "heard": [
+    "ask/keeper",
+    "ask/owner",
+    "ask/boy"
+  ],
+  "tips": [
+    [
+      "card",
+      "cut",
+      "看看地上那塊破灰布。",
+      "scrap"
+    ],
+    [
+      "item",
+      "scrap",
+      "伸手摸摸看那塊破灰布。",
+      "scrap"
+    ],
+    [
+      "card",
+      "saw",
+      "去問問旁邊的牧童。",
+      "boy"
+    ],
+    [
+      "card",
+      "ear",
+      "再去問一次驢主人。",
+      "owner"
+    ],
+    [
+      "card",
+      "pad",
+      "摸摸看守的人坐的灰墊子。",
+      "pad"
+    ],
+    [
+      "confess",
+      "keeper",
+      "把灰布拿給看守的人看。",
+      "keeper"
+    ],
+    [
+      "",
+      "",
+      "到〈查明〉寫下來吧。",
+      "folder"
+    ]
+  ],
+  "readings": {
+    "fakeScrap": {
+      "slot": 0,
+      "text": "不是，是他從墊子割下來的布"
+    },
+    "wasStolen": {
+      "slot": 1,
+      "text": "他睡著時被人牽走了"
+    },
+    "realScrap": {
+      "slot": 0,
+      "text": "是，野狼咬剩的驢皮"
+    },
+    "wolfAte": {
+      "slot": 1,
+      "text": "被大野狼一口吃光了"
+    },
+    "tornProof": {
+      "slot": 0,
+      "text": "不是假的，他把撕碎的驢帶回來了"
+    },
+    "tornDeath": {
+      "slot": 1,
+      "text": "看守的人追趕沒追上，被野獸撕碎了"
+    },
+    "noCloth": {
+      "slot": 0,
+      "text": "不是，這次根本沒有那塊灰布"
+    },
+    "sick": {
+      "slot": 1,
+      "text": "沒有人看見，灰驢是自己病死的"
+    }
+  },
+  "cards": {
+    "cut": {
+      "text": "不是，這塊布邊切得平平整整，不像咬的。",
+      "reads": {
+        "0": "fakeScrap"
+      },
+      "from": "你"
+    },
+    "thread": {
+      "text": "不是驢皮，背面有一排整齊的補丁針線。",
+      "reads": {
+        "0": "fakeScrap"
+      },
+      "from": "你"
+    },
+    "pad": {
+      "text": "不是驢皮，墊子缺角形狀一樣，針線也相同。",
+      "reads": {
+        "0": "fakeScrap"
+      },
+      "from": "你"
+    },
+    "ear": {
+      "text": "驢主人的灰驢，一隻耳朵尖有一撮白毛。",
+      "reads": {},
+      "from": "驢主人"
+    },
+    "saw": {
+      "text": "樹下有人打呼，陌生人牽走白耳尖灰驢。",
+      "reads": {
+        "1": "wasStolen"
+      },
+      "from": "牧童"
+    },
+    "hide": {
+      "text": "是真驢皮，是野狼咬剩留下來的。",
+      "reads": {
+        "0": "realScrap"
+      },
+      "from": "看守的人"
+    },
+    "wolf": {
+      "text": "昨天下午，大野狼一口把驢吃光了。",
+      "reads": {
+        "1": "wolfAte"
+      },
+      "from": "看守的人"
+    },
+    "admit": {
+      "text": "這塊布是我從灰墊子割下來充數的！",
+      "reads": {
+        "0": "fakeScrap"
+      },
+      "from": "看守的人"
+    },
+    "lost": {
+      "text": "昨天下午我睡著，灰驢被人牽走了！",
+      "reads": {
+        "1": "wasStolen"
+      },
+      "from": "看守的人"
+    },
+    "alttornProof": {
+      "when": "torn",
+      "text": "不是假的，他把撕碎的驢帶回來了",
+      "reads": {
+        "0": "tornProof"
+      },
+      "from": "你"
+    },
+    "alttornDeath": {
+      "when": "torn",
+      "text": "看守的人追趕沒追上，被野獸撕碎了",
+      "reads": {
+        "1": "tornDeath"
+      },
+      "from": "你"
+    },
+    "altnoCloth": {
+      "when": "dead",
+      "text": "不是，這次根本沒有那塊灰布",
+      "reads": {
+        "0": "noCloth"
+      },
+      "from": "你"
+    },
+    "altsick": {
+      "when": "dead",
+      "text": "沒有人看見，灰驢是自己病死的",
+      "reads": {
+        "1": "sick"
+      },
+      "from": "你"
+    }
+  },
+  "checks": [
+    {
+      "match": {
+        "0": "ear"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這是驢的樣子，還沒說灰布是不是驢皮。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": "ear"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這是驢的樣子，還沒說驢怎麼不見的。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "realScrap",
+        "1": "wolfAte"
+      },
+      "again": [
+        [
+          "亞倫",
+          "兩題都信看守的人啦？先去摸摸那塊灰布。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "再去問問旁邊的牧童，聽聽他看到什麼。",
+          {
+            "mood": "tired",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "fakeScrap",
+        "1": "wolfAte"
+      },
+      "again": [
+        [
+          "亞倫",
+          "這塊布都查出不是驢皮了，還信野狼？",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "第二題重選，去聽牧童怎麼說吧。",
+          {
+            "mood": "calm",
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": "realScrap",
+        "1": "wasStolen"
+      },
+      "again": [
+        [
+          "亞倫",
+          "驢都被牽走了，哪來的野狼咬剩驢皮？",
+          {
+            "mood": "smug",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "第一題重選，再去看或摸那塊灰布吧。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "1": [
+          "cut",
+          "thread",
+          "pad",
+          "hide",
+          "admit"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張只講那塊布，沒講驢怎麼不見的喔。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "亞倫",
+          "第二題換成牧童或看守的人講驢的事吧。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "0": [
+          "saw",
+          "wolf",
+          "lost"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這張講的是驢怎麼不見，沒講這塊布喔。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "亞倫",
+          "第一題換成灰布或灰墊子的線索才對。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    }
+  ],
+  "correct": [
+    "fakeScrap",
+    "wasStolen"
+  ],
+  "slots": [
+    [
+      "law",
+      {
+        "10": "出 22:10–11",
+        "12": "出 22:12",
+        "13": "出 22:13",
+        "14": "出 22:14"
+      }
+    ],
+    [
+      "who",
+      {
+        "keeper": "看守的人",
+        "owner": "驢主人",
+        "boy": "牧童",
+        "aaron": "亞倫",
+        "wolf": "野狼"
+      }
+    ],
+    [
+      "act",
+      {
+        "pay": "要賠還一頭驢",
+        "free": "不必賠還",
+        "oath": "要起誓，不必賠還",
+        "sew": "要幫全營縫坐墊",
+        "catch": "要去山裡抓野狼"
+      }
+    ]
+  ],
+  "verdictSentence": "根據{0}，{1}{2}。",
+  "rules": [
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12"
+      },
+      "needs": {
+        "0": "fakeScrap",
+        "1": "wasStolen"
+      }
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "13"
+      },
+      "needs": {
+        "0": "tornProof",
+        "1": "tornDeath"
+      }
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "10"
+      },
+      "needs": {
+        "0": "noCloth",
+        "1": "sick"
+      }
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "14"
+      },
+      "needs": {
+        "0": "tornProof",
+        "1": "tornDeath"
+      }
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper",
+        "act": "pay"
+      },
+      "win": true
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper",
+        "act": "free"
+      },
+      "next": "fakeWolf"
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper",
+        "act": "oath"
+      },
+      "next": "sleepAll"
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": [
+          "owner",
+          "aaron",
+          "boy",
+          "wolf"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "律法選對了，但賠的不是這個人。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper",
+        "act": "free"
+      },
+      "again": [
+        [
+          "亞倫",
+          "條文說被偷要賠還，怎麼免賠？",
+          {
+            "mood": "shock",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper",
+        "act": "oath"
+      },
+      "again": [
+        [
+          "亞倫",
+          "起誓只用在沒人看見牲畜死了。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "這次是被偷走的，不能這樣判。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "match": {
+        "law": "12",
+        "who": "keeper"
+      },
+      "again": [
+        [
+          "亞倫",
+          "看守的人該賠什麼？",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "12"
+      },
+      "needs": {
+        "0": "fakeScrap",
+        "1": "wasStolen"
+      }
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "13"
+      },
+      "needs": {
+        "0": "tornProof",
+        "1": "tornDeath"
+      }
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "10"
+      },
+      "needs": {
+        "0": "noCloth",
+        "1": "sick"
+      }
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "14"
+      },
+      "needs": {
+        "0": "noCloth",
+        "1": "sick"
+      }
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "13",
+        "who": "keeper",
+        "act": "free"
+      },
+      "win": true
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "13",
+        "who": [
+          "owner",
+          "aaron",
+          "boy",
+          "wolf"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這件事該問誰負責看守？",
+          {
+            "mood": "calm",
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "torn",
+      "match": {
+        "law": "13",
+        "who": "keeper"
+      },
+      "again": [
+        [
+          "亞倫",
+          "證據帶回來了，還要賠嗎？",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "12"
+      },
+      "needs": {
+        "0": "fakeScrap",
+        "1": "wasStolen"
+      }
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "13"
+      },
+      "needs": {
+        "0": "tornProof",
+        "1": "tornDeath"
+      }
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "10"
+      },
+      "needs": {
+        "0": "noCloth",
+        "1": "sick"
+      }
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "14"
+      },
+      "needs": {
+        "0": "fakeScrap",
+        "1": "wasStolen"
+      }
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "10",
+        "who": "keeper",
+        "act": "oath"
+      },
+      "win": true
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "10",
+        "who": [
+          "owner",
+          "aaron",
+          "boy",
+          "wolf"
+        ]
+      },
+      "again": [
+        [
+          "亞倫",
+          "這件事該問誰負責看守？",
+          {
+            "mood": "calm",
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "dead",
+      "match": {
+        "law": "10",
+        "who": "keeper"
+      },
+      "again": [
+        [
+          "亞倫",
+          "看守的人該先做什麼？",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "again": [
+        [
+          "亞倫",
+          "再看看驢是怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "stare"
+          }
+        ]
+      ]
+    }
+  ],
+  "solutions": [
+    [
+      "12",
+      "keeper",
+      "pay"
+    ]
+  ],
+  "success": {
+    "slot": "act",
+    "variants": {
+      "pay": []
+    },
+    "news": "看守的人牽來新驢賠還，自己把灰布縫回墊子。",
+    "scenes": [
+      {
+        "steps": [
+          {
+            "do": "wolfLead"
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "看守的人牽來一頭新驢交給驢主人。",
+            {
+              "mood": "calm"
+            }
+          ],
+          [
+            "看守的人",
+            "新驢賠你，以後不敢睡了。",
+            {
+              "mood": "guilty",
+              "act": "flinch"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wolfSew"
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "他把灰布縫回墊子，針線歪歪扭扭。",
+            {
+              "mood": "calm"
+            }
+          ],
+          [
+            "排隊的人",
+            "縫得比野狼還差！",
+            {
+              "crowd": "laugh"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wolfWake"
+          }
+        ],
+        "lines": [
+          [
+            "",
+            "他剛坐下想打瞌睡，新驢對他大叫一聲！",
+            {
+              "mood": "shock"
+            }
+          ],
+          [
+            "看守的人",
+            "啊！我醒著！",
+            {
+              "mood": "shock",
+              "act": "wobble"
+            }
+          ]
+        ]
+      },
+      {
+        "steps": [
+          {
+            "do": "wolfEnd"
+          }
+        ],
+        "lines": [
+          [
+            "亞倫",
+            "這頭驢好用。下一案。",
+            {
+              "mood": "tired",
+              "act": "cough"
+            }
+          ]
+        ]
+      }
+    ]
+  },
+  "next": {
+    "fakeWolf": {
+      "news": "昨日判假布免賠。今日全營都拿破布報案，連銅鍋都說被狼吃了。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "wolfRags"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "第二天早上，帳棚外排了滿滿的人。",
+              {
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wolfRags"
+            }
+          ],
+          "lines": [
+            [
+              "驢主人",
+              "摩西！大家都拿塊破布來報案了！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ],
+            [
+              "排隊的人",
+              "我家銅鍋也被大野狼一口吃光啦！",
+              {
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wolfRags",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "假灰布也能免賠，以後誰還顧牲畜？重審！",
+              {
+                "mood": "tired",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "sleepAll": {
+      "news": "昨日判被偷也能免賠。今日看守的人全在樹下打呼，沒人顧牲畜。",
+      "scenes": [
+        {
+          "steps": [
+            {
+              "do": "wolfSleep"
+            }
+          ],
+          "lines": [
+            [
+              "",
+              "第二天下午，整排樹下傳來此起彼落打呼聲。",
+              {
+                "mood": "calm"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wolfSleep"
+            }
+          ],
+          "lines": [
+            [
+              "牧童",
+              "摩西！看守牲畜的人全躺樹下睡著了！",
+              {
+                "mood": "shock",
+                "act": "point"
+              }
+            ],
+            [
+              "排隊的人",
+              "呼……呼……",
+              {
+                "crowd": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "steps": [
+            {
+              "do": "wolfSleep",
+              "who": "aaron"
+            }
+          ],
+          "lines": [
+            [
+              "亞倫",
+              "驢是被偷走的，不能當成『沒人看見牠死了』來判。重審！",
+              {
+                "mood": "calm",
+                "act": "shake"
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "swaps": [
+    {
+      "label": "跟今天一樣",
+      "truth": "stolen",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "law": "12",
+      "decision": "看守的人要賠還一頭驢。"
+    },
+    {
+      "label": "真的被野獸撕碎，帶回證據",
+      "truth": "torn",
+      "facts": [
+        "tornProof",
+        "tornDeath"
+      ],
+      "law": "13",
+      "decision": "帶來野獸撕碎的真證據，看守的人不必賠還。",
+      "solution": [
+        "13",
+        "keeper",
+        "free"
+      ],
+      "ending": {
+        "news": "看守的人拼命追狼受傷，帶回真證據，驢主人安慰他並免賠。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "wolfProof"
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "他手臂包著布，把被撕碎的驢蓋好，帶了回來。",
+                {
+                  "mood": "calm",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "看守的人",
+                "我一路追狼沒追上，對不起你……",
+                {
+                  "mood": "cry",
+                  "act": "shake",
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "wolfProof"
+              }
+            ],
+            "lines": [
+              [
+                "驢主人",
+                "你沒睡還受傷，怪不得你，不用賠啦。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "亞倫",
+                "真被野獸咬死又帶證據，就不必賠還。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "omit": [
+        "pad",
+        "scrap"
+      ],
+      "names": {
+        "keeper": "看守的人"
+      },
+      "happened": "看守的人追趕野狼受了傷，帶回被撕碎的驢。"
+    },
+    {
+      "label": "驢自己病死，沒有人看見",
+      "truth": "dead",
+      "facts": [
+        "noCloth",
+        "sick"
+      ],
+      "law": "10",
+      "decision": "無人看見死了，看守的人憑耶和華起誓沒有拿，不必賠還。",
+      "solution": [
+        "10",
+        "keeper",
+        "oath"
+      ],
+      "ending": {
+        "news": "灰驢病死且無人看見，看守的人起誓沒有拿，驢主人罷休。",
+        "scenes": [
+          {
+            "steps": [
+              {
+                "do": "wolfProof"
+              }
+            ],
+            "lines": [
+              [
+                "",
+                "看守的人站在眾人面前，神情莊重。",
+                {
+                  "mood": "calm",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "看守的人",
+                "我憑著耶和華起誓，手裡未曾拿鄰舍的物。",
+                {
+                  "mood": "calm",
+                  "act": "oath",
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          },
+          {
+            "steps": [
+              {
+                "do": "wolfProof"
+              }
+            ],
+            "lines": [
+              [
+                "驢主人",
+                "既已起誓，這件事我就不再追究了。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "crowd": "hush"
+                }
+              ],
+              [
+                "亞倫",
+                "無人看見而死，起誓後本主應當罷休。",
+                {
+                  "mood": "calm",
+                  "act": "nod",
+                  "crowd": "hush"
+                }
+              ]
+            ]
+          }
+        ]
+      },
+      "omit": [
+        "pad",
+        "scrap"
+      ],
+      "names": {
+        "keeper": "看守的人"
+      },
+      "happened": "灰驢病死了，沒有人看見。"
+    }
+  ],
+  "stamps": [
+    [
+      "明察秋毫",
+      "線索全找到"
+    ],
+    [
+      "按律公斷",
+      "一次就判對"
+    ],
+    [
+      "拆布神探",
+      "讓看守的人承認驢被偷了",
+      "他還沒承認驢被偷了"
+    ]
+  ],
+  "titles": [
+    "會幫野狼看針線的人",
+    "坐墊鑑定師",
+    "叫誰賠驢都可以的人",
+    "拆穿假殘骸的人",
+    "樹下叫醒打呼的人"
+  ],
+  "counter": "look/scrap",
+  "counts": [
+    "看破布",
+    "亞倫聽不下去"
+  ],
+  "confess": [
+    "keeper"
+  ],
+  "leader": [
+    {
+      "id": "boy",
+      "ok": true,
+      "quote": "還遠遠看見陌生人牽走一頭灰驢，耳朵尖白的。",
+      "reply": "亞倫：「看得到就說看得到，攔不住也照實講，這孩子靠得住。」"
+    },
+    {
+      "id": "keeper",
+      "ok": false,
+      "quote": "那是……野狼吃飽順手縫的！",
+      "reply": "亞倫：「叫他審案，明天全營都會出現會做針線活的野狼。」"
+    },
+    {
+      "id": "owner",
+      "ok": false,
+      "quote": "我只看了一眼就快哭了，沒敢把那塊布翻過來。",
+      "reply": "亞倫：「連證物都不敢翻面看，還是先把自己的驢顧好吧。」"
+    }
+  ],
+  "best": [
+    [
+      "ask/keeper/1",
+      "看守的人",
+      "這塊是真驢皮，野狼咬剩的！"
+    ],
+    [
+      "look/scrap/1",
+      "看守的人",
+      "那隻狼的牙齒長得比較齊嘛！"
+    ],
+    [
+      "touch/scrap/1",
+      "看守的人",
+      "那是……野狼吃飽順手縫的！"
+    ],
+    [
+      "ask/boy/1",
+      "牧童",
+      "還遠遠看見陌生人牽走一頭灰驢，耳朵尖白的。"
+    ],
+    [
+      "show/scrap/keeper",
+      "看守的人",
+      "昨天下午我睡著，灰驢被人牽走了！"
+    ],
+    [
+      "look/owner/1",
+      "驢主人",
+      "我只看了一眼就快哭了，沒敢把那塊布翻過來。"
+    ]
+  ],
+  "jokes": [
+    {
+      "match": {
+        "who": "aaron",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我沒幫他顧驢，怎麼變我賠驢？",
+          {
+            "mood": "tired",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "陪你斷案還倒貼一頭驢？饒了我吧。",
+          {
+            "mood": "cry",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "sew"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我只會寫字，針線活你問那隻狼。",
+          {
+            "mood": "tired",
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "要我縫，等那隻狼來收我當徒弟吧。",
+          {
+            "mood": "tired",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "catch"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我拿筆的，要我去山裡抓野狼？",
+          {
+            "mood": "shock",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "我去了，搞不好牠順便把我也縫了。",
+          {
+            "mood": "shock",
+            "act": "sweat"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "boy",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "牧童",
+          "我只說看到的事，哪有錢賠驢啦！",
+          {
+            "mood": "shock",
+            "act": "wobble"
+          }
+        ],
+        [
+          "亞倫",
+          "判小孩賠驢，你比野狼還兇喔！",
+          {
+            "mood": "shock",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "boy",
+        "act": "catch"
+      },
+      "show": [
+        [
+          "牧童",
+          "我才這麼小，抓什麼野狼啦！",
+          {
+            "mood": "shock",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "野狼看到他，可能當成點心比較快。",
+          {
+            "mood": "shock",
+            "act": "flinch"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "boy",
+        "act": "sew"
+      },
+      "show": [
+        [
+          "牧童",
+          "我又不會縫東西，找別人啦！",
+          {
+            "mood": "angry",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "叫他縫，墊子等一下變抹布喔。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "驢主人",
+          "驢是我的，我賠給自己嗎？",
+          {
+            "mood": "angry",
+            "act": "wobble"
+          }
+        ],
+        [
+          "亞倫",
+          "左手賠右手，這生意你教他的喔？",
+          {
+            "mood": "calm",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "sew"
+      },
+      "show": [
+        [
+          "驢主人",
+          "丟了驢還要幫他縫坐墊喔！",
+          {
+            "mood": "angry",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "這叫丟了灰驢，還得貼補灰布嗎？",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "catch"
+      },
+      "show": [
+        [
+          "驢主人",
+          "丟了驢還叫我去山裡找野狼？",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他進去山裡，怕是連人都一起不見。",
+          {
+            "mood": "shock",
+            "act": "sweat"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "wolf",
+        "act": "pay"
+      },
+      "show": [
+        [
+          "亞倫",
+          "要野狼賠驢，牠會拿布來抵喔。",
+          {
+            "mood": "smug",
+            "act": "cough",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "牠真來了，我看營地第一個跑的是你。",
+          {
+            "mood": "smug",
+            "act": "point"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "wolf",
+        "act": "sew"
+      },
+      "show": [
+        [
+          "亞倫",
+          "聽起來這隻狼針線活的確不錯。",
+          {
+            "mood": "smug",
+            "act": "nod",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "要不，順便叫牠幫我補個破袖子？",
+          {
+            "mood": "smug",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "wolf",
+        "act": "oath"
+      },
+      "show": [
+        [
+          "亞倫",
+          "野狼不會開口說話，怎麼起誓？",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "難道牠舉起爪子，對天「嗷嗚」一聲？",
+          {
+            "mood": "calm",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "wolf",
+        "act": "catch"
+      },
+      "show": [
+        [
+          "亞倫",
+          "叫野狼自己去抓自己？",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "亞倫",
+          "牠要是真動手，記得叫我來看。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "keeper",
+        "act": "sew"
+      },
+      "show": [
+        [
+          "驢主人",
+          "我要的是我的驢，不是坐墊！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "坐墊縫好了，難道要騎著墊子回家？",
+          {
+            "mood": "calm",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "keeper",
+        "act": "catch"
+      },
+      "show": [
+        [
+          "看守的人",
+          "去山裡可以，但我會順便睡午覺。",
+          {
+            "mood": "smug",
+            "act": "shrug",
+            "crowd": "laugh"
+          }
+        ],
+        [
+          "亞倫",
+          "那不用抓了，野狼會自己找上門。",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "free"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我本來就不用賠，謝謝摩西。",
+          {
+            "mood": "tired",
+            "act": "nod"
+          }
+        ],
+        [
+          "亞倫",
+          "不過話說回來，你剛真想過判我喔？",
+          {
+            "mood": "guilty",
+            "act": "stare"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "boy",
+        "act": "free"
+      },
+      "show": [
+        [
+          "牧童",
+          "我本來就沒事啊，重點是他！",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "對啊，小孩都指給你看了，快判吧。",
+          {
+            "mood": "smug",
+            "act": "nod"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "free"
+      },
+      "show": [
+        [
+          "驢主人",
+          "我是失主，當然不用賠啊！",
+          {
+            "mood": "angry",
+            "act": "shrug"
+          }
+        ],
+        [
+          "亞倫",
+          "恭喜他沒事，那正事什麼時候判？",
+          {
+            "mood": "tired",
+            "act": "shrug"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "wolf",
+        "act": "free"
+      },
+      "show": [
+        [
+          "亞倫",
+          "野狼又沒來排隊，不用判牠啦。",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ],
+        [
+          "亞倫",
+          "牠要真排進來，這筆我先放下。",
+          {
+            "mood": "shock",
+            "act": "sweat"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "boy",
+        "act": "oath"
+      },
+      "show": [
+        [
+          "亞倫",
+          "牧童又不是看守的人，不用他起誓。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ],
+        [
+          "亞倫",
+          "難道要他起誓「我真的沒睡著」嗎？",
+          {
+            "mood": "tired",
+            "act": "cough"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "owner",
+        "act": "oath"
+      },
+      "show": [
+        [
+          "驢主人",
+          "我起什麼誓？我發誓我真的丟驢了！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "好啦，他還想發誓再也不找那傢伙！",
+          {
+            "mood": "tired",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "match": {
+        "who": "aaron",
+        "act": "oath"
+      },
+      "show": [
+        [
+          "亞倫",
+          "我起誓？我發誓我今天只負責寫字！",
+          {
+            "mood": "angry",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再判我，我就把筆一丟回家睡午覺！",
+          {
+            "mood": "angry",
+            "act": "lookAway"
+          }
+        ]
+      ]
+    }
+  ],
+  "replies": [
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "fakeScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "realScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "realScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "fakeScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "realScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "realScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他已經招認了，驢是被人牽走的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ]
+      ],
+      "after": "confess/keeper"
+    },
+    {
+      "when": "stolen",
+      "law": "14",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "14",
+      "facts": [
+        "fakeScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "14",
+      "facts": [
+        "realScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "14",
+      "facts": [
+        "realScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "torn",
+      "law": "12",
+      "facts": [
+        "tornProof",
+        "tornDeath"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條是託人看守的牲畜被偷了才用。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他帶回了被撕碎的驢。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "torn",
+      "law": "10",
+      "facts": [
+        "tornProof",
+        "tornDeath"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他帶回了被撕碎的驢。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "torn",
+      "law": "14",
+      "facts": [
+        "tornProof",
+        "tornDeath"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "他帶回了被撕碎的驢。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "dead",
+      "law": "12",
+      "facts": [
+        "noCloth",
+        "sick"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條是託人看守的牲畜被偷了才用。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "這頭驢病死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "dead",
+      "law": "13",
+      "facts": [
+        "noCloth",
+        "sick"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "這頭驢病死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "dead",
+      "law": "14",
+      "facts": [
+        "noCloth",
+        "sick"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是借來的驢，這頭是託人看守的。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "這頭驢病死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "fakeScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "realScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "13",
+      "facts": [
+        "realScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條得帶回被野獸撕碎的牲畜作證。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "fakeScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "fakeScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "realScrap",
+        "wasStolen"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    },
+    {
+      "when": "stolen",
+      "law": "10",
+      "facts": [
+        "realScrap",
+        "wolfAte"
+      ],
+      "again": [
+        [
+          "亞倫",
+          "這條說的是牲畜死了，沒人看見。",
+          {
+            "mood": "calm",
+            "act": "point"
+          }
+        ],
+        [
+          "亞倫",
+          "再想想驢怎麼不見的。",
+          {
+            "mood": "calm",
+            "act": "shake"
+          }
+        ]
+      ]
+    }
+  ],
+  "size": "normal",
+  "jokeCommon": {
+    "ask": [
+      "真的要這樣判？百姓會服嗎？",
+      "我照念了。你要不要再想一下？",
+      "外面那麼多人在聽。確定嗎？",
+      "這句寫下去，就是你判的囉？",
+      "我念得對嗎？你真的是這個意思？",
+      "你先看看他們的臉，再決定。",
+      "我的筆停住了。真的要寫？",
+      "好。你說真的？"
+    ],
+    "after": [
+      "我當作沒聽到。",
+      "這句我沒寫進去。",
+      "百姓不服。我們重來。",
+      "剛才風很大，你再說一次。",
+      "我把那一塊擦掉了。",
+      "大家都還在，你慢慢想。",
+      "算是暖身。現在認真判一次。",
+      "沒有人記得剛才的事。"
+    ],
+    "repeat": [
+      "你剛才就是這樣判的。",
+      "我抄第二遍了，還是不對。",
+      "再念一次，也不會變對。",
+      "你很堅持。可是不對。"
+    ],
+    "tired": [
+      "我們早上就在這裡了。",
+      "我先回去吃飯，等一下再來。",
+      "早知道就帶條毯子。",
+      "明天還要再排一次嗎？"
+    ],
+    "same": [
+      "你很喜歡這張。可是每一格問的事不一樣。",
+      "我看了好幾遍，都是同一張。",
+      "每一格都靠它，它會累。"
+    ]
+  },
+  "version": "a82a6cb0ddf9"
+}

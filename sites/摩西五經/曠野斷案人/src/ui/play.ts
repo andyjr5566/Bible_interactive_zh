@@ -1,3 +1,4 @@
+import {snore} from '../sound'
 import { play as playEnding } from './ending'
 import { updateMusic } from '../music'
 import { createBackMenu } from '@shared/backMenu'
@@ -34,6 +35,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   let folderOpened = !!s.tab
   const targets = Object.keys(c.targets)
   const trial=()=>s.original && c.swaps[s.swap]
+  const wolf=c.id==='sewing-wolf'
   const wedding=c.cast.some(m=>m.look?.kind==='thing'&&m.look.model==='tornShoe')
   const confessed=()=>s.confess.includes(wedding?'groom':'keeper')
   const hill=c.cast.find(m=>m.look?.kind==='thing'&&m.look.model==='mound')
@@ -85,7 +87,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
   }
   function stop(){
     stage.endGesture?.()
-    if (c.id==='thief-looks-like-you'||wedding) stage.setTruth?.(s.truth,confessed())
+    if (c.id==='thief-looks-like-you'||wedding||wolf) stage.setTruth?.(s.truth,confessed())
     stage.present?.('')
     generation++
     finishLine?.()
@@ -127,6 +129,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       if (!gesture) continue
       if (paused) await paused
       if (token!==generation || skipped) return
+      if(gesture==='fakeSleep') snore()
       if (gesture==='rumble'||gesture==='pressGaze') rumble()
       if (gesture==='talk') {
         speaker = ids[0]
@@ -159,7 +162,7 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
         if (member && plain!=='……' && cue.crowd!=='hush') murmur(c.cast.indexOf(member),plain,cue.act==='moo')
         const duration = cue.pause ?? (plain==='……'?1600:reading(plain)*1000+(s.jokeAfter?500:0))
         const queuedSpeaker = who===c.crowdName
-        const keepPair = wedding && cue.crowd==='hush'
+        const keepPair = (wedding||wolf) && cue.crowd==='hush'
         const delayedCrowd = !keepPair && shouldDelayCrowd(cue.crowd,queuedSpeaker,!!s.tab,camera!=='',s.phase==='acting') && (s.phase!=='acting' || index===dialogue.length-1)
         const reactionCamera = camera
         const lineCue = delayedCrowd ? {...cue,crowd:undefined} : cue
@@ -196,8 +199,8 @@ export function mount(c:Case,s:State,stage:Stage,list:boolean,save:()=>boolean,f
       if (s.phase==='play' && !s.tab && token===generation) {
         if (camera!==(s.target||'')) await delay(700)
         if (token===generation && !skipped) {
-          if (s.verb==='show' && (watchingOx||wedding)) stage.present?.('')
-          if(wedding) stage.setTruth?.(s.truth,confessed())
+          if (s.verb==='show' && (watchingOx||wedding||wolf)) stage.present?.('')
+          if(wedding||wolf) stage.setTruth?.(s.truth,confessed())
           settle(token)
         }
       }

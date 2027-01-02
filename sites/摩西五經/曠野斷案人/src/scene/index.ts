@@ -1,6 +1,7 @@
 import * as T from 'three'
 import type { CreateStage, Stage, CastMember, Spot, FocusPart } from './contract'
 import {PotteryStage} from './pottery'
+import {Wolf} from './wolf'
 import {Wedding} from './wedding'
 import {OxStage} from './oxStage'
 import {BasinStage} from './basin'
@@ -30,6 +31,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
   renderer.setPixelRatio(Math.min(2,devicePixelRatio))
   const scene=new T.Scene()
   const camera=new T.PerspectiveCamera(40,1,.04,100)
+  let wolf:Wolf|undefined
   let wedding:Wedding|undefined
   let oxStage:OxStage|undefined
   let basin:BasinStage|undefined
@@ -524,7 +526,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       center=.5
       framingTurn=1
     }
-    const view=wedding?.view(selected,part,portrait)??oxStage?.view(selected,part,portrait)??basin?.view(selected,part,portrait)??pottery?.view(selected,part,portrait)
+    const view=wolf?.view(selected,part,portrait)??wedding?.view(selected,part,portrait)??oxStage?.view(selected,part,portrait)??basin?.view(selected,part,portrait)??pottery?.view(selected,part,portrait)
     if(view&&!crowdClose&&!over){
       target.copy(view.target)
       direction.copy(view.direction)
@@ -667,6 +669,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(hillView&&part==='bread'&&mound) other.rig.visible=other===mound.hill
       if(mound&&turning===mound.right) other.rig.visible=other===turning
       if(view&&!crowdClose&&!over) other.rig.visible=view.visible.has(other)
+      if(wolf&&other.member.id==='keeper')other.root.children.forEach(o=>{if(o!==other.rig&&o!==other.hit&&o!==other.halo)o.traverse(part=>part.layers.set(other.rig.visible?0:1))})
       if(detail) other.rig.visible=other===selected||other===holder||other===tug?.donkey&&selectedLook?.kind==='thing'&&selectedLook.model==='yarn'
       if(sight&&!view&&!pair&&other!==close&&other!==holder&&other!==mound?.left&&other!==mound?.right) other.watch(sight)
       const cloakTarget=other.secondCloak?.visible&&highlighted.has(other.member.id+'.secondCloak')
@@ -688,7 +691,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(look.kind==='thing'&&look.model==='tornShoe') other.rig.visible=!!view?.visible.has(other)||!!actors.get('groom')?.rig.visible
       if(look.kind==='person'){
         for(const part of other.root.children){
-          if(part.name.startsWith('planted')||['feet','crossed','stones','restingLegs'].includes(part.name)) part.traverse(o=>o.layers.set(other.rig.visible?0:1))
+          if(part.name.startsWith('planted')||['feet','crossed','stones','restingLegs'].includes(part.name)) part.traverse(o=>o.traverse(part=>part.layers.set(other.rig.visible?0:1)))
         }
       }
     }
@@ -861,10 +864,12 @@ export const createStage:CreateStage=(canvas,{base})=>{
     }
     if(playback||report) fixedFrame()
     else {
+      wolf?.update(time,selected)
       wedding?.update(time)
       oxStage?.update(time,selected)
       basin?.update(time,selected)
       compose(dt)
+      wolf?.sleeves(camera)
       pottery?.update(camera,time,report)
     }
     landscape.sky.position.copy(camera.position)
@@ -914,6 +919,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     weightParents.clear()
     panWeights.clear()
     weights.length=balances.length=0
+    wolf=undefined
     wedding=undefined
     oxStage=undefined
     basin=undefined
@@ -963,6 +969,8 @@ export const createStage:CreateStage=(canvas,{base})=>{
         }
         const pot=[...actors.values()].find(a=>a.member.look.kind==='thing'&&a.member.look.model==='brokenPot')
         const ox=[...actors.values()].find(a=>a.member.look.kind==='animal'&&a.member.look.muzzle)
+        const padLook=actors.get('pad')?.member.look
+        if(padLook?.kind==='thing'&&padLook.model==='wolfPad')wolf=new Wolf(actors)
         if([...actors.values()].some(a=>a.member.look.kind==='thing'&&a.member.look.model==='tornShoe')) wedding=new Wedding(actors)
         if(ox) oxStage=new OxStage(ox,actors)
         const tent=actors.get('tent')
@@ -1012,6 +1020,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
       })
     },
     skip(){
+      wolf?.finish()
       wedding?.finish()
       oxStage?.finish()
       basin?.finish()
@@ -1027,18 +1036,21 @@ export const createStage:CreateStage=(canvas,{base})=>{
       if(!disposed&&width) update(0)
     },
     setTruth(truth,confessed){
+      wolf?.setTruth(truth,!!confessed)
       wedding?.setTruth(truth,!!confessed)
       oxStage?.truth(truth)
       basin?.truth(truth,confessed)
       pottery?.truth(truth)
     },
     present(item){
+      wolf?.present(item)
       wedding?.present(item)
       oxStage?.present(item)
       basin?.present(item)
       if(pottery) pottery.item=item
     },
     endGesture(){
+      wolf?.finish()
       wedding?.finish()
       oxStage?.finish()
       basin?.finish()
@@ -1080,6 +1092,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
     act(id,gesture){
       const actor=actors.get(id)
       if(!actor) return Promise.resolve()
+      wolf?.act(actor,gesture,time)
       wedding?.act(actor,gesture,time)
       oxStage?.act(actor,gesture)
       basin?.act(actor,gesture)
@@ -1155,7 +1168,7 @@ export const createStage:CreateStage=(canvas,{base})=>{
           for(const id of line[2]?.hide??[]) stage.show(id,false)
           options.say(line,pause)
         }
-      },()=>time,width<height,wedding)
+      },()=>time,width<height,wolf??wedding)
       shotInsets={...insets}
       playback=current
       if(!disposed&&width) update(0)
@@ -1244,12 +1257,15 @@ export const createStage:CreateStage=(canvas,{base})=>{
         for(const member of pottery.group) point.y=Math.max(point.y,member.anchor().y)
       }
       if(oxStage) oxStage.anchor(actor,point)
+      if(wolf&&id==='keeper')point.y+=.25
+      if(wolf&&id==='pad')point.set(actor.root.position.x+.73,.28,.64)
+      if(wolf&&id==='scrap')point.y=.13
       if(basin&&id==='keeper')point.y+=.32
       if(basin&&id==='tent')point.y=2.7
       if(actor===pottery?.pot) point.y=.83
       point.project(camera)
       const mobile=width<700&&!focus
-      const drop=!oxStage&&!basin&&actor!==pottery?.pot&&actor!==mound?.hill&&actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
+      const drop=!wolf&&!oxStage&&!basin&&actor!==pottery?.pot&&actor!==mound?.hill&&actor!==tug?.coat&&actor.member.look.kind==='thing'&&!sizes[actor.member.look.model]?(mobile?82:124):0
       return {x:(point.x+1)*width/2,y:(1-point.y)*height/2+drop,
         visible:Math.abs(point.x)<1&&Math.abs(point.y)<1&&Math.abs(point.z)<1}
     },

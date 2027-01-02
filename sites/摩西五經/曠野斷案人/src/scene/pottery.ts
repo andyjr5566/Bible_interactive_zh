@@ -283,7 +283,7 @@ export function potteryPose(actor:Actor,g:Gesture,p:number,t:number){
 }
 
 
-function playerHand(color:string){
+export function playerHand(color:string){
   const hand=new T.Group()
   const palm=mesh(hand,new T.SphereGeometry(1,12,8),color,0,-.06)
   palm.scale.set(.099,.124,.067)

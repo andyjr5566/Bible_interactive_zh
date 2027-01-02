@@ -55,6 +55,13 @@ function sceneText(c, scenes) {
     const who = [step.who].flat().map(name).join('、')
     const what = name(step.what)
     const actions = {
+      wolfLead:'牽驢交給驢主人',
+      wolfSew:'縫回灰布',
+      wolfWake:'驢叫醒看守的人',
+      wolfEnd:'亞倫收尾',
+      wolfRags:'舉起破布',
+      wolfSleep:'樹下睡覺',
+      wolfProof:'帶回證據或起誓',
       give: name(step.from) + '把' + what + '交給' + name(step.to),
       offer: name(step.from) + '把' + what + '遞給' + name(step.to),
       take: who + '帶走' + what, feed: who + '餵' + what, split: who + '分' + what,

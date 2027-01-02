@@ -2,7 +2,7 @@
 export type Mood = 'calm' | 'smug' | 'guilty' | 'angry' | 'cry' | 'shock' | 'tired';
 /** 人和牲畜共用一份名單；做不到的動作就當 'idle' */
 export type Gesture =
-  | 'pullRibbon' | 'takeShoe' | 'callDad' | 'avoidEyes' | 'raiseShoe' | 'tugHem' | 'dropBow'
+  | 'nap'|'flip'|'liftPad'|'raiseCloth'|'fakeSleep'|'peek'|'pullRibbon' | 'takeShoe' | 'callDad' | 'avoidEyes' | 'raiseShoe' | 'tugHem' | 'dropBow'
   | 'pickChaff' | 'pressGaze' | 'rumble' | 'petOx'
   | 'clang' | 'fitTent' | 'pickHandle' | 'guardBasin' | 'revealBasin'
   | 'veil' | 'answer' | 'unveil' | 'fitShard' | 'tapPot' | 'guardBack' | 'guardSpoon' | 'hideSpoon' | 'tremble' | 'bowTogether' | 'halfStep'
@@ -28,7 +28,7 @@ export interface PersonLook {
   extras?: ('patches' | 'grass' | 'board' | 'staff' | 'bareFoot' | 'knot' | 'stones' | 'cup' | 'cloak' | 'pen' | 'mud' | 'bucket' | 'handWraps' | 'secondCloak' | 'waistBag' | 'spoon' | 'waterJars' | 'clayMark' | 'ribbon')[];
 }
 export interface AnimalLook { kind: 'animal'; model: 'ox' | 'donkey'; coat: string; dead?: boolean; hornCloth?: boolean; patch?: boolean; wornNeck?: boolean; tethered?: boolean; fakeEars?: boolean; sandals?: boolean; muzzle?:boolean; watch?:string }
-export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot' | 'tornTent' | 'brassHandle' | 'chaff' | 'wheatSacks' | 'tornShoe'
+export interface ThingLook { kind: 'thing'; model: 'rope' | 'cloth' | 'shoe' | 'sacks' | 'well' | 'table' | 'groove' | 'bell' | 'purse' | 'tornRope' | 'stake' | 'pillow' | 'shovel' | 'pot' | 'ears' | 'mat' | 'folded' | 'prints' | 'sackHoles' | 'husks' | 'date' | 'secondCloak' | 'waistBag' | 'scale' | 'weightStone' | 'grainBag' | 'tugCoat' | 'peg' | 'yarn' | 'mound' | 'brokenPot' | 'cookingPot' | 'tornTent' | 'brassHandle' | 'chaff' | 'wheatSacks' | 'wolfCloth'|'wolfPad'|'tornShoe'
   impactTruth?:string | string[];
   level?:number; donkey?:string
   size?: 'small'|'large'; left?:string; right?:string; tilt?:'left'|'right'|'level'
@@ -50,6 +50,8 @@ export type FocusPart = 'bread'|'cuff' | 'face' | 'whole' | 'feet' | 'waist'
 type Faces = Record<string,Mood>
 type Two = [string,string]
 export type Shot = { moods?:Faces; turns?:Faces } & (
+  | { do:'wolfLead'|'wolfSew'|'wolfWake'|'wolfEnd'|'wolfProof' }
+  | { do:'wolfRags'|'wolfSleep'; who?:string }
   | { do:'give'|'offer'; from:string; to:string; what:string }
   | { do:'take'|'feed'; who:string; what:string }
   | { do:'split'; who:Two; what:string }

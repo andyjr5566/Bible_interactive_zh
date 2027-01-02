@@ -234,3 +234,20 @@ export function clang(){
     tone.stop(now+.72)
   }
 }
+export function snore(){
+  if(!enabled||!context)return
+  const audio=context
+  const voice=audio.createOscillator()
+  const envelope=audio.createGain()
+  const now=audio.currentTime
+  voice.type='sawtooth'
+  voice.frequency.setValueAtTime(76,now)
+  voice.frequency.exponentialRampToValueAtTime(143,now+.39)
+  voice.frequency.exponentialRampToValueAtTime(58,now+.97)
+  envelope.gain.setValueAtTime(0,now)
+  envelope.gain.linearRampToValueAtTime(.55,now+.26)
+  envelope.gain.linearRampToValueAtTime(0,now+1)
+  voice.connect(envelope).connect(gain)
+  voice.start(now)
+  voice.stop(now+1)
+}

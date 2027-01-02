@@ -175,6 +175,24 @@
       2
     ]
   },
+  "sewing-wolf": {
+    "endings": [
+      {
+        "key": "fakeWolf",
+        "index": 0,
+        "label": "昨日判假布免賠。"
+      },
+      {
+        "key": "sleepAll",
+        "index": 0,
+        "label": "昨日判被偷也能免"
+      }
+    ],
+    "trials": [
+      1,
+      2
+    ]
+  },
   "borrowed-donkey": {
     "endings": [
       {

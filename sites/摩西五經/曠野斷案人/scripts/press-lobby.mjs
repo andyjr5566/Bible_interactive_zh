@@ -51,6 +51,8 @@ async function crawl(size){
   async function press(b){
     if(!await there(b))return '不見了'
     await still() // 紙卷展開要三分之一秒，展開以前按不到
+    // 長清單在畫面外的卡片捲到了才畫，位置會動：捲過去，等兩格畫面再量。
+    await js(`new Promise(done=>{${find(b)}?.scrollIntoView({block:'nearest',inline:'nearest'});requestAnimationFrame(()=>requestAnimationFrame(()=>done(1)))})`)
     const at=await js(`(()=>{const e=${find(b)};if(!e)return null;e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,top=document.elementFromPoint(x,y);return {x,y,out:x<0||y<0||x>innerWidth||y>innerHeight,free:!!top&&(e===top||e.contains(top)),who:top?.className||top?.tagName}})()`)
     if(!at)return '不見了'
     if(at.out)return '在畫面外'

@@ -28,7 +28,7 @@ const lookFields = {
 }
 const models = {
   animal: 'ox donkey',
-  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot tornTent brassHandle wheatSacks chaff tornShoe'
+  thing: 'rope cloth shoe sacks well table groove bell purse tornRope stake pillow shovel pot ears mat folded prints sackHoles husks date scale weightStone grainBag tugCoat peg yarn mound brokenPot cookingPot tornTent brassHandle wheatSacks chaff tornShoe wolfCloth wolfPad'
 }
 const extras = 'patches grass board staff bareFoot knot stones cup cloak pen mud bucket handWraps secondCloak waistBag spoon waterJars clayMark ribbon'.split(' ')
 
@@ -72,7 +72,7 @@ function validateEndings(data,file){
     liftTogether:['who'],wipeFaces:['who'],detour:['who'],doorPile:['who'],handReins:['who'],relay:['who'],liftAlone:['who'],
     release:['what'],chase:['what'],trail:['what','who'],halfCoat:['who'],laundry:['who'],
     pour:['who','cups'],give:['from','to','what'],offer:['from','to','what'],take:['who','what'],
-    feed:['who','what'],split:['who','what'],pair:['who'],weighBeans:['who','what'],sit:['who'],roll:['who','what','to'],solo:['who'],walk:['who'],wide:[],night:[]
+    feed:['who','what'],split:['who','what'],pair:['who'],weighBeans:['who','what'],sit:['who'],roll:['who','what','to'],solo:['who'],walk:['who'],wide:[],night:[],wolfLead:[],wolfSew:[],wolfWake:[],wolfEnd:[],wolfRags:[],wolfSleep:[],wolfProof:[]
   }
   const cast=new Map(data.cast.map(m=>[m.id,m]))
   const paths=[
@@ -91,7 +91,7 @@ function validateEndings(data,file){
       const kind=shot.do
       assert(Object.hasOwn(required,kind),where+' 不認得的套式 '+kind)
       for(const key of required[kind]) assert(shot[key],where+' '+kind+' 缺少 '+key)
-      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
+      const allowed=['do','turns','moods',...required[kind],...(kind==='walk'?['carry']:[]),...(['wolfRags','wolfSleep'].includes(kind)?['who']:[]),...(kind==='wide'?['who','leave','show','stones','bread']:[]),...(kind==='pour'?['pauseAfter','pauseSeconds','watch','fabric']:[])]
       for(const key of Object.keys(shot)) assert(allowed.includes(key),where+' 多餘欄位 '+key)
       const people=shot.who??[shot.from,shot.to].filter(Boolean)
       const group=['tieShoes','farewell','newLaces','ribbonLine','carryChild','weddingPair','betrothed','oxLine','oxCoins','passCamp','napOx','passBasins','borrowedGoods','payDonkey','carryPot','serveSoup','waitSoup','inspectBreak','liftTogether','wipeFaces','detour','doorPile','handReins','relay','halfCoat','laundry','pair','weighBeans','sit','split','walk'].includes(kind)||kind==='wide'&&!!shot.who
@@ -149,6 +149,9 @@ function validateEndings(data,file){
           assert(cast.get(id)?.look.kind==='person'&&['calm','smug','guilty','angry','cry','shock','tired'].includes(mood),where+' 表情 '+id)
         }
       }
+      // 人是套式自己擺的，照實列出來，說話的人不在就擋下。
+      roles.push(...({wolfLead:['owner','keeper'],wolfSew:['keeper'],wolfWake:['keeper'],wolfEnd:['keeper','aaron'],wolfProof:['keeper','owner','aaron'],
+        wolfRags:shot.who?[]:['owner'],wolfSleep:shot.who?[]:['boy']}[kind]??[]))
       if(kind==='night') assert(!scene.lines?.length,where+' 夜幕不可說話')
       for(const [name,text,cue] of scene.lines??[]){
         assert(typeof name==='string'&&typeof text==='string'&&text.trim(),where+' 台詞')

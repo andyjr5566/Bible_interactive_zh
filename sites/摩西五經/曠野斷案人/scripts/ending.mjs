@@ -81,7 +81,8 @@ async function run(size){
         }
         const looks=c.cast.filter(m=>p.speaker&&m.name===p.speaker) // 同一個人可以有兩個樣子
         const actor=looks.find(m=>p.bodies.some(b=>b.id===m.id))??looks[0]
-        if(actor){
+        const crowd=p.speaker===c.crowdName&&!p.bodies.some(b=>b.visible&&b.id===actor?.id) // 背景那群人說的，不是名單上的哪一個
+        if(actor&&!crowd){
           const body=p.bodies.find(b=>b.id===actor.id)
           if(!body?.visible||body.head[1]>=p.box[1]) fail('outside',body?.head)
           if(body?.angle>80) fail('back',body.angle)
